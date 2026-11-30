@@ -53,10 +53,11 @@ app = FastAPI(
 
 
 # Add middleares
+_cors_origins: list[str] = ctx.config.server.cors_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=["*"],
+    allow_credentials=bool(_cors_origins),
+    allow_origins=_cors_origins or ["*"],
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["X-Refresh-Token"],

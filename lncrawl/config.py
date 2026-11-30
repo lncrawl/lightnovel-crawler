@@ -993,6 +993,22 @@ class ServerConfig(_Section):
     def enable_browse_route(self, v: bool) -> None:
         self._set("enable_browse_route", v)
 
+    @property
+    def cors_origins(self) -> List[str]:
+        """CORS Allowed Origins.
+
+        Explicit list of origins the browser is allowed to call the API from, e.g.
+        `["https://app.example.com"]`.  Required when the web UI is hosted on a different
+        domain than the API server — `allow_credentials` only works with named origins, not
+        the wildcard `*`.  Leave empty (the default) for single-host deployments where the
+        frontend is served by the same server.
+        """
+        return self._get("cors_origins", [])
+
+    @cors_origins.setter
+    def cors_origins(self, v: List[str]) -> None:
+        self._set("cors_origins", v)
+
 
 # ------------------------------------------------------------------ #
 #                            Mail Section                            #
