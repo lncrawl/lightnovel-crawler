@@ -44,6 +44,8 @@ services:
       - MALLOC_ARENA_MAX=2
     volumes:
       - ./appdata:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     labels:
       - autoheal=true
     healthcheck:
