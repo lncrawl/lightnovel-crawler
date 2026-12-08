@@ -1,0 +1,1 @@
+function e(e){if(typeof e==`string`)try{let t=e.split(`.`)[1].replace(/-/g,`+`).replace(/_/g,`/`),n=atob(t).split(``).map(e=>`%`+(`00`+e.charCodeAt(0).toString(16)).slice(-2)).join(``),r=decodeURIComponent(n);return JSON.parse(r)||void 0}catch{return}}export{e as t};
