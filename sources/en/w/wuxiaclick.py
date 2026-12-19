@@ -1,91 +1,68 @@
 # -*- coding: utf-8 -*-
-import json
 import logging
+import json
+import requests
 
-from lncrawl.core import Chapter, LegacyCrawler, Volume
+from lncrawl.core import Chapter, SearchResult, SoupTemplate, Volume
 
 logger = logging.getLogger(__name__)
-api_novel_chapter_url = "https://wuxia.click/api/chapters/"
-home_url = "https://wuxia.click/"
 
+# json is inside <script id="__NEXT_DATA__" type="application/json"></script>
+get_json_data = lambda s: json.loads(s.find("script", id="__NEXT_DATA__").contents[0])["props"]["pageProps"]
 
-class WuxiaClick(LegacyCrawler):
+class WuxiaClick(SoupTemplate):
     base_url = ["https://wuxia.click/"]
-    search_results_data = []
+    can_search = True
 
-    def search_novel(self, query):
+    chapter_body_selector = "#chapter-content"
 
-        soup = self.get_soup(home_url + "search/" + query)
-        # json is inside <script id="__NEXT_DATA__" type="application/json"></script>
+    def build_search_url(self, query):
+        return self.scraper.origin + "search/" + query
 
-        script = soup.find("script", {"id": "__NEXT_DATA__"})
-        data = json.loads(script.contents[0])
+    def search(self, query):
+        soup = self.scraper.get_soup(self.build_search_url(query))
+        novels = get_json_data(soup)["result"]["items"]
 
-        data = data["props"]["pageProps"]["dehydratedState"]["queries"][0]["state"]["data"][
-            "results"
-        ]
+        return [SearchResult(
+            novel["title"],
+            self.scraper.origin + "novel/" + novel["slug"],
+            f'Latest: {novel["latestChapterNumber"]}'
+            ) for novel in novels]
 
-        results = []
-        for novel in data:
-            results.append(
-                {
-                    "title": novel["name"],
-                    "url": home_url + "novel/" + novel["slug"],
-                    "info": "Latest: %s" % novel["chapters"],
-                }
-            )
-        return results
+    def read_novel(self, novel):
+        url = self.build_novel_url(novel)
+        soup = self.scraper.get_soup(url)
+        data = get_json_data(soup)
+        novel_data = data["novel"]
 
-    def read_novel_info(self):
-        soup = self.get_soup(self.novel_url)
-        script = soup.find("script", {"id": "__NEXT_DATA__"})
-        novel_data = json.loads(script.contents[0])
-        novel_data = novel_data["props"]["pageProps"]["dehydratedState"]["queries"][0]["state"][
-            "data"
-        ]
+        novel.title = novel_data.get("title", "") or "No novel title"
+        logger.info("Novel title: %s", novel.title)
 
-        possible_title = novel_data["name"]
-        assert possible_title, "No novel title"
-        self.novel_title = possible_title
-        logger.info("Novel title: %s", self.novel_title)
+        novel.author = novel_data.get("author", {}).get("name", "") or "Unknown author"
+        logger.info("%s", novel.author)
 
-        self.novel_author = novel_data["author"]["name"]
-        logger.info("%s", self.novel_author)
+        novel.cover_url = novel_data.get("coverOriginal", "")
+        logger.info("Novel cover: %s", novel.cover_url)
 
-        self.novel_cover = novel_data["image"]
-        logger.info("Novel cover: %s", self.novel_cover)
+        novel.synopsis = novel_data.get("description", "")
+        logger.info("Novel synopsis: %s", novel.synopsis)
 
-        self.novel_synopsis = novel_data["description"]
-        logger.info("Novel synopsis: %s", self.novel_synopsis)
+        novel.tags = [d["name"] for d in novel_data.get("genres", []) + novel_data.get("tags", []) if d.get("name")]
+        logger.info("Novel tags: %s", novel.tags)
 
-        self.novel_tags = [x["name"] for x in novel_data["categories"]] + [
-            x["name"] for x in novel_data["tags"]
-        ]
-        logger.info("Novel tags: %s", self.novel_tags)
+        novel.language = novel_data.get("originalLanguage", "")
+        logger.info("Novel language: %s", novel.language)
 
-        slug = novel_data["slug"]
-        chapter_data = self.get_response(api_novel_chapter_url + slug + "/?format=json").json()
-        for chapter in chapter_data:
-            chap_id = chapter["index"]
-            vol_id = len(self.chapters) // 100 + 1
-            if len(self.chapters) % 100 == 0:
-                self.volumes.append(Volume(id=vol_id))
-            self.chapters.append(
-                Chapter(
-                    id=chap_id,
-                    volume=vol_id,
-                    title=chapter["title"],
-                    url=home_url + "chapter/" + chapter["novSlugChapSlug"],
-                )
-            )
+        chap_tocs = []
+        for toc_range in data["toc"]["ranges"]:
+            toc_request = json.dumps({"json": {"novelId": novel_data["id"], "page": toc_range["page"]}})
+            # it may be possible to batch all ranges in one request, as the API accepts
+            # params={"batch": 1, "input": json.dumps({0: <pack as written>}}
+            # but with batch > 1 and additional inputs (as either dict or list) request fails
+            resp = requests.get(self.scraper.origin + "api/trpc/novel.toc", params={"input": toc_request})
+            chap_data = resp.json()["result"]["data"]["json"]["items"]
+            chap_tocs.extend(chap_data)
 
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-        script = soup.find("script", {"id": "__NEXT_DATA__"})
-        chapter_data = json.loads(script.contents[0])
-        contents = chapter_data["props"]["pageProps"]["dehydratedState"]["queries"][0]["state"][
-            "data"
-        ]["text"]
-
-        contents = "<p>" + contents.replace("\n", "</p><p>") + "</p>"
-        return contents
+        chap_base_url = self.scraper.origin + "chapter/" + novel_data["slug"] + "-%s"
+        for chap_toc in chap_tocs:
+            novel.add_chapter(chap_toc["number"], chap_base_url % chap_toc["number"], chap_toc["title"])
