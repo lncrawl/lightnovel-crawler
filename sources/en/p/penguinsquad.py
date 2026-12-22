@@ -1,97 +1,235 @@
 # -*- coding: utf-8 -*-
+from html import escape
+import json
 import logging
 import re
-from typing import Dict, Optional, Tuple
+from typing import Any, Iterable, List
+from urllib.parse import quote, urlencode
 
-from lncrawl.core import Novel, PageSoup, SoupTemplate
+from lncrawl.core import (
+    Chapter,
+    CrawlerTemplate,
+    Novel,
+    NovelStatus,
+    SearchResult,
+    Volume,
+    parse_status,
+)
+from lncrawl.exceptions import LNException
+from lncrawl.utils.source_tools import image_url
 
 logger = logging.getLogger(__name__)
 
-CHAPTER_NUMBER = re.compile(r"/chapter-(\d+)")
+_SEARCH_LIMIT = 20
+_CHAPTER_START = re.compile(r'\{"id":"[0-9a-f-]{36}","title":')
+_RSC_PUSH = re.compile(r'self\.__next_f\.push\(\[\d+,"((?:\\.|[^"\\])*)"\]\)')
 
 
-class PenguinSquadCrawler(SoupTemplate):
+def _rsc_payload(html: str) -> str:
+    parts: list[str] = []
+    for raw in _RSC_PUSH.findall(html):
+        try:
+            parts.append(json.loads(f'"{raw}"'))
+        except ValueError:
+            continue
+    return "".join(parts)
+
+
+def _balanced_end(text: str, start: int) -> int:
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(text)):
+        char = text[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char in "{[":
+            depth += 1
+        elif char in "}]":
+            depth -= 1
+            if depth == 0:
+                return index + 1
+    return -1
+
+
+def _rsc_objects(payload: str, start: re.Pattern[str]) -> List[dict[str, Any]]:
+    found: List[dict[str, Any]] = []
+    for match in start.finditer(payload):
+        end = _balanced_end(payload, match.start())
+        if end < 0:
+            continue
+        try:
+            obj = json.loads(payload[match.start() : end])
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            found.append(obj)
+    return found
+
+
+def _names(value: Any) -> List[str]:
+    items = value if isinstance(value, list) else [value]
+    names: List[str] = []
+    for item in items:
+        name = item.get("name") if isinstance(item, dict) else item
+        if isinstance(name, str) and name.strip() and name.strip() not in names:
+            names.append(name.strip())
+    return names
+
+
+def _unique(values: Iterable[Any]) -> List[str]:
+    out: List[str] = []
+    for value in values:
+        value = str(value or "").strip()
+        if value and value not in out:
+            out.append(value)
+    return out
+
+
+class PenguinSquadCrawler(CrawlerTemplate):
     base_url = ["https://penguin-squad.com/"]
+    language = "en"
+    can_search = True
+    request_rate_limit = 1
 
-    novel_title_selector = "h1"
-    novel_cover_selector = "img[src*='/covers/']"
-    novel_synopsis_selector = "p.line-clamp-3"
-    novel_tags_selector = "span[class*='group/badge']"
+    def _novel_slug(self, url: str = "") -> str:
+        match = re.search(r"/novels/([^/?#]+)", url or self.novel_url)
+        return match.group(1) if match else ""
 
-    chapter_body_selector = ".reader-content"
-
-    def parse_tags(self, soup: PageSoup, novel: Novel) -> None:
-        # The publication status is a badge of the same shape as the genres.
-        status = {"ongoing", "completed", "hiatus", "dropped"}
-        novel.tags = [
-            text
-            for text in (
-                tag.get_text(" ", strip=True) for tag in soup.select(self.novel_tags_selector)
-            )
-            if text and text.lower() not in status
-        ]
-
-    def parse_toc(self, soup: PageSoup, novel: Novel) -> None:
-        rows = self._listed_chapters(soup)
-        if not rows:
-            return
-
-        self._walk_hidden_chapters(rows)
-        for number in sorted(rows):
-            title, url = rows[number]
-            novel.add_chapter(title=title, url=url)
-
-    def _listed_chapters(self, soup: PageSoup) -> Dict[int, Tuple[str, str]]:
-        rows: Dict[int, Tuple[str, str]] = {}
-        for anchor in soup.select("div.divide-y > a[href]"):
-            href = str(anchor.get("href") or "")
-            number = self._number(href)
-            if number is None:
+    def _cards(self, soup: Any) -> List[SearchResult]:
+        results: List[SearchResult] = []
+        seen = set()
+        base = self.base_url[0]
+        for link in soup.select('a[href^="/novels/"]'):
+            href = str(link.get("href") or "").split("?")[0]
+            slug = href[len("/novels/") :]
+            title_tag = link.select_one("h3")
+            if not slug or "/" in slug or slug in seen or not title_tag:
                 continue
-            # The row prints the number in its own span, so the anchor's whole text repeats
-            # it and trails the publication date; the paragraph holds the title alone.
-            label = anchor.select_one("p")
-            title = (label or anchor).get_text(" ", strip=True)
-            rows[number] = (title, self.absolute_url(href))
-        return rows
+            seen.add(slug)
+            genre = link.select_one("p")
+            image = link.select_one("img")
+            results.append(
+                SearchResult(
+                    title=title_tag.get_text(" ", strip=True),
+                    url=f"{base}novels/{quote(slug)}",
+                    info=genre.get_text(" ", strip=True) if genre else "",
+                    cover=image_url(self, image) if image else None,
+                )
+            )
+        return results
 
-    def _walk_hidden_chapters(self, rows: Dict[int, Tuple[str, str]]) -> None:
-        # The novel page prints the first and last handful and hides the rest behind a
-        # "Show N more" button that fetches on click, so the middle has to be walked. Each
-        # chapter page links to its neighbours, and the slug carries the number — which is
-        # what tells next from previous, since the two links are identical but for the href.
-        known = sorted(rows)
-        gap = next(
-            ((a, b) for a, b in zip(known, known[1:]) if b != a + 1),
-            None,
-        )
-        if not gap:
-            return
+    def search(self, query: str) -> Iterable[SearchResult]:
+        query = (query or "").strip()
+        if not query:
+            return []
+        soup = self.scraper.get_soup(f"{self.base_url[0]}search?{urlencode({'q': query})}")
+        return self._cards(soup)[:_SEARCH_LIMIT]
 
-        start, end = gap
-        number, url = start, rows[start][1]
-        budget = end - start + 10
-        while number < end and budget > 0:
-            budget -= 1
-            soup = self.scraper.get_soup(url)
-            if number not in rows:
-                # This page is the chapter's own, so its heading is the title to keep.
-                heading = soup.select_one("h1")
-                title = heading.get_text(" ", strip=True) if heading else f"Chapter {number}"
-                rows[number] = (title, url)
-            step = self._next_chapter(soup, number)
-            if not step:
+    def read_novel(self, novel: Novel) -> None:
+        slug = self._novel_slug(novel.url)
+        if not slug:
+            raise LNException(f"Cannot determine novel slug from {novel.url!r}")
+        url = f"{self.base_url[0]}novels/{quote(slug)}"
+        html = self.scraper.get(url).text
+        soup = self.scraper.make_soup(html)
+
+        book: dict[str, Any] = {}
+        for script in soup.select('script[type="application/ld+json"]'):
+            try:
+                data = json.loads(script.string or script.get_text() or "")
+            except ValueError:
+                continue
+            if isinstance(data, dict) and data.get("@type") == "Book":
+                book = data
                 break
-            number, url = step
 
-    def _next_chapter(self, soup: PageSoup, current: int) -> Optional[Tuple[int, str]]:
-        for anchor in soup.select('a[href*="/chapter-"]'):
-            href = str(anchor.get("href") or "")
-            number = self._number(href)
-            if number is not None and number > current:
-                return number, self.absolute_url(href)
-        return None
+        title = book.get("name") if isinstance(book.get("name"), str) else ""
+        if not title:
+            heading = soup.select_one("h1")
+            title = heading.get_text(" ", strip=True) if heading else ""
+        novel.title = title.strip()
+        novel.author = ", ".join(_names(book.get("author")))
+        novel.translators = _names(book.get("translator"))
+        novel.alternative_titles = _names(book.get("translationOfWork"))
 
-    def _number(self, href: str) -> Optional[int]:
-        match = CHAPTER_NUMBER.search(href)
-        return int(match.group(1)) if match else None
+        image = book.get("image")
+        if isinstance(image, list):
+            image = image[0] if image else None
+        if isinstance(image, dict):
+            image = image.get("url")
+        if not isinstance(image, str) or not image:
+            meta = soup.select_one('meta[property="og:image"]')
+            image = str(meta.get("content") or "") if meta else ""
+        novel.cover_url = self.absolute_url(image) if image else ""
+
+        meta = soup.select_one('meta[name="description"]')
+        novel.synopsis = str(meta.get("content") or "").strip() if meta else ""
+
+        novel.status = NovelStatus.unknown.value
+        for node in soup.select("span"):
+            key = node.text.strip().lower()
+            parsed = parse_status(key)
+            if parsed is not None:
+                novel.status = parsed
+                break
+
+        novel.genres = _unique(
+            a.get_text(" ", strip=True) for a in soup.select('a[href^="/novels?genre="]')
+        )
+        novel.tags = _unique(
+            a.get_text(" ", strip=True) for a in soup.select('a[href^="/novels?tag="]')
+        )
+
+        rows: dict[int, Any] = {}
+        for obj in _rsc_objects(_rsc_payload(html), _CHAPTER_START):
+            number = obj.get("chapter_number")
+            if isinstance(number, int) and obj.get("slug"):
+                rows.setdefault(number, obj)
+
+        locked = 0
+        novel.volumes.append(Volume(id=1, title="Volume 1"))
+        for number in sorted(rows):
+            row = rows[number]
+            if row.get("premium"):
+                locked += 1
+                continue
+            novel.add_chapter(
+                title=str(row.get("title") or "").strip(),
+                url=f"{url}/{quote(str(row['slug']))}",
+                volume=1,
+            )
+        logger.info(
+            "%s: %d free chapters, %d premium chapters skipped",
+            novel.title,
+            len(novel.chapters),
+            locked,
+        )
+        if not novel.chapters:
+            logger.warning("No free chapters found for %s", url)
+
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.make_soup(self.scraper.get(chapter.url).text)
+        reader = soup.select_one("div.reader-content")
+        if not reader:
+            chapter.body = ""
+            return
+        if "Unlock this chapter" in reader.get_text(" "):
+            chapter.body = ""
+            return
+        paragraphs: List[str] = []
+        for para in reader.find_all("p"):
+            if "sr-only" in str(para.get("class") or "").split():
+                continue
+            text = para.get_text(" ", strip=True)
+            if text:
+                paragraphs.append(f"<p>{escape(text)}</p>")
+        chapter.body = "\n".join(paragraphs)

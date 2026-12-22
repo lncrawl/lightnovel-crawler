@@ -1,57 +1,85 @@
 # -*- coding: utf-8 -*-
+from html import escape
 import logging
+import re
+from typing import Iterable, List
+from urllib.parse import quote_plus, urlparse
 
-from lncrawl.core import Chapter, LegacyCrawler, Volume
+from lncrawl.core import (
+    Chapter,
+    Novel,
+    PageSoup,
+    SearchResult,
+    SoupTemplate,
+    Volume,
+)
 
 logger = logging.getLogger(__name__)
 
+BOOK_STATUS_RE = r"\s*\((?:Complete|Completed|Ongoing|Hiatus)\)$"
+BOOK_HEADING_RE = r"Book \d+(?:\s*[-–—:]\s*.+?)?(?:" + BOOK_STATUS_RE + ")?"
 
-class Virlyce(LegacyCrawler):
+
+class Virlyce(SoupTemplate):
     base_url = "https://www.virlyce.com/"
+    can_search = True
 
-    def read_novel_info(self):
-        logger.debug("Visiting %s", self.novel_url)
-        soup = self.get_soup(self.novel_url)
+    novel_title_selector = "h1.entry-title"
+    novel_cover_selector = "div.entry-content p img"
 
-        self.novel_title = soup.find("h1", {"class": "entry-title"}).text.strip()
-        logger.info("Novel title: %s", self.novel_title)
+    def parse_authors(self, soup: PageSoup, novel: Novel) -> None:
+        novel.author = "Virlyce"
 
-        possible_image = soup.select_one("div.entry-content p img")
-        if possible_image:
-            self.novel_cover = self.absolute_url(possible_image["src"])
-        logger.info("Novel cover: %s", self.novel_cover)
+    def parse_summary(self, soup: PageSoup, novel: Novel) -> None:
+        for p in soup.select("div.entry-content p"):
+            text = p.text.strip()
+            if text.startswith("Synopsis:"):
+                blurb = text[len("Synopsis:") :].strip()
+                novel.synopsis = f"<p>{escape(blurb)}</p>"
 
-        self.novel_author = "Virlyce"
-        logger.info("Novel author: %s", self.novel_author)
+    def parse_tags(self, soup: PageSoup, novel: Novel) -> None:
+        for p in soup.select("div.entry-content p"):
+            text = p.text.strip()
+            if text.startswith("Categories:"):
+                novel.tags = [
+                    tag.strip() for tag in text.split(":", 1)[1].split(",") if tag.strip()
+                ]
+                break
 
-        # Extract volume-wise chapter entries
-        # Stops external links being selected as chapters
-        chapters = soup.select('div.entry-content p [href*="virlyce.com/"]')
+    def parse_toc(self, soup: PageSoup, novel: Novel) -> None:
+        volumes: List[Volume] = []
+        volume = None
+        book_heading = None
+        for p in soup.select("div.entry-content p"):
+            for el in p.find_all(["strong", "a"]):
+                if el.name == "strong":
+                    text = el.text.strip()
+                    if re.fullmatch(BOOK_HEADING_RE, text):
+                        book_heading = re.sub(BOOK_STATUS_RE, "", text)
+                        volume = None
+                elif "virlyce.com/" in str(el.get("href") or ""):
+                    if volume is None and book_heading is not None:
+                        volume = Volume(id=len(volumes) + 1, title=book_heading)
+                        volumes.append(volume)
+                        book_heading = None
+                    novel.chapters.append(
+                        Chapter(
+                            id=len(novel.chapters) + 1,
+                            url=self.absolute_url(str(el.get("href") or "")),
+                            title=el.text.strip(),
+                            volume=volume.id if volume is not None else None,
+                        )
+                    )
+        novel.volumes = volumes
 
-        for a in chapters:
-            chap_id = len(self.chapters) + 1
-            vol_id = 1 + len(self.chapters) // 100
-            if len(self.volumes) < vol_id:
-                self.volumes.append(Volume(id=vol_id))
-            self.chapters.append(
-                Chapter(
-                    id=chap_id,
-                    volume=vol_id,
-                    url=self.absolute_url(a["href"]),
-                    title=a.text.strip() or ("Chapter %d" % chap_id),
-                )
-            )
-
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.build_chapter_url(chapter))
         body_parts = soup.select_one("div.entry-content")
-
-        # Removes "Share this" text and buttons from bottom of chapters.
+        if not body_parts:
+            chapter.body = ""
+            return
         for share in body_parts.select("div.sharedaddy"):
-            share.extract()
-
-        # Remoeves Nav Button from top and bottom of chapters.
+            share.decompose()
         for content in body_parts.select("p"):
             for bad in [
                 "|",
@@ -61,5 +89,14 @@ class Virlyce(LegacyCrawler):
             ]:
                 if bad in content.text:
                     content.extract()
+                    break
+        chapter.body = self.cleaner.extract_contents(body_parts)
 
-        return self.cleaner.extract_contents(body_parts)
+    def search(self, query: str) -> Iterable[SearchResult]:
+        soup = self.scraper.get_soup(f"{self.base_url[0]}?s={quote_plus(query)}")
+        results: List[SearchResult] = []
+        for a in soup.select("h1.entry-title a[href]"):
+            url = self.absolute_url(str(a.get("href") or ""))
+            if urlparse(url).path.strip("/").count("/") == 0:
+                results.append(SearchResult(title=a.text.strip(), url=url, info=""))
+        return results[:10]

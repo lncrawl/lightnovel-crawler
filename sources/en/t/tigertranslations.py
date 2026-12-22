@@ -1,128 +1,103 @@
 # -*- coding: utf-8 -*-
+from html import escape
 import logging
-import re
+from typing import Iterable, List
+from urllib.parse import quote_plus
 
-from lncrawl.core import Chapter, LegacyCrawler, SearchResult, Volume
+from lncrawl.core import Chapter, Novel, PageSoup, SearchResult, SoupTemplate
+from lncrawl.utils.source_tools import image_url
 
 logger = logging.getLogger(__name__)
 
 
-class TigerTranslations(LegacyCrawler):
+class TigerTranslations(SoupTemplate):
     base_url = "https://tigertranslations.org/"
+    can_search = True
 
-    # there's certain text within the .the-content which can be removed
     removable_texts = ["Page 1", "Page 2", "Next Chapter", "Previous Chapter"]
 
-    def read_novel_info(self):
-        soup = self.get_soup(self.novel_url)
+    novel_title_selector = "h1.entry-title"
+    novel_cover_selector = "div.entry-content img"
 
-        content = soup.select_one("div.the-content")
+    def parse_authors(self, soup: PageSoup, novel: Novel) -> None:
+        novel.author = "TigerTranslations"
 
-        entry_title = soup.select_one("h1.entry-title")
-        self.novel_title = entry_title.text
-        self.novel_author = "TigerTranslations"
-
-        for line in content.text.splitlines():
+    def parse_extra_metadata(self, soup: PageSoup, novel: Novel) -> None:
+        content = soup.select_one("div.entry-content")
+        if not content:
+            return
+        for line in content.get_text("\n", strip=True).splitlines():
             if "author:" in line.lower():
-                self.novel_author = line[line.find(":") + 1 :].strip()
-                # Use synopsis to refer to translator / source -> not sure if ok to do
-                self.novel_synopsis = "Translated by TigerTranslations.org"
-                break  # no need to continue after finding author
+                novel.author = line[line.find(":") + 1 :].strip()
+                novel.translators = ["TigerTranslations"]
+                break
+        novel.synopsis = self._synopsis(content)
+        first = content.find("p")
+        if first and first.tag is not None:
+            titles: List[str] = []
+            for bit in first.tag.strings:
+                text = str(bit).strip()
+                if text and text != novel.title and text not in titles:
+                    titles.append(text)
+            novel.alternative_titles = titles
 
-        logger.info("Novel title: %s", self.novel_title)
-        logger.info("Novel author: %s", self.novel_author)
-
-        # image may or may not be wrapped (in a p) in a span element
-        image_locations = [
-            "div.the-content > img",
-            "div.the-content > span > img",
-            "div.the-content > p > span > img",
-        ]
-
-        for location in image_locations:
-            possible_cover = soup.select_one(location)
-            if possible_cover:
-                self.novel_cover = self.absolute_url(possible_cover["src"])
-
-        logger.info("Novel cover: %s", self.novel_cover)
-
-        for a in soup.select("div.the-content > p > a"):
-            # The selector gets all chapters but also a donation link
-            if not a.text.strip().lower().startswith("chapter"):
+    @staticmethod
+    def _synopsis(content: PageSoup) -> str:
+        paragraphs: List[str] = []
+        after_author = False
+        for p in content.find_all("p", recursive=False):
+            text = p.get_text(" ", strip=True)
+            if not after_author:
+                after_author = text.lower().startswith("author:")
                 continue
-            chap_id = 1 + len(self.chapters)
-            vol_id = 1 + len(self.chapters) // 100
-            vol_title = f"Volume {vol_id}"
-            if chap_id % 100 == 1:
-                self.volumes.append(Volume(id=vol_id, title=vol_title))
+            if text.lower().startswith("chapter"):
+                break
+            if text:
+                paragraphs.append(f"<p>{escape(text)}</p>")
+        return "".join(paragraphs)
 
-            # chapter name is only present in chapter page, not in overview
-            # this workaround makes titles "Chapter-x"
-            entry_title = a.text
+    def parse_toc(self, soup: PageSoup, novel: Novel) -> None:
+        content = soup.select_one("div.entry-content")
+        if not content:
+            return
+        links = [a for a in content.select("a") if a.text.strip().lower().startswith("chapter")]
+        for i, a in enumerate(links):
+            url = self.absolute_url(str(a.get("href") or ""))
+            if any(self.absolute_url(str(b.get("href") or "")) == url for b in links[i + 1 :]):
+                continue
+            novel.chapters.append(Chapter(id=len(novel.chapters) + 1, url=url, title=a.text))
 
-            self.chapters.append(
-                Chapter(
-                    id=chap_id,
-                    url=self.absolute_url(a["href"]),
-                    title=entry_title,
-                    volume=vol_id,
-                    volume_title=vol_title,
-                ),
-            )
-
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter.url)
-
-        # try to figure out if there is a 2nd page or not, try different possible links
-        # example: https://tigertranslations.org/2018/09/16/jack-of-all-trades-7/
-        info = re.fullmatch(
-            "(https://tigertranslations\\.org)/(\\d+/\\d+/\\d+)/(.+)/?", chapter.url
-        )
-        domain, publish_date, chap_uri = info.groups()
-        page2 = f"{domain}/{publish_date}/{chap_uri}-2"
-        page2_alt = f"{domain}/{chap_uri}"
-        soup2 = None
-        try:
-            soup2 = self.get_soup(page2)
-        except Exception:
-            try:
-                soup2 = self.get_soup(page2_alt)
-            except Exception:
-                pass
-        # We need to clean the HTML first due to obsessive amounts of newlines
-        # also if soup2 (aka a 2nd page) exists, it's processed & appended.
-        contents_html = soup.select_one("div.the-content")
-        contents_html = self.cleaner.clean_contents(contents_html)
-        contents_str = self.cleaner.extract_contents(contents_html)
-        # There's a novel title wrapped in tags at the end, we remove it here
-        # in a way that likely won't remove it from "real" chapter text. Example Input:
-        # ...this is chapter text.</p><p>PAGE 2</p><p>Jack of all Trades</p>
-        novel_title = re.search(f"(<p>{self.novel_title}</p>)", contents_str, re.IGNORECASE).group()
-        if novel_title:
-            logger.info("Removing novel title at end of chapter like this: %s", novel_title)
-            contents_str = contents_str.replace(novel_title, "")
-
-        if soup2 is not None:
-            contents_html = soup2.select_one("div.the-content")
-            contents_html = self.cleaner.clean_contents(contents_html)
-            contents_str += self.cleaner.extract_contents(contents_html)
-
-        # remove annoyances (such as "Page 2")
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.build_chapter_url(chapter))
+        contents_html = soup.select_one("div.entry-content")
+        body = self.cleaner.extract_contents(contents_html)
         for text in self.removable_texts:
-            contents_str = contents_str.replace(text, "")
-            contents_str = contents_str.replace(text.upper(), "")
-            contents_str = contents_str.replace(text.lower(), "")
+            body = body.replace(text, "")
+            body = body.replace(text.upper(), "")
+            body = body.replace(text.lower(), "")
+        chapter.body = body
 
-        return contents_str
-
-    def search_novel(self, query: str):
-        soup = self.get_soup("https://tigertranslations.org/")
-        novels = soup.select("ul.menu-wrap > li > a")
-        results = []
-
-        for novel in novels:
-            # simple but at least won't taint results
-            if query.lower() in novel.text.lower():
-                results.append(SearchResult(title=novel.text, url=novel["href"]))
-
+    def search(self, query: str) -> Iterable[SearchResult]:
+        soup = self.scraper.get_soup(f"{self.base_url[0]}?s={quote_plus(query)}")
+        results: List[SearchResult] = []
+        seen = set()
+        for a in soup.select(".entry-title a"):
+            url = self.absolute_url(str(a.get("href") or ""))
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            page = self.scraper.get_soup(url)
+            content = page.select_one("div.entry-content")
+            if not content:
+                continue
+            if not any(x.text.strip().lower().startswith("chapter") for x in content.select("a")):
+                continue
+            results.append(
+                SearchResult(
+                    title=a.text,
+                    url=url,
+                    info="",
+                    cover=image_url(self, content.select_one("img")),
+                )
+            )
         return results

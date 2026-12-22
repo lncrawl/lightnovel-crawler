@@ -1,64 +1,137 @@
 # -*- coding: utf-8 -*-
+from html import unescape
 import logging
-import re
+from typing import Any, Iterable, List
+from urllib.parse import quote_plus
 
-from lncrawl.core import Chapter, LegacyCrawler
+from lncrawl.core import (
+    Chapter,
+    CrawlerTemplate,
+    Novel,
+    NovelStatus,
+    PageSoup,
+    SearchResult,
+    Volume,
+)
+from lncrawl.exceptions import LNException
 
 logger = logging.getLogger(__name__)
 
+_PAGE_SIZE = 10
+_MAX_PAGES = 40
+_STATUS = {
+    "ongoing": NovelStatus.ongoing.value,
+    "completed": NovelStatus.completed.value,
+    "hiatus": NovelStatus.hiatus.value,
+}
 
-class Shanghaifantasy(LegacyCrawler):
+
+class Shanghaifantasy(CrawlerTemplate):
     base_url = ["https://shanghaifantasy.com/"]
-    wp_json_novel = "https://shanghaifantasy.com/wp-json/wp/v2/novel/%s"
-    wp_json_chapters = (
-        "https://shanghaifantasy.com/wp-json/fiction/v1/chapters?category=%s&order=asc&per_page=%%s"
-    )
+    language = "en"
+    can_search = True
+    request_rate_limit = 1
 
-    def read_novel_info(self):
-        soup = self.get_soup(self.novel_url)
+    def initialize(self) -> None:
+        self.cleaner.bad_css.update({'[class*="ai-viewport"]', '[class*="ai-insert"]'})
 
-        novel_id = soup.select_one("div#likebox").attrs["data-novel"]
-        total_chapters_text = soup.select("div.grid p.text-sm")[1].text.split(": ")[1]
-        total_chapters = sum(int(num) for num in re.findall(r"\b\d+\b", total_chapters_text))
-        if total_chapters == 0:
-            total_chapters = 999
-        get_novel_json = self.get_response(self.wp_json_novel % novel_id).json()
+    @property
+    def api(self) -> str:
+        return f"{self.base_url[0]}wp-json/fiction/v1/"
 
-        novel_title = get_novel_json["title"]["rendered"]
-        self.novel_title = novel_title
+    def _novels(self, page: int, query: str = "") -> List[Any]:
+        q = f"&query={quote_plus(query)}" if query else ""
+        data = self.scraper.get_json(f"{self.api}novels/?page={page}{q}")
+        return data if isinstance(data, list) else []
 
-        novel_author = soup.select("div.grid p.text-sm")[2].text
-        if "Author" in novel_author:
-            self.novel_author = novel_author.split(": ")[1]
+    def _result(self, n: dict[str, Any]) -> SearchResult:
+        return SearchResult(
+            title=unescape(str(n.get("title") or "")).strip(),
+            url=str(n.get("permalink") or ""),
+            info=str(n.get("novelStat") or ""),
+            cover=n.get("novelImage") or None,
+        )
 
-        novel_synopsis = soup.select_one("div[x-show*='Synopsis']").get_text()
-        self.novel_synopsis = novel_synopsis
+    def search(self, query: str) -> Iterable[SearchResult]:
+        out: List[SearchResult] = []
+        for page in range(1, 6):
+            items = self._novels(page, query)
+            out += [self._result(n) for n in items if isinstance(n, dict)]
+            if len(items) < _PAGE_SIZE:
+                break
+        return out[:50]
 
-        novel_cover = soup.select_one("img[class*='object-cover']")["src"]
-        self.novel_cover = novel_cover
+    def _field(self, soup: PageSoup, label: str) -> str:
+        for span in soup.select("p > span.font-bold"):
+            if span.text.strip().rstrip(":") == label:
+                parent = span.parent
+                text = parent.get_text(" ", strip=True) if parent else ""
+                return text[len(span.text.strip()) :].strip()
+        return ""
 
-        novel_chap_id = get_novel_json["categories"][0]
-        chapters = self.get_response(self.wp_json_chapters % novel_chap_id % total_chapters).json()
-        for chapter in chapters:
-            chap_id = 1 + len(self.chapters)
-            locked = chapter["locked"]
+    def read_novel(self, novel: Novel) -> None:
+        soup = self.scraper.get_soup(novel.url)
+        chapter_list = soup.select_one("#chapterList")
+        if not chapter_list or not chapter_list.get("data-cat"):
+            raise LNException(f"No chapter list on {novel.url}")
+        cat = str(chapter_list.get("data-cat"))
 
-            if not locked:
-                self.chapters.append(
-                    Chapter(id=chap_id, title=chapter["title"], url=chapter["permalink"])
-                )
+        title_tag = soup.select_one('p[class*="text-lg"][class*="font-bold"]')
+        novel.title = unescape(title_tag.text.strip()) if title_tag else ""
+        img = soup.select_one('img[class*="aspect-"]')
+        novel.cover_url = self.absolute_url(str(img.get("src"))) if img and img.get("src") else ""
+        novel.author = self._field(soup, "Author")
+        raw = self._field(soup, "Raw Title")
+        novel.alternative_titles = [raw] if raw else []
+        translator = self._field(soup, "Translator")
+        novel.translators = [translator] if translator else []
+        novel.tags = [
+            a.text.strip() for a in soup.select('a[href*="/library/?genre="]') if a.text.strip()
+        ]
+        pill = soup.select_one('a[href*="/library/?status="]')
+        novel.status = (
+            _STATUS.get(pill.text.strip().lower(), NovelStatus.unknown.value)
+            if pill
+            else NovelStatus.unknown.value
+        )
+        syn = soup.select_one('div[x-show*="Synopsis"]')
+        novel.synopsis = syn.get_text("\n", strip=True) if syn else ""
 
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-        possible_chap_id = soup.select_one("a.comment-reply-link")
-        if possible_chap_id:
-            chap_id = possible_chap_id.attrs["data-postid"]
-        else:
-            possible_chap_id = soup.select_one("input#comment_post_ID")
-            chap_id = possible_chap_id.attrs["value"]
-        data = self.get_json("https://shanghaifantasy.com/wp-json/wp/v2/posts/%s" % chap_id)[
-            "content"
-        ]["rendered"]
-        soup = self.make_soup(data.replace("\n", " "))
-        content = soup.find("body")
-        return self.cleaner.extract_contents(content)
+        rows: List[Any] = []
+        for page in range(1, _MAX_PAGES + 1):
+            data = self.scraper.get_json(
+                f"{self.api}chapters?category={cat}&order=asc&page={page}&per_page=100"
+            )
+            if not isinstance(data, list) or not data:
+                break
+            rows += data
+            if len(data) < 100:
+                break
+
+        locked, seen = 0, set()
+        novel.volumes = [Volume(id=1)]
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            url = str(row.get("permalink") or "")
+            if row.get("locked"):
+                locked += 1
+                continue
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            title = unescape(str(row.get("title") or "")).strip()
+            if novel.title and title.lower().startswith(novel.title.lower()):
+                rest = title[len(novel.title) :].lstrip(" -:–—")
+                title = rest or title
+            novel.chapters.append(
+                Chapter(id=len(novel.chapters) + 1, title=title, url=url, volume=1)
+            )
+        logger.info("Skipped %d locked chapter(s) of %s", locked, novel.url)
+
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.absolute_url(chapter.url))
+        body = soup.select_one("div.contenta")
+        if not body:
+            raise LNException(f"No chapter body at {chapter.url}")
+        chapter.body = self.cleaner.extract_contents(body)
