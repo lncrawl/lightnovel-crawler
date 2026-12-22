@@ -1,49 +1,106 @@
-# -*- coding: utf-8 -*-
-
 import logging
+import re
+from typing import Iterable, List
+from urllib.parse import quote_plus
 
-from lncrawl.core import Chapter, LegacyCrawler, Volume
+from lncrawl.core import Chapter, Novel, PageSoup, SearchResult
+from lncrawl.core.crawler import Crawler
 
 logger = logging.getLogger(__name__)
 
+_CHAPTER_TEXT = re.compile(r"(?i)\b(chapter|prologue|epilogue|extra)\b\s*\d*")
 
-class ExiledRebelsScanlations(LegacyCrawler):
+
+class ExiledRebelsScanlations(Crawler):
     base_url = "https://exiledrebelsscanlations.com/"
+    language = "en"
+    can_search = True
 
-    def read_novel_info(self):
-        logger.debug("Visiting %s", self.novel_url)
-        soup = self.get_soup(self.novel_url)
+    def _home(self) -> str:
+        return self.scraper.origin.rstrip("/") + "/"
 
-        self.novel_title = soup.find("h1", {"class": "entry-title"}).text.strip()
-        logger.info("Novel title: %s", self.novel_title)
+    def search(self, query: str) -> Iterable[SearchResult]:
+        soup = self.scraper.get_soup(f"{self._home()}?s={quote_plus(query)}")
+        results: List[SearchResult] = []
+        seen = set()
+        for a in soup.select("a[href*='/novels/']"):
+            url = self.absolute_url(str(a.get("href") or ""))
+            if not re.search(r"/novels/[^/]+/?$", url) or url in seen:
+                continue
+            title = a.get_text(strip=True)
+            if not title:
+                continue
+            seen.add(url)
+            results.append(SearchResult(title=title, url=url, info="Exiled Rebels"))
+        return results[:10]
 
-        possible_image = soup.select_one(".post-thumbnail img")
-        if possible_image:
-            self.novel_cover = self.absolute_url(possible_image["src"])
-        logger.info("Novel cover: %s", self.novel_cover)
+    def read_novel(self, novel: Novel) -> None:
+        soup = self.scraper.get_soup(novel.url)
 
-        self.novel_author = "Translated by ExR"
-        logger.info("Novel author: %s", self.novel_author)
+        h1 = soup.select_one("h1")
+        if h1:
+            novel.title = h1.get_text(strip=True)
+        else:
+            title_tag = soup.select_one("title")
+            title_text = title_tag.get_text() if title_tag else ""
+            novel.title = title_text.split("–")[0]
 
-        # Extract volume-wise chapter entries
-        # Stops external links being selected as chapters
-        chapters = soup.select('div.lcp_catlist p [href*="exiledrebelsscanlations.com/"]')
+        cover = soup.select_one('meta[property="og:image"]')
+        if cover:
+            novel.cover_url = str(cover.get("content") or "")
+        desc = soup.select_one('meta[property="og:description"]') or soup.select_one(
+            'meta[name="description"]'
+        )
+        if desc:
+            novel.synopsis = str(desc.get("content") or "")
 
-        for a in chapters:
-            chap_id = len(self.chapters) + 1
-            vol_id = 1 + len(self.chapters) // 100
-            if len(self.volumes) < vol_id:
-                self.volumes.append(Volume(id=vol_id))
-            self.chapters.append(
-                Chapter(
-                    id=chap_id,
-                    volume=vol_id,
-                    url=self.absolute_url(a["href"]),
-                    title=a.text.strip() or ("Chapter %d" % chap_id),
-                )
-            )
+        contents = soup.select_one(".entry-content")
+        if not contents:
+            contents = PageSoup()
+        seen = set()
+        for p in contents.select("p"):
+            text = p.get_text(" ", strip=True)
+            if re.match(r"^by\s", text, re.IGNORECASE):
+                if not novel.author:
+                    novel.author = re.sub(r"^by\s+", "", text, flags=re.IGNORECASE).strip()
+                continue
+            if re.match(r"^Genre\s*:", text, re.IGNORECASE):
+                novel.tags = [
+                    tag.strip() for tag in text.split(":", 1)[1].split(",") if tag.strip()
+                ]
+                continue
+            if re.match(r"^SUMMARY\s*:", text, re.IGNORECASE):
+                summary: List[str] = []
+                if p.tag is not None:
+                    for sib in p.tag.find_next_siblings():
+                        body = sib.get_text(" ", strip=True)
+                        if not body:
+                            break
+                        summary.append(body)
+                novel.synopsis = "\n".join(summary)
+                break
 
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-        contents = soup.select_one("div#wtr-content")
-        return self.cleaner.extract_contents(contents)
+        for a in contents.select("a[href]"):
+            href = str(a.get("href") or "")
+            text = a.get_text(strip=True)
+            if href.rstrip("/") == novel.url.rstrip("/"):
+                continue
+            if "/novels/" in href or not _CHAPTER_TEXT.search(text):
+                continue
+            url = self.absolute_url(href)
+            if url in seen:
+                continue
+            seen.add(url)
+            novel.add_chapter(title=text, url=url)
+
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.build_chapter_url(chapter))
+        contents = soup.select_one(".entry-content")
+        if not contents:
+            chapter.body = ""
+            return
+        self.cleaner.clean_contents(contents)
+        chapter.body = str(contents)
+
+    def build_chapter_url(self, chapter: Chapter) -> str:
+        return self.absolute_url(chapter.url)
