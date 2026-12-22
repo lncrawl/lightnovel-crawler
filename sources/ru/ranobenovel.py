@@ -1,70 +1,97 @@
-# -*- coding: utf-8 -*-
-import logging
+"""Ranobe-Novels (ranobe-novels.ru) - Russian fan translations, mostly by
+GoblinTeam and similar teams (credited in titles and tags). WordPress theme:
+novel pages are server-rendered, chapter lists come from a theme AJAX endpoint,
+and search uses a theme JSON endpoint. Bodies are free without login."""
 
-from lncrawl.core import Chapter, LegacyCrawler, Volume
+import logging
+from typing import List
+
+from lncrawl.core import Chapter, CrawlerTemplate, Novel, NovelStatus, SearchResult
+from lncrawl.utils.source_tools import require
 
 logger = logging.getLogger(__name__)
 chapter_ajax_url = "https://ranobe-novels.ru/wp-content/themes/ranobe-novels/template-parts/category/chapters-query.php"
 search_url = "https://ranobe-novels.ru/wp-content/themes/ranobe-novels/template-parts/queries/get-search-results.php"
 
 
-class RanobeNovel(LegacyCrawler):
-    base_url = "https://ranobe-novels.ru/"
+class RanobeNovel(CrawlerTemplate):
+    base_url = [
+        "https://ranobe-novels.ru/",
+        "https://www.ranobe-novels.ru/",
+    ]
+    language = "ru"
+    can_search = True
 
-    def search_novel(self, query):
+    def search(self, query: str) -> List[SearchResult]:
         logger.debug("Searching for %s", query)
 
         data = {"search_query": query, "sort": "new", "completed": "false"}
-        response = self.submit_form(search_url, data)
+        response = self.scraper.submit_form(search_url, data=data)
         if not response.ok:
             logger.error("Failed to get search results: %s", response.text)
             return []
 
-        results = []
-        data = response.json()
+        results: List[SearchResult] = []
+        payload = response.json()
 
-        if not data or "data" not in data:
+        if not payload or "data" not in payload:
             logger.warning("No search results found")
             return results
 
-        for novel in data["data"]:
+        for novel in payload["data"]:
             # https://ranobe-novels.ru/voinskoe-edinstvo/ -> https://ranobe-novels.ru/ranobe/voinskoe-edinstvo/
-            novel_url = self.absolute_url(f"/ranobe/{novel['cat_link'].split('/')[-2]}/")
+            novel_url = self.absolute_url(
+                f"/ranobe/{novel['cat_link'].split('/')[-2]}/",
+                page_url=self.scraper.origin,
+            )
             results.append(
-                {
-                    "title": novel["cat_title"],
-                    "url": novel_url,
-                    "info": f"Chapters: {novel['chapters']} | Author: {novel.get('author', 'Unknown')}",
-                }
+                SearchResult(
+                    title=novel["cat_title"],
+                    url=novel_url,
+                    info=f"Chapters: {novel['chapters']} | Author: {novel.get('author', 'Unknown')}",
+                    cover=self.absolute_url(
+                        novel.get("cat_img") or "", page_url=self.scraper.origin
+                    ),
+                )
             )
 
         return results
 
-    def read_novel_info(self):
-        logger.debug("Visiting %s", self.novel_url)
-        soup = self.get_soup(self.novel_url)
+    def read_novel(self, novel: Novel) -> None:
+        logger.debug("Visiting %s", novel.url)
+        soup = self.scraper.get_soup(novel.url)
 
-        possible_title = soup.select_one("h2.category-title a")
-        assert possible_title, "No novel title"
-        self.novel_title = possible_title.text.strip()
-        logger.info("Novel title: %s", self.novel_title)
+        possible_title = require(soup.select_one("h2.category-title a"), "novel title", novel.url)
+        novel.title = possible_title.text.strip()
+        logger.info("Novel title: %s", novel.title)
 
-        possible_image = soup.select_one("picture.category-img img")
-        if possible_image:
-            self.novel_cover = self.absolute_url(possible_image["src"])
-        logger.info("Novel cover: %s", self.novel_cover)
+        possible_image = soup.select_one("img.category-img") or soup.select_one(
+            'img[itemprop="image"]'
+        )
+        if possible_image and possible_image.get("src"):
+            novel.cover_url = self.absolute_url(possible_image["src"])
+        logger.info("Novel cover: %s", novel.cover_url)
 
-        self.novel_author = ", ".join(
+        novel.author = ", ".join(
             [span.text.strip() for span in soup.select('span[itemprop="creator"]')]
         )
-        logger.info("%s", self.novel_author)
+        logger.info("%s", novel.author)
 
         possible_synopsis = soup.select_one("div.category-exerpt.description")
         if possible_synopsis:
-            self.novel_synopsis = self.cleaner.extract_contents(possible_synopsis)
-        logger.info("Novel synopsis: %s", self.novel_synopsis)
+            novel.synopsis = self.cleaner.extract_contents(possible_synopsis)
+        logger.info("Novel synopsis: %s", novel.synopsis)
 
-        self.novel_tags = [a.text.strip() for a in soup.select('.post_tags a[href*="/novels/"]')]
+        # Genres, type and translator credit (e.g. "Перевод GoblinTeam").
+        novel.tags = [a.get_text(" ", strip=True) for a in soup.select(".post_tags a")]
+
+        status_tag = soup.select_one("span.cat-status .completed")
+        if status_tag:
+            novel.status = (
+                NovelStatus.completed
+                if "завершен" in status_tag.get_text(strip=True).lower()
+                else NovelStatus.ongoing
+            ).value
 
         alternate = soup.select_one(
             'link[rel="alternate"][type="application/json"][href*="/wp-json/wp/v2/categories/"]'
@@ -72,13 +99,13 @@ class RanobeNovel(LegacyCrawler):
         if not alternate:
             logger.error("No category ID found in the novel page")
             return
-        cat_id = alternate["href"].split("/")[-1]
+        cat_id = str(alternate["href"]).split("/")[-1]
         limit = 9999
         offset = 0
 
-        response = self.submit_form(
+        response = self.scraper.submit_form(
             chapter_ajax_url,
-            {
+            data={
                 "cat_id": cat_id,
                 "limit": limit,
                 "offset": offset,
@@ -93,23 +120,22 @@ class RanobeNovel(LegacyCrawler):
             logger.error("No chapters found for category ID %s", cat_id)
             return
 
+        # The endpoint returns newest first; reverse to reading order.
         data.reverse()
+        seen = set()
         for item in data:
-            chap_id = len(self.chapters) + 1
-            vol_id = len(self.chapters) // 100 + 1
-            if len(self.chapters) % 100 == 0:
-                self.volumes.append(Volume(id=vol_id))
-            self.chapters.append(
-                Chapter(
-                    id=chap_id,
-                    volume=vol_id,
-                    title=item["post_title"].strip(),
-                    url=self.absolute_url(f"/{item['post_name']}/"),
-                )
-            )
-        logger.info("Found %d chapters", len(self.chapters))
+            url = self.absolute_url(f"/{item['post_name']}/", page_url=novel.url)
+            if url in seen:
+                continue
+            seen.add(url)
+            novel.add_chapter(title=item["post_title"].strip(), url=url)
+        logger.info("Found %d chapters", len(novel.chapters))
 
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.absolute_url(chapter.url))
         contents = soup.select_one("#js-full-content")
-        return self.cleaner.extract_contents(contents)
+        if not contents:
+            logger.warning("No chapter body at %s", chapter.url)
+            chapter.body = ""
+            return
+        chapter.body = self.cleaner.extract_contents(contents)

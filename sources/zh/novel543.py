@@ -1,159 +1,247 @@
-# -*- coding: utf-8 -*-
+"""稷下書院 (novel543.com) — Traditional Chinese web novels, mostly original work.
+
+- Novel page ``/<id>/``: title, author, cover, synopsis, category, update date.
+- Chapter directory ``/<id>/dir``: the complete chapter list on one page
+  (``ul.all``, ascending). No volumes, so everything goes into one volume.
+- Chapter page ``/<id>/<book>_<n>.html``. Long chapters are split in parts: the
+  h1 ends with ``(k/N)`` and part k lives at ``/<id>/<book>_<n>_<k>.html``.
+  All parts are fetched and joined (bounded by ``_MAX_PARTS``).
+- Status: the ``?end=1`` (ongoing) and ``?end=2`` (completed) listings are the
+  only place the site states it.
+
+Search: ``/search/<kw>`` answers with a Cloudflare challenge to plain HTTP
+clients. Search runs over the same public listings instead, which means it
+only finds novels the listings expose (the site caps each listing at 20 pages).
+"""
+
 import logging
+import re
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
-from lncrawl.core import Chapter, LegacyCrawler
-
-# import urllib.parse
+from lncrawl.core import (
+    Chapter,
+    CrawlerTemplate,
+    Novel,
+    NovelStatus,
+    PageSoup,
+    SearchResult,
+)
+from lncrawl.exceptions import LNException
 
 logger = logging.getLogger(__name__)
 
+_BASE = "https://www.novel543.com"
+_MAX_LIST_PAGES = 40
+_MAX_PARTS = 12
+_NOVEL_ID = re.compile(r"/(\d{10})/?$")
+_PART_MARK = re.compile(r"\((\d+)/(\d+)\)\s*$")
+_CHAPTER_NUM = re.compile(r"_(\d+)\.html$")
+_VIP_BANNER = re.compile(r"現推出VIP會員免廣告功能")
 
-class Novel543(LegacyCrawler):
-    base_url = ["https://www.novel543.com/"]
-    has_manga = False
-    has_mtl = False
 
-    # For some reason, only the search page has a anti-bot protection
-    # It times out, disabling it for now
+class Novel543(CrawlerTemplate):
+    base_url = "https://www.novel543.com/"
+    language = "zh"
+    request_rate_limit = 1
+    can_search = True
 
-    # def search_novel(self, query):
-    #     encoded_query = urllib.parse.quote(query)
-    #     search_url = f"{self.scraper.origin}search/{encoded_query}"
-    #     print(f"Searching for: {query} at {search_url}")
-    #     soup = self.get_soup(search_url)
-    #     with open("test", "w", encoding="utf-8") as f:
-    #         f.write(str(soup))
+    # -- helpers ------------------------------------------------------- #
 
-    #     results = []
-    #     if not soup:
-    #         logger.error("Failed to get soup from search page: %s", search_url)
-    #         return results
+    @staticmethod
+    def _novel_id(url: str) -> Optional[str]:
+        m = _NOVEL_ID.search(urlparse(url).path)
+        return m.group(1) if m else None
 
-    #     list_items = soup.select("ul.list")
-    #     if not list_items:
-    #         logger.info("No search results found for query: %s", query)
-    #         return results
-
-    #     for item in list_items:
-    #         title_tag = item.select_one("h3 a[href]")
-    #         if title_tag and title_tag.has_attr("href"):
-    #             title = title_tag.text.strip()
-    #             url = self.absolute_url(title_tag["href"])
-    #             desc_tag = item.select_one("p.desc")
-    #             if desc_tag:
-    #                 desc = desc_tag.text.strip()
-    #             else:
-    #                 desc = ""
-
-    #             results.append({
-    #                 "title": title,
-    #                 "url": url,
-    #                 "info": desc,
-    #             })
-    #     logger.info("Found %d novels for query: %s", len(results), query)
-    #     return results
-
-    def read_novel_info(self):
-        soup = self.get_soup(self.novel_url)
-        if not soup:
-            logger.error("Failed to get soup from novel page: %s", self.novel_url)
-            return
-
-        # Novel Title
-        title_tag = soup.select_one("#detail .media-content h1.title")
-        if title_tag:
-            self.novel_title = title_tag.text.strip()
-        else:
-            logger.warning("Novel title not found on %s", self.novel_url)
-
-        # Novel Cover
-        cover_tag = soup.select_one("#detail .media-left .cover img")
-        if cover_tag and cover_tag.has_attr("src"):
-            self.novel_cover = self.absolute_url(cover_tag["src"])
-        else:
-            logger.warning("Novel cover not found on %s", self.novel_url)
-
-        # Novel Author
-        author_tag = soup.select_one("#detail .media-content p.meta span.author")
-        if author_tag:
-            self.novel_author = author_tag.text.strip()
-        else:
-            # Fallback for author if specific span not found
-            author_meta_tag = soup.select_one(
-                "#detail .media-content p.meta span:contains('作者：')"
+    @staticmethod
+    def _cards(soup: PageSoup) -> List[Dict[str, Any]]:
+        out: List[Dict[str, Any]] = []
+        for li in soup.select("li.media"):
+            a = li.select_one("h3 a[href]")
+            if not a:
+                continue
+            m = _NOVEL_ID.search(str(a["href"]))
+            if not m:
+                continue
+            author = li.select_one("span.author")
+            desc = li.select_one("p.desc")
+            img = li.select_one("img")
+            out.append(
+                {
+                    "id": m.group(1),
+                    "url": f"{_BASE}/{m.group(1)}/",
+                    "title": a.get_text(strip=True),
+                    "author": author.get_text(strip=True) if author else "",
+                    "synopsis": desc.get_text(strip=True) if desc else "",
+                    "cover": img.get("src", "") if img else "",
+                }
             )
-            if author_meta_tag:
-                self.novel_author = author_meta_tag.text.replace("作者：", "").strip()
-            else:
-                logger.warning("Novel author not found on %s", self.novel_url)
+        return out
 
-        # Novel Synopsis
-        synopsis_tag = soup.select_one("#detail .mod .intro")
-        if synopsis_tag:
-            self.novel_synopsis = self.cleaner.extract_contents(synopsis_tag)
-        else:
-            logger.warning("Novel synopsis not found on %s", self.novel_url)
+    # -- listings ------------------------------------------------------ #
 
-        # Chapters
-        chapter_list_url = self.absolute_url(self.novel_url.rstrip("/") + "/dir")
-        chapter_soup = self.get_soup(chapter_list_url)
+    def _catalog(self) -> List[Dict[str, Any]]:
+        """Walk the ongoing and completed listings, one page at a time."""
+        entries: Dict[str, Dict[str, Any]] = {}
+        for end, status in (("1", "ongoing"), ("2", "completed")):
+            for page in range(1, _MAX_LIST_PAGES + 1):
+                soup = self.scraper.get_soup(f"{_BASE}/bookstack/?end={end}&page={page}")
+                cards = self._cards(soup)
+                if not cards:
+                    # An empty first page or a page without the pager is a block, not the end
+                    if page == 1 or not soup.select_one(".pagination-list"):
+                        raise LNException(f"Listing end={end} page {page} has no novels")
+                    break
+                fresh = [c for c in cards if c["id"] not in entries]
+                if not fresh:
+                    break  # past the last page, the site repeats it
+                for c in fresh:
+                    c["status"] = status
+                    entries[c["id"]] = c
+        return list(entries.values())
 
-        chapter_links = chapter_soup.select("div.chaplist ul.all li a[href]")
-        if not chapter_links:
-            logger.warning(
-                "No chapter links found on %s",
-                chapter_list_url if chapter_soup != soup else self.novel_url,
-            )
-            return
+    # -- contract ------------------------------------------------------ #
 
-        for idx, a_tag in enumerate(chapter_links):
-            chap_title = a_tag.text.strip()
-            chap_url = self.absolute_url(a_tag["href"])
-            if chap_title and chap_url:
-                self.chapters.append(Chapter(id=idx + 1, volume=1, url=chap_url, title=chap_title))
-
-        logger.info("Found %d chapters for %s", len(self.chapters), self.novel_title)
-
-    def download_chapter_body(self, chapter):
-        """
-        Downloads the body of a single chapter.
-        """
-        soup = self.get_soup(chapter["url"])
-        if not soup:
-            logger.error("Failed to get soup for chapter: %s", chapter["url"])
-            return None
-
-        content_div = soup.select_one("div.chapter-content div.content")
-        if not content_div:
-            logger.error("No content div found for chapter: %s", chapter["url"])
-            return None
-
-        # There's probably a better way to do this with the cleaner, but I forgot how
-
-        # Remove known ad blocks and other unwanted elements
-        for ad_block in content_div.select(
-            'div.gadBlock, div.adBlock, script, div[style*="text-align: center"] > div[id*="tam-ad"]'
-        ):
-            ad_block.decompose()
-
-        # Remove "溫馨提示" div
-        tip_div = content_div.find("div", style=None, recursive=False)
-        if tip_div and "溫馨提示" in tip_div.text:
-            tip_div.decompose()
-
-        extracted_content = self.cleaner.extract_contents(content_div)
-
-        # a chapter may be multiple pages, we want to get the next ones too
-        # We check if the next chapter link has an additional _number at the end
-        # if it does we recursively download the next page
-
-        next_ = soup.find("a", string="下一章")
-        if next_ and next_.has_attr("href"):
-            next_url = self.absolute_url(next_["href"])
-            if next_url.count("_") > 1:  # if it has multiple _ it means it's a multi-page chapter
-                next_url = next_url.rsplit("_", 1)[0] + "_2.html"
-                extracted_content += self.download_chapter_body(
-                    {"url": next_url, "title": chapter["title"]}
+    def search(self, query: str) -> List[SearchResult]:
+        """Search the public listings by title or author."""
+        terms = [t for t in (query or "").lower().split() if t]
+        if not terms:
+            return []
+        results: List[SearchResult] = []
+        for e in self._catalog():
+            title = e["title"].lower()
+            author = e["author"].lower()
+            if all(t in title or t in author for t in terms):
+                results.append(
+                    SearchResult(
+                        title=e["title"],
+                        url=e["url"],
+                        info=" | ".join(x for x in (e["status"], e["author"]) if x),
+                        cover=e.get("cover") or "",
+                    )
                 )
+                if len(results) >= 20:
+                    break
+        return results
 
-        return extracted_content
+    def read_novel(self, novel: Novel) -> None:
+        novel_id = self._novel_id(novel.url)
+        if not novel_id:
+            raise LNException(f"Not a novel543 novel URL: {novel.url}")
+        book_url = f"{_BASE}/{novel_id}/"
+
+        soup = self.scraper.get_soup(book_url)
+
+        title = soup.select_one("h1.title")
+        if title:
+            novel.title = title.get_text(strip=True)
+
+        author = soup.select_one("span.author")
+        if author:
+            novel.author = author.get_text(strip=True)
+
+        cover = soup.select_one(".cover img")
+        if cover and cover.get("src"):
+            novel.cover_url = self.absolute_url(cover["src"])
+
+        intro = soup.select_one(".intro")
+        if intro:
+            lines = [x for x in intro.get_text("\n", strip=True).split("\n") if x]
+            if lines:
+                novel.synopsis = "\n".join(lines)
+
+        tags: List[str] = []
+        for a in soup.select("p.meta a[href^='/bookstack/?cid=']"):
+            name = a.get_text(strip=True)
+            if name and name not in tags:
+                tags.append(name)
+        if tags:
+            novel.tags = tags
+
+        # Status is only exposed by the status-filtered listings, and only for
+        # the novels those (capped) listings reach.
+        novel.status = NovelStatus.unknown.value
+        try:
+            for e in self._catalog():
+                if e["id"] == novel_id:
+                    novel.status = (
+                        NovelStatus.completed if e["status"] == "completed" else NovelStatus.ongoing
+                    ).value
+                    break
+        except LNException as e:
+            logger.warning("Status unknown, catalog unavailable: %s", e)
+
+        novel.add_volume(id=1, title="正文")
+
+        dir_soup = self.scraper.get_soup(f"{book_url}dir")
+        links = dir_soup.select("ul.all a[href]") or dir_soup.select(".chaplist a[href]")
+        seen = set()
+        found: List[Tuple[int, str, str]] = []
+        for a in links:
+            url = self.absolute_url(a["href"], book_url)
+            m = _CHAPTER_NUM.search(url)
+            if not m or url in seen:
+                continue
+            seen.add(url)
+            found.append((int(m.group(1)), a.get_text(strip=True), url))
+        found.sort(key=lambda x: x[0])
+
+        for index, (_, text, url) in enumerate(found, start=1):
+            novel.add_chapter(
+                id=index,
+                volume=1,
+                title=text or f"Chapter {index}",
+                url=url,
+            )
+        logger.info("Found %d chapters", len(novel.chapters))
+
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.absolute_url(chapter.url))
+        parts_html = [self._body_html(soup, chapter.url)]
+
+        total = self._part_total(soup)
+        if total > _MAX_PARTS:
+            raise LNException(f"Chapter has {total} parts, above the cap of {_MAX_PARTS}")
+        for k in range(2, total + 1):
+            part_url = re.sub(r"\.html$", f"_{k}.html", chapter.url)
+            part_soup = self.scraper.get_soup(part_url)
+            parts_html.append(self._body_html(part_soup, part_url))
+
+        chapter.body = "\n".join(p for p in parts_html if p)
+
+    # -- chapter parsing ------------------------------------------------ #
+
+    @staticmethod
+    def _part_total(soup: PageSoup) -> int:
+        h1 = soup.select_one(".chapter-content h1")
+        if h1:
+            m = _PART_MARK.search(h1.get_text(strip=True))
+            if m:
+                return max(1, int(m.group(2)))
+        return 1
+
+    def _body_html(self, soup: PageSoup, url: str) -> str:
+        container = soup.select_one(".chapter-content .content")
+        if not container:
+            raise LNException(f"No chapter body container at {url}")
+        for bad in container.select("script, style, ins, iframe, .adBlock, .gadBlock"):
+            bad.decompose()
+        # Site notice injected into the body ("溫馨提示: ...").
+        for p in container.find_all("p"):
+            if p.get_text(strip=True).startswith("溫馨提示"):
+                p.decompose()
+        # VIP upsell banner ("應廣大讀者的要求, 現推出VIP會員免廣告功能"), a
+        # rotating block outside any 溫馨提示 paragraph: a div holding the link.
+        for banner in container.select("a[href*='govip']"):
+            # Remove the wrapping block with the sentence and link, when it is short.
+            parent = banner.parent
+            if (
+                parent
+                and parent.tag is not container.tag
+                and _VIP_BANNER.search(parent.get_text(strip=True))
+                and len(parent.get_text(strip=True)) <= 300
+            ):
+                parent.decompose()
+            else:
+                banner.decompose()
+        return self.cleaner.extract_contents(container)

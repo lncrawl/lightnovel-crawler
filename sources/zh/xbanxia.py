@@ -1,118 +1,153 @@
+"""半夏小說 (xbanxia.cc, banxia.cc redirects here) - free Chinese web novel library.
+
+Static HTML, UTF-8, served through Cloudflare but fine with the scraper.
+Novel page /books/<id>.html carries the full chapter list; chapter pages
+/books/<id>/<cid>.html hold the body in div#nr1. Search is a POST form.
+The site does not mark its content as adult, so is_adult stays False.
+"""
+
 import logging
 import re
 from typing import List
 
-from lncrawl.core import Chapter, LegacyCrawler, SearchResult, Volume
+from lncrawl.core import (
+    Chapter,
+    CrawlerTemplate,
+    Novel,
+    NovelStatus,
+    PageSoup,
+    SearchResult,
+)
+from lncrawl.exceptions import LNException
+from lncrawl.utils.source_tools import image_url
 
 logger = logging.getLogger(__name__)
 
-search_url = "https://www.banxia.cc/modules/article/search_t.php"
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
-    "Content-Type": "application/x-www-form-urlencoded",
-    "Origin": "https://www.banxia.cc",
-    "Referer": "https://www.banxia.cc/",
-    "Cookie": "jieqiUserCharset=utf-8;",
-}
+# Stray "&" inside CJK words; the stored HTML has it as "&amp;".
+_STRAY_AMP = re.compile(r"(?<=[一-鿿])&(?:amp;)?(?=[一-鿿])")
 
 
-class Xbanxia(LegacyCrawler):
-    base_url = ["https://www.xbanxia.com/", "https://www.banxia.cc/"]
-    has_manga = False
-    has_mtl = False
+class Xbanxia(CrawlerTemplate):
+    base_url = [
+        "https://www.xbanxia.cc/",
+        "https://xbanxia.cc/",
+        "https://www.banxia.cc/",
+        "https://banxia.cc/",
+        "https://www.xbanxia.com/",
+    ]
+    language = "zh"
+    can_search = True
 
-    def search_novel(self, query: str) -> List[SearchResult]:
-        logger.debug(f"Searching {query} on Xbanxia")
+    @staticmethod
+    def _novel_id(url: str) -> str:
+        match = re.search(r"/books/(\d+)", url)
+        if not match:
+            raise LNException(f"No novel id in URL: {url}")
+        return match.group(1)
 
-        # The search URL redirect to the closest match instead of a list of results
-        data = {"searchkey": f"{query}", "Submit": ""}
-        soup = self.post_soup(
-            search_url,
-            data,
-            headers,
-        )
-
-        title = soup.select_one("div.book-describe h1").text
-        if not title:
-            return []
-
-        last_update = ""
-        for p in soup.select("div.book-describe p"):
-            if p.text.startswith("最近更新︰"):
-                last_update = p.text.replace("最近更新︰", "").strip()
-                break
-
-        last_chapter = ""
-        for p in soup.select("div.book-describe p"):
-            if p.text.startswith("最新章節︰"):
-                last_chapter = p.text.replace("最新章節︰", "").strip()
-                break
-
-        canonical_link = soup.select_one("link[rel='canonical']")
-        if canonical_link and "href" in canonical_link.attrs:
-            novel_url = canonical_link["href"]
-        else:
-            novel_url = self.absolute_url(soup.select_one("div.book-describe a")["href"])
-
-        chapter_count = len(soup.select("div.book-list ul li a"))
-
-        return [
-            SearchResult(
-                title=title,
-                url=novel_url,
-                info=f"Chapters: {chapter_count} | Latest: {last_chapter} | Last update: {last_update}",
-            )
-        ]
-
-    def read_novel_info(self):
-        logger.debug("Visiting %s", self.novel_url)
-        soup = self.get_soup(self.novel_url)
-
-        possible_title = soup.select_one("div.book-describe h1")
-        assert possible_title, "No novel title"
-        self.novel_title = possible_title.text
-        logger.info("Novel title: %s", self.novel_title)
-
-        author = soup.find_all(href=re.compile("author"))
-        if len(author) == 2:
-            self.novel_author = author[0].text + " (" + author[1].text + ")"
-        else:
-            self.novel_author = author[0].text
-        logger.info("Novel author: %s", self.novel_author)
-
-        self.novel_cover = self.absolute_url(soup.select_one("div.book-img img")["data-original"])
-        logger.info("Novel cover: %s", self.novel_cover)
-
-        for possible_genre in soup.select("div.book-describe p"):
-            if possible_genre.text.startswith("類型︰"):
-                self.novel_tags.append(possible_genre.text.replace("類型︰", "").strip())
-        logger.info("Novel tags: %s", self.novel_tags)
-
-        possible_synopsis = soup.select_one("div.book-describe .describe-html")
-        if possible_synopsis:
-            self.novel_synopsis = self.cleaner.extract_contents(possible_synopsis)
-        logger.info("Novel synopsis: %s", self.novel_synopsis)
-
-        for div in soup.select("div.book-list ul li"):
-            vol_id = len(self.chapters) // 100 + 1
-            if len(self.chapters) % 100 == 0:
-                self.volumes.append(Volume(id=vol_id))
-
-            for a in div.select("a"):
-                ch_id = len(self.chapters) + 1
-                self.chapters.append(
-                    Chapter(
-                        id=ch_id,
-                        volume=vol_id,
-                        title=a.text,
-                        url=self.absolute_url(a["href"]),
-                    )
+    def _parse_listing(self, soup: PageSoup) -> List[SearchResult]:
+        results: List[SearchResult] = []
+        for li in soup.select("li.pop-book2"):
+            a = li.select_one("a[href*='/books/'] h2.pop-tit")
+            link = li.select_one("a[href*='/books/']")
+            if not link or not a:
+                continue
+            author = li.select_one("span.pop-intro")
+            title = a.get_text(strip=True)
+            if not title:
+                continue
+            results.append(
+                SearchResult(
+                    title=title,
+                    url=self.absolute_url(link["href"]),
+                    info=f"作者：{author.get_text(strip=True)}"
+                    if author and author.get_text(strip=True)
+                    else "",
+                    cover=image_url(self, li.select_one("img[data-original]")),
                 )
+            )
+        return results
 
-        logger.debug("%d chapters and %d volumes found", len(self.chapters), len(self.volumes))
+    def search(self, query: str) -> List[SearchResult]:
+        """Uses the site's own search form (first result page only)."""
+        response = self.scraper.submit_form(
+            f"{self.scraper.origin.rstrip('/')}/modules/article/search_t.php",
+            data={"searchkey": query},
+        )
+        soup = self.scraper.make_soup(response)
+        return self._parse_listing(soup)
 
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
+    def read_novel(self, novel: Novel) -> None:
+        novel_id = self._novel_id(novel.url)
+        soup = self.scraper.get_soup(f"{self.scraper.origin.rstrip('/')}/books/{novel_id}.html")
 
-        contents = soup.select_one("div#nr1")
-        return str(contents)
+        title = soup.select_one(".book-describe h1")
+        if title:
+            novel.title = title.get_text(strip=True)
+        logger.info("Novel title: %s", novel.title)
+
+        author = soup.select_one(".book-describe p a[href^='/author/']")
+        if author:
+            novel.author = author.get_text(strip=True)
+
+        cover = soup.select_one(".book-img img")
+        if cover:
+            src = cover.get("data-original") or cover.get("src") or ""
+            if src and "nocover" not in src:
+                novel.cover_url = self.absolute_url(src)
+
+        synopsis_parts: List[str] = []
+        for p in soup.select(".describe-html p"):
+            text = p.get_text("\n", strip=True)
+            if text:
+                synopsis_parts.append(text)
+        if synopsis_parts:
+            novel.synopsis = "\n".join(synopsis_parts)
+
+        tags: List[str] = []
+        for p in soup.select(".book-describe > p"):
+            text = p.get_text(strip=True)
+            if text.startswith("類型︰"):
+                genre = text.replace("類型︰", "", 1).strip()
+                if genre:
+                    tags.append(genre)
+            elif text.startswith("狀態︰"):
+                state = text.replace("狀態︰", "", 1)
+                if "未" in state:
+                    novel.status = NovelStatus.ongoing.value
+                elif "完" in state:
+                    novel.status = NovelStatus.completed.value
+                elif "連載" in state:
+                    novel.status = NovelStatus.ongoing.value
+        if tags:
+            novel.tags = tags
+
+        seen = set()
+        for a in soup.select(".book-list ul li a[href*='/books/']"):
+            url = self.absolute_url(a["href"], page_url=novel.url)
+            if url in seen:
+                continue
+            seen.add(url)
+            index = len(novel.chapters) + 1
+            novel.add_chapter(
+                id=index,
+                title=str(a.get("title") or a.get_text(strip=True) or f"Chapter {index}"),
+                url=url,
+            )
+        logger.info("Found %d chapters", len(novel.chapters))
+
+    def download_chapter(self, chapter: Chapter) -> None:
+        soup = self.scraper.get_soup(self.absolute_url(chapter.url))
+        container = soup.select_one("div#nr1")
+        if not container:
+            logger.warning("No chapter body container at %s", chapter.url)
+            chapter.body = ""
+            return
+        for bad in container.select("script, style, ins, iframe, div[style*='height']"):
+            bad.decompose()
+        # Site promo line injected into the body ("半夏小說，快樂很多").
+        for span in container.select("span"):
+            if "半夏小說" in span.get_text():
+                span.decompose()
+        # Some chapters have a stray "&" inside words ("沖&動", "壓&制").
+        chapter.body = _STRAY_AMP.sub("", self.cleaner.extract_contents(container))

@@ -1,111 +1,155 @@
-# -*- coding: utf-8 -*-
-import logging
-from urllib.parse import quote_plus
+"""Litnet (litnet.com) - largest Russian self-publishing platform.
 
-from lncrawl.core import Chapter, LegacyCrawler, Volume
+The Angular frontend is server-rendered, but every piece of data is served by
+the site's own public JSON API (``superapi.litnet.com``), which is reachable
+without a JS challenge:
+
+* ``GET /v1/search/books?term=<q>&page=<n>``     search
+* ``GET /v2/book/<bookId>``                      metadata
+* ``GET /v2/chapters/book/<bookId>``             chapter list
+* ``GET /v2/chapters/<chapterId>/content``       chapter body (HTML)
+
+Book ids are the ``-b<id>`` suffix of ``/ru/book/<slug>-b<id>``.
+"""
+
+import logging
+import re
+from typing import Any, Dict, List
+
+from lncrawl.core import Chapter, CrawlerTemplate, Novel, NovelStatus, SearchResult
+from lncrawl.exceptions import LNException
 
 logger = logging.getLogger(__name__)
-search_url = "https://booknet.com/en/search?q=%s"
-get_chapter_url = "https://booknet.com/reader/get-page"
+
+_API = "https://superapi.litnet.com"
 
 
-class LitnetCrawler(LegacyCrawler):
+class LitnetCrawler(CrawlerTemplate):
     base_url = [
         "https://litnet.com/",
+        "https://www.litnet.com/",
     ]
+    language = "ru"
+    has_manga = False
+    has_mtl = False
+    can_search = True
 
-    def initialize(self):
-        self.scraper.origin = "https://booknet.com/"
+    # -- helpers ------------------------------------------------------- #
 
-    def search_novel(self, query):
-        query = quote_plus(query.lower())
-        soup = self.get_soup(search_url % query)
+    def _home(self) -> str:
+        return self.scraper.origin.rstrip("/") + "/"
 
-        results = []
-        for div in soup.select(".book-item"):
-            a = div.select_one(".book-title a")
-            author = div.select_one(".author-wr a.author").text.strip()
-            views = div.select_one("span.count-views").text.strip()
-            favourites = div.select_one("span.count-favourites").text.strip()
-            results.append(
-                {
-                    "title": a.text.strip(),
-                    "url": self.absolute_url(a["href"]),
-                    "info": "Author: %s | %s views | %s favorites" % (author, views, favourites),
-                }
-            )
+    def _api(self, path: str, **params: Any) -> Any:
+        return self.scraper.get_json(f"{_API}{path}", params=params or None)
 
-        return results
+    @staticmethod
+    def _book_id(url: str) -> int:
+        match = re.search(r"-b(\d+)(?:[/?#]|$)", url or "")
+        if not match:
+            match = re.search(r"(\d+)(?:[/?#]|$)", (url or "").rstrip("/"))
+        if not match:
+            raise LNException(f"Cannot determine book id from {url!r}")
+        return int(match.group(1))
 
-    def read_novel_info(self):
-        logger.debug("Visiting %s", self.novel_url)
-        soup = self.get_soup(self.novel_url)
-
-        self.csrf_token = soup.select_one('meta[name="csrf-token"]')["content"]
-        self.csrf_param = soup.select_one('meta[name="csrf-param"]')["content"]
-        logger.info("%s: %s", self.csrf_param, self.csrf_token)
-
-        possible_title = soup.select_one("h1.roboto")
-        assert possible_title, "No novel title"
-        self.novel_title = possible_title.text.strip()
-        logger.info("Novel title: %s", self.novel_title)
-
-        img_src = soup.select_one(".book-view-cover img")
-        if not img_src:
-            img_src = soup.select_one(".book-cover img")
-        if img_src:
-            self.novel_cover = self.absolute_url(img_src["src"])
-        logger.info("Novel cover: %s", self.novel_cover)
-
-        author = soup.select_one(".book-view-info a.author")
-        if not author:
-            author = soup.select_one(".book-head-content a.book-author")
-        if author:
-            self.novel_author = author.text.strip()
-        logger.info("Novel author: %s", self.novel_author)
-
-        chapters = soup.find("select", {"name": "chapter"})
-        if chapters is None:
-            chapters = soup.select(".collapsible-body a.collection-item")
-        else:
-            chapters = chapters.find_all("option")
-            chapters = [a for a in chapters if a.attrs["value"]]
-
-        volumes = set([])
-        for a in chapters:
-            chap_id = len(self.chapters) + 1
-            vol_id = len(self.chapters) // 100 + 1
-            volumes.add(vol_id)
-
-            abs_url = self.last_url.replace("/en/book/", "/en/reader/")
-            chap_url = abs_url + ("?c=%s" % a.attrs["value"])
-            self.chapters.append(
-                Chapter(id=chap_id, volume=1, url=chap_url, chapter_id=a.attrs["value"])
-            )
-
-        self.volumes = [Volume(id=x) for x in volumes]
-
-    def download_chapter_body(self, chapter):
-        data = self._get_chapter_page(chapter)
-        chapter["title"] = data["chapterTitle"]
-        content = data["data"]
-
-        for page in range(2, data["totalPages"] + 1):
-            data = self._get_chapter_page(chapter, page)
-            content += data["data"]
-
-        return content
-
-    def _get_chapter_page(self, chapter, page=1):
-        return self.post_json(
-            get_chapter_url,
-            data={
-                "chapterId": int(chapter["chapter_id"]),
-                "page": page,
-                self.csrf_param: self.csrf_token,
-            },
-            headers={
-                "X-CSRF-Token": self.csrf_token,
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            },
+    def _search_result(self, item: Dict[str, Any]) -> SearchResult:
+        author = (item.get("author") or {}).get("name")
+        info = " | ".join(str(x) for x in (author, item.get("isFinished")) if x)
+        return SearchResult(
+            title=(item.get("title") or "").strip(),
+            url=f"{self._home()}ru/book/{item.get('link') or item.get('alias')}",
+            cover=self.absolute_url(item.get("image") or ""),
+            info=info,
         )
+
+    # -- search -------------------------------------------------------- #
+
+    def search(self, query: str) -> List[SearchResult]:
+        data = self._api("/v1/search/books", term=query, page=1) or {}
+        return [self._search_result(item) for item in (data.get("results") or [])][:10]
+
+    # -- novel info ---------------------------------------------------- #
+
+    def read_novel(self, novel: Novel) -> None:
+        book_id = self._book_id(novel.url)
+        data = self._api(f"/v2/book/{book_id}")
+        if not data or not data.get("title"):
+            raise LNException(f"No metadata for book {book_id}")
+
+        novel.title = (data.get("title") or "").strip()
+        novel.cover_url = data.get("image") or ""
+
+        annotation = data.get("annotation") or ""
+        if annotation:
+            soup = self.scraper.make_soup(annotation)
+            novel.synopsis = self.cleaner.extract_contents(soup.body or soup)
+
+        author = data.get("author") or {}
+        authors = [author.get("name")] if author.get("name") else []
+        co_author = data.get("co_author") or {}
+        if co_author.get("name"):
+            authors.append(co_author["name"])
+        novel.author = ", ".join(str(a) for a in authors if a)
+
+        novel.genres = [
+            g.get("name", "").strip() for g in (data.get("genres") or []) if g.get("name")
+        ]
+        tags: List[str] = [
+            t.get("name", "").strip() for t in (data.get("tags") or []) if t.get("name")
+        ]
+        cycle = data.get("cycle") or {}
+        if cycle.get("title"):
+            tags.append(f"Серия: {cycle['title']}")
+        novel.tags = tags
+
+        flags = data.get("flags") or {}
+        novel.status = (
+            NovelStatus.completed
+            if flags.get("is_finished") or data.get("finished_at")
+            else NovelStatus.ongoing
+        ).value
+
+        if data.get("publisher"):
+            novel.original_publisher = data["publisher"]
+
+        stats = data.get("stats") or {}
+        logger.info(
+            "Novel: %s | rating=%s likes=%s views=%s",
+            novel.title,
+            stats.get("rating"),
+            stats.get("count_likes"),
+            stats.get("count_views"),
+        )
+
+        self._read_chapter_list(novel, book_id, data.get("alias") or "")
+
+    def _read_chapter_list(self, novel: Novel, book_id: int, alias: str) -> None:
+        chapters = self._api(f"/v2/chapters/book/{book_id}") or []
+        chapters.sort(key=lambda c: c.get("priority") or 0)
+        reader = f"{self._home()}ru/reader/{alias}"
+        for item in chapters:
+            chapter_id = item.get("id")
+            if not chapter_id:
+                continue
+            novel.add_chapter(
+                title=(item.get("title") or "").strip(),
+                url=f"{reader}?chapter={chapter_id}",
+                is_free=bool(item.get("is_free")),
+            )
+        logger.info("Found %d chapters for %s", len(novel.chapters), novel.title)
+
+    # -- chapter body -------------------------------------------------- #
+
+    def download_chapter(self, chapter: Chapter) -> None:
+        match = re.search(r"chapter=(\d+)", chapter.url or "")
+        if not match:
+            chapter.body = ""
+            return
+        data = self._api(f"/v2/chapters/{match.group(1)}/content") or {}
+        html = data.get("content") or ""
+        soup = self.scraper.make_soup(html)
+        body = soup.body
+        if not body:
+            chapter.body = html
+            return
+        # The API wraps the text in <html><body>; keep only the inner markup.
+        chapter.body = "".join(str(child) for child in body.contents)

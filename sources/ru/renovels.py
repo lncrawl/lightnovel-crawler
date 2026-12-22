@@ -1,82 +1,138 @@
-# -*- coding: utf-8 -*-
-import json
+from html import escape
 import logging
+import re
+from typing import Any, List, Set
+from urllib.parse import quote_plus
 
-from colorama import Fore, Style
-
-from lncrawl.core import Chapter, LegacyCrawler
+from lncrawl.core import (
+    Chapter,
+    CrawlerTemplate,
+    Novel,
+    NovelStatus,
+    SearchResult,
+)
+from lncrawl.utils.source_tools import require
 
 logger = logging.getLogger(__name__)
 
-chapters_api = "https://api.renovels.org/api/titles/chapters/?branch_id={}\
-                &ordering=-index&user_data=1&count=100&page={}"
+# The API glues a "new" badge onto the name of recent chapters ("1 - 3новое").
+_NEW_BADGE_RE = re.compile(r"(?<=\S)новое$")
+
+_STATUS_NAMES = [
+    ("закончен", NovelStatus.completed.value),
+    ("завершен", NovelStatus.completed.value),
+    ("онгоинг", NovelStatus.ongoing.value),
+    ("выпуск", NovelStatus.ongoing.value),
+    ("продолж", NovelStatus.ongoing.value),
+    ("приостанов", NovelStatus.hiatus.value),
+    ("заморож", NovelStatus.hiatus.value),
+]
+
+# api.renovels.org is DDoS-Guarded/geo-blocked; the same API is reachable
+# anonymously through the renovels.org proxy, so route every call there.
+api_base = "https://renovels.org/api"
+chapters_api = (
+    api_base + "/v2/titles/chapters/?branch_id={}&ordering=-index&user_data=1&count=100&page={}"
+)
 
 
-class RenovelsCrawler(LegacyCrawler):
+class RenovelsCrawler(CrawlerTemplate):
     base_url = ["https://renovels.org/"]
+    can_search = True
 
-    def read_novel_info(self):
-        soup = self.get_soup(self.novel_url)
-        script = json.loads(soup.select_one("script#__NEXT_DATA__").get_text())
-        novel_id = script["props"]["pageProps"]["fallbackData"]["content"]["branches"][0]["id"]
+    def search(self, query: str) -> List[SearchResult]:
+        data = self.scraper.get_json(f"{api_base}/search/?query={quote_plus(query)}&count=10")
+        results: List[SearchResult] = []
+        seen: Set[str] = set()
+        for item in data.get("content", []):
+            slug = item.get("dir")
+            if not slug or slug in seen:
+                continue
+            seen.add(slug)
+            results.append(
+                SearchResult(
+                    title=item.get("secondary_name")
+                    or item.get("main_name")
+                    or item.get("en_name")
+                    or "",
+                    url=f"{self.scraper.origin.rstrip('/')}/novel/{slug}",
+                    cover=self.absolute_url((item.get("img") or {}).get("high") or ""),
+                )
+            )
+        return results
 
-        possible_title = soup.select_one("h1[itemprop='name']")
-        if possible_title:
-            self.novel_title = possible_title.get_text().split("[")[0]
+    def read_novel(self, novel: Novel) -> None:
+        # Site migrated off __NEXT_DATA__; read the public JSON API instead.
+        slug = novel.url.rstrip("/").split("/novel/")[-1].split("/")[0]
+        content = self.scraper.get_json(f"{api_base}/titles/{slug}/")["content"]
 
-        logger.info("Novel title: %s", self.novel_title)
+        novel.title = (
+            (content.get("secondary_name") or content.get("main_name") or "").split("[")[0].strip()
+        )
+        logger.info("Novel title: %s", novel.title)
 
-        possible_synopsis = soup.select_one("div[itemprop='description']")
-        if possible_synopsis:
-            self.novel_synopsis = possible_synopsis.get_text()
-        logger.info("Novel synopsis: %s", self.novel_synopsis)
+        # Plain text, one paragraph per line.
+        novel.synopsis = "".join(
+            f"<p>{escape(line.strip())}</p>"
+            for line in (content.get("description") or "").splitlines()
+            if line.strip()
+        )
+        logger.info("Novel synopsis length: %s", len(novel.synopsis))
 
-        img_src = script["props"]["pageProps"]["fallbackData"]["content"]["img"]["high"]
-        self.novel_cover = self.base_url[0].rstrip("/") + img_src
-        logger.info("Novel cover: %s", self.novel_cover)
+        status_name = str((content.get("status") or {}).get("name") or "").lower()
+        novel.status = next(
+            (value for key, value in _STATUS_NAMES if key in status_name),
+            NovelStatus.unknown.value,
+        )
+
+        cover = (content.get("img") or {}).get("high")
+        if cover:
+            novel.cover_url = self.scraper.origin.rstrip("/") + cover
+        logger.info("Novel cover: %s", novel.cover_url)
+
+        novel.alternative_titles = [
+            name.strip() for name in (content.get("another_name") or "").split("/") if name.strip()
+        ]
+
+        novel.tags = [
+            genre["name"]
+            for genre in (content.get("genres") or []) + (content.get("categories") or [])
+            if isinstance(genre, dict) and genre.get("name")
+        ]
+
+        branches = content.get("branches") or []
+        branches = require(branches or None, "chapter branches", novel.url)
+        novel_id = branches[0]["id"]
 
         page = 1
-        pre_chapters = []
+        pre_chapters: List[Any] = []
         while True:
-            chapters = self.get_json(chapters_api.format(novel_id, page))["content"]
-            for chapter in chapters:
-                pre_chapters.append(chapter)
+            chapters = self.scraper.get_json(chapters_api.format(novel_id, page))["results"]
+            pre_chapters.extend(chapters)
 
-            if chapters[-1]["index"] == 1:
+            if not chapters or chapters[-1]["index"] == 1:
                 break
             page += 1
 
-        if self.novel_url.endswith("about") or self.novel_url.endswith("content"):
-            self.novel_url = self.novel_url.split("?")[0]
-
         for chapter in reversed(pre_chapters):
-            chap_id = 1 + (len(self.chapters))
-            chap_name = chapter["name"]
-            self.chapters.append(
-                Chapter(
-                    id=chap_id,
-                    title=chap_name if chap_name else chapter["chapter"],
-                    url=f"{self.novel_url}/{chapter['id']}",
-                )
+            chap_name = _NEW_BADGE_RE.sub("", chapter.get("name") or "").strip()
+            if chap_name == f"{chapter.get('tome')} - {chapter.get('chapter')}":
+                # Bare "tome - chapter" label, no chapter name behind it.
+                chap_name = ""
+            novel.add_chapter(
+                title=chap_name,
+                url=f"https://renovels.org/novel/{slug}/{chapter['id']}",
+                chapter_id=chapter["id"],
             )
 
-        print(
-            "\n",
-            Style.BRIGHT,
-            Fore.RED,
-            "!!! NOTICE:",
-            Fore.RESET,
-            "The site blocks the connection after 1400 chapters. "
-            "It is recommended not to download more than 1300 chapters at one time.",
-            Style.RESET_ALL,
+        logger.warning(
+            "NOTICE: The site blocks the connection after 1400 chapters. "
+            "It is recommended not to download more than 1300 chapters at one time."
         )
 
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-        content = soup.select_one("script#__NEXT_DATA__").get_text()
-        content = self.make_soup(
-            json.loads(content)["props"]["pageProps"]["fallbackData"]["chapter"]["content"][
-                "content"
-            ]
-        )
-        return self.cleaner.extract_contents(content)
+    def download_chapter(self, chapter: Chapter) -> None:
+        data = self.scraper.get_json(f"{api_base}/v2/titles/chapters/{chapter['chapter_id']}/")
+        content = data.get("content") or ""
+        soup = self.scraper.make_soup(content)
+        # Read the <body> only; the document wrapper would leak into the text.
+        chapter.body = self.cleaner.extract_contents(soup.body or soup)
