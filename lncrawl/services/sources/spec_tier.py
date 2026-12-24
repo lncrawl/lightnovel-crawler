@@ -4,9 +4,8 @@ The interpreter lives in its own package and knows nothing about this applicatio
 module is the whole seam between them: it turns a spec into something `Crawler`-shaped, and it
 maps the interpreter's models onto this application's.
 
-The import is lazy and optional on purpose. Until `lncrawl-sourcelib` is published, a checkout
-of this repository has no way to resolve it, and lncrawl must keep working exactly as it does
-today when it is absent. So a missing interpreter means no spec tier, not a broken application.
+The import is lazy and optional on purpose: a missing interpreter means no spec tier, not a
+broken application.
 
 The adapter below should stay a copy rather than a translation. If it starts *fixing up* values
 instead of moving them, the two sets of models have diverged and replacing this application's
@@ -18,7 +17,7 @@ from __future__ import annotations
 import hashlib
 import logging
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Type
+from typing import Any, Dict, Iterable, List, Optional, Tuple, Type
 
 from ...core import Crawler
 from ...core.models import Chapter, Novel, SearchResult, Volume
@@ -40,9 +39,24 @@ def available() -> bool:
 
 def _requirement_hint() -> str:
     return (
-        "the spec tier needs lncrawl-sourcelib. For local development, link a sibling "
-        "checkout with `make link-sourcelib`"
+        "the spec tier needs lncrawl-sourcelib. Install it with: "
+        "pip install 'lncrawl-sourcelib[fetch]'"
     )
+
+
+def _engine() -> Tuple[Any, Any]:
+    """The interpreter and its fetcher, from either module layout.
+
+    sourcelib 0.2 moved both modules and dropped Python 3.9, which this application still
+    supports, so 0.1 stays in use there.
+    """
+    try:
+        from sourcelib.engine.interpreter import Interpreter  # type: ignore
+        from sourcelib.net.scraper import ScraperFetcher  # type: ignore
+    except ImportError:
+        from sourcelib.http import ScraperFetcher  # type: ignore
+        from sourcelib.runtime import Interpreter  # type: ignore
+    return Interpreter, ScraperFetcher
 
 
 def to_novel(source: Any, novel: Novel) -> None:
@@ -86,8 +100,7 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> Type[Crawler]
     Every instance builds its own interpreter, because the interpreter holds per-crawl state and
     a crawler class is shared by every crawl of its host.
     """
-    from sourcelib.http import ScraperFetcher  # type: ignore[import-not-found]
-    from sourcelib.runtime import Interpreter  # type: ignore[import-not-found]
+    Interpreter, ScraperFetcher = _engine()
 
     class SpecCrawler(Crawler):
         base_url = [str(spec.base_url)]
@@ -187,7 +200,7 @@ def load_specs(root: Optional[Path]) -> Dict[str, Type[Crawler]]:
         logger.info(_requirement_hint())
         return {}
 
-    from sourcelib.registry import Registry  # type: ignore[import-not-found]
+    from sourcelib import Registry  # type: ignore[import-not-found]
 
     registry = Registry.load(Path(root))
     for path, reason in registry.problems:
