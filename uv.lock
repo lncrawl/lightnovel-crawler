@@ -2515,7 +2515,7 @@ requires-dist = [
     { name = "httpx", extras = ["brotli", "http2"], specifier = ">=0.27.0" },
     { name = "humanize", specifier = ">=4.0.0" },
     { name = "imap-tools", specifier = ">=1.10.0" },
-    { name = "lncrawl-scraper", extras = ["all"], specifier = "~=1.9" },
+    { name = "lncrawl-scraper", extras = ["all"], specifier = "~=1.9,>=1.9.1" },
     { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.1.11,<0.3" },
     { name = "lncrawl-translator", specifier = ">=0.2.1" },
     { name = "lxml", specifier = ">=5.4.0,<7.0.0" },
@@ -2570,7 +2570,7 @@ dev = [
 
 [[package]]
 name = "lncrawl-scraper"
-version = "1.9.0"
+version = "1.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -2580,9 +2580,9 @@ dependencies = [
     { name = "requests", version = "2.32.5", source = { registry = "https://pypi.org/simple" }, extra = ["socks"], marker = "python_full_version < '3.10'" },
     { name = "requests", version = "2.34.2", source = { registry = "https://pypi.org/simple" }, extra = ["socks"], marker = "python_full_version >= '3.10'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b8/b8/1609e6787f7290856febffdd88f66cf45041c88f2f59681bd6db78ca5189/lncrawl_scraper-1.9.0.tar.gz", hash = "sha256:0f3ea981d8a92be5fde570e055f3d8e962ccb7dcc501efdae4f11f59ca02d6a5", size = 1698795, upload-time = "2026-08-12T06:29:51.174Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/c5/222be8aadc2ec53a02241accbd2a91bcb76fab6e0dd45663431fbdd294cd/lncrawl_scraper-1.9.1.tar.gz", hash = "sha256:075ef19731b0fa23fa1a43081bfc5eb7cd3fbfeb4bda7b510ec3a3f59a85b8a4", size = 1700201, upload-time = "2026-12-24T14:31:44.728Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/68/ff1e21da37e1e227c80b59f77bfb6911370fbec9a89057a78034c203efe6/lncrawl_scraper-1.9.0-py3-none-any.whl", hash = "sha256:2a7c89070a1d5a59bfe50952f01fb5eee98593276c4fc16e7a0641c30f25758a", size = 161071, upload-time = "2026-08-12T06:29:49.462Z" },
+    { url = "https://files.pythonhosted.org/packages/56/01/57dbc2ba14e96d28047daad6d4aeeb33552801343481209cd25d6ac37872/lncrawl_scraper-1.9.1-py3-none-any.whl", hash = "sha256:b72b759848ab61c421b4dd4982b1431322bf4246a1fcd84e3d7012d477202e9f", size = 161149, upload-time = "2026-12-24T14:31:43.415Z" },
 ]
 
 [package.optional-dependencies]
