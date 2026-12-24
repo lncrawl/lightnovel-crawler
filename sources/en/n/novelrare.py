@@ -1,40 +1,32 @@
 # -*- coding: utf-8 -*-
 import logging
+import re
 
-from lncrawl.core import Chapter, LegacyCrawler
+from lncrawl.core import Novel, PageSoup, SoupTemplate
+from lncrawl.exceptions import LNException
 
 logger = logging.getLogger(__name__)
 
 
-class NovelrareCrawler(LegacyCrawler):
-    base_url = "https://novelrare.com/"
+class NovelrareCrawler(SoupTemplate):
+    base_url = ["https://novelrare.com/"]
 
-    def read_novel_info(self):
-        soup = self.get_soup(self.novel_url)
+    novel_title_selector = "h1.ne-novel-title"
+    novel_cover_selector = ".ne-novel-cover img"
+    novel_author_selector = '.ne-novel-details a[href*="/author/"]'
+    novel_tags_selector = '.ne-tax a[href*="/genre/"]'
+    chapter_body_selector = ".ne-reader-chapter-text"
 
-        possible_title = soup.select_one("#manga-title h1")
-        if possible_title:
-            self.novel_title = possible_title.get_text(strip=True)
-
-        logger.info("Novel title: %s", self.novel_title)
-
-        possible_synopsis = soup.select_one("div[aria-labelledby='manga-info'] p")
-        if possible_synopsis:
-            self.novel_synopsis = possible_synopsis.get_text()
-
-        img_src = soup.select_one("div.summary_image img")
-        if img_src:
-            self.novel_cover = self.absolute_url(img_src["src"])
-
-        chapters_table = soup.select_one("div.listing-chapters_wrap")
-        for a in reversed(chapters_table.find_all("a", class_=lambda x: x != "c-new-tag")):
-            chap_id = 1 + (len(self.chapters))
-
-            self.chapters.append(
-                Chapter(id=chap_id, title=a.text.strip(), url=self.absolute_url(a["href"]))
-            )
-
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-        content = soup.select_one("div.text-left")
-        return self.cleaner.extract_contents(content)
+    def parse_toc(self, soup: PageSoup, novel: Novel) -> None:
+        # The list is loaded fifty rows at a time while the reader scrolls, but every row is titled
+        # and addressed by its number alone, so the newest one is enough to name them all.
+        numbers = [
+            int(number)
+            for a in soup.select('.ne-actions a[href*="/chapter-"]')
+            for number in re.findall(r"/chapter-(\d+)/?$", str(a["href"]))
+        ]
+        if not numbers:
+            raise LNException("No chapters found")
+        novel_url = novel.url.split("?")[0].rstrip("/")
+        for number in range(1, max(numbers) + 1):
+            novel.add_chapter(title=f"Chapter {number}", url=f"{novel_url}/chapter-{number}/")

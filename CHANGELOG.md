@@ -10,8 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **A setting to read sites from declarative definitions**, off by default. They are still being migrated, and one that has gone stale would replace a Python crawler that works.
 
+- **Novels record more about themselves**: status, genres, alternative titles, translators, editors and publishers, wherever a source reports them.
+
 ### Changed
 
+- **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again** — Firefox 160 and Chrome 154, on Python 3.10 and newer. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
 
 ### Fixed
@@ -20,8 +23,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
 - **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
+- **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
+- **A batch with a failed job is reported as failed** rather than successful.
+- **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.
+- **The Docker image no longer collects dead browser processes.**
 - **Sites that redirect with JavaScript behind an error status** are followed instead of retried until they fail.
-- **`chrysanthemumgarden.com` is flagged as rejected**; the site has shut down.
+- **Twenty sites that closed are flagged as rejected**, among them `chrysanthemumgarden.com`, `comrademao.com`, `wuxiaworld.online` and the `bato.to` mirrors.
 
 ## [4.14.0] - 2026-08-03
 

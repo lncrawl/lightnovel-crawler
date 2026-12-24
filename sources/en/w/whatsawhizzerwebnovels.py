@@ -1,45 +1,21 @@
 # -*- coding: utf-8 -*-
 import logging
 
-from lncrawl.core import Chapter, LegacyCrawler
+from lncrawl.core import Chapter
+from lncrawl.exceptions import LNException
+from lncrawl.templates.madara import MadaraTemplate
 
 logger = logging.getLogger(__name__)
 
 
-class WhatsAWhizzerCrawler(LegacyCrawler):
+class WhatsAWhizzerCrawler(MadaraTemplate):
     base_url = ["https://whatsawhizzerwebnovels.com/"]
 
-    def read_novel_info(self):
-        logger.debug("Visiting %s", self.novel_url)
-        soup = self.get_soup(self.novel_url)
+    novel_title_selector = "h1"
+    novel_author_selector = ".author-content a"
+    chapter_list_selector = ".wp-manga-chapter a"
 
-        self.novel_title = soup.select_one(".page-header-title").text.strip()
-        logger.info("Novel title: %s", self.novel_title)
-
-        cover_tag = soup.select_one('meta[property="og:image"]')
-
-        if cover_tag:
-            self.novel_cover = cover_tag["content"]
-
-        logger.info("Novel cover: %s", self.novel_cover)
-
-        for a in soup.select(".entry > p > a"):
-            self.chapters.append(
-                Chapter(
-                    id=len(self.chapters) + 1,
-                    url=self.absolute_url(a["href"]),
-                    title=a.text.strip(),
-                )
-            )
-
-    def download_chapter_body(self, chapter):
-        soup = self.get_soup(chapter["url"])
-        contents = soup.select_one("article > div")
-
-        nav_tags = contents.find_all("a", string="Table of Contents")
-        for nav in nav_tags:
-            nav.parent.extract()
-
-        self.cleaner.clean_contents(contents)
-
-        return str(contents)
+    def download_chapter(self, chapter: Chapter) -> None:
+        super().download_chapter(chapter)
+        if "This chapter is locked!" in (chapter.body or ""):
+            raise LNException("This chapter needs a paid membership")
