@@ -167,7 +167,9 @@ class TaskManager:
         signal: Optional[Event] = None,
         timeout: Optional[float] = None,
     ) -> Generator[Optional[T], None, None]:
-        """Create a generator output to resolve the futures.
+        """Yield each result as it completes, which is not the order of *futures*.
+
+        Use `resolve_futures` where the order matters, such as the pages of a chapter list.
 
         Args:
             futures: A iterable list of futures to resolve.
@@ -230,7 +232,10 @@ class TaskManager:
         signal: Optional[Event] = None,
         timeout: Optional[float] = None,
     ):
-        """Wait for the futures to be done.
+        """Wait for the futures to be done and return the results in the order of *futures*.
+
+        A failed future gives None unless *fail_fast* is set, so set it for a chapter list:
+        a missing page would otherwise be a gap in the book that nothing reports.
 
         Args:
             futures: A iterable list of futures to resolve.
@@ -241,17 +246,22 @@ class TaskManager:
             signal: The abort signal
         """
 
-        return list(
-            self.resolve(
-                futures=futures,
-                disable_bar=disable_bar,
-                desc=desc,
-                unit=unit,
-                fail_fast=fail_fast,
-                signal=signal,
-                timeout=timeout,
-            )
-        )
+        futures = list(futures)
+        for _ in self.resolve(
+            futures=futures,
+            disable_bar=disable_bar,
+            desc=desc,
+            unit=unit,
+            fail_fast=fail_fast,
+            signal=signal,
+            timeout=timeout,
+        ):
+            pass
+        return [
+            None if future.exception() else future.result()
+            for future in futures
+            if future.done() and not future.cancelled()
+        ]
 
     def as_completed(
         self,

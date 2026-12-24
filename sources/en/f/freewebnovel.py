@@ -52,7 +52,7 @@ class FreewebnovelCrawler(FreewebnovelTemplate):
             )
             for page in range(1, total_page + 1)
         ]
-        for resp in self.taskman.resolve(
+        for resp in self.taskman.resolve_futures(
             futures,
             desc="Index",
             unit="page",
