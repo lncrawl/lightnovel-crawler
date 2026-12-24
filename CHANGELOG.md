@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
 - **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
+- **Saving a novel from two threads at once no longer drops parts of it.**
 - **A batch with a failed job is reported as failed** rather than successful.
 - **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.
 - **The Docker image no longer collects dead browser processes.**

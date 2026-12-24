@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from box import Box
 from pydantic import BaseModel
@@ -66,7 +66,7 @@ _STATUS_WORDS = {
 }
 
 
-def parse_status(text: Optional[str]) -> Optional[str]:
+def parse_status(text: str | None) -> str | None:
     """Map a status label from a source to a NovelStatus value, or None if unknown."""
     if isinstance(text, NovelStatus):
         return text.value
@@ -80,12 +80,16 @@ def parse_status(text: Optional[str]) -> Optional[str]:
 _keys_ = "__model_keys__"
 
 
-def _json_safe(v: Any, _seen=set()) -> Any:
+def _json_safe(v: Any, _seen: set[int] | None = None) -> Any:
     if isinstance(v, (str, int, float, bool)) or v is None:
         return v
     if isinstance(v, (datetime, date)):
         return v.isoformat()
 
+    # Ids on the current path, to stop at a cycle. Never shared between calls: two threads
+    # serialising the same object would each read the other's progress as a cycle.
+    if _seen is None:
+        _seen = set()
     vid = id(v)
     if vid in _seen:
         return None
@@ -103,12 +107,13 @@ def _json_safe(v: Any, _seen=set()) -> Any:
         elif isinstance(v, Box):
             return _json_safe(v.to_dict(), _seen)
         elif isinstance(v, dict):
-            out = dict()
+            out = {}
             for k, val in v.items():
-                if not callable(v) and not k.startswith("__"):
-                    v = _json_safe(val, _seen)
-                    if v or isinstance(v, (int, float, bool)):
-                        out[k] = v
+                if callable(val) or k.startswith("__"):
+                    continue
+                safe = _json_safe(val, _seen)
+                if safe or isinstance(safe, (int, float, bool)):
+                    out[k] = safe
             return out
         else:
             return str(v)
@@ -129,15 +134,15 @@ class _ModelBox(Box):
         self[_keys_] = _original
         self.update(**kwargs)
 
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> dict:
         return _json_safe(self)
 
-    def get_original(self) -> Dict[str, Any]:
+    def get_original(self) -> dict[str, Any]:
         if _keys_ not in self:
             return {}
         return {k: self[k] for k in self[_keys_]}
 
-    def get_extras(self) -> Dict[str, Any]:
+    def get_extras(self) -> dict[str, Any]:
         keys = set(self.keys())
         if _keys_ not in keys:
             return {}
@@ -165,12 +170,12 @@ class CombinedSearchResult(_ModelBox):
         self,
         id: str,
         title: str,
-        novels: List[SearchResult] = [],
+        novels: list[SearchResult] | None = None,
         **kwargs: Any,
     ) -> None:
         self.id = id
         self.title = str(title)
-        self.novels = novels
+        self.novels = novels or []
         super().__init__(**kwargs)
 
 
@@ -180,11 +185,11 @@ class Chapter(_ModelBox):
         id: int,
         url: str = "",
         title: str = "",
-        volume: Optional[int] = None,
-        body: Optional[str] = None,
-        images: Dict[str, str] = dict(),
+        volume: int | None = None,
+        body: str | None = None,
+        images: dict[str, str] | None = None,
         success: bool = False,
-        crawler_version: Optional[str] = None,
+        crawler_version: str | None = None,
         **kwargs: Any,
     ) -> None:
         self.id = id
@@ -192,7 +197,7 @@ class Chapter(_ModelBox):
         self.title = title
         self.volume = volume
         self.body = body
-        self.images = images
+        self.images = images or {}
         self.success = success
         self.crawler_version = crawler_version
         super().__init__(**kwargs)
@@ -204,7 +209,7 @@ class Volume(_ModelBox):
         id: int,
         title: str = "",
         chapters: int = 0,
-        crawler_version: Optional[str] = None,
+        crawler_version: str | None = None,
         **kwargs: Any,
     ) -> None:
         self.id = id
@@ -220,25 +225,25 @@ class Novel(_ModelBox):
         url: str,
         title: str = "",
         cover_url: str = "",
-        volumes: List[Volume] = [],
-        chapters: List[Chapter] = [],
+        volumes: list[Volume] | None = None,
+        chapters: list[Chapter] | None = None,
         author: str = "",
         synopsis: str = "",
-        tags: List[str] = [],
-        language: Optional[str] = None,
-        is_manga: Optional[bool] = None,
-        is_mtl: Optional[bool] = None,
-        is_rtl: Optional[bool] = None,
-        crawler_version: Optional[str] = None,
-        status: Optional[str] = None,
-        alternative_titles: List[str] = [],
-        genres: List[str] = [],
-        translators: List[str] = [],
-        editors: List[str] = [],
+        tags: list[str] | None = None,
+        language: str | None = None,
+        is_manga: bool | None = None,
+        is_mtl: bool | None = None,
+        is_rtl: bool | None = None,
+        crawler_version: str | None = None,
+        status: str | None = None,
+        alternative_titles: list[str] | None = None,
+        genres: list[str] | None = None,
+        translators: list[str] | None = None,
+        editors: list[str] | None = None,
         original_publisher: str = "",
         english_publisher: str = "",
         edition: str = "",
-        is_adult: Optional[bool] = None,
+        is_adult: bool | None = None,
         novelupdates_url: str = "",
         **kwargs: Any,
     ) -> None:
@@ -251,15 +256,15 @@ class Novel(_ModelBox):
         self.is_manga = is_manga
         self.is_mtl = is_mtl
         self.is_rtl = is_rtl
-        self.tags = tags
+        self.tags = tags or []
         self.synopsis = synopsis
-        self.volumes = volumes
-        self.chapters = chapters
+        self.volumes = volumes or []
+        self.chapters = chapters or []
         self.status = status
-        self.alternative_titles = alternative_titles
-        self.genres = genres
-        self.translators = translators
-        self.editors = editors
+        self.alternative_titles = alternative_titles or []
+        self.genres = genres or []
+        self.translators = translators or []
+        self.editors = editors or []
         self.original_publisher = original_publisher
         self.english_publisher = english_publisher
         self.edition = edition
@@ -267,9 +272,9 @@ class Novel(_ModelBox):
         self.novelupdates_url = novelupdates_url
         super().__init__(**kwargs)
 
-    def get_metadata(self) -> Dict[str, Any]:
+    def get_metadata(self) -> dict[str, Any]:
         """Return the non-empty source metadata fields for persistence."""
-        metadata: Dict[str, Any] = {}
+        metadata: dict[str, Any] = {}
         for field in NOVEL_METADATA_FIELDS:
             value = self.get(field)
             if field == "is_adult":
@@ -281,7 +286,7 @@ class Novel(_ModelBox):
 
     def add_volume(
         self,
-        id: Optional[int] = None,
+        id: int | None = None,
         title: str = "",
         **kwargs: Any,
     ) -> Volume:
@@ -298,10 +303,10 @@ class Novel(_ModelBox):
 
     def add_chapter(
         self,
-        id: Optional[int] = None,
+        id: int | None = None,
         url: str = "",
         title: str = "",
-        volume: Optional[int] = None,
+        volume: int | None = None,
         **kwargs: Any,
     ) -> Chapter:
         if id is None:
