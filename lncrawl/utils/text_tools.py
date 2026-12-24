@@ -7,6 +7,7 @@ import uuid
 import zstd
 
 _RE_SPACES = re.compile(r"\s+")
+_RE_TITLECASE = re.compile(r"(?<=[a-zA-Z])[\']([A-Z])")
 
 
 def normalize(text: str) -> str:
@@ -16,7 +17,8 @@ def normalize(text: str) -> str:
 def format_title(text: str) -> str:
     name = html.unescape(str(text or ""))
     name = unicodedata.normalize("NFKC", name)
-    return _RE_SPACES.sub(" ", name).strip().title()
+    name = _RE_SPACES.sub(" ", name).strip()
+    return _RE_TITLECASE.sub(lambda m: m.group().lower(), name.title())
 
 
 def is_compressed(data: bytes) -> bool:
