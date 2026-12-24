@@ -169,9 +169,11 @@ class Sources:
     def load_specs(self):
         """Register the spec tier, if there is one.
 
-        Silent when the definitions directory or the interpreter is absent, which is the state
-        every checkout is in until both exist. lncrawl then behaves exactly as it did before.
+        Opt-in, because a spec outranks the Python crawler for its host whether or not it still
+        works. Silent when the definitions directory or the interpreter is absent.
         """
+        if not ctx.config.crawler.use_spec_sources:
+            return
         for crawler in load_specs(ctx.config.crawler.spec_sources).values():
             if self._signal.is_set():
                 return

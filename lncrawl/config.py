@@ -593,6 +593,21 @@ class CrawlerConfig(_Section):
         return None
 
     @property
+    def use_spec_sources(self) -> bool:
+        """Use Declarative Sources (Experimental).
+
+        Read a site from its YAML definition instead of its Python crawler when both exist. Off by
+        default: the definitions are still being migrated and many are not verified against the
+        live site. They are not downloaded for you, so this does nothing until a checkout of the
+        definitions repository is present. Takes effect the next time the sources are loaded.
+        """
+        return self._get("use_spec_sources", False)
+
+    @use_spec_sources.setter
+    def use_spec_sources(self, v: bool) -> None:
+        self._set("use_spec_sources", v)
+
+    @property
     def can_use_browser(self) -> bool:
         """Browser Crawling.
 
