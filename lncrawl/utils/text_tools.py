@@ -7,6 +7,8 @@ import uuid
 import zstd
 
 _RE_SPACES = re.compile(r"\s+")
+# str.title() capitalises after an apostrophe, which suits O'Brien but not Don'T
+_RE_CONTRACTION = re.compile(r"(?<=[^\W\d_])(['’](?:S|T|D|M|Re|Ve|Ll))\b")
 
 
 def normalize(text: str) -> str:
@@ -16,7 +18,8 @@ def normalize(text: str) -> str:
 def format_title(text: str) -> str:
     name = html.unescape(str(text or ""))
     name = unicodedata.normalize("NFKC", name)
-    return _RE_SPACES.sub(" ", name).strip().title()
+    name = _RE_SPACES.sub(" ", name).strip().title()
+    return _RE_CONTRACTION.sub(lambda m: m.group(1).lower(), name)
 
 
 def is_compressed(data: bytes) -> bool:
