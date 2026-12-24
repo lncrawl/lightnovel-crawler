@@ -1,5 +1,6 @@
 from abc import abstractmethod
-from typing import TYPE_CHECKING, Any, Dict, Iterable, List, Optional, Union
+from collections.abc import Iterable
+from typing import TYPE_CHECKING, Any, Optional
 
 from ..utils.event_lock import EventLock
 from .models import Chapter, Novel, SearchResult, Volume
@@ -12,8 +13,8 @@ if TYPE_CHECKING:
 class LegacyCrawler(CrawlerTemplate):
     def __init__(
         self,
-        parser: Optional[str] = None,
-        origin: Optional[str] = None,
+        parser: str | None = None,
+        origin: str | None = None,
         *,
         scraper: Optional["Scraper"] = None,
     ) -> None:
@@ -27,22 +28,22 @@ class LegacyCrawler(CrawlerTemplate):
         self.novel_url: str = ""
         self.novel_title: str = ""
         self.novel_author: str = ""
-        self.novel_cover: Optional[str] = None
+        self.novel_cover: str | None = None
         self.is_rtl: bool = False
         self.novel_synopsis: str = ""
-        self.novel_tags: List[str] = []
-        self.novel_status: Optional[str] = None
-        self.novel_genres: List[str] = []
-        self.alternative_titles: List[str] = []
-        self.translators: List[str] = []
-        self.editors: List[str] = []
+        self.novel_tags: list[str] = []
+        self.novel_status: str | None = None
+        self.novel_genres: list[str] = []
+        self.alternative_titles: list[str] = []
+        self.translators: list[str] = []
+        self.editors: list[str] = []
         self.original_publisher: str = ""
         self.english_publisher: str = ""
         self.novel_edition: str = ""
         self.novelupdates_url: str = ""
-        self.novel_is_adult: Optional[bool] = None
-        self.volumes: List[Union[dict, Volume]] = []
-        self.chapters: List[Union[dict, Chapter]] = []
+        self.novel_is_adult: bool | None = None
+        self.volumes: list[dict | Volume] = []
+        self.chapters: list[dict | Chapter] = []
 
     def close(self) -> None:
         self._lock.abort()
@@ -90,11 +91,11 @@ class LegacyCrawler(CrawlerTemplate):
     # ------------------------------------------------------------------------- #
 
     @property
-    def headers(self) -> Dict[str, Union[str, bytes]]:
+    def headers(self) -> dict[str, str | bytes]:
         return dict(self.scraper.headers)
 
     @property
-    def cookies(self) -> Dict[str, Optional[str]]:
+    def cookies(self) -> dict[str, str | None]:
         return dict(self.scraper.cookies)
 
     def get_response(self, *args: Any, **kwargs: Any):
@@ -193,7 +194,7 @@ class LegacyCrawler(CrawlerTemplate):
     # Methods to implement in legacy crawler
     # ------------------------------------------------------------------------- #
 
-    def search_novel(self, query: str) -> List[Union[SearchResult, Dict[str, Any]]]:
+    def search_novel(self, query: str) -> list[SearchResult | dict[str, Any]]:
         raise NotImplementedError()
 
     @abstractmethod

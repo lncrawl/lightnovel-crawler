@@ -1,7 +1,7 @@
 """Madara / wp-manga theme over HTTP using SoupTemplate (no browser)."""
 
+from collections.abc import Iterable
 import logging
-from typing import Iterable, Optional
 from urllib.parse import quote, quote_plus, urlencode
 
 from ..core import Chapter, Novel, PageSoup, SoupTemplate, Volume
@@ -20,7 +20,7 @@ class WordpressTemplate(SoupTemplate):
     madara_body_from_paragraphs = False
 
     #: None, "quote", or "quote_plus" for the search query encoding.
-    madara_search_quote_mode: Optional[str] = None
+    madara_search_quote_mode: str | None = None
 
     #: If > 0, cap search tab results (some sites return huge lists).
     madara_search_max_results = 0
@@ -68,7 +68,7 @@ class WordpressTemplate(SoupTemplate):
     def parse_search_item_info(self, soup: PageSoup) -> str:
         latest = soup.select_one(".latest-chap .chapter a")
         votes = soup.select_one(".rating .total_votes")
-        return "%s | Rating: %s" % (latest.text, votes.text)
+        return f"{latest.text} | Rating: {votes.text}"
 
     def initialize(self) -> None:
         self.cleaner.bad_tags.update(["h3"])
@@ -95,7 +95,7 @@ class WordpressTemplate(SoupTemplate):
         self,
         tag: PageSoup,
         novel: Novel,
-        volume: Optional[Volume] = None,
+        volume: Volume | None = None,
     ) -> Iterable[PageSoup]:
         try:
             clean_novel_url = novel.url.split("?")[0].strip("/")

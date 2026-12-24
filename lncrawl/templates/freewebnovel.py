@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
+from collections.abc import Iterable
 import re
-from typing import Iterable
 import unicodedata
 
 from lncrawl.core import Chapter, PageSoup, SoupTemplate
@@ -45,7 +44,7 @@ class FreewebnovelTemplate(SoupTemplate):
         style_content = has_promo.get_text(strip=True)
         rules = re.findall(r"([^{]+)\{[^}]*\}", style_content)
 
-        selectors = set(["img"])
+        selectors = {"img"}
         for rule in rules:
             for r in rule.split(","):
                 selector = r.strip()

@@ -1,5 +1,5 @@
+from collections.abc import Iterable
 import re
-from typing import Iterable, Optional
 
 from ..core import Chapter, Novel, PageSoup, SoupTemplate, Volume
 from ..exceptions import LNException
@@ -75,7 +75,7 @@ class NovelPubTemplate(SoupTemplate):
         self,
         tag: PageSoup,
         novel: Novel,
-        volume: Optional[Volume] = None,
+        volume: Volume | None = None,
     ) -> Iterable[PageSoup]:
         chapter_list_url = f"{novel.url.strip('/')}/chapters"
         tag = self.scraper.get_soup(chapter_list_url)

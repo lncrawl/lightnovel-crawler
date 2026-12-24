@@ -1,5 +1,3 @@
-from typing import List
-
 from fastapi import APIRouter, Path, Query, Security
 
 from ...context import ctx
@@ -73,7 +71,7 @@ def list_favorite_libraries(
 )
 def list_favorite_ids(
     user: User = Security(ensure_user),
-) -> List[str]:
+) -> list[str]:
     return ctx.libraries.list_favorite_ids(user.id)
 
 
@@ -83,7 +81,7 @@ def list_favorite_ids(
 )
 def all_my_libraries(
     user: User = Security(ensure_user),
-) -> List[LibraryItem]:
+) -> list[LibraryItem]:
     return ctx.libraries.list_all(user.id)
 
 

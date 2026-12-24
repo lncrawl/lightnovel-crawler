@@ -13,8 +13,9 @@ without changing the content, and treating that as staleness would make every us
 look stale at once, with nothing about the symptom pointing here.
 """
 
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Dict, Mapping, Optional
+from typing import Any
 
 __all__ = [
     "LEGACY",
@@ -42,7 +43,7 @@ VERSION_KEY = "crawler_version"
 TIER_KEY = "crawler_tier"
 
 
-def describe(tier: Optional[str], path: Any = None) -> str:
+def describe(tier: str | None, path: Any = None) -> str:
     """Which tier serves a host and from what file, for a log line.
 
     The file name alone, because the extension already separates the tiers and a full path
@@ -55,7 +56,7 @@ def describe(tier: Optional[str], path: Any = None) -> str:
     return f"{label} ({name})" if name else label
 
 
-def rank(tier: Optional[str]) -> int:
+def rank(tier: str | None) -> int:
     """How strongly a tier claims a host. Lower wins."""
     try:
         return TIERS.index(tier or LEGACY)
@@ -64,7 +65,7 @@ def rank(tier: Optional[str]) -> int:
         return len(TIERS)
 
 
-def outranks(tier: Optional[str], version: Any, other_tier: Optional[str], other: Any) -> bool:
+def outranks(tier: str | None, version: Any, other_tier: str | None, other: Any) -> bool:
     """Whether (*tier*, *version*) should replace (*other_tier*, *other*).
 
     Tier decides first. Version only breaks a tie within one tier, which is what stops a
@@ -83,15 +84,15 @@ def _as_number(value: Any) -> float:
         return -1.0
 
 
-def stamp(extra: Optional[Mapping[str, Any]], version: Any, tier: str = LEGACY) -> Dict[str, Any]:
+def stamp(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) -> dict[str, Any]:
     """Record what produced this content, alongside whatever else *extra* holds."""
-    out: Dict[str, Any] = dict(extra or {})
+    out: dict[str, Any] = dict(extra or {})
     out[VERSION_KEY] = None if version is None else str(version)
     out[TIER_KEY] = tier
     return out
 
 
-def stored_version(extra: Optional[Mapping[str, Any]]) -> Optional[str]:
+def stored_version(extra: Mapping[str, Any] | None) -> str | None:
     """The version stamped on stored content, as a string, or None when there is none.
 
     Older content was stamped with an integer, so this normalises rather than assuming. Reading
@@ -106,14 +107,14 @@ def stored_version(extra: Optional[Mapping[str, Any]]) -> Optional[str]:
     return str(value)
 
 
-def stored_tier(extra: Optional[Mapping[str, Any]]) -> str:
+def stored_tier(extra: Mapping[str, Any] | None) -> str:
     """The tier stamped on stored content. Content stamped before tiers existed is legacy."""
     if not extra:
         return LEGACY
     return str(extra.get(TIER_KEY) or LEGACY)
 
 
-def is_stale(extra: Optional[Mapping[str, Any]], version: Any, tier: str = LEGACY) -> bool:
+def is_stale(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) -> bool:
     """Whether stored content was produced by something other than this crawler.
 
     Deliberately conservative. It answers True only with evidence: the same tier, both versions

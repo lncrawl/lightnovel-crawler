@@ -1,5 +1,5 @@
+from collections.abc import Iterable
 import logging
-from typing import Iterable, Optional
 from urllib.parse import urlencode
 
 from ..core import Novel, PageSoup, SoupTemplate, Volume
@@ -27,21 +27,21 @@ class MadaraTemplate(SoupTemplate):
         self.cleaner.bad_css.update(['a[href="javascript:void(0)"]'])
 
     def build_search_url(self, query: str):
-        params = dict(
-            s=query,
-            post_type="wp-manga",
-            op="",
-            author="",
-            artist="",
-            release="",
-            adult="",
-        )
+        params = {
+            "s": query,
+            "post_type": "wp-manga",
+            "op": "",
+            "author": "",
+            "artist": "",
+            "release": "",
+            "adult": "",
+        }
         return f"{self.scraper.origin}?{urlencode(params)}"
 
     def parse_search_item_info(self, soup: PageSoup) -> str:
         latest = soup.select_one(".latest-chap .chapter a")
         votes = soup.select_one(".rating .total_votes")
-        return "%s | Rating: %s" % (latest.text, votes.text)
+        return f"{latest.text} | Rating: {votes.text}"
 
     def parse_title(self, soup: PageSoup, novel: Novel) -> None:
         tag = soup.select_one(self.novel_title_selector)
@@ -52,7 +52,7 @@ class MadaraTemplate(SoupTemplate):
         self,
         tag: PageSoup,
         novel: Novel,
-        volume: Optional[Volume] = None,
+        volume: Volume | None = None,
     ) -> Iterable[PageSoup]:
         try:
             clean_novel_url = novel.url.split("?")[0].strip("/")

@@ -1,4 +1,4 @@
-from typing import Dict, List, Optional
+import builtins
 
 import sqlmodel as sq
 
@@ -13,10 +13,10 @@ class ChapterImageService:
 
     def list(
         self,
-        novel_id: Optional[str] = None,
-        chapter_id: Optional[str] = None,
-        is_crawled: Optional[bool] = None,
-    ) -> List[ChapterImage]:
+        novel_id: str | None = None,
+        chapter_id: str | None = None,
+        is_crawled: bool | None = None,
+    ) -> list[ChapterImage]:
         with ctx.db.session() as sess:
             stmt = sq.select(ChapterImage)
             if novel_id:
@@ -30,9 +30,9 @@ class ChapterImageService:
 
     def list_ids(
         self,
-        novel_id: Optional[str] = None,
-        chapter_id: Optional[str] = None,
-    ) -> List[str]:
+        novel_id: str | None = None,
+        chapter_id: str | None = None,
+    ) -> builtins.list[str]:
         with ctx.db.session() as sess:
             stmt = sq.select(ChapterImage.id)
             if novel_id:
@@ -49,7 +49,7 @@ class ChapterImageService:
                 raise ServerErrors.no_such_file
             return image
 
-    def get_many(self, image_ids: List[str]) -> List[ChapterImage]:
+    def get_many(self, image_ids: builtins.list[str]) -> builtins.list[ChapterImage]:
         with ctx.db.session() as sess:
             stmt = sq.select(ChapterImage).where(sq.col(ChapterImage.id).in_(image_ids))
             items = sess.exec(stmt).all()
@@ -65,7 +65,7 @@ class ChapterImageService:
             sess.commit()
             return True
 
-    def sync(self, chapter: Chapter, images: Dict[str, str]):
+    def sync(self, chapter: Chapter, images: dict[str, str]):
         with ctx.db.session() as sess:
             existing = {
                 img.id: img
@@ -89,7 +89,7 @@ class ChapterImageService:
                             url=images[id],
                             chapter_id=chapter.id,
                             novel_id=chapter.novel_id,
-                            extra=dict(crawler_version=crawler_version),
+                            extra={"crawler_version": crawler_version},
                         ).model_dump()
                         for id in to_insert
                     ],

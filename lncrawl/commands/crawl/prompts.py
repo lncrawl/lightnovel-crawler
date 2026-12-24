@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 import logging
-from typing import TYPE_CHECKING, List, Optional, Sequence, Set, Tuple, Union
+from typing import TYPE_CHECKING, Union
 
 import questionary
 from rich import print
@@ -17,10 +18,10 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 max_retry_attempts = 1
-ChapterGroup = Union["Chapter", Tuple[int, int, List["ChapterGroup"]]]
+ChapterGroup = Union["Chapter", tuple[int, int, list["ChapterGroup"]]]
 
 
-def prompt_login_details() -> Tuple[Optional[str], Optional[str]]:
+def prompt_login_details() -> tuple[str | None, str | None]:
     wants_login = questionary.confirm(
         "Do you want to login?",
         qmark="🔒",
@@ -48,7 +49,7 @@ def prompt_url() -> str:
     ).ask()
 
 
-def prompt_range_selection(novel: Novel, attempt=0) -> List[str]:
+def prompt_range_selection(novel: Novel, attempt=0) -> list[str]:
     choices = [
         questionary.Choice("All chapters", value="all"),
         questionary.Choice("Not yet downloaded chapters", value="new"),
@@ -109,7 +110,7 @@ def prompt_range_selection(novel: Novel, attempt=0) -> List[str]:
     return prompt_range_selection(novel, attempt + 1)
 
 
-def prompt_select_volumes(volumes: List[Volume], attempt=0) -> List[str]:
+def prompt_select_volumes(volumes: list[Volume], attempt=0) -> list[str]:
     volume_ids = questionary.checkbox(
         "Choose volumes to download:",
         choices=[
@@ -133,7 +134,7 @@ def prompt_select_volumes(volumes: List[Volume], attempt=0) -> List[str]:
     return prompt_select_volumes(volumes, attempt + 1)
 
 
-def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> List[str]:
+def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> list[str]:
     from ...dao import Chapter
 
     assert isinstance(groups, list)
@@ -141,7 +142,7 @@ def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> List[st
     # Following code creates a Balanced Tree where each node will have at most k=20 children
     k = 20
     while len(groups) > k:
-        new_groups: List[ChapterGroup] = []
+        new_groups: list[ChapterGroup] = []
         for i in range(0, len(groups), k):
             chunk = groups[i : i + k]
             a = chunk[0]
@@ -152,8 +153,8 @@ def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> List[st
         groups = new_groups
 
     # Make selected from the Balanced Tree
-    selected: Set[str] = set()
-    stack: List[List[ChapterGroup]] = [groups]
+    selected: set[str] = set()
+    stack: list[list[ChapterGroup]] = [groups]
     while len(stack) > 0:
         # Get the last node from the stack
         current = stack[-1]
@@ -229,7 +230,7 @@ def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> List[st
     return prompt_select_chapters(groups, attempt + 1)
 
 
-def prompt_format_selection() -> List[OutputFormat]:
+def prompt_format_selection() -> list[OutputFormat]:
     defaults = [OutputFormat.epub, OutputFormat.json]
     result = questionary.checkbox(
         "Select novel output formats:",

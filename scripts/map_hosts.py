@@ -43,7 +43,7 @@ from pathlib import Path
 import re
 import sys
 from threading import Lock
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import typer
 
@@ -68,7 +68,7 @@ API_HINT = re.compile(
 )
 
 _lock = Lock()
-_state: Dict[str, Any] = {"done": 0, "total": 0, "handle": None, "proxy": ""}
+_state: dict[str, Any] = {"done": 0, "total": 0, "handle": None, "proxy": ""}
 
 
 def path_shape(path: str) -> str:
@@ -80,7 +80,7 @@ def path_shape(path: str) -> str:
     )
 
 
-def local_paths(soup: Any, host: str) -> List[str]:
+def local_paths(soup: Any, host: str) -> list[str]:
     bare = host.removeprefix("www.")
     out = []
     for anchor in soup.select("a[href]"):
@@ -94,9 +94,9 @@ def local_paths(soup: Any, host: str) -> List[str]:
     return out
 
 
-def pick_novel_path(paths: List[str]) -> Optional[str]:
+def pick_novel_path(paths: list[str]) -> str | None:
     """The novel listing is the repeating shape with the most distinct members."""
-    by_shape: Dict[str, set] = defaultdict(set)
+    by_shape: dict[str, set] = defaultdict(set)
     for path in paths:
         segs = [s for s in path.split("/") if s]
         if not segs or len(segs) > 3 or SKIP_SEG.match(segs[0]):
@@ -108,14 +108,14 @@ def pick_novel_path(paths: List[str]) -> Optional[str]:
     return None
 
 
-def probe(host: str) -> Dict[str, Any]:
+def probe(host: str) -> dict[str, Any]:
     from scraper import ExitKind, ExitSpec, Scraper, ScraperConfig
 
-    row: Dict[str, Any] = {"host": host}
+    row: dict[str, Any] = {"host": host}
     # Survey timeouts on purpose: with the library defaults a host that accepts a
     # connection and then goes silent costs about eleven minutes of retries, which is
     # enough to make a few hundred hosts look like a hang.
-    settings: Dict[str, Any] = dict(raise_for_status=False, timeout=(10, 30), max_attempts=2)
+    settings: dict[str, Any] = {"raise_for_status": False, "timeout": (10, 30), "max_attempts": 2}
     proxy = _state.get("proxy")
     if proxy:
         settings["exits"] = [ExitSpec(url=proxy, kind=ExitKind.TOR, label="survey")]
@@ -162,7 +162,7 @@ def probe(host: str) -> Dict[str, Any]:
     return finish(row)
 
 
-def finish(row: Dict[str, Any]) -> Dict[str, Any]:
+def finish(row: dict[str, Any]) -> dict[str, Any]:
     with _lock:
         _state["done"] += 1
         flag = "MAPPED" if row.get("verdict") == "mapped" else "      "
@@ -178,7 +178,7 @@ def finish(row: Dict[str, Any]) -> Dict[str, Any]:
     return row
 
 
-def index_hosts() -> List[str]:
+def index_hosts() -> list[str]:
     ctx.setup()
     return sorted({str(info.domain) for info in ctx.sources.list()})
 
@@ -203,7 +203,7 @@ def main(
     ctx.setup()
     _state["proxy"] = proxy
 
-    targets: List[str] = []
+    targets: list[str] = []
     if hosts:
         targets += [h.strip() for h in hosts.split(",") if h.strip()]
     if hosts_file:
@@ -217,7 +217,7 @@ def main(
         raise typer.BadParameter("give --hosts, --hosts-file or --from-index")
 
     _state["total"] = len(targets)
-    _state["handle"] = open(jsonl, "w", encoding="utf-8") if jsonl else None
+    _state["handle"] = open(jsonl, "w", encoding="utf-8") if jsonl else None  # noqa: SIM115
     typer.echo(f"mapping {len(targets)} hosts with {workers} workers", err=True)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -225,7 +225,7 @@ def main(
     if _state["handle"]:
         _state["handle"].close()
 
-    existing: Dict[str, Any] = {}
+    existing: dict[str, Any] = {}
     if out.exists():
         existing = json.loads(out.read_text(encoding="utf-8")).get("hosts", {})
     for row in rows:

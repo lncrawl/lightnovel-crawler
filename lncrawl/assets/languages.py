@@ -1,5 +1,3 @@
-from typing import Optional
-
 language_codes = {
     "": "Unknown",
     "ab": "Abkhaz",
@@ -189,7 +187,7 @@ language_codes = {
 }
 
 
-def find_code(language: Optional[str]):
+def find_code(language: str | None):
     query = (language or "").strip().lower()
     if language in language_codes:
         return language

@@ -1,6 +1,7 @@
+from collections.abc import Iterable
 import logging
 import re
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any
 from urllib.parse import quote, unquote
 
 from ..core import Novel, PageSoup, SearchResult, SoupTemplate, Volume
@@ -63,7 +64,7 @@ class BloggerLabelTemplate(SoupTemplate):
 
     _label: str = ""
 
-    def _feed(self, path: str, **params: Any) -> Dict[str, Any]:
+    def _feed(self, path: str, **params: Any) -> dict[str, Any]:
         query = "&".join(f"{k}={v}" for k, v in params.items())
         data = self.scraper.get_json(f"{self.scraper.origin}{path}?alt=json&{query}")
         return data.get("feed") or {}
@@ -100,7 +101,7 @@ class BloggerLabelTemplate(SoupTemplate):
         return unquote(self._label).replace("+", " ").strip()
 
     def select_chapter_tags(
-        self, tag: PageSoup, novel: Novel, volume: Optional[Volume] = None
+        self, tag: PageSoup, novel: Novel, volume: Volume | None = None
     ) -> Iterable[PageSoup]:
         entries = self.fetch_label_entries(self._label)
         anchors = []
@@ -112,9 +113,9 @@ class BloggerLabelTemplate(SoupTemplate):
             anchors.append(tag.new_tag("a", attrs={"href": link}, string=self.chapter_title(title)))
         return anchors
 
-    def fetch_label_entries(self, label: str) -> List[Dict[str, Any]]:
+    def fetch_label_entries(self, label: str) -> list[dict[str, Any]]:
         path = f"{self.feed_path}/-/{label}"
-        entries: List[Dict[str, Any]] = []
+        entries: list[dict[str, Any]] = []
         start = 1
         while True:
             feed = self._feed(path, **{"max-results": self.page_size, "start-index": start})
@@ -126,13 +127,13 @@ class BloggerLabelTemplate(SoupTemplate):
             start += len(batch)
         return entries
 
-    def entry_link(self, entry: Dict[str, Any]) -> str:
+    def entry_link(self, entry: dict[str, Any]) -> str:
         for link in entry.get("link") or []:
             if link.get("rel") == "alternate" and link.get("href"):
                 return str(link["href"])
         return ""
 
-    def is_chapter_entry(self, entry: Dict[str, Any], title: str) -> bool:
+    def is_chapter_entry(self, entry: dict[str, Any], title: str) -> bool:
         """Decide whether a post under the label is a chapter. Override to exclude more.
 
         A post titled exactly the novel's name is the label's info page, and on at least one

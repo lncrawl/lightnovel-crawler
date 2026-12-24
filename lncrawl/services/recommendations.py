@@ -1,11 +1,12 @@
 from collections import OrderedDict
+import contextlib
 import heapq
 import logging
 import math
 import re
 import threading
 import time
-from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
+from typing import Any, NamedTuple
 
 import sqlmodel as sq
 
@@ -51,19 +52,19 @@ _SCORE_COLS = (Novel.id, Novel.tags, Novel.domain, Novel.title, Novel.authors)
 # ---------------------------------------------------------------------------
 
 
-def _words(text: str) -> Set[str]:
+def _words(text: str) -> set[str]:
     """Lowercase alphanumeric tokens — strips punctuation."""
     return set(_WORD_RE.findall(text.lower()))
 
 
-def _author_set(authors: Optional[str]) -> Set[str]:
+def _author_set(authors: str | None) -> set[str]:
     """Split a comma-separated authors string into a lowercase set."""
     if not authors:
         return set()
     return {a.strip().lower() for a in authors.split(",") if a.strip()}
 
 
-def _jaccard(a: Set[str], b: Set[str]) -> float:
+def _jaccard(a: set[str], b: set[str]) -> float:
     union = a | b
     return len(a & b) / len(union) if union else 0.0
 
@@ -89,9 +90,9 @@ class _LRUTTLCache:
     def __init__(self, maxsize: int, ttl: float) -> None:
         self._maxsize = maxsize
         self._ttl = ttl
-        self._store: OrderedDict[str, Tuple[List[str], float]] = OrderedDict()
+        self._store: OrderedDict[str, tuple[list[str], float]] = OrderedDict()
 
-    def get(self, key: str) -> Tuple[Optional[List[str]], float]:
+    def get(self, key: str) -> tuple[list[str] | None, float]:
         """Return (ids, inserted_at), or (None, 0.0) if absent or expired."""
         item = self._store.get(key)
         if item is None:
@@ -103,7 +104,7 @@ class _LRUTTLCache:
         self._store.move_to_end(key)
         return ids, ts
 
-    def set(self, key: str, ids: List[str]) -> None:
+    def set(self, key: str, ids: list[str]) -> None:
         if key in self._store:
             self._store.move_to_end(key)
         self._store[key] = (ids, time.monotonic())
@@ -119,20 +120,20 @@ class _SourceFeatures(NamedTuple):
 
     id: str
     domain: str
-    words: Set[str]
-    tags: Set[str]
-    authors: Set[str]
-    idf: Dict[str, float]  # IDF weight for each title word (precomputed, reused per candidate)
+    words: set[str]
+    tags: set[str]
+    authors: set[str]
+    idf: dict[str, float]  # IDF weight for each title word (precomputed, reused per candidate)
 
 
 class _CandidateRow(NamedTuple):
     """A single row from the candidate fetch queries — matches _SCORE_COLS order."""
 
     id: str
-    tags: List[str]
+    tags: list[str]
     domain: str
     title: str
-    authors: Optional[str]
+    authors: str | None
 
 
 # ---------------------------------------------------------------------------
@@ -153,16 +154,16 @@ class _InvertedIndex:
     """
 
     def __init__(self) -> None:
-        self._word_ids: Dict[str, Set[str]] = {}  # word → set of novel IDs
-        self._novel_words: Dict[str, Set[str]] = {}  # novel ID → indexed title words
+        self._word_ids: dict[str, set[str]] = {}  # word → set of novel IDs
+        self._novel_words: dict[str, set[str]] = {}  # novel ID → indexed title words
         self._lock = threading.Lock()  # guards reads and writes of both maps
 
     def build(self) -> None:
         """Load all (id, title) pairs from the DB and build the index."""
         with ctx.db.session() as sess:
             rows = sess.exec(sq.select(Novel.id, Novel.title)).all()
-        word_ids: Dict[str, Set[str]] = {}
-        novel_words: Dict[str, Set[str]] = {}
+        word_ids: dict[str, set[str]] = {}
+        novel_words: dict[str, set[str]] = {}
         for nid, title in rows:
             words = _words(title)
             novel_words[nid] = words
@@ -172,7 +173,7 @@ class _InvertedIndex:
             self._word_ids = word_ids
             self._novel_words = novel_words
 
-    def _unlink(self, novel_id: str, words: Set[str]) -> None:
+    def _unlink(self, novel_id: str, words: set[str]) -> None:
         for w in words:
             ids = self._word_ids.get(w)
             if ids:
@@ -200,7 +201,7 @@ class _InvertedIndex:
         ids = self._word_ids.get(word)
         return _idf(len(self._novel_words), len(ids) if ids else 0)
 
-    def candidates(self, words: Set[str], exclude_id: str, limit: int) -> List[str]:
+    def candidates(self, words: set[str], exclude_id: str, limit: int) -> list[str]:
         """
         Return up to `limit` candidate IDs ranked by IDF-weighted title-word overlap,
         so preselection mirrors the final title score. Near stop-words (present in
@@ -212,7 +213,7 @@ class _InvertedIndex:
             df_cap = max(MIN_DF_CAP, MAX_DF_RATIO * total)
             matched = [ids for w in words if (ids := self._word_ids.get(w))]
             informative = [ids for ids in matched if len(ids) <= df_cap]
-            scores: Dict[str, float] = {}
+            scores: dict[str, float] = {}
             for ids in informative or matched:
                 weight = _idf(total, len(ids))
                 for nid in ids:
@@ -231,8 +232,8 @@ class RecommendationService:
         self._index_init_lock = threading.Lock()
         # Cache stores ranked novel IDs only — full Novel objects are never cached.
         self._cache: _LRUTTLCache = _LRUTTLCache(maxsize=CACHE_MAX_ENTRIES, ttl=CACHE_TTL_SECONDS)
-        self._pending: Set[str] = set()  # novel IDs being refreshed in a background thread
-        self._computing: Dict[str, threading.Event] = {}  # synchronous computes in progress
+        self._pending: set[str] = set()  # novel IDs being refreshed in a background thread
+        self._computing: dict[str, threading.Event] = {}  # synchronous computes in progress
         self._cache_lock = threading.Lock()
 
     # ------------------------------------------------------------------
@@ -263,12 +264,12 @@ class RecommendationService:
     # Core computation
     # ------------------------------------------------------------------
 
-    def _load_novels(self, ids: List[str]) -> List[Novel]:
+    def _load_novels(self, ids: list[str]) -> list[Novel]:
         """Fetch full Novel objects for the given IDs, preserving rank order."""
         if not ids:
             return []
         with ctx.db.session() as sess:
-            id_to_novel: Dict[str, Novel] = {
+            id_to_novel: dict[str, Novel] = {
                 n.id: n for n in sess.exec(sq.select(Novel).where(sq.col(Novel.id).in_(ids))).all()
             }
         return [id_to_novel[i] for i in ids if i in id_to_novel]
@@ -285,13 +286,13 @@ class RecommendationService:
             idf={w: self._index.idf(w) for w in words},
         )
 
-    def _fetch_candidates(self, src: _SourceFeatures, sess: Any) -> List[_CandidateRow]:
+    def _fetch_candidates(self, src: _SourceFeatures, sess: Any) -> list[_CandidateRow]:
         """Run the three-phase candidate query and return typed rows."""
         # Phase 1: inverted index lookup (cross-DB; no ILIKE full-table scan).
         # Candidates are pre-sorted by number of matching title words.
         sig_words = {w for w in src.words if len(w) >= MIN_WORD_LENGTH}
         title_ids = self._index.candidates(sig_words, src.id, TITLE_CANDIDATE_LIMIT)
-        title_rows: List[_CandidateRow] = []
+        title_rows: list[_CandidateRow] = []
         if title_ids:
             title_rows = [
                 _CandidateRow(*r)
@@ -302,7 +303,7 @@ class RecommendationService:
         seen_ids = {r.id for r in title_rows}
 
         # Phase 2: same domain (domain column is indexed)
-        domain_conds: List[Any] = [Novel.id != src.id, Novel.domain == src.domain]
+        domain_conds: list[Any] = [Novel.id != src.id, Novel.domain == src.domain]
         if seen_ids:
             domain_conds.append(sq.col(Novel.id).not_in(list(seen_ids)))
         domain_rows = [
@@ -317,7 +318,7 @@ class RecommendationService:
 
         # Phase 3: fallback when pool is still too small
         if len(all_rows) < CACHE_RESULTS:
-            fb_conds: List[Any] = [Novel.id != src.id]
+            fb_conds: list[Any] = [Novel.id != src.id]
             if seen_ids:
                 fb_conds.append(sq.col(Novel.id).not_in(list(seen_ids)))
             all_rows += [
@@ -331,13 +332,13 @@ class RecommendationService:
 
         return all_rows
 
-    def _score_candidates(self, src: _SourceFeatures, candidates: List[_CandidateRow]) -> List[str]:
+    def _score_candidates(self, src: _SourceFeatures, candidates: list[_CandidateRow]) -> list[str]:
         """Score candidates against the source novel. Pure CPU — no DB access."""
         # IDF lookups are memoized across all candidates — titles share many words.
-        idf_cache: Dict[str, float] = dict(src.idf)
+        idf_cache: dict[str, float] = dict(src.idf)
         src_idf_sum = sum(src.idf.values())
 
-        scored: List[Tuple[float, str]] = []
+        scored: list[tuple[float, str]] = []
         for row in candidates:
             # IDF-weighted Jaccard: intersection weight / union weight, in one pass.
             w_inter = 0.0
@@ -365,7 +366,7 @@ class RecommendationService:
 
         return [rid for _, rid in heapq.nlargest(CACHE_RESULTS, scored, key=lambda x: x[0])]
 
-    def _compute(self, novel_id: str) -> List[str]:
+    def _compute(self, novel_id: str) -> list[str]:
         """Orchestrate feature extraction, candidate fetch, and scoring."""
         self._ensure_index()
         with ctx.db.session() as sess:
@@ -384,10 +385,8 @@ class RecommendationService:
                 sq.select(Novel.id).order_by(sq.desc(Novel.updated_at)).limit(limit)
             ).all()
         for novel_id in ids:
-            try:
+            with contextlib.suppress(Exception):
                 self.get(novel_id)
-            except Exception:
-                pass
         logger.info(f"Warmup complete in {time.monotonic() - start_time:0.3} seconds")
 
     # ------------------------------------------------------------------
@@ -425,7 +424,7 @@ class RecommendationService:
         with self._cache_lock:
             self._cache.pop(novel_id)
 
-    def get(self, novel_id: str, limit: int = 8) -> List[Novel]:
+    def get(self, novel_id: str, limit: int = 8) -> list[Novel]:
         """
         Return novels ranked by similarity.
 
@@ -436,7 +435,7 @@ class RecommendationService:
         """
         while True:
             stale = False
-            waiting: Optional[threading.Event] = None
+            waiting: threading.Event | None = None
             with self._cache_lock:
                 cached, cached_time = self._cache.get(novel_id)
                 if cached is not None:

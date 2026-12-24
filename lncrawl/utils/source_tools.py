@@ -3,20 +3,14 @@
 Kept deliberately small: anything only one source needs belongs in that source.
 """
 
+from collections.abc import Callable, Iterable, Iterator
 from html import unescape
 import re
+from re import Pattern
 from typing import (
     TYPE_CHECKING,
     Any,
-    Callable,
-    Iterable,
-    Iterator,
-    List,
-    Optional,
-    Pattern,
-    Tuple,
     TypeVar,
-    Union,
 )
 
 from bs4 import BeautifulSoup, Tag
@@ -38,7 +32,7 @@ IMAGE_ATTRS = ("data-lazy-src", "data-src", "data-original", "_src", "src")
 BLOCK_TAGS = r"p|h\d|li|div|figure|figcaption|ul|ol|tr|blockquote"
 
 
-def image_url(crawler: "Crawler", tag: "PageSoup", page_url: Optional[str] = None) -> str:
+def image_url(crawler: "Crawler", tag: "PageSoup", page_url: str | None = None) -> str:
     """Absolute URL of an `<img>`, lazy-load attributes first; "" when there is none.
 
     A `data:` placeholder is skipped, so the real URL in a later attribute wins.
@@ -52,7 +46,7 @@ def image_url(crawler: "Crawler", tag: "PageSoup", page_url: Optional[str] = Non
     return ""
 
 
-def require(value: Optional[T], what: str, url: Optional[str] = None) -> T:
+def require(value: T | None, what: str, url: str | None = None) -> T:
     """Return *value*, or raise `LNException` naming what is missing (and where)."""
     if value is None or (isinstance(value, str) and not value):
         where = f" at {url}" if url else ""
@@ -67,12 +61,12 @@ def tag_text(tag: Any) -> str:
     return " ".join(tag.get_text(" ", strip=True).split())
 
 
-def html_to_lines(html: Optional[str], block_tags: str = BLOCK_TAGS) -> List[str]:
+def html_to_lines(html: str | None, block_tags: str = BLOCK_TAGS) -> list[str]:
     """Non-empty text lines of an HTML fragment (`<br>` and block ends break lines)."""
     text = re.sub(r"<br\s*/?>", "\n", html or "", flags=re.IGNORECASE)
     text = re.sub(rf"</(?:{block_tags})>", "\n", text, flags=re.IGNORECASE)
     text = re.sub(r"<[^>]+>", " ", text)
-    lines: List[str] = []
+    lines: list[str] = []
     for raw in unescape(text).split("\n"):
         line = " ".join(raw.split())
         if line:
@@ -80,7 +74,7 @@ def html_to_lines(html: Optional[str], block_tags: str = BLOCK_TAGS) -> List[str
     return lines
 
 
-def pairwise(iterable: Iterable[T]) -> Iterator[Tuple[T, T]]:
+def pairwise(iterable: Iterable[T]) -> Iterator[tuple[T, T]]:
     """`s -> (s0, s1), (s1, s2), ...` (`itertools.pairwise` needs Python 3.10)."""
     iterator = iter(iterable)
     previous = next(iterator, None)
@@ -96,7 +90,7 @@ def pairwise(iterable: Iterable[T]) -> Iterator[Tuple[T, T]]:
 # ----------------------------------------------------------------------------- #
 
 
-def _block_text(node: Union[Tag, NavigableString]) -> str:
+def _block_text(node: Tag | NavigableString) -> str:
     if isinstance(node, NavigableString):
         return " ".join(str(node).split())
     return " ".join(node.get_text(" ").split())
@@ -120,9 +114,9 @@ def drop_blocks(body: str, drop: Callable[[str, Tag], bool]) -> str:
 
 def drop_matching(
     body: str,
-    pattern: Union[str, Pattern[str]],
+    pattern: str | Pattern[str],
     flags: int = 0,
-    max_length: Optional[int] = None,
+    max_length: int | None = None,
 ) -> str:
     """Remove the top-level blocks of *body* whose text matches *pattern*.
 
@@ -140,8 +134,8 @@ def drop_matching(
 
 def sub_text(
     body: str,
-    pattern: Union[str, Pattern[str]],
-    repl: Union[str, Callable[["re.Match[str]"], str]],
+    pattern: str | Pattern[str],
+    repl: str | Callable[["re.Match[str]"], str],
     flags: int = 0,
     drop_empty: bool = True,
 ) -> str:

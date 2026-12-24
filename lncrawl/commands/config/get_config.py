@@ -1,5 +1,3 @@
-from typing import Optional
-
 from rich import print
 import typer
 
@@ -9,11 +7,11 @@ from .app import app
 
 @app.command("get", help="View configuration values.")
 def get_config(
-    section: Optional[str] = typer.Argument(
+    section: str | None = typer.Argument(
         None,
         help="Section to get the value from",
     ),
-    key: Optional[str] = typer.Argument(
+    key: str | None = typer.Argument(
         None,
         help="Key to get the value for",
     ),

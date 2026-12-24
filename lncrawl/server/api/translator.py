@@ -13,7 +13,6 @@ the API routes.
 """
 
 import logging
-from typing import Optional
 
 from starlette.requests import Request
 from starlette.responses import Response
@@ -56,7 +55,7 @@ def _is_public(path: str, method: str) -> bool:
     return path.startswith("/static/") or path in _PUBLIC_GET_PATHS
 
 
-async def _authorize(request: Request) -> Optional[Response]:
+async def _authorize(request: Request) -> Response | None:
     try:
         basic = await basic_auth(request)
         bearer = await bearer_auth(request)
@@ -73,7 +72,7 @@ async def _authorize(request: Request) -> Optional[Response]:
 
 class TranslatorDashboard:
     def __init__(self) -> None:
-        self._app: Optional[ASGIApp] = None
+        self._app: ASGIApp | None = None
 
     @property
     def app(self) -> ASGIApp:

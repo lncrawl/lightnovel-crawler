@@ -161,18 +161,31 @@ quote-style = "double"
 [tool.ruff.lint]
 # https://docs.astral.sh/ruff/rules
 select = [
-  "I", # isort
-  "E", # pycodestyle
-  "W", # pycodestyle
-  "F", # Pyflakes
+  "I",   # isort
+  "E",   # pycodestyle
+  "W",   # pycodestyle
+  "F",   # Pyflakes
+  "UP",  # pyupgrade
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "SIM", # flake8-simplify
 ]
-#"N",     # pep8-naming
-#"UP",    # pyupgrade
-#"B",     # flake8-bugbear
-#"S",     # flake8-bandit
-#"SIM",   # flake8-simplify
-#"ANN",   # flake8-annotations
-ignore = ["E203", "E265", "E501"]
+ignore = [
+  "E203",
+  "E265",
+  "E501",
+  "B008", # FastAPI and Typer declare parameters by calling in a default
+  "B009", # getattr and setattr with a constant are how the type checker is
+  "B010", # told that an attribute is added at runtime
+  "SIM108", # a ternary is not always the clearer form
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/check_sources.py" = ["SIM117"]
+# Contributed one file at a time, so they are held to the basic rules only
+"sources/**" = ["UP", "B", "C4", "SIM"]
+# A migration that has run is history
+"lncrawl/migrations/versions/**" = ["UP", "B", "C4", "SIM"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true

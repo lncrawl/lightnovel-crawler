@@ -1,6 +1,7 @@
+from collections.abc import Callable
 import hashlib
 import types
-from typing import Any, Callable, List, Type
+from typing import Any
 
 from scraper import extract_base
 
@@ -74,7 +75,7 @@ def run_crawler_test(
         emit(PageSoup.create(chapter.body).find("body").prettify(True))
         emit("─" * 50)
 
-    def show_crawler_cls(crawler_cls: Type[Crawler]):
+    def show_crawler_cls(crawler_cls: type[Crawler]):
         meta("class", repr(crawler_cls))
         meta("supported urls", ", ".join(crawler_cls.base_url))
         meta("login", str(crawler_cls.can_login))
@@ -111,7 +112,7 @@ def run_crawler_test(
     crawler.format_novel(novel)
     show_novel(novel)
 
-    chapters: List[Chapter] = []
+    chapters: list[Chapter] = []
     if novel.chapters:
         chapters.append(novel.chapters[0])
     if len(novel.chapters) > 1:

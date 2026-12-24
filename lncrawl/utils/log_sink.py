@@ -1,9 +1,10 @@
+from collections.abc import Callable
 import contextlib
 import io
 import logging
 import threading
 import types
-from typing import Any, Callable, Set, Union
+from typing import Any
 import weakref
 
 _Listener = Callable[[str], Any]
@@ -13,7 +14,7 @@ _ListenerRef = weakref.ref[_Listener]
 class LogSink:
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._listeners: Set[_ListenerRef] = set()
+        self._listeners: set[_ListenerRef] = set()
 
     def _discard(self, ref: _ListenerRef):
         with self._lock:
@@ -51,11 +52,10 @@ class LogSink:
                 self._listeners.add(ref)
             yield
         finally:
-            with contextlib.suppress(Exception):
-                with self._lock:
-                    self._listeners.remove(ref)
+            with contextlib.suppress(Exception), self._lock:
+                self._listeners.remove(ref)
 
-    def handler(self, level: Union[int, str] = 0):
+    def handler(self, level: int | str = 0):
         stream = _LogSinkStream(self)
         h = logging.StreamHandler(stream)
         h.setLevel(level)

@@ -14,7 +14,7 @@ import subprocess
 import sys
 from threading import Event
 import time
-from typing import Any, Dict, List
+from typing import Any
 from urllib.parse import quote_plus, unquote_plus
 
 import httpx
@@ -66,7 +66,7 @@ session = httpx.Client(
     follow_redirects=True,
 )
 
-INDEX_DATA: Dict[str, Any] = {
+INDEX_DATA: dict[str, Any] = {
     "v": int(time.time()),
     "app": {
         "windows": "https://go.bitanon.dev/lncrawl-windows",
@@ -106,8 +106,8 @@ except Exception:
     logger.warning("Failed to get current git branch", exc_info=True)
     REPO_BRANCH = "dev"
 
-github_cache_result: Dict[str, Any] = {}
-github_cache_event: Dict[str, Event] = {}
+github_cache_result: dict[str, Any] = {}
+github_cache_event: dict[str, Event] = {}
 
 
 def call_github_api(url):
@@ -163,7 +163,7 @@ def search_user_by(query):
         return ""
 
 
-def git_history(file_path, sep="|~|") -> List[Dict[Any, Any]]:
+def git_history(file_path, sep="|~|") -> list[dict[Any, Any]]:
     result = []
     try:
         # cmd = f'git log -1 --diff-filter=ACMT --pretty="%at{sep}%aN{sep}%aE{sep}%s" "{file_path}"'
@@ -186,7 +186,7 @@ def git_history(file_path, sep="|~|") -> List[Dict[Any, Any]]:
 
 
 def process_contributors(history):
-    contribs = set([])
+    contribs = set()
     for data in history:
         author = data["author"]
         email = data["email"]
@@ -220,7 +220,7 @@ def process_contributors(history):
             continue
         username_cache[author] = None
         username_cache[email] = None
-    return list(sorted(filter(None, contribs)))
+    return sorted(filter(None, contribs))
 
 
 def process_info(info: CrawlerInfo):
@@ -281,8 +281,8 @@ CONTRIB_CACHE_FILE.write_bytes(username_cache_content)
 # =========================================================================================== #
 
 # Make groups by language codes
-grouped_crawlers: Dict[Any, Any] = {}
-grouped_supported: Dict[Any, Any] = {}
+grouped_crawlers: dict[Any, Any] = {}
+grouped_supported: dict[Any, Any] = {}
 
 for crawler_id, crawler in INDEX_DATA["crawlers"].items():
     ln_code = crawler["file_path"].split("/")[1]
@@ -345,21 +345,22 @@ for ln_code, links in sorted(grouped_supported.items(), key=lambda x: x[0]):
         )
         supported += "</td>\n"
 
-        supported += '<td><a href="%s" target="_blank">%s</a></td>\n' % (url, url)
-        supported += '<td><a href="%s" title="%s">%d</a></td>\n' % (
-            source_url,
-            last_update,
-            info["total_commits"],
+        supported += f'<td><a href="{url}" target="_blank">{url}</a></td>\n'
+        supported += (
+            f'<td><a href="{source_url}" title="{last_update}">{info["total_commits"]}</a></td>\n'
         )
-        supported += "<td>%s</td>\n" % " ".join(
-            [
-                '<a href="%s"><img src="%s&s=24" alt="%s" height="24"/></a>'
-                % (c["html_url"], c["avatar_url"], c["login"])
-                for c in sorted(
-                    [repo_contribs[x] for x in info["contributors"] if x in repo_contribs],
-                    key=lambda x: -x["contributions"],
-                )
-            ]
+        supported += "<td>{}</td>\n".format(
+            " ".join(
+                [
+                    '<a href="{}"><img src="{}&s=24" alt="{}" height="24"/></a>'.format(
+                        c["html_url"], c["avatar_url"], c["login"]
+                    )
+                    for c in sorted(
+                        [repo_contribs[x] for x in info["contributors"] if x in repo_contribs],
+                        key=lambda x: -x["contributions"],
+                    )
+                ]
+            )
         )
         supported += "</tr>\n"
     supported += "</tbody>\n</table>\n"
@@ -379,8 +380,8 @@ rejected += "<th>Rejection Cause</th>\n"
 rejected += "</tr>\n"
 for url, cause in sorted(INDEX_DATA["rejected"].items(), key=lambda x: x[0]):
     rejected += "<tr>"
-    rejected += '<td><a href="%s" target="_blank">%s</a></td>\n' % (url, url)
-    rejected += "<td>%s</td>\n" % cause
+    rejected += f'<td><a href="{url}" target="_blank">{url}</a></td>\n'
+    rejected += f"<td>{cause}</td>\n"
     rejected += "</tr>\n"
 rejected += "</tbody>\n</table>\n\n"
 sources_text = REJECTED_SOURCE_LIST_QUE.join([before, rejected, after])
@@ -399,10 +400,9 @@ language_count = len([code for code in grouped_supported if code])
 
 before, count_text, after = readme_text.split(SOURCE_COUNT_QUE)
 count_text = "\n\n"
-count_text += "Currently **%d sources** across %d languages, served by **%d crawlers**." % (
-    len(INDEX_DATA["supported"]),
-    language_count,
-    len(INDEX_DATA["crawlers"]),
+count_text += (
+    f"Currently **{len(INDEX_DATA['supported'])} sources** across {language_count} languages, "
+    f"served by **{len(INDEX_DATA['crawlers'])} crawlers**."
 )
 count_text += "\n\n"
 readme_text = SOURCE_COUNT_QUE.join([before, count_text, after])

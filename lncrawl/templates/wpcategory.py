@@ -1,7 +1,8 @@
+from collections.abc import Iterable
 import html
 import logging
 import re
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any
 
 from ..core import Novel, PageSoup, SearchResult, SoupTemplate, Volume
 
@@ -40,7 +41,7 @@ class WpCategoryTemplate(SoupTemplate):
     # site naming it is the only reliable way to leave it out.
     landing_link_selector = "a.btn[href]"
 
-    _category: Dict[str, Any] = {}
+    _category: dict[str, Any] = {}
 
     def _api(self, path: str) -> Any:
         return self.scraper.get_json(f"{self.scraper.origin}{self.api_root}/{path}")
@@ -91,7 +92,7 @@ class WpCategoryTemplate(SoupTemplate):
         novel.tags = [t.strip() for t in raw.split(",") if t.strip()]
 
     def select_chapter_tags(
-        self, tag: PageSoup, novel: Novel, volume: Optional[Volume] = None
+        self, tag: PageSoup, novel: Novel, volume: Volume | None = None
     ) -> Iterable[PageSoup]:
         rows = self.fetch_chapter_posts()
         skip = self.landing_url(tag)
@@ -110,8 +111,8 @@ class WpCategoryTemplate(SoupTemplate):
             )
         return anchors
 
-    def fetch_chapter_posts(self) -> List[Dict[str, Any]]:
-        rows: List[Dict[str, Any]] = []
+    def fetch_chapter_posts(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
         page = 1
         while True:
             response = self.scraper.get(
@@ -132,7 +133,7 @@ class WpCategoryTemplate(SoupTemplate):
         tag = soup.select_one(self.landing_link_selector)
         return self.absolute_url(str(tag.get("href"))).rstrip("/") if tag else ""
 
-    def is_chapter_post(self, row: Dict[str, Any]) -> bool:
+    def is_chapter_post(self, row: dict[str, Any]) -> bool:
         """Decide whether a post in the category is a chapter. Override to exclude more."""
         return True
 

@@ -1,3 +1,4 @@
+from collections.abc import Generator
 import hashlib
 import importlib.util
 import inspect
@@ -5,7 +6,6 @@ import json
 import logging
 from pathlib import Path
 import types
-from typing import Dict, Generator, Type
 
 from scraper import extract_host, validate_url
 
@@ -56,7 +56,7 @@ def load_offline_source(check_user=True) -> CrawlerIndex:
     return user_index
 
 
-def has_method(crawler: Type[Crawler], method: str):
+def has_method(crawler: type[Crawler], method: str):
     """Checks if crawler has a callable method"""
     return hasattr(crawler, method) and callable(getattr(crawler, method))
 
@@ -66,7 +66,7 @@ def batch_import(*files: Path):
         yield from import_crawlers(file)
 
 
-def import_crawlers(file: Path, strict: bool = False) -> Generator[Type[Crawler], None, None]:
+def import_crawlers(file: Path, strict: bool = False) -> Generator[type[Crawler], None, None]:
     # validate the file
     if not file.is_file():
         return
@@ -100,7 +100,7 @@ def import_crawlers(file: Path, strict: bool = False) -> Generator[Type[Crawler]
         return
 
 
-def extract_crawlers(module: types.ModuleType) -> Generator[Type[Crawler], None, None]:
+def extract_crawlers(module: types.ModuleType) -> Generator[type[Crawler], None, None]:
     assert module.__file__
     mod_name = module.__name__
     file = Path(module.__file__)
@@ -146,7 +146,7 @@ def extract_crawlers(module: types.ModuleType) -> Generator[Type[Crawler], None,
         yield crawler
 
 
-def create_crawler_info(crawler: Type[Crawler]):
+def create_crawler_info(crawler: type[Crawler]):
     file = Path(getattr(crawler, "__file__"))
 
     local_root = ctx.config.crawler.local_sources.parent
@@ -175,7 +175,7 @@ def create_crawler_info(crawler: Type[Crawler]):
     )
 
 
-def create_source_item(url: str, info: CrawlerInfo, rejected: Dict[str, str], tier: str = LEGACY):
+def create_source_item(url: str, info: CrawlerInfo, rejected: dict[str, str], tier: str = LEGACY):
     domain = extract_host(url)
     is_disabled = domain in rejected
     disable_reason = rejected.get(domain) or "No reason provided"

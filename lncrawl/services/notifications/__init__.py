@@ -1,5 +1,3 @@
-from typing import Dict, Type
-
 from ...context import ctx
 from ...core import TaskManager
 from ...dao import Job, NotificationItem, User
@@ -16,7 +14,7 @@ _ALL_NOTIFICATION_ITEMS = frozenset(NotificationItem)
 
 # Evaluated in order on every job state change.
 # To add a notification, define a MailNotification subclass and list it here.
-NOTIFICATIONS: Dict[NotificationItem, Type[MailNotification]] = {
+NOTIFICATIONS: dict[NotificationItem, type[MailNotification]] = {
     NotificationItem.JOB_SUCCESS: JobSuccessMail,
     NotificationItem.JOB_RUNNING: JobRunningMail,
     NotificationItem.JOB_CANCELED: JobCanceledMail,

@@ -1,7 +1,7 @@
 import itertools
 import re
 import sys
-from typing import Any, Dict, List, Set, TypeVar, Union
+from typing import Any, TypeVar
 import unicodedata
 
 from bs4 import Comment, Tag
@@ -23,21 +23,16 @@ class TextCleaner:
             range(0x7F, 0xA0),
             self.invisible_chars,
         )
-        self.nonprintable_mapping = {character: None for character in self.unprintable_chars}
+        self.nonprintable_mapping = dict.fromkeys(self.unprintable_chars)
         self.bad_text_replacement = "\u2423"
 
-        self.bad_text_regex: Set[Union[str, re.Pattern[str]]] = set(
-            [
-                # remove entire paragraph containing a string or regex pattern
-                # WARNING: dangerous to use. use bad_tag_text_pairs instead
-            ]
-        )
-        self.bad_tag_text_pairs: Dict[str, Union[str, re.Pattern[str], List[Any]]] = {
+        self.bad_text_regex: set[str | re.Pattern[str]] = set()
+        self.bad_tag_text_pairs: dict[str, str | re.Pattern[str] | list[Any]] = {
             # a { tag-name: string or regex pattern } to remove.
             # the tag will be removed if the text inside contains the pattern
         }
 
-        self.bad_tags: Set[str] = {
+        self.bad_tags: set[str] = {
             # tag names to remove
             "address",
             "amp-auto-ads",
@@ -64,7 +59,7 @@ class TextCleaner:
             "tfoot",
             "video",
         }
-        self.bad_css: Set[str] = {
+        self.bad_css: set[str] = {
             # css selector to select and remove tags
             ".adblock-service",
             ".sharedaddy",
@@ -82,12 +77,11 @@ class TextCleaner:
             ".googlepublisherads",
             ".inline-ad-slot",
             ".jp-relatedposts",
-            ".sharedaddy",
             ".wp-post-navigation",
             "a[href*='patreon.com']",
             "a[href*='paypal.me']",
         }
-        self.p_block_tags: Set[str] = {
+        self.p_block_tags: set[str] = {
             # tags that can be used as paragraph break
             "article",
             "aside",
@@ -102,13 +96,13 @@ class TextCleaner:
             "p",
             "section",
         }
-        self.unchanged_tags: Set[str] = {
+        self.unchanged_tags: set[str] = {
             # tags to keep unchanged with text and attributes
             "canvas",
             "img",
             "pre",
         }
-        self.plain_text_tags: Set[str] = {
+        self.plain_text_tags: set[str] = {
             # tags that will be joined together in a paragraph
             "a",
             "abbr",
@@ -117,7 +111,7 @@ class TextCleaner:
             "span",
             "time",
         }
-        self.substitutions: Dict[str, str] = {
+        self.substitutions: dict[str, str] = {
             # replace one string with another one
             # "&": "&amp;",
             "<": "&lt;",
@@ -128,7 +122,7 @@ class TextCleaner:
             # "“s": "'s",
             # "”s": "'s",
         }
-        self.whitelist_attributes: Set[str] = {
+        self.whitelist_attributes: set[str] = {
             # the attributes to keep while cleaning a tag
             "src",
             "style",
@@ -140,18 +134,18 @@ class TextCleaner:
             "axis",
             "id",  # id required for headers ref
         }
-        self.whitelist_css_property: Set[str] = {
+        self.whitelist_css_property: set[str] = {
             # the css styles to keep while cleaning style tag
             "font-style",
             "font-weight",
         }
-        self.image_src_attributes: Set[str] = {
+        self.image_src_attributes: set[str] = {
             "data-lazy-src",
             "data-src",
             "src",
         }
 
-    def extract_contents(self, tag: Union[Tag, PageSoup, None]) -> str:
+    def extract_contents(self, tag: Tag | PageSoup | None) -> str:
         if isinstance(tag, PageSoup):
             tag = tag.tag
         if not isinstance(tag, Tag):
@@ -202,7 +196,7 @@ class TextCleaner:
         text = text.translate(self.nonprintable_mapping)
         if not hasattr(self, "_subs_"):
             self._subs_ = re.compile(
-                "|".join([f"({x})" for x in self.substitutions.keys()]),
+                "|".join([f"({x})" for x in self.substitutions]),
                 flags=re.IGNORECASE,
             )
         text = self._subs_.sub(lambda m: self.substitutions[str(m.group(0)).lower()], text)
@@ -279,14 +273,10 @@ class TextCleaner:
                 continue
             if elem.name == "hr":
                 body.append(self.line_separator)
-                # body.append('-' * 8)
-                # body.append(LINE_SEP)
                 continue
             if elem.name == "br":
                 body.append(self.line_separator)
                 continue
-            # if not elem.text.strip():
-            #     continue
 
             is_block = elem.name in self.p_block_tags
             is_plain = elem.name in self.plain_text_tags
@@ -300,7 +290,7 @@ class TextCleaner:
                 if not line:
                     continue
                 if not (is_plain or is_block):
-                    line = "<%s>%s</%s>" % (elem.name, line, elem.name)
+                    line = f"<{elem.name}>{line}</{elem.name}>"
                 body.append(line)
                 body.append(self.line_separator)
 

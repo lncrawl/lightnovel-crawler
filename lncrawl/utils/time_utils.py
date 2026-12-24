@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Any
 
 from dateutil.parser import parse
 import humanize
@@ -14,7 +14,7 @@ def current_timestamp():
     return round(1000 * utc_now().timestamp())
 
 
-def as_datetime(time: Any) -> Optional[datetime]:
+def as_datetime(time: Any) -> datetime | None:
     try:
         if isinstance(time, datetime):
             return time
@@ -31,21 +31,21 @@ def as_datetime(time: Any) -> Optional[datetime]:
     return None
 
 
-def as_unix_time(time: Any) -> Optional[int]:
+def as_unix_time(time: Any) -> int | None:
     dt = as_datetime(time)
     if not dt:
         return None
     return round(1000 * dt.timestamp())
 
 
-def format_time(time: Any) -> Optional[str]:
+def format_time(time: Any) -> str | None:
     dt = as_datetime(time)
     if dt is None:
         return None
     return humanize.naturaltime(dt)
 
 
-def format_from_now(time: Any) -> Optional[str]:
+def format_from_now(time: Any) -> str | None:
     dt = as_datetime(time)
     if dt is None:
         return None

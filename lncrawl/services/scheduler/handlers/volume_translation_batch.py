@@ -19,7 +19,7 @@ class VolumeTranslationBatchHandler(BatchHandler):
 
         added_volumes = set()
         if self.job.is_running:
-            added_volumes = set([job.extra.get("volume_id") for job in self.children])
+            added_volumes = {job.extra.get("volume_id") for job in self.children}
         else:
             self._set_running()
 

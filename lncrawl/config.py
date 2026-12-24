@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime
 from decimal import Decimal
 from functools import cached_property
@@ -8,7 +9,7 @@ import logging
 import os
 from pathlib import Path
 import time
-from typing import Annotated, Any, Callable, List, Optional, Tuple, Type, TypeVar, cast
+from typing import Annotated, Any, TypeVar, cast
 import uuid
 
 import dotenv
@@ -66,7 +67,7 @@ def _serialize(obj: object) -> Any:
     return str(obj)  # fallback for unknown types
 
 
-def _deserialize(val: Any, typ: Type[T]) -> T:
+def _deserialize(val: Any, typ: type[T]) -> T:
     if val is None:
         return cast(T, None)
     if typ in (str, int, float, bool):
@@ -122,7 +123,7 @@ def _at_least(name: str, value: _N, minimum: _N) -> _N:
     return value
 
 
-def _one_of(name: str, value: str, allowed: Tuple[str, ...]) -> str:
+def _one_of(name: str, value: str, allowed: tuple[str, ...]) -> str:
     """Reject a string outside *allowed* at the setter.
 
     Same reason as `_at_least`: the admin UI renders a free text field from a `str`
@@ -155,7 +156,7 @@ def _update(target: dict, source: dict) -> dict:
 # ------------------------------------------------------------------ #
 #                             Root Config                            #
 # ------------------------------------------------------------------ #
-class Config(object):
+class Config:
     def __init__(self) -> None:
         dotenv.load_dotenv()
         self.config_file: Path | None = None
@@ -277,7 +278,7 @@ class Config(object):
 # ------------------------------------------------------------------ #
 #                            Section Base                            #
 # ------------------------------------------------------------------ #
-class _Section(object):
+class _Section:
     section: str
 
     def __init__(self, parent: Config) -> None:
@@ -573,7 +574,7 @@ class CrawlerConfig(_Section):
         return self.user_sources / "_index.json"
 
     @cached_property
-    def spec_sources(self) -> Optional[Path]:
+    def spec_sources(self) -> Path | None:
         """The definitions repository holding declarative specs, or None.
 
         Synced into the app directory like the Python sources are. A sibling checkout is
@@ -870,7 +871,7 @@ class CrawlerConfig(_Section):
         self._set("runner_reset_interval", v)
 
     @property
-    def proxies(self) -> Annotated[List[ProxyExit], Hidden]:
+    def proxies(self) -> Annotated[list[ProxyExit], Hidden]:
         """The addresses crawler requests may leave from.
 
         Edited on its own screen rather than in this list, because each entry is a

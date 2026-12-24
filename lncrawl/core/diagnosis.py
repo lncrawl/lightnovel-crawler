@@ -12,7 +12,7 @@ Two functions rather than one on purpose. :func:`describe` is prose for a person
 endpoint re-deriving structure by parsing an English sentence.
 """
 
-from typing import Any, Dict
+from typing import Any
 
 from scraper import (
     LAYERS,
@@ -100,7 +100,7 @@ def describe(error: BaseException, *, url: str = "") -> str:
     return "\n".join(parts)
 
 
-def diagnosis_extra(error: BaseException) -> Dict[str, Any]:
+def diagnosis_extra(error: BaseException) -> dict[str, Any]:
     """Structured fields for `Job.extra`, so nothing has to parse the prose."""
     layer = blocking_layer(error)
     facts = LAYERS.get(layer) if layer is not None else None

@@ -4,7 +4,6 @@ from pathlib import Path
 import re
 import shutil
 from threading import Event
-from typing import List, Optional, Tuple
 
 from ebooklib import epub  # type: ignore
 
@@ -47,7 +46,7 @@ def build_cover() -> epub.EpubHtml:
 
 def build_intro(novel: Novel) -> epub.EpubHtml:
     metadata = get_metadata(novel.extra)
-    items: List[Tuple[str, str]] = []
+    items: list[tuple[str, str]] = []
     if metadata.alternative_titles:
         items.append(("Alternative titles", ", ".join(metadata.alternative_titles)))
     if metadata.status:
@@ -140,7 +139,7 @@ def build_volume(volume: Volume) -> epub.EpubHtml:
     return item
 
 
-def build_chapter(chapter: Chapter, language: Optional[LanguageCode]) -> epub.EpubHtml:
+def build_chapter(chapter: Chapter, language: LanguageCode | None) -> epub.EpubHtml:
     text: str = ""
     if language:
         translated = ctx.chapters.get_chapter_translation(chapter, language)

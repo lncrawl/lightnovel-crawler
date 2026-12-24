@@ -3,7 +3,6 @@ import logging
 from pathlib import Path
 from threading import Event, Thread
 import traceback
-from typing import Dict, List, Optional, Type
 from urllib.parse import urlsplit
 
 from scraper import LAYERS, extract_host
@@ -37,10 +36,10 @@ class Sources:
         self._store: FTSStore
         self._index: CrawlerIndex
         self._sync_lock: EventLock
-        self.rejected: Dict[str, str] = {}  # Map of host -> rejection reason
-        self.crawlers: Dict[str, Type[Crawler]] = {}  # Map of cid -> crawler
-        self.info: Dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
-        self.sources: Dict[str, SourceItem] = {}  # Map of host -> source item
+        self.rejected: dict[str, str] = {}  # Map of host -> rejection reason
+        self.crawlers: dict[str, type[Crawler]] = {}  # Map of cid -> crawler
+        self.info: dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
+        self.sources: dict[str, SourceItem] = {}  # Map of host -> source item
 
     @property
     def version(self) -> int:
@@ -48,7 +47,7 @@ class Sources:
             raise ServerErrors.source_not_loaded
         return self._index.v
 
-    def is_rejected(self, url: str) -> Optional[str]:
+    def is_rejected(self, url: str) -> str | None:
         host = extract_host(url)
         return self.rejected.get(host)
 
@@ -185,7 +184,7 @@ class Sources:
         A spec tier that failed to load is otherwise indistinguishable from one that was never
         configured: both simply leave the legacy crawlers in place.
         """
-        tally = {tier: 0 for tier in TIERS}
+        tally: dict[str, int] = dict.fromkeys(TIERS, 0)
         for item in self.sources.values():
             tally[item.tier] = tally.get(item.tier, 0) + 1
         logger.info(
@@ -193,7 +192,7 @@ class Sources:
             ", ".join(f"{count} {tier}" for tier, count in tally.items()),
         )
 
-    def add_crawler(self, crawler: Type[Crawler]):
+    def add_crawler(self, crawler: type[Crawler]):
         # add to index if not available
         name = crawler.__name__
         cid = getattr(crawler, "__id__")  # crawler id
@@ -239,14 +238,14 @@ class Sources:
 
     def list(
         self,
-        query: Optional[str] = None,
+        query: str | None = None,
         *,
         include_rejected: bool = False,
-        can_search: Optional[bool] = None,
-        can_login: Optional[bool] = None,
-        has_mtl: Optional[bool] = None,
-        has_manga: Optional[bool] = None,
-    ) -> List[SourceItem]:
+        can_search: bool | None = None,
+        can_login: bool | None = None,
+        has_mtl: bool | None = None,
+        has_manga: bool | None = None,
+    ) -> list[SourceItem]:
         self.ensure_load()
         domains = self._store.search(normalize(query)) if query else None
         if domains is not None and len(domains) == 0:
@@ -337,19 +336,19 @@ class Sources:
             result.summary = facts.summary
         return result
 
-    def get_crawler(self, domain: str) -> Type[Crawler]:
+    def get_crawler(self, domain: str) -> type[Crawler]:
         source = self.get_source(domain)
         return self.crawlers[source.crawler_id]
 
-    def find_crawler(self, url: str) -> Type[Crawler]:
+    def find_crawler(self, url: str) -> type[Crawler]:
         self.ensure_load()
         return self.get_crawler(self.get_domain(url))
 
     def init_crawler(
         self,
         url: str,
-        parser: Optional[str] = None,
-        timeout: Optional[float] = None,
+        parser: str | None = None,
+        timeout: float | None = None,
         probe: bool = False,
     ) -> Crawler:
         domain = self.get_domain(url)
@@ -389,8 +388,8 @@ class Sources:
         self,
         url: str,
         domain: str,
-        parser: Optional[str],
-        timeout: Optional[float],
+        parser: str | None,
+        timeout: float | None,
         probe: bool,
     ) -> Crawler:
         """Read a site nobody has written a crawler for, by guessing its structure.

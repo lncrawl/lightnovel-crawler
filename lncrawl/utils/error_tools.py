@@ -7,7 +7,6 @@ shape, not of content: nothing here summarises, truncates or redacts.
 """
 
 import traceback
-from typing import Optional
 
 
 def full_traceback(error: BaseException) -> str:
@@ -21,7 +20,7 @@ def full_traceback(error: BaseException) -> str:
     return "".join(lines).strip()
 
 
-def unexpected_message(error: BaseException, kind: Optional[str] = None) -> str:
+def unexpected_message(error: BaseException, kind: str | None = None) -> str:
     """A plain-language line for a failure nothing anticipated.
 
     Says outright that this is not the site refusing us, because the two want different

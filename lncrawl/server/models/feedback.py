@@ -1,4 +1,4 @@
-from typing import Any, Dict, Optional
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -17,26 +17,26 @@ class Feedback(BaseModel):
     updated_at: int = Field(description="Last update time (UNIX milliseconds)")
     html_url: str = Field(description="Link to the GitHub issue")
     is_mine: bool = Field(default=False, description="Whether the current user owns this feedback")
-    extra: Dict[str, Any] = Field(default_factory=dict, description="Additional metadata")
+    extra: dict[str, Any] = Field(default_factory=dict, description="Additional metadata")
 
 
 class FeedbackCreateRequest(BaseModel):
     type: FeedbackType = Field(description="Type of feedback")
     subject: str = Field(description="Subject/title of the feedback", min_length=1, max_length=200)
-    message: Optional[str] = Field(
+    message: str | None = Field(
         default=None, description="Detailed message/description", max_length=60000
     )
-    extra: Optional[Dict[str, Any]] = Field(
+    extra: dict[str, Any] | None = Field(
         default=None, description="Additional metadata in JSON format"
     )
 
 
 class FeedbackUpdateRequest(BaseModel):
-    type: Optional[FeedbackType] = Field(default=None, description="Type of feedback")
-    subject: Optional[str] = Field(
+    type: FeedbackType | None = Field(default=None, description="Type of feedback")
+    subject: str | None = Field(
         default=None, description="Subject/title of the feedback", min_length=1, max_length=200
     )
-    message: Optional[str] = Field(
+    message: str | None = Field(
         default=None, description="Detailed message/description", max_length=60000
     )
 

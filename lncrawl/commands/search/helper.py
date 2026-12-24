@@ -2,7 +2,7 @@ from concurrent.futures import TimeoutError as FutureTimeout
 from difflib import SequenceMatcher
 import logging
 from threading import Event
-from typing import TYPE_CHECKING, Dict, List
+from typing import TYPE_CHECKING
 
 import questionary
 from slugify import slugify
@@ -28,11 +28,11 @@ def prompt_query() -> str:
 
 def perform_search(
     query: str,
-    sources: List["SourceItem"],
+    sources: list["SourceItem"],
     limit: int,
     concurrency: int,
     timeout: float,
-) -> List["CombinedSearchResult"]:
+) -> list["CombinedSearchResult"]:
     """Perform the actual search across sources."""
     from ...core import CombinedSearchResult, TaskManager
 
@@ -46,7 +46,7 @@ def perform_search(
 
     # Wait for all tasks to finish with progress
     answered = 0
-    records: List[SearchResult] = []
+    records: list[SearchResult] = []
     try:
         for result in taskman.resolve(
             futures,
@@ -71,7 +71,7 @@ def perform_search(
         taskman.shutdown()
 
     # Combine the search results
-    combined: Dict[str, List[SearchResult]] = {}
+    combined: dict[str, list[SearchResult]] = {}
     for item in records:
         if not (item and isinstance(item.title, str)):
             continue
@@ -84,7 +84,7 @@ def perform_search(
         combined[key].append(item)
 
     # Process combined search results
-    results: List[CombinedSearchResult] = []
+    results: list[CombinedSearchResult] = []
     for key, value in combined.items():
         value.sort(key=lambda x: x.url)
         combined = CombinedSearchResult(

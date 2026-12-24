@@ -1,6 +1,6 @@
+from collections.abc import Iterable
 from concurrent.futures import Future
 import time
-from typing import Iterable, List, Optional
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from ..core import Novel, PageSoup, SoupTemplate, Volume
@@ -49,7 +49,7 @@ class NovelMTLTemplate(SoupTemplate):
         self,
         tag: PageSoup,
         novel: Novel,
-        volume: Optional[Volume] = None,
+        volume: Volume | None = None,
     ) -> Iterable[PageSoup]:
         yield from tag.select(self.chapter_list_selector)
 
@@ -62,7 +62,7 @@ class NovelMTLTemplate(SoupTemplate):
         params = parse_qs(urlparse(last_page_url).query)
         page_count = int(params["page"][0])
 
-        futures: List[Future[PageSoup]] = []
+        futures: list[Future[PageSoup]] = []
         for p in range(1, page_count + 1):
             params["page"] = [str(p)]
             url = f"{common_page_url}?{urlencode(params, doseq=True)}"

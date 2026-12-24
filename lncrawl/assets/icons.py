@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from ..utils.platforms import Platform
 
 _rich_support = not Platform.ci

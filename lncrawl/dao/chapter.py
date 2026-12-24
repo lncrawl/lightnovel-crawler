@@ -1,5 +1,3 @@
-from typing import Optional
-
 from pydantic import computed_field
 import sqlmodel as sa
 
@@ -20,7 +18,7 @@ class Chapter(BaseTable, table=True):
     serial: int = sa.Field(
         description="Serial number of the chapter",
     )
-    volume_id: Optional[str] = sa.Field(
+    volume_id: str | None = sa.Field(
         default=None,
         foreign_key="volumes.id",
         ondelete="SET NULL",

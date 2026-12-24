@@ -1,20 +1,21 @@
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any, List, Mapping, Optional
+from typing import Any
 
 from ...core.models import NOVEL_METADATA_FIELDS
 
 
 @dataclass
 class NovelMetadata:
-    status: Optional[str] = None
-    alternative_titles: List[str] = field(default_factory=list)
-    genres: List[str] = field(default_factory=list)
-    translators: List[str] = field(default_factory=list)
-    editors: List[str] = field(default_factory=list)
+    status: str | None = None
+    alternative_titles: list[str] = field(default_factory=list)
+    genres: list[str] = field(default_factory=list)
+    translators: list[str] = field(default_factory=list)
+    editors: list[str] = field(default_factory=list)
     original_publisher: str = ""
     english_publisher: str = ""
     edition: str = ""
-    is_adult: Optional[bool] = None
+    is_adult: bool | None = None
     novelupdates_url: str = ""
 
 
@@ -22,16 +23,16 @@ def _text(value: Any) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
-def _optional_bool(value: Any) -> Optional[bool]:
+def _optional_bool(value: Any) -> bool | None:
     return value if isinstance(value, bool) else None
 
 
-def _text_list(value: Any) -> List[str]:
+def _text_list(value: Any) -> list[str]:
     if isinstance(value, str):
         value = [value]
     if not isinstance(value, (list, tuple, set)):
         return []
-    result: List[str] = []
+    result: list[str] = []
     for item in value:
         text = str(item).strip() if item is not None else ""
         if text:
@@ -39,7 +40,7 @@ def _text_list(value: Any) -> List[str]:
     return result
 
 
-def get_metadata(extra: Optional[Mapping[str, Any]]) -> NovelMetadata:
+def get_metadata(extra: Mapping[str, Any] | None) -> NovelMetadata:
     """Read the extra metadata fields from a stored novel's extra mapping."""
     values: Mapping[str, Any] = extra if isinstance(extra, dict) else {}
     raw = {name: values.get(name) for name in NOVEL_METADATA_FIELDS}

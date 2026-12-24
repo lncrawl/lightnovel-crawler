@@ -1,5 +1,3 @@
-from typing import Dict, List
-
 from rich import print
 import typer
 
@@ -28,7 +26,7 @@ def recover_empty_chapters(
         print("[green]No chapter is stored with an empty body.[/green]")
         return
 
-    by_novel: Dict[str, List[int]] = {}
+    by_novel: dict[str, list[int]] = {}
     for item in found:
         by_novel.setdefault(item.novel_id, []).append(item.serial)
     print(f"[yellow]{len(found)}[/yellow] empty across [yellow]{len(by_novel)}[/yellow] novel(s)")

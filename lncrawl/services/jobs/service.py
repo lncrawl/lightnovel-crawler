@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from typing import Any, Callable, Iterable, List, Optional, TypeVar, Union
+import builtins
+from collections.abc import Callable, Iterable
+from typing import Any, TypeVar
 
 from sqlalchemy.orm import aliased
 import sqlmodel as sq
@@ -49,19 +51,19 @@ class JobService:
         offset: int = 0,
         limit: int = 20,
         *,
-        user_id: Optional[str] = None,
-        job_type: Optional[JobType] = None,
-        priority: Optional[JobPriority] = None,
-        status: Optional[JobStatus] = None,
-        is_done: Optional[bool] = None,
-        parent_job_id: Optional[str] = None,
+        user_id: str | None = None,
+        job_type: JobType | None = None,
+        priority: JobPriority | None = None,
+        status: JobStatus | None = None,
+        is_done: bool | None = None,
+        parent_job_id: str | None = None,
     ) -> Paginated[Job]:
         with ctx.db.session() as sess:
             stmt = sq.select(Job)
             cnt = sq.select(sq.func.count()).select_from(Job)
 
             # Apply filters
-            conditions: List[Any] = []
+            conditions: list[Any] = []
             if user_id is not None:
                 conditions.append(Job.user_id == user_id)
             if job_type is not None:
@@ -116,7 +118,7 @@ class JobService:
                 raise ServerErrors.no_such_job
             return job
 
-    def get_user_id(self, job_id: str) -> Optional[str]:
+    def get_user_id(self, job_id: str) -> str | None:
         with ctx.db.session() as sess:
             stmt = sq.select(Job.user_id).where(Job.id == job_id)
             return sess.exec(stmt).first()
@@ -129,17 +131,17 @@ class JobService:
             raise ServerErrors.forbidden
         return user_id
 
-    def get_children_ids(self, parent_job_id: str) -> List[str]:
+    def get_children_ids(self, parent_job_id: str) -> builtins.list[str]:
         with ctx.db.session() as sess:
             stmt = sq.select(Job.id).where(Job.parent_job_id == parent_job_id)
             return list(sess.exec(stmt).all())
 
-    def get_children(self, parent_job_id: str) -> List[Job]:
+    def get_children(self, parent_job_id: str) -> builtins.list[Job]:
         with ctx.db.session() as sess:
             stmt = sq.select(Job).where(Job.parent_job_id == parent_job_id)
             return list(sess.exec(stmt).all())
 
-    def get_chapter_job(self, user_id: str, chapter_id: str) -> Optional[Job]:
+    def get_chapter_job(self, user_id: str, chapter_id: str) -> Job | None:
         with ctx.db.session() as sess:
             return sess.exec(
                 sq.select(Job)
@@ -154,7 +156,7 @@ class JobService:
 
     def get_chapter_translation_job(
         self, user_id: str, chapter_id: str, language: LanguageCode
-    ) -> Optional[Job]:
+    ) -> Job | None:
         with ctx.db.session() as sess:
             return sess.exec(
                 sq.select(Job)
@@ -168,7 +170,7 @@ class JobService:
                 .limit(1)
             ).first()
 
-    def get_root(self, job_id: str) -> Optional[Job]:
+    def get_root(self, job_id: str) -> Job | None:
         with ctx.db.session() as sess:
             return sess.scalar(
                 sq.select(Job)
@@ -186,8 +188,8 @@ class JobService:
         url: str,
         *,
         full: bool = False,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         domain = ctx.sources.get_domain(url)
@@ -209,8 +211,8 @@ class JobService:
         user: User,
         *urls: str,
         full: bool = False,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update({"urls": list(set(urls))})
@@ -227,8 +229,8 @@ class JobService:
         user: User,
         volume_id: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         volume = ctx.volumes.get(volume_id)
@@ -258,8 +260,8 @@ class JobService:
         self,
         user: User,
         *volume_ids: str,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -280,8 +282,8 @@ class JobService:
         user: User,
         chapter_id: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         chapter = ctx.chapters.get(chapter_id)
@@ -311,8 +313,8 @@ class JobService:
         self,
         user: User,
         *chapter_ids: str,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -334,8 +336,8 @@ class JobService:
         chapter_id: str,
         language: LanguageCode,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         chapter = ctx.chapters.get(chapter_id)
@@ -367,8 +369,8 @@ class JobService:
         user: User,
         *chapter_ids: str,
         language: LanguageCode,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -392,8 +394,8 @@ class JobService:
         language: LanguageCode,
         *,
         full: bool = False,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         novel = ctx.novels.get(novel_id)
@@ -418,8 +420,8 @@ class JobService:
         *novel_ids: str,
         language: LanguageCode,
         full: bool = False,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -442,8 +444,8 @@ class JobService:
         volume_id: str,
         language: LanguageCode,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         volume = ctx.volumes.get(volume_id)
@@ -475,8 +477,8 @@ class JobService:
         user: User,
         *volume_ids: str,
         language: LanguageCode,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -498,8 +500,8 @@ class JobService:
         user: User,
         image_id: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         image = ctx.images.get(image_id)
@@ -521,8 +523,8 @@ class JobService:
         self,
         user: User,
         *image_ids: str,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -544,10 +546,10 @@ class JobService:
         novel_id: str,
         format: OutputFormat,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
-        language: Optional[LanguageCode] = None,
-        volume: Optional[int] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
+        language: LanguageCode | None = None,
+        volume: int | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -578,10 +580,10 @@ class JobService:
         user: User,
         novel_id: str,
         *formats: OutputFormat,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
-        language: Optional[LanguageCode] = None,
-        volume: Optional[int] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
+        language: LanguageCode | None = None,
+        volume: int | None = None,
         **data: Any,
     ) -> Job:
         data.update(
@@ -612,8 +614,8 @@ class JobService:
         user: User,
         novel_id: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         novel = ctx.novels.get(novel_id)
@@ -636,8 +638,8 @@ class JobService:
         user: User,
         novel_id: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         novel = ctx.novels.get(novel_id)
@@ -660,8 +662,8 @@ class JobService:
         user: User,
         query: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data["search_results"] = []
@@ -680,8 +682,8 @@ class JobService:
         query: str,
         domain: str,
         *,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
         **data: Any,
     ) -> Job:
         data["domain"] = domain
@@ -751,7 +753,7 @@ class JobService:
         self,
         sess: Session,
         user_id: str,
-        types: Optional[List[JobType]] = None,
+        types: builtins.list[JobType] | None = None,
     ):
         stmt = sq.select(sq.func.count())
         stmt = stmt.select_from(Job)
@@ -784,7 +786,7 @@ class JobService:
             if active >= search_limit:
                 raise ServerErrors.search_job_limit_reached.with_extra(active)
 
-    def _resolve_domain(self, type: JobType, data: dict) -> Optional[str]:
+    def _resolve_domain(self, type: JobType, data: dict) -> str | None:
         """Resolve the single source domain for throttled crawl jobs (else None)."""
         if type not in _DOMAIN_JOB_TYPES:
             return None
@@ -809,8 +811,8 @@ class JobService:
         user: User,
         type: JobType,
         data: dict,
-        parent_id: Optional[str] = None,
-        depends_on: Optional[str] = None,
+        parent_id: str | None = None,
+        depends_on: str | None = None,
     ) -> Job:
         with ctx.db.session() as sess:
             if parent_id is None:
@@ -842,11 +844,11 @@ class JobService:
 
     def _pending(
         self,
-        artifact: Optional[bool] = None,
+        artifact: bool | None = None,
         skip_job_ids: Iterable[str] = [],
         skip_user_ids: Iterable[str] = [],
         skip_domains: Iterable[str] = [],
-    ) -> Optional[Job]:
+    ) -> Job | None:
         with ctx.db.session() as sess:
             stmt = sq.select(Job)
 
@@ -993,7 +995,7 @@ class JobService:
         sess: Session,
         job_id: str,
         reason: str,
-        extra: Optional[dict] = None,
+        extra: dict | None = None,
     ) -> None:
         pending = self._count_pending(sess, job_id)
         self._update_up(
@@ -1015,7 +1017,7 @@ class JobService:
         self,
         sess: Session,
         job_id: str,
-        updates: Union[dict, Callable[[dict], None], None],
+        updates: dict | Callable[[dict], None] | None,
     ) -> dict:
         current = sess.scalar(sq.select(Job.extra).where(Job.id == job_id))
 
@@ -1045,8 +1047,8 @@ class JobService:
 
     def update_extra(
         self,
-        job: Union[Job, str],
-        updates: Union[dict, Callable[[dict], None]],
+        job: Job | str,
+        updates: dict | Callable[[dict], None],
     ) -> None:
         with ctx.db.session() as sess:
             job_id = job.id if isinstance(job, Job) else job

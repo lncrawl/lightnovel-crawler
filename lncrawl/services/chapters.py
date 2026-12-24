@@ -1,5 +1,7 @@
+import builtins
+from collections.abc import Iterable
 from itertools import islice
-from typing import Any, Dict, Iterable, List, NamedTuple, Optional
+from typing import Any, NamedTuple
 
 from sqlalchemy.dialects.postgresql import JSONB
 import sqlmodel as sq
@@ -42,11 +44,11 @@ class ChapterService:
     def list(
         self,
         *,
-        novel_id: Optional[str] = None,
-        volume_id: Optional[str] = None,
-        is_crawled: Optional[bool] = None,
-        language: Optional[LanguageCode] = None,
-    ) -> List[Chapter]:
+        novel_id: str | None = None,
+        volume_id: str | None = None,
+        is_crawled: bool | None = None,
+        language: LanguageCode | None = None,
+    ) -> list[Chapter]:
         with ctx.db.session() as sess:
             stmt = sq.select(Chapter)
             if novel_id:
@@ -65,17 +67,17 @@ class ChapterService:
         offset: int = 0,
         limit: int = 20,
         *,
-        novel_id: Optional[str] = None,
-        volume_id: Optional[str] = None,
-        is_crawled: Optional[bool] = None,
-        language: Optional[LanguageCode] = None,
+        novel_id: str | None = None,
+        volume_id: str | None = None,
+        is_crawled: bool | None = None,
+        language: LanguageCode | None = None,
     ) -> Paginated[Chapter]:
         with ctx.db.session() as sess:
             stmt = sq.select(Chapter)
             cnt = sq.select(sq.func.count()).select_from(Chapter)
 
             # Apply filters
-            conditions: List[Any] = []
+            conditions: list[Any] = []
             if novel_id:
                 conditions += [Chapter.novel_id == novel_id]
             if volume_id:
@@ -108,12 +110,12 @@ class ChapterService:
 
     def list_ids(
         self,
-        novel_id: Optional[str] = None,
-        volume_id: Optional[str] = None,
-        is_crawled: Optional[bool] = None,
+        novel_id: str | None = None,
+        volume_id: str | None = None,
+        is_crawled: bool | None = None,
         descending: bool = False,
-        limit: Optional[int] = None,
-    ) -> List[str]:
+        limit: int | None = None,
+    ) -> builtins.list[str]:
         with ctx.db.session() as sess:
             stmt = sq.select(Chapter.id)
             if novel_id:
@@ -149,7 +151,7 @@ class ChapterService:
                 raise ServerErrors.no_such_chapter
             return chapter
 
-    def get_many(self, chapter_ids: List[str]) -> List[Chapter]:
+    def get_many(self, chapter_ids: builtins.list[str]) -> builtins.list[Chapter]:
         with ctx.db.session() as sess:
             items = sess.exec(sq.select(Chapter).where(sq.col(Chapter.id).in_(chapter_ids))).all()
             return list(items)
@@ -225,7 +227,7 @@ class ChapterService:
             return False
 
     @staticmethod
-    def _put_translations(items: List[Chapter], language: Optional[LanguageCode]) -> None:
+    def _put_translations(items: builtins.list[Chapter], language: LanguageCode | None) -> None:
         if language and items:
             novel_id = items[0].novel_id
             serials = [item.serial for item in items]
@@ -256,7 +258,7 @@ class ChapterService:
     def get_translated(
         self,
         chapter_id: str,
-        language: Optional[LanguageCode] = None,
+        language: LanguageCode | None = None,
     ) -> Chapter:
         chapter = self.get(chapter_id)
         if language:
@@ -271,16 +273,16 @@ class ChapterService:
         user: User,
         chapter_id: str,
         *,
-        auto_fetch: Optional[bool] = None,
-        language: Optional[LanguageCode] = None,
+        auto_fetch: bool | None = None,
+        language: LanguageCode | None = None,
     ) -> ReadChapterResponse:
         if auto_fetch is None:
             auto_fetch = ctx.tier.auto_fetch_enabled(user)
 
         chapter = self.get(chapter_id)
 
-        job: Optional[Job] = None
-        content: Optional[str] = None
+        job: Job | None = None
+        content: str | None = None
         if chapter.is_available:
             content = ctx.files.load_text(chapter.content_file)
         elif auto_fetch:
@@ -288,7 +290,7 @@ class ChapterService:
             if not job:
                 job = ctx.jobs.fetch_chapter(user, chapter_id)
 
-        translation_engine: Optional[str] = None
+        translation_engine: str | None = None
         if language:
             content = None
             chapter_translation = self.get_chapter_translation(chapter, language)
@@ -310,7 +312,7 @@ class ChapterService:
                 if not job or job.is_done:
                     job = translate_job
 
-        word_count: Optional[int] = None
+        word_count: int | None = None
         if content:
             word_count = PageSoup.create(content).word_count()
 
@@ -341,9 +343,9 @@ class ChapterService:
             previous_id=previous_id,
         )
 
-    def sync(self, novel_id: str, chapters: List[CrawlerChapter]):
+    def sync(self, novel_id: str, chapters: builtins.list[CrawlerChapter]):
         with ctx.db.session() as sess:
-            vol_id_map: Dict[Optional[int], str] = {
+            vol_id_map: dict[int | None, str] = {
                 v.serial: v.id
                 for v in sess.exec(sq.select(Volume).where(Volume.novel_id == novel_id)).all()
             }

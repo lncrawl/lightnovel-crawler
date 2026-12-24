@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-from typing import Dict, List, Optional
 
 from rich import print
 import typer
@@ -20,13 +19,13 @@ def crawl(
         "--noin",
         help="Disable interactive mode",
     ),
-    range_all: Optional[bool] = typer.Option(
+    range_all: bool | None = typer.Option(
         None, "--all", is_flag=True, help="Download all chapters"
     ),
-    range_first: Optional[int] = typer.Option(
+    range_first: int | None = typer.Option(
         None, "--first", min=1, metavar="N", help="Download first few chapters"
     ),
-    range_last: Optional[int] = typer.Option(
+    range_last: int | None = typer.Option(
         None,
         "--last",
         min=1,
@@ -44,26 +43,26 @@ def crawl(
         "--refresh",
         help="Re-download selected chapters even if they are already available",
     ),
-    rate_limit: Optional[float] = typer.Option(
+    rate_limit: float | None = typer.Option(
         None,
         "--rate-limit",
         min=0.01,
         metavar="N",
         help="Limit crawler tasks to N requests per second for this run",
     ),
-    formats: List[OutputFormat] = typer.Option(
+    formats: list[OutputFormat] = typer.Option(
         [],
         "-f",
         "--format",
         show_choices=True,
         help="Output formats",
     ),
-    username: Optional[str] = typer.Option(
+    username: str | None = typer.Option(
         None,
         "--user",
         help="Username/Email",
     ),
-    password: Optional[str] = typer.Option(
+    password: str | None = typer.Option(
         None,
         "--pass",
         help="Password/Token",
@@ -117,9 +116,8 @@ def crawl(
 
     # get login details
     if can_login:
-        if not (username and password):
-            if not non_interactive:
-                username, password = prompt_login_details()
+        if not (username and password) and not non_interactive:
+            username, password = prompt_login_details()
         if username and password:
             crawler.login(username, password)
 
@@ -148,7 +146,7 @@ def crawl(
         return
 
     # select chapters to download
-    chapters: List[str] = []
+    chapters: list[str] = []
     if not non_interactive and all(
         [
             range_all is None,
@@ -231,12 +229,12 @@ def crawl(
     # create artifacts
     format_set = set(formats)
     if OutputFormat.epub in format_set or (format_set & ctx.binder.depends_on_epub):
-        format_set -= set([OutputFormat.epub])
+        format_set -= {OutputFormat.epub}
         formats = [OutputFormat.epub] + list(format_set)
     else:
         formats = list(format_set)
 
-    artifacts: Dict[OutputFormat, Artifact] = {}
+    artifacts: dict[OutputFormat, Artifact] = {}
     for fmt in formats:
         with console.status(f"Generating {fmt}..."):
             artifact = ctx.binder.make_artifact(

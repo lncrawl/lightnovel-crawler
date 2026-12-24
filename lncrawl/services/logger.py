@@ -1,7 +1,6 @@
 import logging
 import os
 import sys
-from typing import Union
 
 
 class Logger:
@@ -32,7 +31,7 @@ class Logger:
         except Exception:
             return False
 
-    def setup(self, level: Union[int, str, None] = None) -> None:
+    def setup(self, level: int | str | None = None) -> None:
         if level is None:
             level = int(os.getenv("LNCRAWL_LOG_LEVEL", "0"))
         if isinstance(level, int):

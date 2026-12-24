@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import os
+from typing import Annotated
 
 import typer
-from typing_extensions import Annotated
 
 from ..context import ctx
 

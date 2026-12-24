@@ -5,7 +5,6 @@ import shlex
 import shutil
 import subprocess
 from threading import Event
-from typing import List, Optional, Tuple
 
 from ...assets.images import default_cover_image
 from ...context import ctx
@@ -27,11 +26,11 @@ _BLOCKED_FLAGS = {
 }
 
 # An ordered conversion option: (flag, value). A `None` value means a boolean flag.
-Option = Tuple[str, Optional[str]]
+Option = tuple[str, str | None]
 
 
 @cache
-def __calibre_exe_path() -> Optional[Path]:
+def __calibre_exe_path() -> Path | None:
     command = ctx.config.calibre.command
     exe_path = shutil.which(command)
     if not exe_path:
@@ -49,10 +48,10 @@ def is_calibre_available() -> bool:
     return __calibre_exe_path() is not None
 
 
-def __parse_option_string(value: str) -> List[Option]:
+def __parse_option_string(value: str) -> list[Option]:
     """Parse a command-line option string into ordered (flag, value) pairs."""
     tokens = shlex.split(value)
-    options: List[Option] = []
+    options: list[Option] = []
     index = 0
     while index < len(tokens):
         token = tokens[index]
@@ -68,11 +67,11 @@ def __parse_option_string(value: str) -> List[Option]:
     return options
 
 
-def __build_options(artifact: Artifact, novel: Novel) -> List[Option]:
+def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
     """Build the ordered conversion options shared by both backends."""
     metadata = get_metadata(novel.extra)
     publisher = metadata.english_publisher or metadata.original_publisher or novel.url
-    options: List[Option] = []
+    options: list[Option] = []
     options += [
         ("enable-heuristics", None),
         ("no-chapters-in-toc", None),
@@ -104,9 +103,9 @@ def __build_options(artifact: Artifact, novel: Novel) -> List[Option]:
     return options
 
 
-def __to_cli_args(options: List[Option]) -> List[str]:
+def __to_cli_args(options: list[Option]) -> list[str]:
     """Render options as `ebook-convert` command-line arguments."""
-    args: List[str] = []
+    args: list[str] = []
     for flag, value in options:
         args.append(f"--{flag}")
         if value is not None:
@@ -149,7 +148,7 @@ def __ebook_convert(
             raise ServerErrors.ebook_convert_error.with_extra(msg)
 
 
-def __to_form_fields(options: List[Option]) -> dict:
+def __to_form_fields(options: list[Option]) -> dict:
     """Render options as ebook-convert-api form fields."""
     data: dict = {}
     for flag, value in options:
@@ -198,7 +197,7 @@ def convert_epub(
     working_dir: Path,
     artifact: Artifact,
     signal=Event(),
-    epub: Optional[Artifact] = None,
+    epub: Artifact | None = None,
 ) -> None:
     out_file = ctx.files.resolve(artifact.output_file)
     tmp_file = working_dir / out_file.name

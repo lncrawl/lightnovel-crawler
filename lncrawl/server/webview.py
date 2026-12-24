@@ -4,7 +4,6 @@ import subprocess
 import sys
 from threading import Thread
 import time
-from typing import Optional
 from urllib.request import urlopen
 
 from scraper import pick_chromium
@@ -143,7 +142,7 @@ def _wait_for_ready(
     it doubles as the readiness signal and removes the token-generation race."""
     url = f"http://{host}:{port}/health"
     deadline = time.monotonic() + READY_TIMEOUT
-    last_error: Optional[BaseException] = None
+    last_error: BaseException | None = None
     frame = 0
 
     print("  Starting the server  ", end="", flush=True)

@@ -1,7 +1,6 @@
 from functools import cached_property
 import logging
 from pathlib import Path
-from typing import Optional, Union
 
 logger = logging.getLogger(__name__)
 
@@ -231,8 +230,8 @@ class __AppContext__:
 
     def setup(
         self,
-        log_level: Union[int, str, None] = None,
-        config_file: Optional[Path] = None,
+        log_level: int | str | None = None,
+        config_file: Path | None = None,
         reset_db_on_failure: bool = False,
         sync_remote_index=True,
     ):

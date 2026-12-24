@@ -15,7 +15,7 @@ class ImageBatchHandler(BatchHandler):
 
         added_images = set()
         if self.job.is_running:
-            added_images = set([job.extra.get("image_id") for job in self.children])
+            added_images = {job.extra.get("image_id") for job in self.children}
         else:
             self._set_running()
 

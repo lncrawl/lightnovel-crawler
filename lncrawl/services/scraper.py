@@ -3,7 +3,7 @@ from __future__ import annotations
 from importlib import util
 import logging
 import threading
-from typing import TYPE_CHECKING, Any, Dict, List, Optional
+from typing import TYPE_CHECKING, Any
 
 from scraper import BROWSER_MODES, extract_base, pick_chromium, pick_firefox
 
@@ -46,24 +46,24 @@ class ScraperService:
 
     def __init__(self) -> None:
         self._lock = threading.RLock()
-        self._memory: Optional["Memory"] = None
-        self._state: Optional["SharedState"] = None
-        self._plain: Optional["Scraper"] = None
-        self._solver: Optional["BrowserSolver"] = None
+        self._memory: Memory | None = None
+        self._state: SharedState | None = None
+        self._plain: Scraper | None = None
+        self._solver: BrowserSolver | None = None
         self._solver_ready = False
 
     # ------------------------------------------------------------------------- #
     # Configuration
     # ------------------------------------------------------------------------- #
 
-    def _exits(self) -> List["ExitSpec"]:
+    def _exits(self) -> list[ExitSpec]:
         """Hand `crawler.proxies` to the scraper as its exit list."""
         from scraper import ExitKind, ExitSpec, TorPoolSpec
 
         if not ctx.config.crawler.enable_proxy:
             return []
 
-        exits: List[ExitSpec] = []
+        exits: list[ExitSpec] = []
         for proxy in ctx.config.crawler.proxies:
             if not proxy.enabled:
                 continue
@@ -90,7 +90,7 @@ class ScraperService:
         return exits
 
     @property
-    def solver(self) -> Optional["BrowserSolver"]:
+    def solver(self) -> BrowserSolver | None:
         """The one browser this process will drive, or None.
 
         One instance because solving serialises on the solver's own lock: two headed
@@ -110,7 +110,7 @@ class ScraperService:
                 self._solver_ready = True
             return self._solver
 
-    def _build_solver(self) -> Optional["BrowserSolver"]:
+    def _build_solver(self) -> BrowserSolver | None:
         if not ctx.config.crawler.can_use_browser:
             logger.info("Browser crawling is disabled in the configuration")
             return None
@@ -152,10 +152,10 @@ class ScraperService:
         logger.info("No browser executable found; challenges will not be solved")
         return None
 
-    def _crawl_settings(self) -> Dict[str, Any]:
+    def _crawl_settings(self) -> dict[str, Any]:
         """The settings that describe crawl traffic, shared state included."""
         crawler = ctx.config.crawler
-        settings: Dict[str, Any] = {
+        settings: dict[str, Any] = {
             "exits": self._exits(),
             "data_dir": APP_DIR / "scraper",
             "browser": self.solver,
@@ -177,12 +177,12 @@ class ScraperService:
     def _crawl_config(
         self,
         *,
-        parser: Optional[str] = None,
+        parser: str | None = None,
         warmup: bool = True,
         raise_for_status: bool = True,
-        timeout: Optional[float] = None,
+        timeout: float | None = None,
         probe: bool = False,
-    ) -> "ScraperConfig":
+    ) -> ScraperConfig:
         from scraper import PacingPolicy, ScraperConfig
 
         settings = self._crawl_settings()
@@ -200,7 +200,7 @@ class ScraperService:
         settings["pacing"] = PacingPolicy(warmup=warmup)
         return ScraperConfig(**settings)
 
-    def _plain_config(self) -> "ScraperConfig":
+    def _plain_config(self) -> ScraperConfig:
         from scraper import PacingPolicy, ScraperConfig
 
         return ScraperConfig(
@@ -215,7 +215,7 @@ class ScraperService:
     # ------------------------------------------------------------------------- #
 
     @property
-    def memory(self) -> "Memory":
+    def memory(self) -> Memory:
         """The one store of what has been learned, for the life of the process.
 
         Never rebuilt, even when the configuration changes: each store holds every
@@ -230,7 +230,7 @@ class ScraperService:
             return self._memory
 
     @property
-    def state(self) -> "SharedState":
+    def state(self) -> SharedState:
         with self._lock:
             if self._state is None:
                 from scraper import SharedState
@@ -264,14 +264,14 @@ class ScraperService:
 
     def open(
         self,
-        origin: Optional[str] = None,
+        origin: str | None = None,
         *,
-        parser: Optional[str] = None,
+        parser: str | None = None,
         rate_limit: float = 0.0,
         warmup: bool = True,
         raise_for_status: bool = True,
-        timeout: Optional[float] = None,
-    ) -> "Scraper":
+        timeout: float | None = None,
+    ) -> Scraper:
         """A scraper for crawl traffic against *origin*, sharing the process state.
 
         *rate_limit* is the source's declared requests per second. It seeds this
@@ -297,12 +297,12 @@ class ScraperService:
 
     def probe(
         self,
-        origin: Optional[str] = None,
+        origin: str | None = None,
         *,
-        parser: Optional[str] = None,
+        parser: str | None = None,
         rate_limit: float = 0.0,
-        timeout: Optional[float] = None,
-    ) -> "Scraper":
+        timeout: float | None = None,
+    ) -> Scraper:
         """A scraper for one throwaway question against *origin*.
 
         Everything the crawl config spends to see a request through is worth nothing
@@ -329,10 +329,10 @@ class ScraperService:
 
     def _session(
         self,
-        origin: Optional[str],
+        origin: str | None,
         rate_limit: float,
-        config: "ScraperConfig",
-    ) -> "Scraper":
+        config: ScraperConfig,
+    ) -> Scraper:
         from scraper import Scraper
 
         state = self.state
@@ -346,7 +346,7 @@ class ScraperService:
             state.pacer.learn(state.memory.key(origin), 1.0 / rate_limit)
         return scraper
 
-    def plain(self) -> "Scraper":
+    def plain(self) -> Scraper:
         """The shared scraper for non-crawl traffic.
 
         One for the process rather than one per thread: with a per-request abort signal
@@ -374,7 +374,7 @@ class ScraperService:
         state.memory.touch()
         state.pacer.learn(state.memory.key(url), interval)
 
-    def unchanged(self, url: str, signal: Optional[Any] = None) -> bool:
+    def unchanged(self, url: str, signal: Any | None = None) -> bool:
         """True when *url* answers 304 to the validators last seen for it.
 
         False whenever nothing is known, so a caller that skips work on the strength of
@@ -411,7 +411,7 @@ class ScraperService:
                 self.memory.forget(url)
             self._close(scraper)
 
-    def proxies(self) -> List[Dict[str, Any]]:
+    def proxies(self) -> list[dict[str, Any]]:
         """Every configured proxy, with what it is doing right now.
 
         The address half of `explain()`, and the only view of it there is: which exits
@@ -430,7 +430,7 @@ class ScraperService:
         configured = ctx.config.crawler.proxies
         live = {item.name: item for item in self.state.exits.status()}
 
-        out: List[Dict[str, Any]] = []
+        out: list[dict[str, Any]] = []
         for proxy in configured:
             row = proxy_tools.public(proxy)
             kind = ExitKind.TOR if proxy.kind is ProxyKind.torpool else ExitKind(proxy.kind.value)
@@ -442,7 +442,7 @@ class ScraperService:
             out.append(row)
         return out
 
-    def set_proxies(self, submitted: List["ProxyExit"]) -> List[Dict[str, Any]]:
+    def set_proxies(self, submitted: list[ProxyExit]) -> list[dict[str, Any]]:
         """Replace the configured proxies, keeping any secret that was not re-sent.
 
         Rebuilds the shared state, because the exit list is read once when the pool is
@@ -454,7 +454,7 @@ class ScraperService:
         self.invalidate()
         return self.proxies()
 
-    def knows(self, url: str) -> Optional["OriginProfile"]:
+    def knows(self, url: str) -> OriginProfile | None:
         """What has been learned about *url*'s origin, or None if nothing has.
 
         Deliberately not `Memory.profile`, which mints a profile on a miss and marks
@@ -473,14 +473,14 @@ class ScraperService:
     # ------------------------------------------------------------------------- #
 
     @staticmethod
-    def _close(scraper: "Scraper") -> None:
+    def _close(scraper: Scraper) -> None:
         try:
             scraper.close()
         except Exception:
             logger.debug("Error closing scraper", exc_info=True)
 
     @staticmethod
-    def _close_solver(solver: "BrowserSolver") -> None:
+    def _close_solver(solver: BrowserSolver) -> None:
         try:
             solver.close()
         except Exception:

@@ -1,8 +1,8 @@
+from collections.abc import Callable
 from functools import cached_property
 import logging
 import shutil
 from threading import Event
-from typing import Callable, Dict, Optional, Set
 
 from ...context import ctx
 from ...dao import Artifact, LanguageCode, OutputFormat
@@ -15,13 +15,11 @@ from .text import make_text
 
 logger = logging.getLogger(__name__)
 
-requires_zip = set(
-    [
-        OutputFormat.json,
-        OutputFormat.text,
-    ]
-)
-archive_maker: Dict[OutputFormat, Callable[..., None]] = {
+requires_zip = {
+    OutputFormat.json,
+    OutputFormat.text,
+}
+archive_maker: dict[OutputFormat, Callable[..., None]] = {
     OutputFormat.json: make_json,
     OutputFormat.text: make_text,
     OutputFormat.epub: make_epub,
@@ -48,11 +46,11 @@ class BinderService:
         pass
 
     @cached_property
-    def depends_on_epub(self) -> Set[OutputFormat]:
-        return set([k for k, v in archive_maker.items() if v == convert_epub])
+    def depends_on_epub(self) -> set[OutputFormat]:
+        return {k for k, v in archive_maker.items() if v == convert_epub}
 
     @cached_property
-    def available_formats(self) -> Set[OutputFormat]:
+    def available_formats(self) -> set[OutputFormat]:
         all_formats = set(OutputFormat)
         if is_calibre_available():
             return all_formats
@@ -63,11 +61,11 @@ class BinderService:
         novel_id: str,
         novel_title: str,
         format: OutputFormat,
-        job_id: Optional[str] = None,
-        user_id: Optional[str] = None,
-        epub: Optional[Artifact] = None,
-        language: Optional[LanguageCode] = None,
-        volume: Optional[int] = None,
+        job_id: str | None = None,
+        user_id: str | None = None,
+        epub: Artifact | None = None,
+        language: LanguageCode | None = None,
+        volume: int | None = None,
         signal=Event(),
     ) -> Artifact:
         make = archive_maker[format]

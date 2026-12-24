@@ -1,5 +1,3 @@
-from typing import Optional
-
 import sqlmodel as sa
 
 from ..enums import UserRole, UserTier
@@ -11,7 +9,7 @@ from ._enum import IntEnumType
 class User(BaseTable, table=True):
     __tablename__ = "users"  # type: ignore
 
-    referrer_id: Optional[str] = sa.Field(
+    referrer_id: str | None = sa.Field(
         default=None,
         foreign_key="users.id",
         ondelete="SET NULL",
@@ -20,7 +18,7 @@ class User(BaseTable, table=True):
 
     password: str = sa.Field(description="Hashed password", exclude=True)
     email: str = sa.Field(unique=True, index=True, description="User Email")
-    name: Optional[str] = sa.Field(default=None, description="Full name")
+    name: str | None = sa.Field(default=None, description="Full name")
     role: UserRole = sa.Field(
         default=UserRole.USER,
         sa_column=sa.Column(sa.Enum(UserRole, native_enum=False), nullable=False),

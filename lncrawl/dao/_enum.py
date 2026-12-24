@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Any, Optional, Type
+from typing import Any
 
 import sqlalchemy as sa
 
@@ -15,16 +15,16 @@ class IntEnumType(sa.types.TypeDecorator):
     impl = sa.SmallInteger
     cache_ok = True
 
-    def __init__(self, enum_class: Type[Enum], **kwargs: Any) -> None:
+    def __init__(self, enum_class: type[Enum], **kwargs: Any) -> None:
         self.enum_class = enum_class
         super().__init__(**kwargs)
 
-    def process_bind_param(self, value: Any, dialect: Any) -> Optional[int]:
+    def process_bind_param(self, value: Any, dialect: Any) -> int | None:
         if value is None:
             return None
         return int(self._coerce(value).value)
 
-    def process_result_value(self, value: Any, dialect: Any) -> Optional[Enum]:
+    def process_result_value(self, value: Any, dialect: Any) -> Enum | None:
         if value is None:
             return None
         return self._coerce(value)

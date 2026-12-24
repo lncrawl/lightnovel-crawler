@@ -1,5 +1,3 @@
-from typing import Optional
-
 from fastapi import APIRouter, Body, Path, Query, Security
 
 from ...context import ctx
@@ -33,12 +31,12 @@ router = APIRouter()
 def list_jobs(
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),
-    type: Optional[JobType] = Query(default=None),
-    user_id: Optional[str] = Query(default=None),
-    status: Optional[JobStatus] = Query(default=None),
-    priority: Optional[JobPriority] = Query(default=None),
-    parent_job_id: Optional[str] = Query(default=None),
-    is_done: Optional[bool] = Query(default=None),
+    type: JobType | None = Query(default=None),
+    user_id: str | None = Query(default=None),
+    status: JobStatus | None = Query(default=None),
+    priority: JobPriority | None = Query(default=None),
+    parent_job_id: str | None = Query(default=None),
+    is_done: bool | None = Query(default=None),
 ) -> Paginated[Job]:
     return ctx.jobs.list(
         limit=limit,

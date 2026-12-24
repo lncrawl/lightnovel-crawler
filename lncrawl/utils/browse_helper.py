@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
@@ -115,7 +114,7 @@ _SRCSET_SPLIT_RE = re.compile(r"\s*,\s*")
 _SRCSET_ITEM_RE = re.compile(r"^(\S+)(\s+.+)?$")
 
 
-def _clean_url(value: str) -> Optional[str]:
+def _clean_url(value: str) -> str | None:
     """Strip wrapping/embedded whitespace and bail out on non-relative schemes."""
     if not isinstance(value, str):
         return None
@@ -133,12 +132,10 @@ def _looks_like_url(value: str) -> bool:
     if not value:
         return False
     # Reject obvious non-URL payloads sometimes stuffed into data-* attrs.
-    if value[0] in "{[" or value.lower() in ("true", "false", "null"):
-        return False
-    return True
+    return not (value[0] in "{[" or value.lower() in ("true", "false", "null"))
 
 
-def _abs(value: str, base: str) -> Optional[str]:
+def _abs(value: str, base: str) -> str | None:
     cleaned = _clean_url(value)
     if cleaned is None:
         return None

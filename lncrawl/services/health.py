@@ -1,6 +1,5 @@
 from collections import defaultdict
 import threading
-from typing import Dict, List, Tuple
 
 
 class SourceHealth:
@@ -14,8 +13,8 @@ class SourceHealth:
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._counts: Dict[str, Dict[str, int]] = defaultdict(lambda: defaultdict(int))
-        self._samples: Dict[Tuple[str, str], List[str]] = defaultdict(list)
+        self._counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+        self._samples: dict[tuple[str, str], list[str]] = defaultdict(list)
 
     def record(self, domain: str, reason: str, detail: str = "") -> None:
         if not domain:
@@ -32,15 +31,15 @@ class SourceHealth:
         with self._lock:
             return self._counts.get(domain, {}).get(reason, 0)
 
-    def reasons(self, domain: str) -> Dict[str, int]:
+    def reasons(self, domain: str) -> dict[str, int]:
         with self._lock:
             return dict(self._counts.get(domain, {}))
 
-    def tally(self) -> Dict[str, Dict[str, int]]:
+    def tally(self) -> dict[str, dict[str, int]]:
         with self._lock:
             return {domain: dict(reasons) for domain, reasons in self._counts.items()}
 
-    def samples(self, domain: str, reason: str) -> List[str]:
+    def samples(self, domain: str, reason: str) -> list[str]:
         with self._lock:
             return list(self._samples.get((domain, reason), ()))
 

@@ -1,4 +1,5 @@
-from typing import Callable, Generic, Type, TypeVar
+from collections.abc import Callable
+from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
@@ -11,7 +12,7 @@ class static_cached_property(Generic[T]):
         else:
             self.func = func
 
-    def __get__(self, instance: None, owner: Type) -> T:
+    def __get__(self, instance: None, owner: type) -> T:
         if not self._initialized:
             self._value = self.func()
             self._initialized = True

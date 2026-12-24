@@ -14,10 +14,11 @@ core stops being a deletion.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 import hashlib
 import logging
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Type
+from typing import Any
 
 from ...core import Crawler
 from ...core.models import Chapter, Novel, SearchResult, Volume
@@ -44,7 +45,7 @@ def _requirement_hint() -> str:
     )
 
 
-def _engine() -> Tuple[Any, Any]:
+def _engine() -> tuple[Any, Any]:
     """The interpreter and its fetcher, imported late so the application starts without them."""
     from sourcelib.engine.interpreter import Interpreter  # type: ignore
     from sourcelib.net.scraper import ScraperFetcher  # type: ignore
@@ -83,11 +84,11 @@ def to_novel(source: Any, novel: Novel) -> None:
     ]
 
 
-def _search_results(rows: Iterable[Any]) -> List[SearchResult]:
+def _search_results(rows: Iterable[Any]) -> list[SearchResult]:
     return [SearchResult(title=r.title, url=r.url, info=r.info, **(r.extras or {})) for r in rows]
 
 
-def build_crawler(spec: Any, root: Path, host: str, path: Path) -> Type[Crawler]:
+def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]:
     """A Crawler subclass that interprets *spec*.
 
     Every instance builds its own interpreter, because the interpreter holds per-crawl state and
@@ -116,7 +117,7 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> Type[Crawler]
 
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             super().__init__(*args, **kwargs)
-            self._interpreter: Optional[Any] = None
+            self._interpreter: Any | None = None
 
         @property
         def interpreter(self) -> Any:
@@ -181,7 +182,7 @@ def _as_source_chapter(chapter: Chapter) -> Any:
     )
 
 
-def load_specs(root: Optional[Path]) -> Dict[str, Type[Crawler]]:
+def load_specs(root: Path | None) -> dict[str, type[Crawler]]:
     """Every servable spec under *root*, as host -> Crawler subclass.
 
     Returns nothing at all when the interpreter is absent or the directory does not exist, so a
@@ -199,7 +200,7 @@ def load_specs(root: Optional[Path]) -> Dict[str, Type[Crawler]]:
     for path, reason in registry.problems:
         logger.warning(f"\\[{path}] spec could not be read: {reason}")
 
-    built: Dict[str, Type[Crawler]] = {}
+    built: dict[str, type[Crawler]] = {}
     for entry in registry.served:
         try:
             built[entry.host] = build_crawler(entry.spec, Path(root), entry.host, entry.path)

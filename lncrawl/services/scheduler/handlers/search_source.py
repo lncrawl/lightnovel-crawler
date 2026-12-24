@@ -1,5 +1,4 @@
 from difflib import SequenceMatcher
-from typing import List
 
 from ....context import ctx
 from ....core import SearchResult
@@ -43,7 +42,7 @@ class SearchSourceHandler(BatchHandler):
                 parent_id=self.job.id,
             )
 
-    def _get_search_results(self, query: str, domain: str) -> List[SearchResult]:
+    def _get_search_results(self, query: str, domain: str) -> list[SearchResult]:
         existing = self.job.extra.get("search_results")
         if existing:
             return [SearchResult(**item) for item in self.job.extra["search_results"]]
@@ -68,7 +67,7 @@ class SearchSourceHandler(BatchHandler):
         self._aggregate_results(query, results)
         return results
 
-    def _aggregate_results(self, query: str, results: List[SearchResult]) -> None:
+    def _aggregate_results(self, query: str, results: list[SearchResult]) -> None:
         root = ctx.jobs.get_root(self.job.id)
         if not root or root.id == self.job.id:
             return

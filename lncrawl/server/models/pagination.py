@@ -1,4 +1,4 @@
-from typing import Generic, List, TypeVar
+from typing import Generic, TypeVar
 
 from pydantic import BaseModel
 
@@ -9,4 +9,4 @@ class Paginated(BaseModel, Generic[T]):
     total: int
     offset: int
     limit: int
-    items: List[T]
+    items: list[T]

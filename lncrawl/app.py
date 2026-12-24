@@ -1,10 +1,9 @@
 import logging
 import os
 from pathlib import Path
-from typing import Optional
+from typing import Annotated
 
 import typer
-from typing_extensions import Annotated
 
 from .commands.config import app as config
 from .commands.crawl import app as crawl
@@ -54,7 +53,7 @@ def main(
         ),
     ] = 0,
     config: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option(
             "--config",
             "-c",

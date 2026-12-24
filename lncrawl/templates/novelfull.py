@@ -1,5 +1,5 @@
+from collections.abc import Iterable
 import re
-from typing import Iterable, List, Optional, Tuple
 from urllib.parse import urlencode
 
 from ..core import Chapter, Novel, PageSoup, SoupTemplate, Volume
@@ -49,7 +49,7 @@ class NovelFullTemplate(SoupTemplate):
         if not novel.tags:
             novel.tags = [a.text.strip() for a in soup.select(".m-imgtxt a[href^='/genre/']")]
 
-    def _fetch_chapter_page(self, url: str, page: int) -> Tuple[List[PageSoup], int, int]:
+    def _fetch_chapter_page(self, url: str, page: int) -> tuple[list[PageSoup], int, int]:
         data = self.scraper.get_json(f"{url}&page={page}")
         # Asking past the end is answered with the last page again rather than with an error.
         if int(data.get("page") or page) != page:
@@ -59,7 +59,7 @@ class NovelFullTemplate(SoupTemplate):
             raise LNException(f"No chapters found on chapter list page {page}")
         return list(tags), int(data.get("totalPage") or 1), int(data.get("totalChapters") or 0)
 
-    def _select_paged_chapters(self, list_tag: PageSoup) -> List[PageSoup]:
+    def _select_paged_chapters(self, list_tag: PageSoup) -> list[PageSoup]:
         query = urlencode({"novelId": list_tag.get_attr("data-novel-id")})
         url = self.absolute_url(f"{list_tag.get_attr('data-list-url')}?{query}")
         tags, page_count, chapter_count = self._fetch_chapter_page(url, 1)
@@ -80,7 +80,7 @@ class NovelFullTemplate(SoupTemplate):
         self,
         tag: PageSoup,
         novel: Novel,
-        volume: Optional[Volume] = None,
+        volume: Volume | None = None,
     ) -> Iterable[PageSoup]:
         if self.chapter_list_on_novel_page:
             # Not `chapter_list_selector`: its `select > option[value]` half also matches the

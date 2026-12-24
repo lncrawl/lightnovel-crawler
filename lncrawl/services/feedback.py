@@ -2,7 +2,7 @@ from datetime import datetime
 import hashlib
 import json
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import httpx
 from scraper import extract_host
@@ -18,12 +18,12 @@ _APP_LABEL = "app-feedback"
 # Marks an accepted (in-progress) feedback. Closed issues are "resolved".
 _ACCEPTED_LABEL = "feedback:accepted"
 # Feedback type <-> GitHub label mapping.
-_TYPE_LABELS: Dict[FeedbackType, str] = {
+_TYPE_LABELS: dict[FeedbackType, str] = {
     FeedbackType.GENERAL: "feedback:general",
     FeedbackType.ISSUE: "feedback:bug",
     FeedbackType.FEATURE: "feedback:feature",
 }
-_LABEL_TO_TYPE: Dict[str, FeedbackType] = {v: k for k, v in _TYPE_LABELS.items()}
+_LABEL_TO_TYPE: dict[str, FeedbackType] = {v: k for k, v in _TYPE_LABELS.items()}
 
 # Hidden metadata block embedded at the end of the issue body to carry
 # internal references (linked job/novel ids) without exposing extra UI noise.
@@ -48,22 +48,22 @@ class FeedbackService:
     def _issue_number(self, feedback_id: str) -> int:
         try:
             return int(feedback_id)
-        except (TypeError, ValueError):
-            raise ServerErrors.not_found
+        except (TypeError, ValueError) as err:
+            raise ServerErrors.not_found from err
 
-    def _meta_block(self, meta: Dict[str, Any]) -> str:
+    def _meta_block(self, meta: dict[str, Any]) -> str:
         data = {k: meta[k] for k in _META_KEYS if meta.get(k)}
         if not data:
             return ""
         return f"\n\n<!-- lncrawl:meta {json.dumps(data)} -->"
 
-    def _build_body(self, message: str, meta: Dict[str, Any]) -> str:
+    def _build_body(self, message: str, meta: dict[str, Any]) -> str:
         """The issue body is the user-confirmed message (which already carries
         any request details, error log and web app links) plus a hidden block
         of metadata used to link the feedback to a job/novel in the app."""
         return (message or "").strip() + self._meta_block(meta)
 
-    def _source_labels(self, type: FeedbackType, url: Optional[str]) -> List[str]:
+    def _source_labels(self, type: FeedbackType, url: str | None) -> list[str]:
         domain = extract_host(url) if url else ""
         if not domain:
             return []
@@ -72,7 +72,7 @@ class FeedbackService:
             labels.append("source-bug")
         return labels
 
-    def _extract_meta(self, body: Optional[str]) -> Tuple[str, Dict[str, Any]]:
+    def _extract_meta(self, body: str | None) -> tuple[str, dict[str, Any]]:
         if not body:
             return "", {}
         match = _META_RE.search(body)
@@ -84,7 +84,7 @@ class FeedbackService:
             extra = {}
         return body[: match.start()].strip(), extra
 
-    def _iso_to_ms(self, value: Optional[str]) -> int:
+    def _iso_to_ms(self, value: str | None) -> int:
         if not value:
             return 0
         try:
@@ -100,7 +100,7 @@ class FeedbackService:
         if self._user_label(user) not in labels:
             raise ServerErrors.forbidden
 
-    def _to_feedback(self, issue: dict, *, user_hash: Optional[str] = None) -> Feedback:
+    def _to_feedback(self, issue: dict, *, user_hash: str | None = None) -> Feedback:
         labels = {lb["name"] for lb in issue.get("labels", [])}
 
         type = FeedbackType.GENERAL
@@ -142,7 +142,7 @@ class FeedbackService:
         type: FeedbackType,
         subject: str,
         message: str,
-        extra: Dict[str, Any],
+        extra: dict[str, Any],
     ) -> Feedback:
         meta = {k: extra[k] for k in _META_KEYS if extra.get(k)}
         labels = [_APP_LABEL, _TYPE_LABELS[type], self._user_label(user)]
@@ -167,11 +167,11 @@ class FeedbackService:
         limit: int = 20,
         *,
         search: str = "",
-        status: Optional[FeedbackStatus] = None,
-        type: Optional[FeedbackType] = None,
+        status: FeedbackStatus | None = None,
+        type: FeedbackType | None = None,
         mine: bool = False,
     ) -> Paginated[Feedback]:
-        query: List[str] = [f'label:"{_APP_LABEL}"']
+        query: list[str] = [f'label:"{_APP_LABEL}"']
 
         if type is not None:
             query.append(f'label:"{_TYPE_LABELS[type]}"')
@@ -212,7 +212,7 @@ class FeedbackService:
                 issue = gh.get_issue(number)
             except httpx.HTTPStatusError as err:
                 if err.response.status_code == 404:
-                    raise ServerErrors.not_found
+                    raise ServerErrors.not_found from err
                 raise
         if issue.get("pull_request"):
             raise ServerErrors.not_found
@@ -223,9 +223,9 @@ class FeedbackService:
         user: User,
         feedback_id: str,
         *,
-        subject: Optional[str] = None,
-        message: Optional[str] = None,
-        type: Optional[FeedbackType] = None,
+        subject: str | None = None,
+        message: str | None = None,
+        type: FeedbackType | None = None,
     ) -> Feedback:
         number = self._issue_number(feedback_id)
         with GithubClient() as gh:
@@ -234,12 +234,12 @@ class FeedbackService:
                 raise ServerErrors.not_found
             self._ensure_owner(user, issue)
 
-            body: Optional[str] = None
+            body: str | None = None
             if message is not None:
                 _, meta = self._extract_meta(issue.get("body"))
                 body = self._build_body(message, meta)
 
-            labels: Optional[List[str]] = None
+            labels: list[str] | None = None
             if type is not None:
                 kept = [
                     lb["name"] for lb in issue.get("labels", []) if lb["name"] not in _LABEL_TO_TYPE

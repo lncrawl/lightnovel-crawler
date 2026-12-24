@@ -1,5 +1,3 @@
-from typing import Optional
-
 import sqlmodel as sa
 
 from ._base import BaseTable
@@ -15,7 +13,7 @@ class Announcement(BaseTable, table=True):
     title: str = sa.Field(
         description="Announcement title",
     )
-    message: Optional[str] = sa.Field(
+    message: str | None = sa.Field(
         nullable=True,
         sa_type=sa.Text,
         description="Announcement body (raw HTML)",
@@ -40,7 +38,7 @@ class Announcement(BaseTable, table=True):
         default=1,
         description="Bump to re-show a dismissed announcement",
     )
-    created_by: Optional[str] = sa.Field(
+    created_by: str | None = sa.Field(
         default=None,
         foreign_key="users.id",
         description="Admin who created it",

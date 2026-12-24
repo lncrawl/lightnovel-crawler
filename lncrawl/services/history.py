@@ -1,5 +1,3 @@
-from typing import Dict, Optional
-
 from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
@@ -17,10 +15,10 @@ class ReadHistoryService:
         self,
         user_id: str,
         *,
-        novel_id: Optional[str] = None,
-        volume_id: Optional[str] = None,
-        chapter_id: Optional[str] = None,
-    ) -> Dict[str, bool]:
+        novel_id: str | None = None,
+        volume_id: str | None = None,
+        chapter_id: str | None = None,
+    ) -> dict[str, bool]:
         with ctx.db.session() as sess:
             stmt = sq.select(ReadHistory)
             stmt = stmt.where(ReadHistory.user_id == user_id)
@@ -94,7 +92,7 @@ class ReadHistoryService:
 
             # Resolve the most-recently-read chapter per novel (resume target).
             # Bounded to the page's novels; read_history is tier-capped per user.
-            last_chapter: Dict[str, str] = {}
+            last_chapter: dict[str, str] = {}
             chapter_rows = sess.exec(
                 sq.select(ReadHistory.novel_id, ReadHistory.chapter_id)
                 .where(ReadHistory.user_id == user_id)

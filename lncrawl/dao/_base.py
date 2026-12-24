@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any
 
 from sqlalchemy import event
 import sqlmodel as sa
@@ -15,7 +15,7 @@ class BaseTable(sa.SQLModel):
     )
     created_at: int = sa.Field(index=True, default_factory=current_timestamp, sa_type=sa.BigInteger)
     updated_at: int = sa.Field(index=True, default_factory=current_timestamp, sa_type=sa.BigInteger)
-    extra: Dict[str, Any] = sa.Field(
+    extra: dict[str, Any] = sa.Field(
         default_factory=dict,
         sa_type=sa.JSON,
         description="Additional metadata",

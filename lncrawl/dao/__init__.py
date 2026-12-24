@@ -1,5 +1,3 @@
-from typing import List, Type
-
 from sqlalchemy import Table
 from sqlmodel import SQLModel
 
@@ -18,7 +16,7 @@ from .tag import NovelTag, Tag
 from .user import User, UserToken
 from .volume import Volume, VolumeTranslation
 
-models: List[Type[SQLModel]] = [
+models: list[type[SQLModel]] = [
     UserActivity,
     User,
     UserToken,
@@ -42,6 +40,6 @@ models: List[Type[SQLModel]] = [
     Announcement,
 ]
 
-tables: List[Table] = [
+tables: list[Table] = [
     getattr(model, "__table__") for model in models if hasattr(model, "__table__")
 ]

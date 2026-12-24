@@ -21,13 +21,14 @@ Formatted summary (Rich) is written to stderr; stdout is one down URL per line f
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 import sys
 from threading import Lock
 import time
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any
 from urllib.parse import urlparse
 
 import httpx
@@ -63,7 +64,7 @@ def _row_has_http_response(row: Any) -> bool:
     return s.isdigit() and len(s) == 3
 
 
-def _node_is_reachable(node_data: Any) -> Optional[bool]:
+def _node_is_reachable(node_data: Any) -> bool | None:
     """
     None if this node has not finished yet (should not happen after polling).
     True if any probe returned an HTTP response.
@@ -73,19 +74,16 @@ def _node_is_reachable(node_data: Any) -> Optional[bool]:
         return None
     if not isinstance(node_data, list):
         return False
-    for row in node_data:
-        if _row_has_http_response(row):
-            return True
-    return False
+    return any(_row_has_http_response(row) for row in node_data)
 
 
-def _all_nodes_down(results: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
+def _all_nodes_down(results: dict[str, Any]) -> tuple[bool, str | None]:
     """
     True if every node reported a non-reachable result (no HTTP code).
     """
     if not results:
         return False, "empty result"
-    verdicts: List[bool] = []
+    verdicts: list[bool] = []
     for node_id, node_data in results.items():
         if not node_id.endswith(".node.check-host.net"):
             continue
@@ -100,9 +98,9 @@ def _all_nodes_down(results: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
     return False, None
 
 
-def _poll_check_result(client: httpx.Client, request_id: str, timeout: float) -> Dict[str, Any]:
+def _poll_check_result(client: httpx.Client, request_id: str, timeout: float) -> dict[str, Any]:
     deadline = time.time() + timeout
-    last: Dict[str, Any] = {}
+    last: dict[str, Any] = {}
     while time.time() < deadline:
         r = client.get(f"{CHECK_HOST}/check-result/{request_id}", headers=HEADERS, timeout=30.0)
         r.raise_for_status()
@@ -122,7 +120,7 @@ def check_url_globally_down(
     url: str,
     max_nodes: int,
     poll_timeout: float,
-) -> Tuple[bool, str]:
+) -> tuple[bool, str]:
     """
     Returns (is_down_for_everyone, detail_note).
     """
@@ -159,9 +157,9 @@ def _normalize_base_url(url: str) -> str:
     return url.strip()
 
 
-def _unique_urls(items: Iterable[Any]) -> List[str]:
+def _unique_urls(items: Iterable[Any]) -> list[str]:
     seen: set[str] = set()
-    out: List[str] = []
+    out: list[str] = []
     for it in items:
         u = _normalize_base_url(it.url)
         if u not in seen:
@@ -170,13 +168,13 @@ def _unique_urls(items: Iterable[Any]) -> List[str]:
     return out
 
 
-def _report_link_from_note(note: str) -> Optional[str]:
+def _report_link_from_note(note: str) -> str | None:
     if note.startswith("report "):
         return note[7:].strip()
     return None
 
 
-def _render_tqdm_line(console: Console, *parts: Tuple[str, str]) -> str:
+def _render_tqdm_line(console: Console, *parts: tuple[str, str]) -> str:
     """Capture a single rich line for tqdm.write without breaking the bar."""
     with console.capture() as cap:
         text = Text()
@@ -193,9 +191,9 @@ def _print_final_report(
     *,
     total: int,
     ok_count: int,
-    down_rows: List[Tuple[str, str]],
-    err_rows: List[Tuple[str, str]],
-    revived_rows: Optional[List[Tuple[str, str]]] = None,
+    down_rows: list[tuple[str, str]],
+    err_rows: list[tuple[str, str]],
+    revived_rows: list[tuple[str, str]] | None = None,
 ) -> None:
     err_console.print()
     err_console.rule("[bold cyan]Source availability report[/]", align="left")
@@ -274,7 +272,7 @@ def _check_one_url(
     url: str,
     max_nodes: int,
     poll_timeout: float,
-) -> Tuple[str, str, str]:
+) -> tuple[str, str, str]:
     """
     Returns (url, status, detail). status is 'ok', 'down', or 'err'.
     """
@@ -287,13 +285,13 @@ def _check_one_url(
         return url, "err", repr(e)
 
 
-def _rejected_file() -> Optional[Path]:
+def _rejected_file() -> Path | None:
     local_file = ctx.config.crawler.local_index_file
     rejected_file = local_file.parent / "_rejected.json"
     return rejected_file if rejected_file.is_file() else None
 
 
-def _load_rejected() -> Dict[str, str]:
+def _load_rejected() -> dict[str, str]:
     rejected_file = _rejected_file()
     if rejected_file is None:
         return {}
@@ -344,7 +342,7 @@ def main(
         "--sync-remote-index",
         help="Sync remote source index on startup (slower).",
     ),
-    limit: Optional[int] = typer.Option(
+    limit: int | None = typer.Option(
         None,
         "--limit",
         help="Only check the first N unique URLs (for testing).",
@@ -367,9 +365,9 @@ def main(
     # finding this script could never report, because it only ever adds.
     already_rejected = _load_rejected() if include_rejected else {}
 
-    down_rows: List[Tuple[str, str]] = []
-    err_rows: List[Tuple[str, str]] = []
-    revived_rows: List[Tuple[str, str]] = []
+    down_rows: list[tuple[str, str]] = []
+    err_rows: list[tuple[str, str]] = []
+    revived_rows: list[tuple[str, str]] = []
     ok_count = 0
     n = len(urls)
     if n == 0:

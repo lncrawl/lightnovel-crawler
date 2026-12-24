@@ -10,7 +10,7 @@ import logging
 from mimetypes import guess_type
 import ntpath
 import os
-from typing import Any, Dict
+from typing import Any
 import zlib
 
 from base58 import b58decode, b58encode
@@ -29,7 +29,7 @@ class PBinCLIException(Exception):
 
 
 def PBinCLIError(message):
-    logger.warning("PBinCLI Error: {}".format(message))
+    logger.warning(f"PBinCLI Error: {message}")
 
 
 def path_leaf(path):
@@ -40,13 +40,13 @@ def path_leaf(path):
 def check_readable(f):
     # Checks if path exists and readable
     if not os.path.exists(f) or not os.access(f, os.R_OK):
-        PBinCLIError("Error accessing path: {}".format(f))
+        PBinCLIError(f"Error accessing path: {f}")
 
 
 def check_writable(f):
     # Checks if path is writable
     if not os.access(os.path.dirname(f) or ".", os.W_OK):
-        PBinCLIError("Path is not writable: {}".format(f))
+        PBinCLIError(f"Path is not writable: {f}")
 
 
 def json_encode(s):
@@ -100,7 +100,7 @@ class PasteV2:
             mime = "application/octet-stream"
 
         if self._debug:
-            logger.debug("Filename:\t{}\nMIME-type:\t{}".format(path_leaf(path), mime))
+            logger.debug(f"Filename:\t{path_leaf(path)}\nMIME-type:\t{mime}")
 
         self._attachment = "data:" + mime + ";base64," + b64encode(contents).decode()
         self._attachment_name = path_leaf(path)
@@ -121,7 +121,7 @@ class PasteV2:
     def getJSON(self):
         return json_encode(self._data).decode()
 
-    def loadJSON(self, data: Dict[str, Any]):
+    def loadJSON(self, data: dict[str, Any]):
         self._data = data
 
     def getHash(self):

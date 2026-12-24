@@ -6,7 +6,6 @@
 from enum import Enum
 import logging
 import re
-from typing import List, Optional
 
 import questionary
 from rich import print
@@ -35,13 +34,13 @@ def create_one(
         "--noin",
         help="Disable interactive mode",
     ),
-    locale: Optional[str] = typer.Option(
+    locale: str | None = typer.Option(
         None,
         "-l",
         "--locale",
         help="Content language (ISO 639-1 code)",
     ),
-    features: Optional[List[Feature]] = typer.Option(
+    features: list[Feature] | None = typer.Option(
         None,
         "-f",
         "--features",
@@ -166,7 +165,7 @@ def _prompt_locale() -> str:
     return language
 
 
-def _prompt_features() -> List[Feature]:
+def _prompt_features() -> list[Feature]:
     selected = questionary.checkbox(
         "Enable features:",
         choices=list(Feature),
@@ -193,7 +192,7 @@ def _prompt_openai_key() -> str:
     return questionary.text("OpenAI API Key").ask()
 
 
-def _generate_stub(name: str, base_url: str, features: List[Feature]):
+def _generate_stub(name: str, base_url: str, features: list[Feature]):
     content = """# -*- coding: utf-8 -*-
 import logging
 from typing import Iterable, Optional

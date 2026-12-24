@@ -1,4 +1,4 @@
-from typing import Iterable, Optional
+from collections.abc import Iterable
 from urllib.parse import urlencode
 
 from ..core import Novel, PageSoup, SoupTemplate, Volume
@@ -39,7 +39,7 @@ class MangaStreamTemplate(SoupTemplate):
         self,
         tag: PageSoup,
         novel: Novel,
-        volume: Optional[Volume] = None,
+        volume: Volume | None = None,
     ) -> Iterable[PageSoup]:
         first_li = tag.select_one(".eplister li")
         li_class = first_li.get_attr("class", "") if first_li else ""

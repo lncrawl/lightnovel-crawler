@@ -1,5 +1,3 @@
-from typing import Dict, List, Optional
-
 from pydantic import BaseModel, Field, computed_field
 
 from ...core.tiers import LEGACY
@@ -10,7 +8,7 @@ class AppInfo(BaseModel):
     windows: str = Field(..., description="Windows app download URL")
     linux: str = Field(..., description="Linux app download URL")
     version: str = Field(..., description="Application version")
-    home: Optional[str] = Field(None, description="Homepage URL or None")
+    home: str | None = Field(None, description="Homepage URL or None")
     pypi: str = Field(..., description="PyPI release URL")
 
 
@@ -30,7 +28,7 @@ class _CommonSourceInfo(BaseModel):
     )
 
     total_commits: int = Field(default=1, description="Total number of commits")
-    contributors: List[str] = Field(default=[], description="List of contributors")
+    contributors: list[str] = Field(default=[], description="List of contributors")
 
     @computed_field  # type: ignore[misc]
     @property
@@ -40,7 +38,7 @@ class _CommonSourceInfo(BaseModel):
 
 class CrawlerInfo(_CommonSourceInfo):
     id: str = Field(..., description="Crawler ID")
-    base_urls: List[str] = Field(..., description="List of base URLs")
+    base_urls: list[str] = Field(..., description="List of base URLs")
 
     def __hash__(self) -> int:
         return hash(self.id)
@@ -49,13 +47,13 @@ class CrawlerInfo(_CommonSourceInfo):
 class CrawlerIndex(BaseModel):
     v: int = Field(..., description="Version or build number")
     app: AppInfo = Field(..., description="Application information")
-    rejected: Dict[str, str] = Field(
+    rejected: dict[str, str] = Field(
         default_factory=dict, description="Dictionary of rejected sources"
     )
-    supported: Dict[str, str] = Field(
+    supported: dict[str, str] = Field(
         default_factory=dict, description="Dictionary of supported sources"
     )
-    crawlers: Dict[str, CrawlerInfo] = Field(
+    crawlers: dict[str, CrawlerInfo] = Field(
         default_factory=dict, description="Dictionary of crawlers"
     )
 
@@ -66,7 +64,7 @@ class SourceItem(_CommonSourceInfo):
     crawler_id: str = Field(..., description="Crawler ID")
     total_novels: int = Field(default=0, description="Total number of novels")
     is_disabled: bool = Field(default=False, description="True if the source is disabled")
-    disable_reason: Optional[str] = Field(default=None, description="Reason for disabling")
+    disable_reason: str | None = Field(default=None, description="Reason for disabling")
     # On SourceItem rather than on _CommonSourceInfo, because CrawlerInfo is the published
     # index's wire format and must stay byte-identical for clients that only know the old one.
     tier: str = Field(
@@ -107,27 +105,23 @@ class SourceDiagnosis(BaseModel):
 
     domain: str = Field(..., description="Source domain")
     url: str = Field(default="", description="Source base URL")
-    rejected: Optional[str] = Field(
-        default=None, description="Why the domain is rejected, if it is"
-    )
+    rejected: str | None = Field(default=None, description="Why the domain is rejected, if it is")
     is_disabled: bool = Field(default=False, description="True if the source is disabled")
-    disable_reason: Optional[str] = Field(default=None, description="Reason for disabling")
+    disable_reason: str | None = Field(default=None, description="Reason for disabling")
 
     known: bool = Field(
         default=False, description="False when nothing has been learned about this origin yet"
     )
-    binding_layer: Optional[int] = Field(
+    binding_layer: int | None = Field(
         default=None, description="Detection layer last found to be binding"
     )
-    binding_layer_name: Optional[str] = Field(default=None, description="Name of that layer")
-    reads: Optional[str] = Field(
+    binding_layer_name: str | None = Field(default=None, description="Name of that layer")
+    reads: str | None = Field(
         default=None,
         description="What the binding layer reads: emit, possess, hybrid or outside",
     )
-    stance: Optional[str] = Field(
-        default=None, description="What the scraper does about that layer"
-    )
-    summary: Optional[str] = Field(default=None, description="What the binding layer is")
+    stance: str | None = Field(default=None, description="What the scraper does about that layer")
+    summary: str | None = Field(default=None, description="What the binding layer is")
     tier: str = Field(default="", description="Capability set that last succeeded")
     interval: float = Field(default=0.0, description="Learned seconds between requests")
     successes: int = Field(default=0, description="Successful requests recorded")
@@ -135,11 +129,11 @@ class SourceDiagnosis(BaseModel):
     consecutive_failures: int = Field(default=0, description="Failures since the last success")
     has_clearance: bool = Field(default=False, description="True if a browser clearance is held")
 
-    health: Dict[str, int] = Field(
+    health: dict[str, int] = Field(
         default_factory=dict,
         description="Count per reason a crawl needed more than a plain fetch, this run",
     )
-    samples: Dict[str, List[str]] = Field(
+    samples: dict[str, list[str]] = Field(
         default_factory=dict, description="A few examples per health reason"
     )
     explain: str = Field(default="", description="The scraper's own account of this origin")

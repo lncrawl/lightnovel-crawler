@@ -1,8 +1,8 @@
+from collections.abc import Callable
 import gc
 import logging
 from threading import Event, Lock, Thread, current_thread
 import time
-from typing import Callable, List
 
 from ...context import ctx
 from ...exceptions import AbortedException
@@ -33,7 +33,7 @@ def reset_runner(signal: Event):
 
 class JobScheduler:
     def __init__(self) -> None:
-        self._threads: List[Thread] = []
+        self._threads: list[Thread] = []
         self._state_lock = Lock()
         self._signal = Event()
         self._signal.set()

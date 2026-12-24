@@ -3,7 +3,6 @@ from difflib import SequenceMatcher
 import gc
 import logging
 from threading import Event
-from typing import List, Optional, Union
 
 from pydantic import HttpUrl
 from scraper import extract_host
@@ -23,7 +22,7 @@ logger = logging.getLogger(__name__)
 MAX_EMPTY_ATTEMPTS = 3
 
 
-def _normalize_language(lang: Optional[str]) -> Optional[str]:
+def _normalize_language(lang: str | None) -> str | None:
     """A known base language code or None. Source-derived values include
     'multi' and regional variants (zh-cn) that must not reach the CHAR(2)
     Novel.language column."""
@@ -49,8 +48,8 @@ class CrawlerService:
         self,
         user_id: str,
         url: str,
-        signal: Optional[Event] = None,
-        custom_crawler: Optional[Crawler] = None,
+        signal: Event | None = None,
+        custom_crawler: Crawler | None = None,
     ):
         crawler = custom_crawler
         if crawler is None:
@@ -83,9 +82,9 @@ class CrawlerService:
     def fetch_novel(
         self,
         user_id: str,
-        url: Union[str, HttpUrl],
-        signal: Optional[Event] = None,
-        custom: Optional[Crawler] = None,
+        url: str | HttpUrl,
+        signal: Event | None = None,
+        custom: Crawler | None = None,
     ) -> Novel:
         # validate url
         if isinstance(url, str):
@@ -184,16 +183,16 @@ class CrawlerService:
         self,
         user_id: str,
         chapter_id: str,
-        signal: Optional[Event] = None,
-        custom: Optional[Crawler] = None,
+        signal: Event | None = None,
+        custom: Crawler | None = None,
         refresh: bool = False,
     ) -> Chapter:
         chapter = ctx.chapters.get(chapter_id)
         novel = ctx.novels.get(chapter.novel_id)
         try:
             url = HttpUrl(chapter.url)
-        except Exception:
-            raise ServerErrors.invalid_url
+        except Exception as e:
+            raise ServerErrors.invalid_url from e
         if not url.host:
             raise ServerErrors.invalid_url
 
@@ -290,16 +289,16 @@ class CrawlerService:
         self,
         user_id: str,
         image_id: str,
-        signal: Optional[Event] = None,
-        custom: Optional[Crawler] = None,
+        signal: Event | None = None,
+        custom: Crawler | None = None,
         refresh: bool = False,
     ) -> ChapterImage:
         image = ctx.images.get(image_id)
         novel = ctx.novels.get(image.novel_id)
         try:
             url = HttpUrl(image.url)
-        except Exception:
-            raise ServerErrors.invalid_url
+        except Exception as e:
+            raise ServerErrors.invalid_url from e
         if not url.host:
             raise ServerErrors.invalid_url
 
@@ -333,9 +332,9 @@ class CrawlerService:
         user_id: str,
         query: str,
         domain: str,
-        signal: Optional[Event] = None,
-        custom: Optional[Crawler] = None,
-    ) -> List[SearchResult]:
+        signal: Event | None = None,
+        custom: Crawler | None = None,
+    ) -> list[SearchResult]:
         # get crawler
         source = ctx.sources.get_source(domain)
         with self.prepare_crawler(user_id, source.url, signal, custom) as crawler:

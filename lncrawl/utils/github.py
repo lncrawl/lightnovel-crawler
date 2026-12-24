@@ -1,5 +1,4 @@
 import base64
-from typing import List, Optional
 
 import httpx
 
@@ -85,8 +84,8 @@ class GithubClient:
         content: str,
         file_path: str,
         branch: str = _DEFAULT_BRANCH,
-        user_email: Optional[str] = None,
-        user_name: Optional[str] = None,
+        user_email: str | None = None,
+        user_name: str | None = None,
     ) -> bool:
         encoded_content = base64.b64encode(content.encode()).decode()
         file_sha, remote_content = self.get_remote_file(file_path, branch)
@@ -111,7 +110,7 @@ class GithubClient:
         ).raise_for_status()
         return True
 
-    def find_open_pr(self, branch: str) -> Optional[dict]:
+    def find_open_pr(self, branch: str) -> dict | None:
         prs = (
             self._gh.get(
                 f"/repos/{_GITHUB_REPO}/pulls",
@@ -146,7 +145,7 @@ class GithubClient:
         resp.raise_for_status()
         return resp.json()
 
-    def add_labels(self, issue_number: str, labels: List[str]) -> list:
+    def add_labels(self, issue_number: str, labels: list[str]) -> list:
         # This endpoint auto-creates labels that do not exist yet.
         resp = self._gh.post(
             f"/repos/{_GITHUB_REPO}/issues/{issue_number}/labels",
@@ -184,7 +183,7 @@ class GithubClient:
         resp.raise_for_status()
         return resp.json()
 
-    def create_issue(self, *, title: str, body: str, labels: List[str]) -> dict:
+    def create_issue(self, *, title: str, body: str, labels: list[str]) -> dict:
         resp = self._gh.post(
             f"/repos/{_GITHUB_REPO}/issues",
             json={"title": title, "body": body, "labels": labels},
@@ -196,10 +195,10 @@ class GithubClient:
         self,
         number: int,
         *,
-        title: Optional[str] = None,
-        body: Optional[str] = None,
-        state: Optional[str] = None,
-        labels: Optional[List[str]] = None,
+        title: str | None = None,
+        body: str | None = None,
+        state: str | None = None,
+        labels: list[str] | None = None,
     ) -> dict:
         payload: dict = {}
         if title is not None:

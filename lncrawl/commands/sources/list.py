@@ -1,7 +1,6 @@
 import csv
 import json
 import sys
-from typing import Optional
 
 from rich import print
 import typer
@@ -13,31 +12,31 @@ from .app import app
 
 @app.command("list", help="List available sources.")
 def list_all(
-    query: Optional[str] = typer.Option(
+    query: str | None = typer.Option(
         None,
         "-q",
         "--query",
         help="Filter sources by keyword in the URL.",
     ),
-    can_search: Optional[bool] = typer.Option(
+    can_search: bool | None = typer.Option(
         None,
         "-s",
         "--can-search",
         help="Show only sources that support novel search.",
     ),
-    can_login: Optional[bool] = typer.Option(
+    can_login: bool | None = typer.Option(
         None,
         "-l",
         "--can-login",
         help="Show only sources that support login.",
     ),
-    has_mtl: Optional[bool] = typer.Option(
+    has_mtl: bool | None = typer.Option(
         None,
         "-b",
         "--mtl",
         help="Show only machine-translated sources.",
     ),
-    has_manga: Optional[bool] = typer.Option(
+    has_manga: bool | None = typer.Option(
         None,
         "-m",
         "--manga",
@@ -48,7 +47,7 @@ def list_all(
         "--with-rejected",
         help="Include rejected or disabled sources in the list.",
     ),
-    output_type: Optional[str] = typer.Option(
+    output_type: str | None = typer.Option(
         "table",
         "-o",
         "--output-type",

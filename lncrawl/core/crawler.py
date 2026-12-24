@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterable
 import hashlib
 import math
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, Iterable, List, Optional, Union
+from typing import TYPE_CHECKING, Any
 
 from pydantic.networks import HttpUrl
 from scraper import extract_base
@@ -22,7 +23,7 @@ if TYPE_CHECKING:
     from scraper import Diagnosis, Scraper
 
 
-def _as_list(value: Any) -> List[Any]:
+def _as_list(value: Any) -> list[Any]:
     if value is None:
         return []
     if isinstance(value, str):
@@ -32,8 +33,8 @@ def _as_list(value: Any) -> List[Any]:
     return [value]
 
 
-def _clean_names(value: Any) -> List[str]:
-    result: List[str] = []
+def _clean_names(value: Any) -> list[str]:
+    result: list[str] = []
     seen = set()
     for item in _as_list(value):
         name = str(item).strip() if item is not None else ""
@@ -43,8 +44,8 @@ def _clean_names(value: Any) -> List[str]:
     return result
 
 
-def _clean_genres(value: Any) -> List[str]:
-    result: List[str] = []
+def _clean_genres(value: Any) -> list[str]:
+    result: list[str] = []
     seen = set()
     for item in _as_list(value):
         genre = normalize(str(item).strip()) if item is not None else ""
@@ -54,8 +55,8 @@ def _clean_genres(value: Any) -> List[str]:
     return result
 
 
-def _clean_alt_titles(value: Any, title: str) -> List[str]:
-    result: List[str] = []
+def _clean_alt_titles(value: Any, title: str) -> list[str]:
+    result: list[str] = []
     seen = set()
     title_key = title.casefold()
     for item in _as_list(value):
@@ -72,7 +73,7 @@ def _clean_text(value: Any) -> str:
 
 
 class Crawler(ABC):
-    base_url: Union[str, List[str]]
+    base_url: str | list[str]
 
     language = ""
     has_mtl = False
@@ -143,10 +144,10 @@ class Crawler(ABC):
     # ------------------------------------------------------------------------- #
     def __init__(
         self,
-        parser: Optional[str] = None,
-        origin: Optional[str] = None,
+        parser: str | None = None,
+        origin: str | None = None,
         *,
-        scraper: Optional["Scraper"] = None,
+        scraper: Scraper | None = None,
     ) -> None:
         """
         Creates a standalone Crawler instance.
@@ -201,10 +202,10 @@ class Crawler(ABC):
     # Methods to implement in crawler
     # ------------------------------------------------------------------------- #
 
-    def initialize(self) -> None:
-        pass
+    def initialize(self) -> None:  # noqa: B027
+        """Prepare the session before anything is fetched. Does nothing unless overridden."""
 
-    def check_response(self, response: "Response", body: str) -> Optional["Diagnosis"]:
+    def check_response(self, response: Response, body: str) -> Diagnosis | None:
         """Read a response the scraper accepted, and overrule it if it is a refusal.
 
         Override where a source answers `200` to something it is actually refusing —
@@ -224,8 +225,8 @@ class Crawler(ABC):
         """
         return None
 
-    def login(self, username_or_email: str, password_or_token: str) -> None:
-        pass
+    def login(self, username_or_email: str, password_or_token: str) -> None:  # noqa: B027
+        """Sign in to the source. Does nothing unless overridden."""
 
     def search(self, query: str) -> Iterable[SearchResult]:
         """Search the source with the given query and yield SearchResult objects"""
@@ -245,7 +246,7 @@ class Crawler(ABC):
     # Utility methods that can be overriden
     # ------------------------------------------------------------------------- #
 
-    def absolute_url(self, any_url: Any, page_url: Optional[str] = None) -> str:
+    def absolute_url(self, any_url: Any, page_url: str | None = None) -> str:
         url = str(any_url or "").strip().rstrip("/")
         if not url:
             return url
@@ -353,7 +354,7 @@ class Crawler(ABC):
             total_volumes = math.ceil(total_chapters / self.chapters_per_volume)
             novel.volumes = [Volume(id=i + 1) for i in range(total_volumes)]
 
-        vol_id_map: Dict[int, int] = {}
+        vol_id_map: dict[int, int] = {}
         for index, volume in enumerate(novel.volumes):
             volume.crawler_version = crawler_version
             vol_id_map[volume.id] = index

@@ -1,7 +1,6 @@
 # https://github.com/alexwlchan/specktre
 
 import random
-from typing import Optional, Set
 
 from PIL import Image, ImageDraw
 
@@ -34,8 +33,8 @@ def generate_image(
     width: int = 512,
     height: int = 512,
     side_length: int = 50,
-    color_names: Optional[Set[ColorName]] = None,
-    color_weights: Optional[Set[ColorWeight]] = None,
+    color_names: set[ColorName] | None = None,
+    color_weights: set[ColorWeight] | None = None,
 ):
     tiles = generate_tiles(
         width,
@@ -50,7 +49,7 @@ def generate_image(
         mode="RGB",
         size=(width, height),
     )
-    for tile, color in zip(tiles, colors):
+    for tile, color in zip(tiles, colors, strict=False):
         ImageDraw.Draw(im).polygon(tile, fill=color)
 
     return im

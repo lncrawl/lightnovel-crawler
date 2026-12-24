@@ -1,7 +1,6 @@
 import logging
 import os
 from pathlib import Path
-from typing import Union
 
 from ..context import ctx
 from ..exceptions import ServerErrors
@@ -9,7 +8,7 @@ from ..utils.text_tools import is_compressed, text_compress, text_decompress
 
 logger = logging.getLogger(__name__)
 
-StrPath = Union[str, Path]
+StrPath = str | Path
 
 
 class FileService:

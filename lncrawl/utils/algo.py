@@ -1,11 +1,12 @@
+from collections.abc import Callable
 from difflib import SequenceMatcher
-from typing import Any, Callable, List, Optional, TypeVar
+from typing import Any, TypeVar
 
 T = TypeVar("T")
 
 
 def binary_search(
-    items: List[Any],
+    items: list[Any],
     target: Any,
     compare: Callable[[Any, Any], bool],
 ):
@@ -23,9 +24,9 @@ def binary_search(
 
 
 def sort_by_rank(
-    items: List[T],
+    items: list[T],
     query: str,
-    key: Optional[Callable[[T], Any]],
+    key: Callable[[T], Any] | None,
     reverse: bool = False,
 ):
     if not key:

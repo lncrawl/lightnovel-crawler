@@ -5,12 +5,12 @@ Diagrams and background to this code are on my blog:
 http://alexwlchan.net/2016/10/tiling-the-plane-with-pillow/
 """
 
+from collections.abc import Callable, Generator
 import math
 import random
-from typing import Callable, Generator, List, Optional, Tuple
 
-Point = Tuple[float, float]
-PointGenerator = Generator[List[Point], None, None]
+Point = tuple[float, float]
+PointGenerator = Generator[list[Point], None, None]
 TileGenerator = Callable[[int, int], PointGenerator]
 
 
@@ -125,7 +125,7 @@ def generate_tiles(
     image_width: int,
     image_height: int,
     side_length: int = 50,
-    generator: Optional[TileGenerator] = None,
+    generator: TileGenerator | None = None,
 ) -> PointGenerator:
     if not generator:
         generator = random_generator()

@@ -1,5 +1,3 @@
-from typing import Optional
-
 from pydantic import computed_field
 import sqlmodel as sa
 
@@ -22,12 +20,12 @@ class Library(BaseTable, table=True):
         description="Library name",
         index=True,
     )
-    description: Optional[str] = sa.Field(default=None, description="Library description")
+    description: str | None = sa.Field(default=None, description="Library description")
     is_public: bool = sa.Field(default=False, description="Is library visible to everyone")
 
     @computed_field  # type: ignore[misc]
     @property
-    def cover_file(self) -> Optional[str]:
+    def cover_file(self) -> str | None:
         """Cover image file path"""
         return self.extra.get("novel_cover")
 

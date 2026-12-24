@@ -73,7 +73,7 @@ def make_text(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
             "",
             "-" * 40,
             "",
-            f"Tags: {', '.join(map(lambda s: s.title(), novel.tags))}",
+            f"Tags: {', '.join(s.title() for s in novel.tags)}",
         ]
         if metadata.alternative_titles:
             meta_lines.append(f"Alternative titles: {', '.join(metadata.alternative_titles)}")

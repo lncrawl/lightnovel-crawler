@@ -1,5 +1,5 @@
+from collections.abc import Iterable
 import logging
-from typing import Iterable, Optional
 
 from scraper import PageSoup
 
@@ -321,9 +321,7 @@ class SoupTemplate(CrawlerTemplate):
     # Parser methods for Chapter list
     # ------------------------------------------------------------------------- #
 
-    def parse_chapter_list(
-        self, tag: PageSoup, novel: Novel, volume: Optional[Volume] = None
-    ) -> None:
+    def parse_chapter_list(self, tag: PageSoup, novel: Novel, volume: Volume | None = None) -> None:
         """Parse and set the chapters for the novel (optionally scoped to a volume)."""
         if volume is None:
             chapter_tags = self.select_chapter_tags(tag, novel)
@@ -338,7 +336,7 @@ class SoupTemplate(CrawlerTemplate):
             novel.chapters.append(chapter)
 
     def select_chapter_tags(
-        self, tag: PageSoup, novel: Novel, volume: Optional[Volume] = None
+        self, tag: PageSoup, novel: Novel, volume: Volume | None = None
     ) -> Iterable[PageSoup]:
         """Select chapter tags from the novel page (optionally scoped to a volume)."""
         chapter_tags = tag.select(self.chapter_list_selector)

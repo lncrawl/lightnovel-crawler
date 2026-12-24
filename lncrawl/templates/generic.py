@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """A last-resort crawler for novel-shaped sites that have no source of their own.
 
 Measured over a corpus of saved pages, chapter *bodies* need no site knowledge — a body
@@ -12,10 +11,12 @@ exactly like success. Nothing below is allowed to report a number without also r
 what it could not account for.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from itertools import pairwise
 import logging
 import re
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 from ..core import Chapter, Novel, PageSoup, SoupTemplate
@@ -46,21 +47,21 @@ def _shape(path: str) -> str:
     return DIGITS.sub("#", path)
 
 
-def _last_number(text: str) -> Optional[int]:
+def _last_number(text: str) -> int | None:
     found = DIGITS.findall(text or "")
     return int(found[-1]) if found else None
 
 
-def _first_number(text: str) -> Optional[int]:
+def _first_number(text: str) -> int | None:
     match = DIGITS.search(text or "")
     return int(match.group()) if match else None
 
 
 @dataclass
 class _Candidate:
-    anchors: List[Any] = field(default_factory=list)
-    urls: List[str] = field(default_factory=list)
-    titles: List[str] = field(default_factory=list)
+    anchors: list[Any] = field(default_factory=list)
+    urls: list[str] = field(default_factory=list)
+    titles: list[str] = field(default_factory=list)
     key: str = ""
     score: float = 0.0
     why: str = ""
@@ -70,9 +71,9 @@ class _Candidate:
 class GenericVerdict:
     """What was found, and what could not be accounted for."""
 
-    chapters: List[Tuple[str, str]]
+    chapters: list[tuple[str, str]]
     complete: bool
-    notes: List[str]
+    notes: list[str]
     confidence: str
     ordering: str
 
@@ -102,7 +103,7 @@ class GenericCrawler(SoupTemplate):
         if origin:
             self.base_url = [origin]
         super().__init__(parser=parser, origin=origin, scraper=scraper)
-        self.verdict: Optional[GenericVerdict] = None
+        self.verdict: GenericVerdict | None = None
 
     # ------------------------------------------------------------------ novel
 
@@ -136,7 +137,7 @@ class GenericCrawler(SoupTemplate):
     def _can_render(self) -> bool:
         return bool(getattr(self.scraper, "render_soup", None))
 
-    def _render(self, url: str) -> Optional[PageSoup]:
+    def _render(self, url: str) -> PageSoup | None:
         # A shell's own navigation satisfies `a[href]` immediately, so waiting on that
         # returns the same empty page it started with — hence a chapter-shaped condition.
         #
@@ -204,8 +205,8 @@ class GenericCrawler(SoupTemplate):
         split = urlsplit(url)
         return f"{split.scheme}://{split.netloc}{split.path}".rstrip("/")
 
-    def _group(self, soup: PageSoup, base: str, host: str) -> List[_Candidate]:
-        buckets: Dict[str, _Candidate] = {}
+    def _group(self, soup: PageSoup, base: str, host: str) -> list[_Candidate]:
+        buckets: dict[str, _Candidate] = {}
         for anchor in soup.select("a[href]"):
             raw = str(anchor.get("href") or "")
             # A bare fragment or a pure query resolves onto the novel's own path, which
@@ -234,10 +235,10 @@ class GenericCrawler(SoupTemplate):
             bucket.urls.append(url)
             bucket.titles.append(title)
 
-        out: List[_Candidate] = []
+        out: list[_Candidate] = []
         # Counting an ancestor's anchors is a full subtree scan and groups share
         # ancestors constantly, so without this the page is re-walked per group.
-        counts: Dict[int, int] = {}
+        counts: dict[int, int] = {}
         for bucket in sorted(buckets.values(), key=lambda b: -len(b.urls))[:60]:
             if len(bucket.urls) < self.min_chapters:
                 continue
@@ -245,7 +246,7 @@ class GenericCrawler(SoupTemplate):
             out.append(bucket)
         return out
 
-    def _classes(self, node) -> List[str]:
+    def _classes(self, node) -> list[str]:
         """Return CSS classes from PageSoup as individual class names."""
         value = node.get("class") or ""
         return str(value).split()
@@ -261,8 +262,8 @@ class GenericCrawler(SoupTemplate):
             node = node.parent
         return "|".join(parts)
 
-    def _score(self, cand: _Candidate, base: str, counts: Dict[int, int]) -> Tuple[float, str]:
-        reasons: List[str] = []
+    def _score(self, cand: _Candidate, base: str, counts: dict[int, int]) -> tuple[float, str]:
+        reasons: list[str] = []
         size = len(cand.urls)
         # Square-rooted: a bigger list should win, but not so decisively that a 65-entry
         # sidebar of other novels outranks a real three-chapter list on every signal.
@@ -319,8 +320,8 @@ class GenericCrawler(SoupTemplate):
         reasons.append(f"unique-titles={unique:.2f}")
         return score, ", ".join(reasons)
 
-    def _context(self, tag) -> List[str]:
-        out: List[str] = []
+    def _context(self, tag) -> list[str]:
+        out: list[str] = []
         node = tag
         for _ in range(3):
             if not node or not hasattr(node, "get"):
@@ -345,7 +346,7 @@ class GenericCrawler(SoupTemplate):
             node = node.parent
         return False
 
-    def _ancestor(self, anchors: List[Any]) -> Any:
+    def _ancestor(self, anchors: list[Any]) -> Any:
         if not anchors:
             return None
         chains = []
@@ -364,8 +365,8 @@ class GenericCrawler(SoupTemplate):
             found = chains[0][depth]
         return found
 
-    def _order(self, cand: _Candidate) -> Tuple[List[Tuple[str, str]], str]:
-        pairs = list(zip(cand.titles, cand.urls))
+    def _order(self, cand: _Candidate) -> tuple[list[tuple[str, str]], str]:
+        pairs = list(zip(cand.titles, cand.urls, strict=False))
         for label, maybe in (
             ("href-number", [_last_number(urlsplit(u).path) for u in cand.urls]),
             ("title-number", [_first_number(t) for t in cand.titles]),
@@ -373,7 +374,9 @@ class GenericCrawler(SoupTemplate):
             if any(n is None for n in maybe) or len(set(maybe)) != len(maybe):
                 continue
             numbers = [n for n in maybe if n is not None]
-            return [p for _, p in sorted(zip(numbers, pairs), key=lambda x: x[0])], label
+            return [
+                p for _, p in sorted(zip(numbers, pairs, strict=False), key=lambda x: x[0])
+            ], label
 
         numbers = [_first_number(t) for t in cand.titles]
         known = [n for n in numbers if n is not None]
@@ -384,10 +387,10 @@ class GenericCrawler(SoupTemplate):
     def _completeness(
         self,
         soup: PageSoup,
-        chapters: List[Tuple[str, str]],
+        chapters: list[tuple[str, str]],
         ordering: str,
-    ) -> Tuple[List[str], bool]:
-        notes: List[str] = []
+    ) -> tuple[list[str], bool]:
+        notes: list[str] = []
         complete = True
 
         if ordering == "href-number":
@@ -404,7 +407,7 @@ class GenericCrawler(SoupTemplate):
                 notes.append(f"numbers reach {highest} but only {len(numbers)} links were found")
                 complete = False
             ordered = sorted(numbers)
-            if any(b - a > 1 for a, b in zip(ordered, ordered[1:])):
+            if any(b - a > 1 for a, b in pairwise(ordered)):
                 complete = False
                 notes.append("the numbering has gaps")
 
@@ -462,7 +465,7 @@ class GenericCrawler(SoupTemplate):
         means a ``get_text`` over the whole subtree for each of several thousand tags,
         which is quadratic and takes minutes on a large chapter page.
         """
-        shortlist: List[Tuple[Any, int]] = []
+        shortlist: list[tuple[Any, int]] = []
         for tag in soup.find_all(["div", "article", "section", "main", "td"]):
             paragraphs = tag.find_all("p", recursive=False)
             if len(paragraphs) >= 3:

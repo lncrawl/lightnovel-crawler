@@ -1,5 +1,3 @@
-from typing import List
-
 from fastapi import APIRouter, Body, Path, Query, Security
 from fastapi.responses import StreamingResponse
 
@@ -25,7 +23,7 @@ router = APIRouter()
 def list_sources(
     skip_rejected: bool = Query(default=False, description="Send true to skip rejected sources"),
     user: User = Security(ensure_user),
-) -> List[SourceItem]:
+) -> list[SourceItem]:
     ctx.activity.record(user.id, ActivityType.SOURCES, "sources")
     count = ctx.novels.list_domains()
     result = ctx.sources.list(
@@ -94,7 +92,6 @@ async def test_source(
     req: CrawlerTestRequest = Body(...),
     user: User = Security(ensure_user),
 ) -> StreamingResponse:
-    # ctx.sources.update()
     code = ctx.github.get_source_code(domain)
     if code != req.content and not user.is_admin:
         return StreamingResponse(

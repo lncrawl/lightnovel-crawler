@@ -6,7 +6,7 @@ the server models so the configuration does not depend on the API layer.
 
 from enum import Enum
 from hashlib import md5
-from typing import Any, List, Optional
+from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 from uuid import uuid4
 
@@ -97,7 +97,7 @@ def _stable_id(entry: str) -> str:
     return md5(entry.encode("utf-8")).hexdigest()[:16]
 
 
-def from_legacy(value: str) -> List[ProxyExit]:
+def from_legacy(value: str) -> list[ProxyExit]:
     """Read the comma-separated string that `proxy_urls` used to hold.
 
     Frozen on purpose. It reads the three forms that existed before proxies became
@@ -108,7 +108,7 @@ def from_legacy(value: str) -> List[ProxyExit]:
     An entry that cannot be read is skipped rather than raised on: this runs while the
     configuration is being loaded, and one bad entry must not stop the app starting.
     """
-    exits: List[ProxyExit] = []
+    exits: list[ProxyExit] = []
     for entry in (value or "").split(","):
         entry = entry.strip()
         if not entry:
@@ -145,10 +145,10 @@ def from_legacy(value: str) -> List[ProxyExit]:
     return exits
 
 
-def load(stored: Any, legacy: str = "") -> List[ProxyExit]:
+def load(stored: Any, legacy: str = "") -> list[ProxyExit]:
     """The configured exits, importing *legacy* when nothing structured is stored."""
     if isinstance(stored, list):
-        out: List[ProxyExit] = []
+        out: list[ProxyExit] = []
         for item in stored:
             if isinstance(item, ProxyExit):
                 out.append(item)
@@ -161,7 +161,7 @@ def load(stored: Any, legacy: str = "") -> List[ProxyExit]:
     return from_legacy(legacy)
 
 
-def dump(value: Any) -> List[dict]:
+def dump(value: Any) -> list[dict]:
     """Normalise whatever a caller assigned into storable dicts, validating each.
 
     A plain string is still accepted and read as the legacy form, so the environment
@@ -171,13 +171,13 @@ def dump(value: Any) -> List[dict]:
         return []
     if isinstance(value, str):
         return [item.model_dump(mode="json") for item in from_legacy(value)]
-    items: List[ProxyExit] = []
+    items: list[ProxyExit] = []
     for item in value:
         items.append(item if isinstance(item, ProxyExit) else ProxyExit(**item))
     return [item.model_dump(mode="json") for item in items]
 
 
-def find(exits: List[ProxyExit], name: str) -> Optional[ProxyExit]:
+def find(exits: list[ProxyExit], name: str) -> ProxyExit | None:
     """The exit a status entry refers to, matched on the name it reports."""
     for item in exits:
         if item.name == name:
@@ -198,7 +198,7 @@ def public(item: ProxyExit) -> dict:
     }
 
 
-def merge_secrets(submitted: List[ProxyExit], existing: List[ProxyExit]) -> List[ProxyExit]:
+def merge_secrets(submitted: list[ProxyExit], existing: list[ProxyExit]) -> list[ProxyExit]:
     """Put back the secrets that were never sent out.
 
     A client edits what it was given, and what it was given had the token removed and the
@@ -207,7 +207,7 @@ def merge_secrets(submitted: List[ProxyExit], existing: List[ProxyExit]) -> List
     same id had, and anything actually typed wins.
     """
     by_id = {item.id: item for item in existing}
-    out: List[ProxyExit] = []
+    out: list[ProxyExit] = []
     for item in submitted:
         prior = by_id.get(item.id)
         if prior is not None:

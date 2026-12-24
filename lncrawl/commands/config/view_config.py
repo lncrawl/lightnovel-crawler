@@ -1,5 +1,3 @@
-from typing import Optional
-
 from rich import print
 import typer
 
@@ -9,7 +7,7 @@ from .app import app
 
 @app.command("view", help="View configuration sections.")
 def view_config(
-    format: Optional[str] = typer.Option(
+    format: str | None = typer.Option(
         None, "--format", "-f", help="Format to view the configuration"
     ),
 ):

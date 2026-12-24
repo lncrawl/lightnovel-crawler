@@ -1,14 +1,12 @@
-from typing import Dict, Optional
-
 from pydantic import BaseModel, Field
 
 from ...enums import ActivityType
 
 
 class UserActivityStats(BaseModel):
-    last_activity: Optional[int] = Field(default=None, description="Timestamp of last activity")
+    last_activity: int | None = Field(default=None, description="Timestamp of last activity")
     activity_count: int = Field(default=0, description="Total number of activities")
-    visits: Dict[ActivityType, int] = Field(
+    visits: dict[ActivityType, int] = Field(
         default_factory=dict, description="Visit count per activity type"
     )
 
@@ -28,7 +26,7 @@ class GlobalActivitySummary(BaseModel):
     total_users: int
     active_users: int
     total_events: int
-    by_type: Dict[ActivityType, int]
+    by_type: dict[ActivityType, int]
     dau: int = Field(default=0, description="Distinct users active in the trailing 1 day")
     mau: int = Field(default=0, description="Distinct users active in the trailing 30 days")
     new_users: int = Field(
@@ -41,7 +39,7 @@ class TopUserActivity(BaseModel):
     username: str
     email: str
     total: int
-    by_type: Dict[ActivityType, int]
+    by_type: dict[ActivityType, int]
 
 
 class TopNovelActivity(BaseModel):

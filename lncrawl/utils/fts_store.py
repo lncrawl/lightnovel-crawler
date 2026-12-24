@@ -1,5 +1,5 @@
+from collections.abc import Iterable, Mapping
 import sqlite3
-from typing import Iterable, Mapping, Set, Tuple
 
 from .event_lock import EventLock
 
@@ -74,16 +74,16 @@ class FTSStore:
             c = self._db.execute(_COUNT_SQL)
             return c.fetchone()[0]
 
-    def search(self, query: str) -> Set[str]:
+    def search(self, query: str) -> set[str]:
         """Perform a full-text search on key and return values."""
         with self._lock, self._db:
             c = self._db.execute(_SEARCH_SQL, [_escape_query(query)])
-            return set([r[0] for r in c.fetchall()])
+            return {r[0] for r in c.fetchall()}
 
     def insert_dict(self, mapping: Mapping[str, str]):
         """Insert multiple items from a key-value mapping"""
         with self._lock, self._db:
-            self._db.executemany(_DELETE_SQL, [[k] for k in mapping.keys()])
+            self._db.executemany(_DELETE_SQL, [[k] for k in mapping])
             self._db.executemany(_INSERT_SQL, mapping.items())
 
     def insert(self, key: str, value: str):
@@ -92,9 +92,9 @@ class FTSStore:
 
     def insert_keys(self, keys: Iterable[str], value: str):
         """Assign same value to multiple keys"""
-        self.insert_dict({key: value for key in keys})
+        self.insert_dict(dict.fromkeys(keys, value))
 
-    def insert_pairs(self, pairs: Iterable[Tuple[str, str]]):
+    def insert_pairs(self, pairs: Iterable[tuple[str, str]]):
         """Insert multiple items."""
         self.insert_dict(dict(pairs))
 

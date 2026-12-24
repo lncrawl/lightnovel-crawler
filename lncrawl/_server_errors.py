@@ -6,9 +6,10 @@ drag in FastAPI. These names remain importable from ``lncrawl.exceptions`` via
 its module-level ``__getattr__``; the server imports FastAPI regardless.
 """
 
+from collections.abc import Callable
 import logging
 import traceback
-from typing import Any, Callable, Generic, Optional, TypeVar
+from typing import Any, Generic, TypeVar
 
 from fastapi import HTTPException, Request, status
 from fastapi.responses import JSONResponse
@@ -20,7 +21,7 @@ E = TypeVar("E", bound=BaseException)
 
 class ServerError(HTTPException, LNException):
     def __init__(self, _status=400, *args, **kwargs) -> None:
-        self.extra: Optional[str] = None
+        self.extra: str | None = None
         super().__init__(_status, *args, **kwargs)
 
     def with_extra(self, extra: Any) -> "ServerError":

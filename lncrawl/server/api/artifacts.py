@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 from fastapi import APIRouter, Path, Query, Security
 
 from ...context import ctx
@@ -19,12 +17,12 @@ router = APIRouter()
 def list_artifacts(
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),
-    job_id: Optional[str] = Query(default=None),
-    user_id: Optional[str] = Query(default=None),
-    novel_id: Optional[str] = Query(default=None),
-    format: Optional[OutputFormat] = Query(default=None),
-    language: Optional[LanguageCode] = Query(default=None),
-    volume: Optional[int] = Query(default=None),
+    job_id: str | None = Query(default=None),
+    user_id: str | None = Query(default=None),
+    novel_id: str | None = Query(default=None),
+    format: OutputFormat | None = Query(default=None),
+    language: LanguageCode | None = Query(default=None),
+    volume: int | None = Query(default=None),
 ) -> Paginated[Artifact]:
     return ctx.artifacts.list(
         limit=limit,
@@ -41,8 +39,8 @@ def list_artifacts(
 @router.get("/enabled-formats", summary="Returns a list of enabled formats for the current user")
 def get_enabled_formats(
     user: User = Security(ensure_user),
-) -> List[OutputFormat]:
-    return list(sorted(ctx.tier.enabled_formats(user)))
+) -> list[OutputFormat]:
+    return sorted(ctx.tier.enabled_formats(user))
 
 
 @router.get(

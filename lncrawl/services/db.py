@@ -1,8 +1,9 @@
+from collections.abc import Mapping, Sequence
 from functools import cached_property
 import logging
 from pathlib import Path
 import time
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any
 
 from sqlalchemy.engine import make_url
 import sqlmodel as sa
@@ -43,8 +44,8 @@ class DB:
     def exec(
         self,
         raw_sql: str,
-        parameters: Optional[Sequence] = None,
-        execution_options: Optional[Mapping] = None,
+        parameters: Sequence | None = None,
+        execution_options: Mapping | None = None,
     ):
         r"""Executes a string SQL statement on the DBAPI cursor directly,
         without any SQL compilation steps.
@@ -195,7 +196,7 @@ class DB:
         digest = hashlib.sha256("|".join(parts).encode()).digest()
         return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
-    def _sqlite_user_version(self) -> Optional[int]:
+    def _sqlite_user_version(self) -> int | None:
         with self.engine.connect() as conn:
             return conn.exec_driver_sql("PRAGMA user_version").scalar()
 
@@ -288,7 +289,7 @@ class DB:
             with self.engine.connect() as conn:
                 for name in reflected.tables:
                     cur = conn.exec_driver_sql(f'SELECT * FROM "{name}"')
-                    snapshot[name] = ([str(k) for k in cur.keys()], list(cur.fetchall()))
+                    snapshot[name] = ([str(k) for k in cur], list(cur.fetchall()))
 
             # Rebuild the schema from the models.
             reflected.drop_all(self.engine)
@@ -386,7 +387,7 @@ class DB:
 
         return engine
 
-    def _sqlite_path(self) -> Optional[Path]:
+    def _sqlite_path(self) -> Path | None:
         url = make_url(ctx.config.db.url)
         if "sqlite" not in url.drivername:
             return None
@@ -394,7 +395,7 @@ class DB:
             return None
         return Path(url.database)
 
-    def _backup_database(self) -> Optional[Path]:
+    def _backup_database(self) -> Path | None:
         db_path = self._sqlite_path()
         if not db_path or not db_path.exists():
             return None
@@ -406,7 +407,7 @@ class DB:
         logger.info(f"Database backed up to '{backup_path}'.")
         return backup_path
 
-    def _restore_database(self, backup_path: Optional[Path]) -> bool:
+    def _restore_database(self, backup_path: Path | None) -> bool:
         db_path = self._sqlite_path()
         if not db_path or not backup_path or not backup_path.exists():
             return False
@@ -420,7 +421,7 @@ class DB:
         )
         return True
 
-    def _discard_backup(self, backup_path: Optional[Path]) -> None:
+    def _discard_backup(self, backup_path: Path | None) -> None:
         if not backup_path or not backup_path.exists():
             return
         try:
@@ -509,7 +510,6 @@ class DB:
                 conn,
                 opts={
                     "compare_type": _compare_type,
-                    # "compare_server_default": True,
                 },
             )
 

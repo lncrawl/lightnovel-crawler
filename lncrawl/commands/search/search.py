@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional
-
 from rich import print
 import typer
 
@@ -11,7 +9,7 @@ from .app import app
 
 @app.command(help="Search for novels by query string.")
 def search(
-    source_query: Optional[str] = typer.Option(
+    source_query: str | None = typer.Option(
         None,
         "-s",
         "--source",
@@ -40,7 +38,7 @@ def search(
         min=1,
         help="Maximum timeout for each search (default: 30 seconds)",
     ),
-    query: Optional[str] = typer.Argument(
+    query: str | None = typer.Argument(
         None,
         help="Search query string",
     ),

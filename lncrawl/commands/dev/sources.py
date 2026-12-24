@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Dict, List, Tuple, Type
 
 from rich import print
 from rich.markup import escape
@@ -10,7 +9,7 @@ from ...core import Crawler
 from ...core.legacy import LegacyCrawler
 from ...services.sources.helper import import_crawlers, load_source
 
-CRAWLER_SURFACE: Tuple[str, ...] = (
+CRAWLER_SURFACE: tuple[str, ...] = (
     "absolute_url",
     "check_response",
     "cleaner",
@@ -22,7 +21,7 @@ CRAWLER_SURFACE: Tuple[str, ...] = (
     "taskman",
 )
 
-LEGACY_SURFACE: Tuple[str, ...] = (
+LEGACY_SURFACE: tuple[str, ...] = (
     "cookies",
     "download_file",
     "executor",
@@ -40,20 +39,20 @@ LEGACY_SURFACE: Tuple[str, ...] = (
 )
 
 
-def _source_files() -> List[Path]:
-    files: List[Path] = []
+def _source_files() -> list[Path]:
+    files: list[Path] = []
     for root in [ctx.config.crawler.local_sources, ctx.config.crawler.user_sources]:
         if root.is_dir():
             files.extend(sorted(root.glob("**/*.py")))
     return files
 
 
-def _label(crawler: Type[Crawler]) -> str:
+def _label(crawler: type[Crawler]) -> str:
     file = Path(str(getattr(crawler, "__file__", "?")))
     return f"{file.name}:{crawler.__name__}"
 
 
-def _check_surface(crawler: Type[Crawler]) -> List[str]:
+def _check_surface(crawler: type[Crawler]) -> list[str]:
     try:
         instance = crawler()
     except Exception as e:
@@ -75,8 +74,8 @@ def _check_surface(crawler: Type[Crawler]) -> List[str]:
 
 
 def check_sources():
-    failures: List[str] = []
-    found: Dict[str, Type[Crawler]] = {}
+    failures: list[str] = []
+    found: dict[str, type[Crawler]] = {}
 
     files = _source_files()
     for file in files:

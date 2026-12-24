@@ -114,7 +114,7 @@ class BrowserNavigation:
         response = Response(
             media_type=content_type,
             status_code=resp.status_code,
-            headers=dict((k, v) for k, v in resp.headers.items() if k.lower() not in _HOP_BY_HOP),
+            headers={k: v for k, v in resp.headers.items() if k.lower() not in _HOP_BY_HOP},
         )
         response.set_cookie(
             key=apex_domain,

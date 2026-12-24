@@ -1,7 +1,8 @@
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from functools import cached_property
 from threading import Event
-from typing import Any, Callable, List, Optional
+from typing import Any
 
 from scraper import failure_kind
 
@@ -26,7 +27,7 @@ class BaseHandler(ABC):
     def __init__(
         self,
         job: Job,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
         self.job = job
         self.signal = signal or Event()
@@ -98,7 +99,7 @@ class BaseHandler(ABC):
     def _set_failure(
         self,
         error: str = "",
-        err_source: Optional[Exception] = None,
+        err_source: Exception | None = None,
         **extra: Any,
     ) -> bool:
         if err_source is not None:
@@ -155,9 +156,9 @@ class BatchHandler(BaseHandler):
     def __init__(
         self,
         job: Job,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
-        self.children: List[Job] = []
+        self.children: list[Job] = []
         super().__init__(job, signal)
 
     def process(self) -> bool:

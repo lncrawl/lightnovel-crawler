@@ -1,7 +1,9 @@
+import builtins
+from collections.abc import Iterable
 from datetime import datetime, timedelta, timezone
 import logging
 import secrets
-from typing import Any, Dict, List, Optional
+from typing import Any
 from urllib.parse import urlencode
 
 import jwt
@@ -27,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 class UserService:
     def __init__(self) -> None:
-        self._admin: Optional[User] = None
+        self._admin: User | None = None
         self._passlib = CryptContext(
             schemes=["argon2"],
             deprecated="auto",
@@ -66,8 +68,8 @@ class UserService:
 
     def encode_token(
         self,
-        payload: Dict[str, Any],
-        expiry_minutes: Optional[int] = None,
+        payload: dict[str, Any],
+        expiry_minutes: int | None = None,
     ) -> str:
         key = ctx.config.server.token_secret
         algorithm = ctx.config.server.token_algo
@@ -76,7 +78,7 @@ class UserService:
         payload["exp"] = datetime.now(timezone.utc) + timedelta(minutes=minutes)
         return jwt.encode(payload, key, algorithm)
 
-    def decode_token(self, token: str) -> Dict[str, Any]:
+    def decode_token(self, token: str) -> dict[str, Any]:
         try:
             key = ctx.config.server.token_secret
             algorithm = ctx.config.server.token_algo
@@ -87,8 +89,8 @@ class UserService:
     def generate_token(
         self,
         user: User,
-        expiry_minutes: Optional[int] = None,
-        scopes: Optional[List[Any]] = None,
+        expiry_minutes: int | None = None,
+        scopes: list[Any] | None = None,
     ) -> str:
         token_scopes = set(scopes or [])
         token_scopes.add(user.role)
@@ -100,7 +102,7 @@ class UserService:
         }
         return self.encode_token(payload, expiry_minutes)
 
-    def refresh_token(self, token: str) -> Optional[str]:
+    def refresh_token(self, token: str) -> str | None:
         payload = self.decode_token(token)
         user_id = payload.get("sub")
         if not user_id:
@@ -135,7 +137,7 @@ class UserService:
         }
         return self.encode_token(new_payload)
 
-    def verify_token(self, token: str, required_scopes: List[str] = []) -> User:
+    def verify_token(self, token: str, required_scopes: Iterable[str] = ()) -> User:
         payload = self.decode_token(token)
         user_id = payload.get("sub")
         token_scopes = payload.get("scopes", [])
@@ -153,17 +155,17 @@ class UserService:
         self,
         offset: int = 0,
         limit: int = 20,
-        search: Optional[str] = None,
-        is_verified: Optional[bool] = None,
-        is_active: Optional[bool] = None,
-        referrer: Optional[str] = None,
+        search: str | None = None,
+        is_verified: bool | None = None,
+        is_active: bool | None = None,
+        referrer: str | None = None,
     ) -> Paginated[User]:
         with ctx.db.session() as sess:
             stmt = sq.select(User)
             cnt = sq.select(sq.func.count()).select_from(User)
 
             # Apply filters
-            conditions: List[Any] = []
+            conditions: list[Any] = []
             if search:
                 q = f"%{search}%"
                 conditions.append(
@@ -241,12 +243,12 @@ class UserService:
                 tier=body.tier,
                 referrer_id=body.referrer_id,
                 password=self._hash(body.password),
-                extra=dict(
-                    email_alerts={
+                extra={
+                    "email_alerts": {
                         NotificationItem.NOVEL_SUCCESS: 1,
                         NotificationItem.ARTIFACT_SUCCESS: 1,
                     },
-                ),
+                },
             )
             sess.add(user)
             sess.commit()
@@ -362,9 +364,9 @@ class UserService:
         inviter: User,
         recipient_email: str,
         *,
-        reply_subject: Optional[str] = None,
-        in_reply_to: Optional[str] = None,
-        references: Optional[str] = None,
+        reply_subject: str | None = None,
+        in_reply_to: str | None = None,
+        references: str | None = None,
     ) -> None:
         token = self.get_signup_token(inviter)
         base_url = ctx.config.server.base_url
@@ -422,7 +424,7 @@ class UserService:
 
         return user
 
-    def list_user_tokens(self, user_id: str) -> List[UserToken]:
+    def list_user_tokens(self, user_id: str) -> builtins.list[UserToken]:
         with ctx.db.session() as sess:
             tokens = sess.exec(
                 sq.select(UserToken)
