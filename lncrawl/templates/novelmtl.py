@@ -69,10 +69,11 @@ class NovelMTLTemplate(SoupTemplate):
             task = self.taskman.submit_task(self.scraper.get_soup, url)
             futures.append(task)
 
-        for page in self.taskman.resolve(
+        for page in self.taskman.resolve_futures(
             futures,
             desc="TOC",
             unit="page",
+            fail_fast=True,
         ):
             if page:
                 yield from page.select(self.chapter_list_selector)

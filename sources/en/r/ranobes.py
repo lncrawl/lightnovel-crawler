@@ -61,10 +61,11 @@ class RanobeLibCrawler(SoupTemplate):
         # Page 1 holds the newest chapters, so it is the last page to read, not the first.
         page_soups = [
             page
-            for page in self.taskman.resolve(
+            for page in self.taskman.resolve_futures(
                 futures,
                 desc="Chapters",
                 unit="page",
+                fail_fast=True,
             )
             if page
         ] + [tag]
