@@ -4,7 +4,7 @@ import secrets
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlencode
 
-from jose import jwt
+import jwt
 from passlib.context import CryptContext
 from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
@@ -80,7 +80,7 @@ class UserService:
         try:
             key = ctx.config.server.token_secret
             algorithm = ctx.config.server.token_algo
-            return jwt.decode(token, key, algorithm)
+            return jwt.decode(token, key, algorithms=[algorithm])
         except Exception as e:
             raise ServerErrors.unauthorized from e
 
