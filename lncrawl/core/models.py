@@ -1,16 +1,80 @@
 from datetime import date, datetime
+from enum import Enum
 from typing import Any, Dict, List, Optional
 
 from box import Box
 from pydantic import BaseModel
 
 __all__ = [
+    "NOVEL_METADATA_FIELDS",
+    "NovelStatus",
+    "parse_status",
     "Novel",
     "Volume",
     "Chapter",
     "SearchResult",
     "CombinedSearchResult",
 ]
+
+
+NOVEL_METADATA_FIELDS = (
+    "status",
+    "alternative_titles",
+    "genres",
+    "translators",
+    "editors",
+    "original_publisher",
+    "english_publisher",
+    "edition",
+    "is_adult",
+    "novelupdates_url",
+)
+
+
+class NovelStatus(str, Enum):
+    unknown = "Unknown"
+    ongoing = "Ongoing"
+    completed = "Completed"
+    hiatus = "Hiatus"
+    cancelled = "Cancelled"
+
+
+_STATUS_WORDS = {
+    "ongoing": NovelStatus.ongoing,
+    "on going": NovelStatus.ongoing,
+    "releasing": NovelStatus.ongoing,
+    "translating": NovelStatus.ongoing,
+    "in_progress": NovelStatus.ongoing,
+    "in progress": NovelStatus.ongoing,
+    "publishing": NovelStatus.ongoing,
+    "serializing": NovelStatus.ongoing,
+    "completed": NovelStatus.completed,
+    "complete": NovelStatus.completed,
+    "finished": NovelStatus.completed,
+    "end": NovelStatus.completed,
+    "ended": NovelStatus.completed,
+    "hiatus": NovelStatus.hiatus,
+    "on hold": NovelStatus.hiatus,
+    "on-hold": NovelStatus.hiatus,
+    "paused": NovelStatus.hiatus,
+    "inactive": NovelStatus.hiatus,
+    "cancelled": NovelStatus.cancelled,
+    "canceled": NovelStatus.cancelled,
+    "discontinued": NovelStatus.cancelled,
+    "abandoned": NovelStatus.cancelled,
+    "unknown": NovelStatus.unknown,
+}
+
+
+def parse_status(text: Optional[str]) -> Optional[str]:
+    """Map a status label from a source to a NovelStatus value, or None if unknown."""
+    if isinstance(text, NovelStatus):
+        return text.value
+    if not isinstance(text, str):
+        return None
+    key = " ".join(text.strip().lower().split())
+    status = _STATUS_WORDS.get(key)
+    return status.value if status is not None else None
 
 
 _keys_ = "__model_keys__"
@@ -166,6 +230,16 @@ class Novel(_ModelBox):
         is_mtl: Optional[bool] = None,
         is_rtl: Optional[bool] = None,
         crawler_version: Optional[str] = None,
+        status: Optional[str] = None,
+        alternative_titles: List[str] = [],
+        genres: List[str] = [],
+        translators: List[str] = [],
+        editors: List[str] = [],
+        original_publisher: str = "",
+        english_publisher: str = "",
+        edition: str = "",
+        is_adult: Optional[bool] = None,
+        novelupdates_url: str = "",
         **kwargs: Any,
     ) -> None:
         self.crawler_version = crawler_version
@@ -181,7 +255,29 @@ class Novel(_ModelBox):
         self.synopsis = synopsis
         self.volumes = volumes
         self.chapters = chapters
+        self.status = status
+        self.alternative_titles = alternative_titles
+        self.genres = genres
+        self.translators = translators
+        self.editors = editors
+        self.original_publisher = original_publisher
+        self.english_publisher = english_publisher
+        self.edition = edition
+        self.is_adult = is_adult
+        self.novelupdates_url = novelupdates_url
         super().__init__(**kwargs)
+
+    def get_metadata(self) -> Dict[str, Any]:
+        """Return the non-empty source metadata fields for persistence."""
+        metadata: Dict[str, Any] = {}
+        for field in NOVEL_METADATA_FIELDS:
+            value = self.get(field)
+            if field == "is_adult":
+                if value is not None:
+                    metadata[field] = value
+            elif value:
+                metadata[field] = value
+        return metadata
 
     def add_volume(
         self,
