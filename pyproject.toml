@@ -39,7 +39,7 @@ dependencies = [
   "httpx[brotli,http2]>=0.27.0",
   "humanize>=4.0.0",
   "imap-tools>=1.10.0",
-  "lncrawl-scraper[all]~=1.9",
+  "lncrawl-scraper[all]~=1.9,>=1.9.1",
   "lncrawl-sourcelib[fetch]>=0.1.11,<0.3",
   "lncrawl-translator>=0.2.1",
   "lxml>=5.4.0,<7.0.0",
