@@ -108,7 +108,7 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> Type[Crawler]
 
         # Never left empty: the index derives a language from the file path when a crawler
         # declares none, which for a spec would yield its filename. Detection at crawl time
-        # overrides this anyway (RFC-0001 section 3.2).
+        # overrides this anyway (source format section 7.4).
         language = spec.language or "en"
         has_mtl = spec.has_mtl
         has_manga = spec.has_manga
