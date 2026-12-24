@@ -7,22 +7,26 @@ logger = logging.getLogger(__name__)
 
 
 class IndowebnovelCrawler(LegacyCrawler):
-    base_url = "https://indowebnovel.id/"
-
-    def initialize(self):
-        self.scraper.origin = "https://indowebnovel.id/"
+    base_url = [
+        "https://indowebnovel.com/",
+        "https://indowebnovel.id/",
+    ]
 
     def read_novel_info(self):
         # url = self.novel_url.replace('https://yukinovel.me', 'https://yukinovel.id')
         logger.debug("Visiting %s", self.novel_url)
         soup = self.get_soup(self.novel_url)
 
-        possible_title = soup.select_one("div.series-title")
+        possible_title = soup.select_one("div.series-title h2")
         assert possible_title, "No novel title"
         self.novel_title = possible_title.get_text(" ")
         logger.info("Novel title: %s", self.novel_title)
 
         self.novel_author = "Translated by Indowebnovel"
+        for label in soup.select("li > b"):
+            if label.text.strip() == "Author":
+                author = label.find_next_sibling("span")
+                self.novel_author = author.text.strip() or self.novel_author
         logger.info("Novel author: %s", self.novel_author)
 
         possible_image = soup.select_one("div.series-thumb img")
@@ -51,6 +55,6 @@ class IndowebnovelCrawler(LegacyCrawler):
 
     def download_chapter_body(self, chapter):
         soup = self.get_soup(chapter["url"])
-        contents = soup.select("div.content div.reader p")
+        contents = soup.select("div.content > div.container p")
         body = [str(p) for p in contents if p.text.strip()]
         return "<p>" + "</p><p>".join(body) + "</p>"

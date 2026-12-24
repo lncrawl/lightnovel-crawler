@@ -20,7 +20,7 @@ class NovelbuddyCrawler(SoupTemplate):
     has_mtl = True
     can_search = True
 
-    chapter_body_selector = "article"
+    chapter_body_selector = "article .novel-tts-content"
 
     def initialize(self) -> None:
         self.title_data: Dict[str, Any] = {}
@@ -39,9 +39,13 @@ class NovelbuddyCrawler(SoupTemplate):
         # author links falls through to the site-wide meta tags, which name NovelBuddy
         # itself and a list of SEO keywords. The API answers both properly, so the page is
         # fetched for the chapter text alone.
-        slug = urlparse(self.absolute_url(novel.url)).path.strip("/").split("/")[0]
-        lookup = self.scraper.get_json(f"{API_URL}/titles/by-slug/{slug}")
-        title_id = lookup["data"]["new_url"].rsplit("/", 1)[-1].split("-", 1)[0]
+        path = urlparse(self.absolute_url(novel.url)).path.strip("/").split("/")
+        if path[0] == "titles" and len(path) > 1:
+            # The current address, /titles/<id>-<slug>. An older one is only the slug.
+            title_id = path[1].split("-", 1)[0]
+        else:
+            lookup = self.scraper.get_json(f"{API_URL}/titles/by-slug/{path[0]}")
+            title_id = lookup["data"]["new_url"].rsplit("/", 1)[-1].split("-", 1)[0]
         detail = self.scraper.get_json(f"{API_URL}/titles/{title_id}")
         self.title_data = (detail.get("data") or {}).get("title") or {}
         self.title_data["id"] = title_id
