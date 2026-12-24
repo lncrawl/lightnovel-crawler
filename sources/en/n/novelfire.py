@@ -26,6 +26,12 @@ class NovelFireCrawler(LegacyCrawler):
         img = soup.select_one(".cover img")
         self.novel_cover = self.absolute_url(img["src"])
 
+        possible_synopsis = soup.select("div.summary div.content p")
+        if possible_synopsis:
+            self.novel_synopsis = "\n".join([str(p.text) for p in possible_synopsis])
+
+        self.novel_tags = [a.text.strip() for a in soup.select(".categories a.property-item")]
+
         vol_id = 1
         vol_url = self.novel_url + "/chapters"
 
