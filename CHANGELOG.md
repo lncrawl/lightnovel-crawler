@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **A setting to read sites from declarative definitions**, off by default. They are still being migrated, and one that has gone stale would replace a Python crawler that works.
+
+### Changed
+
+- **Browser fingerprints are current again** — Firefox 160 and Chrome 154, on Python 3.10 and newer. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
+
+### Fixed
+
+- **The server starts on a fresh install.** Newer FastAPI releases reject an argument it was passing, so `lncrawl app` crashed before opening.
+- **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
+- **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
+- **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
+- **`chrysanthemumgarden.com` is flagged as rejected**; the site has shut down.
+
 ## [4.14.0] - 2026-08-03
 
 ### Added
