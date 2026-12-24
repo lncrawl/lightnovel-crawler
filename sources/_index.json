@@ -1,11 +1,11 @@
 {
-  "v": 1785764141,
+  "v": 1798122923,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
-    "version": "4.13.1",
+    "version": "4.14.0",
     "home": null,
-    "pypi": "https://pypi.org/project/lightnovel-crawler/4.13.1/"
+    "pypi": "https://pypi.org/project/lightnovel-crawler/4.14.0/"
   },
   "rejected": {
     "http://boxnovel.org/": "No longer operational",
@@ -44,6 +44,7 @@
     "https://boxnovel.org/": "No longer operational",
     "https://bronovel.com/": "Site is down",
     "https://chapmanganato.com/": "Site is down",
+    "https://chrysanthemumgarden.com/": "Shut down after a cease and desist notice",
     "https://clicknovel.net/": "The domain has expired",
     "https://comiko.net/": "Site is down",
     "https://daonovel.com/": "Site is down",
@@ -228,7 +229,6 @@
     "http://id.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
     "http://id.mtlnovels.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
     "http://lightnovels.live/": "91c5206fdb455e0ef8ccfc47afc9e342",
-    "http://novelfull.com/": "0280d2ad55af148cebbcc23b01f76501",
     "http://readlightnovel.online/": "d62869404e4b5dd6b19addc645f7fd81",
     "http://readonlinenovels.com/": "ecba53c371e28a036e4ae2befdfbd68a",
     "http://www.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
@@ -263,7 +263,6 @@
     "https://cclawtranslations.home.blog/": "669ec4e7ae359ad6e74f2f7e13592f9f",
     "https://centralnovel.com/": "10fcb6cda7d6ad8908224f58984f9398",
     "https://chireads.com/": "ad1884d2ad83aa3b44d7fc40189cca81",
-    "https://chrysanthemumgarden.com/": "01ce3605495d9a2420e6477ece6c427e",
     "https://ckandawrites.online/": "062af6d3ce28b480656e083165054ab6",
     "https://coffeemanga.io/": "674a705cda2db0c450326d23d583ce84",
     "https://comrademao.com/": "b78b6c6d6acf16832f3a363d3389c8dc",
@@ -315,6 +314,7 @@
     "https://ifreedom.su/": "56cf47825b16189855ee706f2762d59a",
     "https://illusia.com.br/": "3473a8c6b7d9c2848a99d74916bb603f",
     "https://inadequatetranslations.wordpress.com/": "6459128db0862ce2e581885367a822b1",
+    "https://indowebnovel.com/": "9332f4727272ca2ff416a70a6cf71a71",
     "https://indowebnovel.id/": "9332f4727272ca2ff416a70a6cf71a71",
     "https://infinitenoveltranslations.net/": "379fa903b7a8a3057cc39c221973024c",
     "https://isotls.com/": "cfbefe946bd2725fd6bea441389cd888",
@@ -508,7 +508,7 @@
     "https://www.f-w-o.com/": "553a1e4deba430c68189a6de0f997fa3",
     "https://www.fanfiction.net/": "14aaaf5ffaea6a3d3fb3bf29df292e6b",
     "https://www.fanmtl.com/": "ac58f2f9c01e3a844372f0ab4ff75244",
-    "https://www.fansmtl.com/": "ac58f2f9c01e3a844372f0ab4ff75244",
+    "https://www.fansmtl.com/": "91342afbe191ee00acce8634c299517d",
     "https://www.fictionpress.com/": "ed2e10ed53d06b93305e8a2425f9645d",
     "https://www.flying-lines.com/": "de68310ccc657297706130bb9b29e81f",
     "https://www.foxaholic.com/": "4a7f2dd3ebdb72eb35b9aa50cdebe390",
@@ -647,7 +647,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/p/pandamtl.py"
     },
     "0280d2ad55af148cebbcc23b01f76501": {
-      "version": 1711433823,
+      "version": 1798112626,
       "md5": "adee5c5f039c86df00f12e9b49b2baf6",
       "file_path": "sources/en/n/novelfull.py",
       "language": "en",
@@ -656,7 +656,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 50,
+      "total_commits": 51,
       "contributors": [
         "Galunid",
         "SirGryphin",
@@ -669,8 +669,7 @@
       "id": "0280d2ad55af148cebbcc23b01f76501",
       "base_urls": [
         "https://novelfull.com/",
-        "https://novelfull.net/",
-        "http://novelfull.com/"
+        "https://novelfull.net/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/n/novelfull.py"
     },
@@ -752,7 +751,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 10,
+      "total_commits": 3,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -764,7 +763,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/fr/lightnovelfr.py"
     },
     "060850d5752549642e6f723f7b03bb85": {
-      "version": 1782642511,
+      "version": 1798112626,
       "md5": "fab2fc97d4e24e74ec86b3ced4f6d5c5",
       "file_path": "sources/en/f/freewebnovel.py",
       "language": "en",
@@ -773,7 +772,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 2.0,
-      "total_commits": 38,
+      "total_commits": 39,
       "contributors": [
         "CryZFix",
         "SirGryphin",
@@ -817,7 +816,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 80,
+      "total_commits": 93,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -864,7 +863,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 94,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -954,7 +953,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 61,
+      "total_commits": 62,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1155,7 +1154,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 83,
+      "total_commits": 97,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1180,7 +1179,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 94,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1205,7 +1204,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 28,
+      "total_commits": 27,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1249,7 +1248,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 94,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1296,7 +1295,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 78,
+      "total_commits": 91,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1668,7 +1667,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 82,
+      "total_commits": 95,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1693,7 +1692,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 76,
+      "total_commits": 74,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -1716,7 +1715,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 83,
+      "total_commits": 96,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -1762,11 +1761,10 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 1.4,
-      "total_commits": 8,
+      "total_commits": 7,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
-        "watzeedzad",
         "zerty"
       ],
       "id": "194137d61b560bbf41dbff305a8b4c5e",
@@ -1785,7 +1783,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 12,
+      "total_commits": 5,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -1873,8 +1871,8 @@
       "request_rate_limit": 3.0,
       "total_commits": 74,
       "contributors": [
-        "AncientCatz",
         "SirGryphin",
+        "amritoo",
         "dipu-bd",
         "yudilee",
         "zerty"
@@ -2187,7 +2185,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/k/kaoritranslation.py"
     },
     "258340a1925835bbd2033a38fb658d32": {
-      "version": 1785703836,
+      "version": 1798112626,
       "md5": "00713657f2ab2557903f7e5b231cc0b0",
       "file_path": "sources/en/r/ranobes.py",
       "language": "en",
@@ -2196,7 +2194,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 37,
+      "total_commits": 38,
       "contributors": [
         "dipu-bd",
         "zerty"
@@ -2259,7 +2257,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 20,
+      "total_commits": 23,
       "contributors": [
         "SirGryphin",
         "dipu-bd"
@@ -2494,7 +2492,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 10,
+      "total_commits": 24,
       "contributors": [
         "SirGryphin",
         "dipu-bd"
@@ -2535,7 +2533,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 73,
+      "total_commits": 71,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -2649,9 +2647,8 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 5,
+      "total_commits": 2,
       "contributors": [
-        "dipu-bd",
         "idMysteries"
       ],
       "id": "2fb87f4f53ab502608c87560c56ab6ff",
@@ -2691,7 +2688,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 72,
+      "total_commits": 71,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -2705,7 +2702,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/t/tunovelaligera.py"
     },
     "30de658a792c6660925500d64c6b32af": {
-      "version": 1785699063,
+      "version": 1798112626,
       "md5": "a3de8df65814699577fa3d5a970e40e0",
       "file_path": "sources/en/n/novelphoenix.py",
       "language": "en",
@@ -2714,7 +2711,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 1,
+      "total_commits": 2,
       "contributors": [
         "dipu-bd"
       ],
@@ -2734,7 +2731,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 71,
+      "total_commits": 69,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -2811,16 +2808,16 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/r/relibrary.py"
     },
     "351ed9a0f61e105b5181061896b65bbb": {
-      "version": 1775456139,
+      "version": 1798112626,
       "md5": "548d9a5eaa8f3abdb17df09e72c37ecb",
       "file_path": "sources/en/w/wuxiaclick.py",
       "language": "en",
       "has_manga": false,
       "can_login": false,
-      "can_search": false,
+      "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 9,
+      "total_commits": 10,
       "contributors": [
         "dipu-bd",
         "jere344"
@@ -2972,9 +2969,8 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 10,
+      "total_commits": 3,
       "contributors": [
-        "dipu-bd",
         "idMysteries"
       ],
       "id": "37f85ec088e81f777e2c3c80a9683903",
@@ -3025,7 +3021,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/ar/arnovel.py"
     },
     "3959541b769a379cac11be325f583b2a": {
-      "version": 1785522804,
+      "version": 1798112626,
       "md5": "eba80ce565f166af9367ac1ab0bcfa0c",
       "file_path": "sources/multi/wtrlab.py",
       "language": "multi",
@@ -3034,7 +3030,7 @@
       "can_search": false,
       "has_mtl": true,
       "request_rate_limit": 1.0,
-      "total_commits": 25,
+      "total_commits": 27,
       "contributors": [
         "dipu-bd",
         "zGadli"
@@ -3187,7 +3183,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 20.0,
-      "total_commits": 29,
+      "total_commits": 28,
       "contributors": [
         "Aeterno8",
         "dipu-bd",
@@ -3399,7 +3395,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 79,
+      "total_commits": 92,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -3616,7 +3612,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 74,
+      "total_commits": 72,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -3652,7 +3648,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/4/4scanlation.py"
     },
     "492d028ee4507260f0ea8b1703861104": {
-      "version": 1782800507,
+      "version": 1798112626,
       "md5": "6b15aacea4d2c0d7d0cf36a67973c611",
       "file_path": "sources/en/l/lightnovetrans.py",
       "language": "en",
@@ -3661,7 +3657,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 21,
+      "total_commits": 22,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -3735,7 +3731,7 @@
       "can_search": false,
       "has_mtl": true,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 85,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -4012,9 +4008,8 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 11,
+      "total_commits": 4,
       "contributors": [
-        "dipu-bd",
         "idMysteries"
       ],
       "id": "54b2134df1ae40fa2431d3dbaeae7510",
@@ -4033,7 +4028,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 73,
+      "total_commits": 74,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -4414,7 +4409,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 8,
+      "total_commits": 10,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -4526,8 +4521,9 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 67,
+      "total_commits": 73,
       "contributors": [
+        "AncientCatz",
         "SirGryphin",
         "dipu-bd",
         "yudilee"
@@ -4653,7 +4649,7 @@
       "can_search": true,
       "has_mtl": true,
       "request_rate_limit": 3.0,
-      "total_commits": 22,
+      "total_commits": 23,
       "contributors": [
         "dipu-bd"
       ],
@@ -4694,7 +4690,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 74,
+      "total_commits": 72,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -4717,7 +4713,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 94,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -4811,7 +4807,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 86,
+      "total_commits": 99,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -4922,7 +4918,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 78,
+      "total_commits": 91,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -4947,7 +4943,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 75,
+      "total_commits": 73,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -4990,7 +4986,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 72,
+      "total_commits": 74,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -5143,7 +5139,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 76,
+      "total_commits": 74,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -5207,10 +5203,12 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 33,
+      "total_commits": 76,
       "contributors": [
+        "Galunid",
         "SirGryphin",
         "dipu-bd",
+        "kuwoyuki",
         "yudilee"
       ],
       "id": "71453266e3c9d5a57e3f7a2338c21f09",
@@ -5269,7 +5267,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 13,
+      "total_commits": 6,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -5290,7 +5288,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 21,
+      "total_commits": 22,
       "contributors": [
         "SirGryphin",
         "dipu-bd"
@@ -5311,7 +5309,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 12,
+      "total_commits": 5,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -5440,7 +5438,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 85,
+      "total_commits": 99,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -5465,7 +5463,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 86,
+      "total_commits": 97,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -5602,7 +5600,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 64,
+      "total_commits": 67,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -5750,7 +5748,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 10,
+      "total_commits": 13,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -6114,7 +6112,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 8,
+      "total_commits": 11,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -6227,9 +6225,8 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 9,
+      "total_commits": 2,
       "contributors": [
-        "dipu-bd",
         "idMysteries"
       ],
       "id": "930238810d342d233fb3e2fcfb33088d",
@@ -6239,7 +6236,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/p/pandamanga.py"
     },
     "9332f4727272ca2ff416a70a6cf71a71": {
-      "version": 1775148284,
+      "version": 1798112626,
       "md5": "1d5ff3c9bc9a65c6374d821d23ecee2b",
       "file_path": "sources/id/indowebnovel.py",
       "language": "id",
@@ -6248,7 +6245,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 65,
+      "total_commits": 66,
       "contributors": [
         "AncientCatz",
         "dipu-bd",
@@ -6257,6 +6254,7 @@
       ],
       "id": "9332f4727272ca2ff416a70a6cf71a71",
       "base_urls": [
+        "https://indowebnovel.com/",
         "https://indowebnovel.id/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/id/indowebnovel.py"
@@ -6271,7 +6269,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 25,
+      "total_commits": 26,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -6295,7 +6293,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 75,
+      "total_commits": 88,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -6320,7 +6318,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 73,
+      "total_commits": 76,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -6343,7 +6341,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 83,
+      "total_commits": 97,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -6408,7 +6406,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 11,
+      "total_commits": 25,
       "contributors": [
         "SirGryphin",
         "dipu-bd"
@@ -6453,7 +6451,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 82,
+      "total_commits": 95,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -6659,10 +6657,11 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 66,
+      "total_commits": 69,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
+        "kuwoyuki",
         "yudilee"
       ],
       "id": "97bb1ad87adcfc56d002f9c38f0bf2ee",
@@ -6840,8 +6839,8 @@
       "request_rate_limit": 3.0,
       "total_commits": 71,
       "contributors": [
-        "AncientCatz",
         "SirGryphin",
+        "amritoo",
         "dipu-bd",
         "jere344",
         "yudilee"
@@ -6902,7 +6901,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 76,
+      "total_commits": 89,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -6950,7 +6949,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 9,
+      "total_commits": 12,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -6996,7 +6995,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 78,
+      "total_commits": 91,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -7212,10 +7211,12 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 19,
+      "total_commits": 73,
       "contributors": [
         "SirGryphin",
-        "dipu-bd"
+        "dipu-bd",
+        "kuwoyuki",
+        "yudilee"
       ],
       "id": "a95ab3011120d47864a566dce33e7f7b",
       "base_urls": [
@@ -7298,7 +7299,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 17,
+      "total_commits": 70,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -7471,7 +7472,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 72,
+      "total_commits": 71,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -7625,7 +7626,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 94,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -7740,8 +7741,9 @@
       "can_search": false,
       "has_mtl": true,
       "request_rate_limit": 3.0,
-      "total_commits": 13,
+      "total_commits": 14,
       "contributors": [
+        "AncientCatz",
         "dipu-bd",
         "dragonroad99"
       ],
@@ -7912,7 +7914,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 11,
+      "total_commits": 4,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -7976,7 +7978,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 82,
+      "total_commits": 95,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -8049,7 +8051,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 82,
+      "total_commits": 94,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -8068,7 +8070,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/m/mangarosie.py"
     },
     "c0a3610807e73628eb7808e2fb29c820": {
-      "version": 1785613888,
+      "version": 1798112626,
       "md5": "c906b4c10ea24e77331ee6434a0b0771",
       "file_path": "sources/en/n/novelbuddy.py",
       "language": "en",
@@ -8077,7 +8079,7 @@
       "can_search": true,
       "has_mtl": true,
       "request_rate_limit": 3.0,
-      "total_commits": 9,
+      "total_commits": 10,
       "contributors": [
         "RlmUwU",
         "dipu-bd"
@@ -8274,7 +8276,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 12,
+      "total_commits": 5,
       "contributors": [
         "dipu-bd",
         "idMysteries"
@@ -8315,7 +8317,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 20.0,
-      "total_commits": 32,
+      "total_commits": 31,
       "contributors": [
         "Aeterno8",
         "Zokhoi",
@@ -8705,7 +8707,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 1.0,
-      "total_commits": 7,
+      "total_commits": 8,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -8749,7 +8751,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 79,
+      "total_commits": 83,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -9060,7 +9062,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 77,
+      "total_commits": 90,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -9105,7 +9107,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 80,
+      "total_commits": 93,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -9213,7 +9215,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 20.0,
-      "total_commits": 31,
+      "total_commits": 30,
       "contributors": [
         "Aeterno8",
         "Zokhoi",
@@ -9493,7 +9495,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 80,
+      "total_commits": 93,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -9586,7 +9588,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 70,
+      "total_commits": 69,
       "contributors": [
         "SirGryphin",
         "amritoo",
@@ -9633,7 +9635,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 70,
+      "total_commits": 74,
       "contributors": [
         "AncientCatz",
         "SirGryphin",
@@ -9744,7 +9746,7 @@
       "can_search": false,
       "has_mtl": true,
       "request_rate_limit": 1.4,
-      "total_commits": 8,
+      "total_commits": 9,
       "contributors": [
         "dipu-bd",
         "jere344",
@@ -10098,7 +10100,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 81,
+      "total_commits": 92,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -10189,7 +10191,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 80,
+      "total_commits": 93,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -10283,7 +10285,7 @@
       "can_search": true,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 71,
+      "total_commits": 70,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -10415,7 +10417,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 67,
+      "total_commits": 71,
       "contributors": [
         "SirGryphin",
         "dipu-bd",
@@ -10672,6 +10674,28 @@
       "site_admin": false,
       "contributions": 8
     },
+    "bygourou": {
+      "login": "bygourou",
+      "id": 86294972,
+      "node_id": "MDQ6VXNlcjg2Mjk0OTcy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/86294972?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bygourou",
+      "html_url": "https://github.com/bygourou",
+      "followers_url": "https://api.github.com/users/bygourou/followers",
+      "following_url": "https://api.github.com/users/bygourou/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bygourou/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bygourou/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bygourou/subscriptions",
+      "organizations_url": "https://api.github.com/users/bygourou/orgs",
+      "repos_url": "https://api.github.com/users/bygourou/repos",
+      "events_url": "https://api.github.com/users/bygourou/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bygourou/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false,
+      "contributions": 106
+    },
     "claude": {
       "login": "claude",
       "id": 81847,
@@ -10692,7 +10716,7 @@
       "type": "User",
       "user_view_type": "public",
       "site_admin": false,
-      "contributions": 15
+      "contributions": 22
     },
     "dependabot[bot]": {
       "login": "dependabot[bot]",
@@ -10736,7 +10760,7 @@
       "type": "User",
       "user_view_type": "public",
       "site_admin": false,
-      "contributions": 4621
+      "contributions": 4627
     },
     "divyam-gawde": {
       "login": "divyam-gawde",
@@ -10803,28 +10827,6 @@
       "user_view_type": "public",
       "site_admin": false,
       "contributions": 170
-    },
-    "jere344": {
-      "login": "jere344",
-      "id": 86294972,
-      "node_id": "MDQ6VXNlcjg2Mjk0OTcy",
-      "avatar_url": "https://avatars.githubusercontent.com/u/86294972?v=4",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/jere344",
-      "html_url": "https://github.com/jere344",
-      "followers_url": "https://api.github.com/users/jere344/followers",
-      "following_url": "https://api.github.com/users/jere344/following{/other_user}",
-      "gists_url": "https://api.github.com/users/jere344/gists{/gist_id}",
-      "starred_url": "https://api.github.com/users/jere344/starred{/owner}{/repo}",
-      "subscriptions_url": "https://api.github.com/users/jere344/subscriptions",
-      "organizations_url": "https://api.github.com/users/jere344/orgs",
-      "repos_url": "https://api.github.com/users/jere344/repos",
-      "events_url": "https://api.github.com/users/jere344/events{/privacy}",
-      "received_events_url": "https://api.github.com/users/jere344/received_events",
-      "type": "User",
-      "user_view_type": "public",
-      "site_admin": false,
-      "contributions": 106
     },
     "kardigun": {
       "login": "kardigun",
