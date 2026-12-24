@@ -86,7 +86,7 @@ page.
 
 ### pip — the CLI and the server
 
-Python 3.9 or newer.
+Python 3.10 or newer.
 
 ```bash
 pip install -U lightnovel-crawler

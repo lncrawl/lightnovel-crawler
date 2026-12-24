@@ -45,17 +45,9 @@ def _requirement_hint() -> str:
 
 
 def _engine() -> Tuple[Any, Any]:
-    """The interpreter and its fetcher, from either module layout.
-
-    sourcelib 0.2 moved both modules and dropped Python 3.9, which this application still
-    supports, so 0.1 stays in use there.
-    """
-    try:
-        from sourcelib.engine.interpreter import Interpreter  # type: ignore
-        from sourcelib.net.scraper import ScraperFetcher  # type: ignore
-    except ImportError:
-        from sourcelib.http import ScraperFetcher  # type: ignore
-        from sourcelib.runtime import Interpreter  # type: ignore
+    """The interpreter and its fetcher, imported late so the application starts without them."""
+    from sourcelib.engine.interpreter import Interpreter  # type: ignore
+    from sourcelib.net.scraper import ScraperFetcher  # type: ignore
     return Interpreter, ScraperFetcher
 
 

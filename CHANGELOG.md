@@ -14,8 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- **Python 3.10 or newer is required.** Python 3.9 no longer gets security fixes, and current versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
-- **Browser fingerprints are current again** — Firefox 160 and Chrome 154, on Python 3.10 and newer. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
+- **Browser fingerprints are current again** — Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
 
 ### Fixed
 

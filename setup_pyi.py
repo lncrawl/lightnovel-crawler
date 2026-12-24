@@ -4,8 +4,8 @@ from pathlib import Path
 import shutil
 import sys
 
-if sys.version_info[:2] < (3, 9):
-    raise RuntimeError("This app only supports Python 3.9 and later.")
+if sys.version_info[:2] < (3, 10):
+    raise RuntimeError("This app only supports Python 3.10 and later.")
 
 IS_WINDOWS = sys.platform == "win32"
 

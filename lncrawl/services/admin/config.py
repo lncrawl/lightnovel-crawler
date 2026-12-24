@@ -3,7 +3,7 @@ from __future__ import annotations
 from functools import cached_property, lru_cache
 import inspect
 import re
-import sys
+from types import UnionType
 from typing import (
     Annotated,
     Any,
@@ -25,12 +25,7 @@ from ...server.models import ConfigProperty, ConfigSection
 
 def _unwrap_return_type(annotation: Any) -> Any:
     origin = get_origin(annotation)
-    is_union = origin is Union
-    if sys.version_info >= (3, 10):
-        from types import UnionType
-
-        is_union = is_union or origin is UnionType
-    if is_union:
+    if origin is Union or origin is UnionType:
         args = [a for a in get_args(annotation) if a is not type(None)]
         return args[0] if len(args) == 1 else annotation
     return annotation

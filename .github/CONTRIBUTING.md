@@ -10,7 +10,7 @@ Thanks for contributing! The most common contributions are:
 
 ## Dev setup
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.9+.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.10+.
 
 ```bash
 git clone https://github.com/lncrawl/lightnovel-crawler.git
@@ -43,7 +43,7 @@ make lint-fix   # auto-fix ruff issues and reformat
 
 Rules to keep in mind:
 
-- Line length: 100, double quotes, target Python 3.9 — `pyproject.toml` is the source of truth
+- Line length: 100, double quotes, target Python 3.10 — `pyproject.toml` is the source of truth
 - HTTP goes through the external [`lncrawl-scraper`](https://github.com/lncrawl/scraper) package. It owns the headers and the User-Agent, and it decides on its own evidence when a page needs a browser — never set those from a source or drive a browser yourself
 
 Run `make lint` before opening a PR and fix any errors it reports.
