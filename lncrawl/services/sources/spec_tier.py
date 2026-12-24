@@ -48,6 +48,7 @@ def _engine() -> Tuple[Any, Any]:
     """The interpreter and its fetcher, imported late so the application starts without them."""
     from sourcelib.engine.interpreter import Interpreter  # type: ignore
     from sourcelib.net.scraper import ScraperFetcher  # type: ignore
+
     return Interpreter, ScraperFetcher
 
 
