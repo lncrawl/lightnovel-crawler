@@ -67,10 +67,11 @@ class NovelFullTemplate(SoupTemplate):
             self.taskman.submit_task(self._fetch_chapter_page, url, page)
             for page in range(2, page_count + 1)
         ]
-        for page_tags, _, _ in self.taskman.resolve_futures(
+        for result in self.taskman.resolve_futures(
             futures, desc="TOC", unit="page", fail_fast=True
         ):
-            tags += page_tags
+            if result:
+                tags += result[0]
         if chapter_count and len(tags) != chapter_count:
             raise LNException(f"Expected {chapter_count} chapters, got {len(tags)}")
         return tags
