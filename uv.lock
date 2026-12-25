@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
@@ -15,7 +15,7 @@ resolution-markers = [
     "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version == '3.13.*' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "(python_full_version >= '3.11.5' and python_full_version < '3.12') or (python_full_version == '3.12.*' and sys_platform != 'emscripten')",
+    "(python_full_version >= '3.11.5' and python_full_version < '3.13' and sys_platform != 'emscripten') or (python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten')",
     "python_full_version < '3.11.5'",
 ]
 
@@ -1045,7 +1045,7 @@ requires-dist = [
     { name = "imap-tools", specifier = ">=1.10.0" },
     { name = "jinja2", specifier = ">=3.1.0" },
     { name = "lncrawl-scraper", extras = ["all"], specifier = "~=1.9,>=1.9.1" },
-    { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.5.2,<0.6" },
+    { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.5.4,<0.6" },
     { name = "lncrawl-translator", specifier = ">=0.2.1" },
     { name = "lxml", specifier = ">=5.4.0,<7.0.0" },
     { name = "passlib", extras = ["argon2"], specifier = ">=1.7.0" },
@@ -1110,7 +1110,7 @@ all = [
 
 [[package]]
 name = "lncrawl-sourcelib"
-version = "0.5.2"
+version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1122,9 +1122,9 @@ dependencies = [
     { name = "soupsieve", version = "2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
     { name = "soupsieve", version = "4.1.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/68/be/068717de478936f4bf016cf8289ecae175bed6e63540646a7f10b065192b/lncrawl_sourcelib-0.5.2.tar.gz", hash = "sha256:f9538a316a77dfd830aeeb52a6ae53754d9a52a8d1902db2d87ac3e97427a015", size = 313224, upload-time = "2026-12-25T14:23:58.501Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2e/69/837cc599f1e61259f908cce6d7b89044b1f2880802798652f3621641f6e0/lncrawl_sourcelib-0.5.4.tar.gz", hash = "sha256:6f32216163f074bc062fbb708aa69bf77e7050315693c9ba21e1d4b23288660c", size = 314864, upload-time = "2026-12-25T15:41:59.021Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4e/d4/7a0bed736ef4847de10cb1e51860c0c8dd85d1c5896ad49ef8d56a010e7e/lncrawl_sourcelib-0.5.2-py3-none-any.whl", hash = "sha256:125121070f352d9496e7edd22265b4d855b8ac1010b6816654831063f485830e", size = 118620, upload-time = "2026-12-25T14:23:57.153Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/fd/9dad6ec5fa215271e2e5b6061573bd6caa7dc5c1bf4542a50f5057a2c1a5/lncrawl_sourcelib-0.5.4-py3-none-any.whl", hash = "sha256:ae756c86d0e4ac9c417216b095cf290af7e6f95ce485dc0028518ef0d2dbf04e", size = 119434, upload-time = "2026-12-25T15:41:57.757Z" },
 ]
 
 [package.optional-dependencies]
@@ -2423,7 +2423,7 @@ resolution-markers = [
     "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version == '3.13.*' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "(python_full_version >= '3.11.5' and python_full_version < '3.12') or (python_full_version == '3.12.*' and sys_platform != 'emscripten')",
+    "(python_full_version >= '3.11.5' and python_full_version < '3.13' and sys_platform != 'emscripten') or (python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten')",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz", hash = "sha256:7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290", size = 206795, upload-time = "2026-12-19T16:47:36.533Z" }
 wheels = [
