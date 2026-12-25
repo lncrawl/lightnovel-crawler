@@ -76,7 +76,7 @@ class DB:
     #                          Prepare Database                          #
     # ------------------------------------------------------------------ #
 
-    def bootstrap(self, reset_on_failure: bool = False):
+    def bootstrap(self):
         # Schema evolution is split by dialect. SQLite (single-user CLI/desktop)
         # never executes migration scripts at runtime: a fresh DB is built
         # straight from the models and an existing DB is reconciled additively.
@@ -90,7 +90,7 @@ class DB:
         elif self.engine.dialect.name == "sqlite":
             self._bootstrap_sqlite()
         else:
-            self._bootstrap_server(reset_on_failure)
+            self._bootstrap_server()
 
     def _bootstrap_fresh(self):
         """Build the current schema directly from models, skipping history."""
@@ -150,7 +150,7 @@ class DB:
                         (int(member.value), member.name),
                     )
 
-    def _bootstrap_server(self, reset_on_failure: bool = False):
+    def _bootstrap_server(self):
         """Run real Alembic migrations for Postgres/MySQL deployments."""
         from alembic import command
 
@@ -166,10 +166,7 @@ class DB:
             logger.info("Database migrations applied.")
         except Exception:
             logger.exception("Database migration failed.")
-            if not reset_on_failure:
-                raise
-            self._reset_database()
-            self.bootstrap()
+            raise
 
     def _stamp_head(self):
         from alembic import command
@@ -434,15 +431,6 @@ class DB:
             backup_path.unlink()
         except OSError:
             logger.debug(f"Could not remove backup '{backup_path}'.")
-
-    def _reset_database(self):
-        logger.debug("Resetting database...")
-        with self.engine.begin() as conn:
-            metadata = sa.MetaData()
-            metadata.reflect(bind=conn)
-            metadata.drop_all(bind=conn)
-        self.close()
-        logger.info("Database reset.")
 
     def _ensure_database(self, max_retries=10) -> None:
         """Create the database if it doesn't exist (MySQL and PostgreSQL only)."""

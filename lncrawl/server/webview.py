@@ -123,10 +123,7 @@ def _restore_console() -> None:
 def _start_server(host: str, port: int) -> None:
     from ..commands.server import server
 
-    ctx.setup(
-        log_level=0,
-        reset_db_on_failure=True,
-    )
+    ctx.setup(log_level=0)
     server(host=host, port=port)
 
 
