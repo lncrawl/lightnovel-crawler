@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Security
 
 - **Anyone who could reach the server could read any file on it, without logging in.** That includes `config.json`, which holds the admin password, the token secret and the database, mail and GitHub credentials. Every version from 4.0.0 on is affected, so update right away. If your server is open to the internet, change those credentials afterwards.
-- **A signed-in user could download the settings and the database** through the address of a book.
+- **A signed-in user could download the settings and the database** through the address of a book. A proxy such as nginx stops the attack above, but not this one.
 - **The language server of the source editor is only for administrators**, as the page already was.
 - **Replaying a job is held to the limits of the user who replays it.**
 

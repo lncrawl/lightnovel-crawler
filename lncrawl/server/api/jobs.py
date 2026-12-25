@@ -48,9 +48,8 @@ def _ensure_replay_allowed(user: User, job: Job) -> None:
         formats = job.extra.get("formats") or [job.extra.get("format")]
         if not ctx.tier.enabled_formats(user).issuperset(formats):
             raise ServerErrors.tier_not_allowed
-    elif job.type == JobType.FULL_NOVEL_BATCH:
-        if not ctx.tier.full_novel_batch_allowed(user):
-            raise ServerErrors.full_novel_not_allowed
+    elif job.type == JobType.FULL_NOVEL_BATCH and not ctx.tier.full_novel_batch_allowed(user):
+        raise ServerErrors.full_novel_not_allowed
 
 
 @router.get(
