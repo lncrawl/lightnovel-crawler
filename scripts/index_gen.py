@@ -271,7 +271,7 @@ with TemporaryDirectory() as folder:
     for host, spec in load_specs(Path(folder)).items():
         if host not in taken:
             definitions[f"https://{host}/"] = create_crawler_info(spec)
-    # Releases before 4.14.1 learn from the index which sites are turned off.
+    # Releases before 4.15.0 learn from the index which sites are turned off.
     for host, reason in load_disabled(Path(folder)).items():
         if host not in taken:
             INDEX_DATA["rejected"][f"https://{host}/"] = reason
