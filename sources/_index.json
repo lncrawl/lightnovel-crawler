@@ -1,5 +1,5 @@
 {
-  "v": 1798159897,
+  "v": 1798160568,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -276,6 +276,7 @@
     "https://blnovels.net/": "2b62a91a8d4d9497364bfecf4530c2a1",
     "https://bookhamster.ru/": "56cf47825b16189855ee706f2762d59a",
     "https://booknet.com/": "c6b2d34f33d246ecbbf40115ffe8725c",
+    "https://botitranslation.com/": "b531d0b3c20278bb1c4527577006360d",
     "https://cangji.net/": "46b2be63c3cc33cfb57ae4af767b6734",
     "https://cclawtranslations.home.blog/": "669ec4e7ae359ad6e74f2f7e13592f9f",
     "https://centralnovel.com/": "10fcb6cda7d6ad8908224f58984f9398",
@@ -364,6 +365,7 @@
     "https://lnmakineceviri.blogspot.com/": "96e019d542649d3bdce15bb84026a44b",
     "https://lnmtl.com/": "f1d9a2824b7dba4f9206cbff82143999",
     "https://lnreader.org/": "d62869404e4b5dd6b19addc645f7fd81",
+    "https://lorenovels.com/": "f45513ea0ce2855b904a493a139587f3",
     "https://m.readlightnovel.cc/": "96b9a9c6b35c6960eb5c06ff20918555",
     "https://m.shuhaige.net/": "dac7b1af29c3a7ab5b9247e895eea3a2",
     "https://m.webnovel.com/": "0b826eeed91f9b60eb5a7802ac9fad2d",
@@ -482,6 +484,7 @@
     "https://wbnovel.com/": "1b45920ca9a3003b7d7379aa4546c74e",
     "https://webnovelonline.com/": "361e6df883161262013a258d3f814440",
     "https://webnoveltranslations.com/": "a03224c0dcce86ee958513dc4a3738e0",
+    "https://wetriedtls.com/": "4efd9098bda2920e8fd94e078d23b29a",
     "https://whatsawhizzerwebnovels.com/": "ee45fdee34228e35374bef20e26f1291",
     "https://whitemoonlightnovels.com/": "f20577bc6d82c109f6f3491ff7cff274",
     "https://wondernovels.com/": "ddc1a97042ce27288bb2ef76d953ff5f",
@@ -501,6 +504,7 @@
     "https://www.asianhobbyist.com/": "2fb215ad4e4e258d2b44707b67199b96",
     "https://www.asianovel.net/": "ac87e43e23ae0349c3cdaf47608a0523",
     "https://www.banxia.cc/": "93bff9ed386d79b0bd94389087c7d838",
+    "https://www.botitranslation.com/": "b531d0b3c20278bb1c4527577006360d",
     "https://www.bq99.cc/": "ac753793428bb51739b9cdda4ca200d6",
     "https://www.chereads.com/": "1cfe31cb41f5bdd6287dde4da36a442a",
     "https://www.chickengege.org/": "7fcea3dc8ec80eaba1b14a9528ee66ac",
@@ -579,6 +583,7 @@
     "https://www.wuxiaspot.com/": "948db6c03f5b64b95936291975ad0a44",
     "https://www.wuxiaworld.com/": "6ef17917ddbd5d2bbea8b18cb55d5876",
     "https://www.xbanxia.com/": "93bff9ed386d79b0bd94389087c7d838",
+    "https://www.xbiquge345.com/": "6eb73b0afbddab24ee4523a7f0d2ad6b",
     "https://xiaowaz.fr/": "907fbc5731ea50b9f70b298bc9b27626",
     "https://xperimentalhamid.com/": "5ca9b9f985f2a58f9693b0f6b469ccf6",
     "https://zetrotranslation.com/": "788c1ec8f8f03ce6b9f9d37432fd2f55"
@@ -1035,7 +1040,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/l/lightnovelpub.py"
     },
     "0b826eeed91f9b60eb5a7802ac9fad2d": {
-      "version": 1785434952,
+      "version": 1798160533,
       "md5": "b2738e7cf8d73b64c886bff828ec7b15",
       "file_path": "sources/en/w/webnovel.py",
       "language": "en",
@@ -1044,7 +1049,7 @@
       "can_search": false,
       "has_mtl": false,
       "request_rate_limit": 3.0,
-      "total_commits": 103,
+      "total_commits": 104,
       "contributors": [
         "dipu-bd",
         "idMysteries",
@@ -3853,6 +3858,24 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/b/bestlightnovel.py"
     },
+    "4efd9098bda2920e8fd94e078d23b29a": {
+      "version": 1798160543,
+      "md5": "2fd77f23582b04501a23802ff7c21a9c",
+      "file_path": "sources/en/w/wetriedtls.py",
+      "language": "en",
+      "has_manga": false,
+      "can_login": false,
+      "can_search": true,
+      "has_mtl": false,
+      "request_rate_limit": 3.0,
+      "total_commits": 1,
+      "contributors": [],
+      "id": "4efd9098bda2920e8fd94e078d23b29a",
+      "base_urls": [
+        "https://wetriedtls.com/"
+      ],
+      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/wetriedtls.py"
+    },
     "4f505623c330fb57ed143b033d0ca01a": {
       "version": 1777234719,
       "md5": "86b76bc2ec48928523b9268d6d837c9d",
@@ -5066,6 +5089,24 @@
         "https://mtled-novels.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/m/mtlednovels.py"
+    },
+    "6eb73b0afbddab24ee4523a7f0d2ad6b": {
+      "version": 1798160540,
+      "md5": "85366a9c2322de015456c8307e000f05",
+      "file_path": "sources/zh/xbiquge345.py",
+      "language": "zh",
+      "has_manga": false,
+      "can_login": false,
+      "can_search": false,
+      "has_mtl": false,
+      "request_rate_limit": 1.0,
+      "total_commits": 1,
+      "contributors": [],
+      "id": "6eb73b0afbddab24ee4523a7f0d2ad6b",
+      "base_urls": [
+        "https://www.xbiquge345.com/"
+      ],
+      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/zh/xbiquge345.py"
     },
     "6ef17917ddbd5d2bbea8b18cb55d5876": {
       "version": 1785434952,
@@ -7666,6 +7707,25 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/n/novelhunters.py"
     },
+    "b531d0b3c20278bb1c4527577006360d": {
+      "version": 1798160547,
+      "md5": "719522058ee8ff0d475350293a5bd711",
+      "file_path": "sources/en/b/botitranslation.py",
+      "language": "en",
+      "has_manga": false,
+      "can_login": false,
+      "can_search": true,
+      "has_mtl": false,
+      "request_rate_limit": 3.0,
+      "total_commits": 1,
+      "contributors": [],
+      "id": "b531d0b3c20278bb1c4527577006360d",
+      "base_urls": [
+        "https://www.botitranslation.com/",
+        "https://botitranslation.com/"
+      ],
+      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/b/botitranslation.py"
+    },
     "b681bae9d672f066abdfd904b90903b8": {
       "version": 1775456139,
       "md5": "c14b02465416fe846d8b023bb1aa1c0d",
@@ -10024,6 +10084,24 @@
         "https://justatranslatortranslations.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/j/justatrans.py"
+    },
+    "f45513ea0ce2855b904a493a139587f3": {
+      "version": 1798160536,
+      "md5": "e470463b5b4683a5bee1c82fd7226aa9",
+      "file_path": "sources/en/l/lorenovels.py",
+      "language": "en",
+      "has_manga": false,
+      "can_login": false,
+      "can_search": false,
+      "has_mtl": false,
+      "request_rate_limit": 3.0,
+      "total_commits": 1,
+      "contributors": [],
+      "id": "f45513ea0ce2855b904a493a139587f3",
+      "base_urls": [
+        "https://lorenovels.com/"
+      ],
+      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/l/lorenovels.py"
     },
     "f57d2a47e8dbf9ad7d1cf03daf0c0947": {
       "version": 1775063705,
