@@ -38,7 +38,7 @@ The same package includes a web app that can run on your desktop or on a server 
 
 <!-- auto generated source count -->
 
-Currently **515 sources** across 11 languages, served by **136 crawlers** and **328 definitions**.
+Currently **513 sources** across 11 languages, served by **130 crawlers** and **333 definitions**.
 
 <!-- auto generated source count -->
 
@@ -175,8 +175,8 @@ lncrawl server --port 8181
 
 ```text
 $ lncrawl -h
-Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
-
+Usage: lncrawl [OPTIONS] COMMAND [ARGS]...                                     
+                                                                                
 ╭─ Options ────────────────────────────────────────────────────────────────────╮
 │ --verbose             -l              Log levels: -l = warn, -ll = info,     │
 │                                       -lll = debug                           │

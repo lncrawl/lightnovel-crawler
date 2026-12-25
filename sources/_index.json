@@ -1,5 +1,5 @@
 {
-  "v": 1798172926,
+  "v": 1798174401,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -142,6 +142,7 @@
     "https://light-novel.online/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://lightnovel.tv/": "No response direct or through the tor pool.",
     "https://lightnovelbastion.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
+    "https://lightnovelfr.com/": "The domain is parked and no longer serves novels.",
     "https://lightnovelkiss.com/": "No response direct or through the tor pool.",
     "https://lightnovelmeta.com/": "Answers a JWT challenge that leads to a second script-driven page, so no markup is served without running scripts.",
     "https://lightnovelpub.com/": "Serves a Light Novel World platform shutdown notice: 4 KB, one link, no novels.",
@@ -199,6 +200,7 @@
     "https://mtlreader.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://mtlsquad.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://mto.to/": "The connection is closed on every path: direct, the tor pool and a browser.",
+    "https://my.w.tt/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://myboxnovel.com/": "Serves an 11 KB stub whose only text is HOME.",
     "https://myoniyonitranslations.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://myreadingmanga.fit/": "The connection is closed on every path: direct, the tor pool and a browser.",
@@ -402,7 +404,6 @@
     "https://botitranslation.com/": "b531d0b3c20278bb1c4527577006360d",
     "https://centralnovel.com/": "10fcb6cda7d6ad8908224f58984f9398",
     "https://coffeemanga.io/": "674a705cda2db0c450326d23d583ce84",
-    "https://crescentmoon.blog/": "4df48cb07890d59984ee92a6a2f8caba",
     "https://daotranslate.com/": "798d96c887453defdb9709c78ba8ece0",
     "https://daotranslate.us/": "798d96c887453defdb9709c78ba8ece0",
     "https://dobytranslations.com/": "4421d09dd09403f84372882e8ae91513",
@@ -435,7 +436,6 @@
     "https://librarynovel.com/": "953012674362e39ca63ebdf32187feb8",
     "https://libread.org/": "83a3630b6196498fc631b875dd956823",
     "https://lightnovel.world/": "996354623c3a1e57a51b5e665ac6ac0e",
-    "https://lightnovelfr.com/": "05cbdda5fe5c1293af37b873e973fb35",
     "https://lightnovelpub.me/": "2263d10c38de47cb5647649f94f57dfc",
     "https://lightnovelpub.org/": "0aac14d9790d3133284ad47865b626b6",
     "https://lightnovels.live/": "91c5206fdb455e0ef8ccfc47afc9e342",
@@ -451,11 +451,9 @@
     "https://mangarosie.me/": "c041d339e40c0ddbb55b7247b67650d8",
     "https://mangatoon.mobi/": "415856eedaf947167f0a965f23b74288",
     "https://mangatx.com/": "06d8f1f9c8cb559895614b05d00f4b0b",
-    "https://my.w.tt/": "c7a362a3c314755965c90d3399f62daa",
     "https://mydramanovel.com/": "778d528e412328260497daade6b0ced7",
     "https://mysticalmerries.com/": "5742e8ab63765a9a58d68f884677881f",
     "https://novel27.com/": "f60aa7c971bb0335d2c33a1c2fdb703b",
-    "https://novelarrow.com/": "e339def85464e4e44c530393c72df16f",
     "https://novelasligeras.net/": "d409de359d1171a3d722866fba7f2dfa",
     "https://novelbin.net/": "bafc106a130f54bcb73d600c1e335668",
     "https://novelfulll.com/": "fc6b874f756ae5696e493e10159e0b82",
@@ -502,8 +500,6 @@
     "https://webnoveltranslations.com/": "a03224c0dcce86ee958513dc4a3738e0",
     "https://whatsawhizzerwebnovels.com/": "ee45fdee34228e35374bef20e26f1291",
     "https://whitemoonlightnovels.com/": "f20577bc6d82c109f6f3491ff7cff274",
-    "https://wtr-lab.com/": "3959541b769a379cac11be325f583b2a",
-    "https://wujizun.com/": "d375eebcfa3368076c48770673145f60",
     "https://wuxia.city/": "2f200f37898738b81b83a592d1bc8d9e",
     "https://wuxiaworld.name/": "0f7e43385d8525edeec92928c94844d8",
     "https://www.69shu.com/": "3d2d575996fc57d75742cfc78a8c4ae3",
@@ -549,7 +545,6 @@
     "https://www.shw5.cc/": "ac753793428bb51739b9cdda4ca200d6",
     "https://www.tapread.com/": "ee3f7c8bf48bd5fe41d93d9bb9b89e5e",
     "https://www.volarenovels.com/": "64a5d77a65f0cc43d813263aa3ec2497",
-    "https://www.wattpad.com/": "c7a362a3c314755965c90d3399f62daa",
     "https://www.webfic.com/": "a79079f0a18b1555d7c2a654997daf7d",
     "https://www.webnovel.com/": "0b826eeed91f9b60eb5a7802ac9fad2d",
     "https://www.webnovelover.com/": "1b0d8887a59db25a33205a0e1244c5ce",
@@ -607,27 +602,6 @@
         "https://dummynovels.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/d/dummynovels.py"
-    },
-    "05cbdda5fe5c1293af37b873e973fb35": {
-      "version": 1785615708,
-      "md5": "7918d5ab3d275a02201db242b6e208d7",
-      "file_path": "sources/fr/lightnovelfr.py",
-      "language": "fr",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": true,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 3,
-      "contributors": [
-        "dipu-bd",
-        "idMysteries"
-      ],
-      "id": "05cbdda5fe5c1293af37b873e973fb35",
-      "base_urls": [
-        "https://lightnovelfr.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/fr/lightnovelfr.py"
     },
     "06d8f1f9c8cb559895614b05d00f4b0b": {
       "version": 1775148284,
@@ -1126,27 +1100,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/webnovelonlinecom.py"
     },
-    "3959541b769a379cac11be325f583b2a": {
-      "version": 1798112626,
-      "md5": "eba80ce565f166af9367ac1ab0bcfa0c",
-      "file_path": "sources/multi/wtrlab.py",
-      "language": "multi",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": true,
-      "request_rate_limit": 1.0,
-      "total_commits": 27,
-      "contributors": [
-        "dipu-bd",
-        "zGadli"
-      ],
-      "id": "3959541b769a379cac11be325f583b2a",
-      "base_urls": [
-        "https://wtr-lab.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/multi/wtrlab.py"
-    },
     "3b5a595f838a5670fa00fae753d8e5bb": {
       "version": 1670712611,
       "md5": "5dbcc4920003c35e8cba7d284f76842e",
@@ -1433,27 +1386,6 @@
         "https://ranobelib.me/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/ru/ranobelib.py"
-    },
-    "4df48cb07890d59984ee92a6a2f8caba": {
-      "version": 1775063705,
-      "md5": "6c65499eacbfae04c606aa93f13f3c3a",
-      "file_path": "sources/en/c/crescentmoon.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 62,
-      "contributors": [
-        "dipu-bd",
-        "yudilee"
-      ],
-      "id": "4df48cb07890d59984ee92a6a2f8caba",
-      "base_urls": [
-        "https://crescentmoon.blog/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/c/crescentmoon.py"
     },
     "4f505623c330fb57ed143b033d0ca01a": {
       "version": 1777234719,
@@ -2837,30 +2769,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/b/booknet.py"
     },
-    "c7a362a3c314755965c90d3399f62daa": {
-      "version": 1798124851,
-      "md5": "e711c217036ab207c29333667f0faf79",
-      "file_path": "sources/multi/wattpad.py",
-      "language": "multi",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 76,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "tycoonlover1359",
-        "yudilee"
-      ],
-      "id": "c7a362a3c314755965c90d3399f62daa",
-      "base_urls": [
-        "https://www.wattpad.com/",
-        "https://my.w.tt/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/multi/wattpad.py"
-    },
     "c98577fef91275679f4c42584c906d4a": {
       "version": 1785434952,
       "md5": "1ec2b4c3ed6fd8629f62e3c2fadfc8e3",
@@ -2987,29 +2895,6 @@
         "https://katreadingcafe.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/k/katreadingcafe.py"
-    },
-    "d375eebcfa3368076c48770673145f60": {
-      "version": 1775456139,
-      "md5": "ce93d8dbf49f1d87ad4a14f8a4787b3d",
-      "file_path": "sources/en/w/wujizun.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 83,
-      "contributors": [
-        "AncientCatz",
-        "SirGryphin",
-        "dipu-bd",
-        "yudilee"
-      ],
-      "id": "d375eebcfa3368076c48770673145f60",
-      "base_urls": [
-        "https://wujizun.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/wujizun.py"
     },
     "d409de359d1171a3d722866fba7f2dfa": {
       "version": 1775456139,
@@ -3204,27 +3089,6 @@
         "https://www.wuxiapub.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/wuxiapub.py"
-    },
-    "e339def85464e4e44c530393c72df16f": {
-      "version": 1784829411,
-      "md5": "cd0110ea0d51c918e7d01f680d44c48e",
-      "file_path": "sources/en/n/novelarrow.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 4.0,
-      "total_commits": 2,
-      "contributors": [
-        "HaProxyMage",
-        "dipu-bd"
-      ],
-      "id": "e339def85464e4e44c530393c72df16f",
-      "base_urls": [
-        "https://novelarrow.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/n/novelarrow.py"
     },
     "ea4f29af2080f21c83b0a2b07945ad67": {
       "version": 1778672454,
