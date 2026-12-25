@@ -1,5 +1,5 @@
 {
-  "v": 1798160568,
+  "v": 1798167904,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -472,8 +472,7 @@
     "https://tomotranslations.com/": "684f365dff79a527c05a4cf9dbcdf6a9",
     "https://toonily.com/": "17f6d132e79f314365a63bb7c8911e97",
     "https://translatinotaku.net/": "6aec071f1d0928d8fd19e0810d1fe6c0",
-    "https://truyenfull.today/": "46a23563b949f9502525b7f95383882d",
-    "https://truyenfull.vn/": "46a23563b949f9502525b7f95383882d",
+    "https://truyenfull.live/": "46a23563b949f9502525b7f95383882d",
     "https://trxs.cc/": "d9638d761228f9620f622cea555a1f8b",
     "https://tsundoku.com.br/": "73c06281b1cf247bfb1c23fd539b99dd",
     "https://turkcenoveloku.blogspot.com/": "f36bdb347d47d8be9f47b522fb3c271e",
@@ -3498,7 +3497,7 @@
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/y/yonglibrary.py"
     },
     "46a23563b949f9502525b7f95383882d": {
-      "version": 1780400766,
+      "version": 1798166964,
       "md5": "6e7060ad50664708e074b208968fc4ee",
       "file_path": "sources/vi/truenfull.py",
       "language": "vi",
@@ -3507,16 +3506,15 @@
       "can_search": false,
       "has_mtl": true,
       "request_rate_limit": 3.0,
-      "total_commits": 10,
+      "total_commits": 11,
       "contributors": [
         "augustanational",
         "dipu-bd"
       ],
       "id": "46a23563b949f9502525b7f95383882d",
       "base_urls": [
-        "https://truyenfull.vn/",
-        "https://truyentr.info/",
-        "https://truyenfull.today/"
+        "https://truyenfull.live/",
+        "https://truyentr.info/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/vi/truenfull.py"
     },
@@ -10839,7 +10837,7 @@
       "type": "User",
       "user_view_type": "public",
       "site_admin": false,
-      "contributions": 4647
+      "contributions": 4658
     },
     "divyam-gawde": {
       "login": "divyam-gawde",
