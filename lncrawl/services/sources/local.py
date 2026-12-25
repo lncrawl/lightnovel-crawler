@@ -96,9 +96,30 @@ def spec_schema() -> dict[str, Any]:
     from sourcelib.spec.schema import build  # type: ignore[import-not-found]
 
     schema = build()
-    bases = sorted(path.stem for path in (_root() / "base").glob("*.yaml"))
-    schema["properties"]["extends"]["examples"] = [f"base/{name}.yaml" for name in bases]
+    bases = _bases()
+    schema["properties"]["extends"]["examples"] = list(bases)
+    # An unknown keyword is ignored by a validator. The editor suggests what a base already has.
+    schema["x-bases"] = bases
     return schema
+
+
+def _bases() -> dict[str, dict[str, list[str]]]:
+    """Every base, with the names of the pipes and vars a definition gets by extending it."""
+    from sourcelib.repository import Repository  # type: ignore[import-not-found]
+
+    root = _root()
+    repository = Repository(root)
+    found: dict[str, dict[str, list[str]]] = {}
+    for path in sorted((root / "base").glob("*.yaml")):
+        try:
+            document = repository.raw(path)
+        except Exception as e:
+            logger.warning("Failed to read %s: %r", path.name, e)
+            continue
+        found[f"base/{path.name}"] = {
+            key: list(document.get(key) or {}) for key in ("pipes", "vars")
+        }
+    return found
 
 
 def draft_source(url: str) -> SourceDraft:
