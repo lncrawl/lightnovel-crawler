@@ -117,15 +117,15 @@ class CrawlerService:
                     sess.add(novel)
                     sess.commit()
 
-            # update novel info
+            # update novel info, keeping what is known where the source has nothing to say
             novel.title = model.title
-            novel.authors = model.author
-            novel.cover_url = model.cover_url
+            novel.authors = model.author or novel.authors
+            novel.cover_url = model.cover_url or novel.cover_url
             novel.domain = extract_host(novel_url)
             novel.manga = model.is_manga or crawler.has_manga
             novel.mtl = model.is_mtl or crawler.has_mtl
-            novel.synopsis = model.synopsis
-            novel.tags = model.tags or []
+            novel.synopsis = model.synopsis or novel.synopsis
+            novel.tags = model.tags or novel.tags
             novel.rtl = model.is_rtl or False
             novel.volume_count = len(model.volumes)
             novel.chapter_count = len(model.chapters)
@@ -157,7 +157,12 @@ class CrawlerService:
             ctx.volumes.sync(novel.id, model.volumes)
 
             # add or update chapters
-            ctx.chapters.sync(novel.id, model.chapters)
+            total = ctx.chapters.sync(novel.id, model.chapters)
+            if total != novel.chapter_count:
+                novel.chapter_count = total
+                with ctx.db.session() as sess:
+                    sess.merge(novel)
+                    sess.commit()
 
             # download cover
             crawler.download_cover(

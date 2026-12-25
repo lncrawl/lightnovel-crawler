@@ -155,7 +155,7 @@ class VolumeService:
                             title=wanted[s].title,
                             extra=wanted[s].get_extras(),
                             chapter_count=wanted[s].chapters,
-                        ).model_dump()
+                        ).model_dump(exclude={"created_at"})
                         for s in to_update
                     ],
                 )

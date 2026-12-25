@@ -289,7 +289,13 @@ class DB:
             with self.engine.connect() as conn:
                 for name in reflected.tables:
                     cur = conn.exec_driver_sql(f'SELECT * FROM "{name}"')
-                    snapshot[name] = ([str(k) for k in cur], list(cur.fetchall()))
+                    # Iterating the cursor itself would read its rows instead of its columns.
+                    snapshot[name] = (list(cur.keys()), list(cur.fetchall()))
+                    total = conn.exec_driver_sql(f'SELECT COUNT(*) FROM "{name}"').scalar()
+                    if len(snapshot[name][1]) != total:
+                        raise RuntimeError(
+                            f"Read {len(snapshot[name][1])} of {total} rows of {name}"
+                        )
 
             # Rebuild the schema from the models.
             reflected.drop_all(self.engine)

@@ -1,7 +1,9 @@
 import builtins
+from collections import Counter
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from itertools import islice
+import logging
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -14,6 +16,8 @@ from ..dao import Chapter, Job, LanguageCode, User, Volume
 from ..dao.chapter import ChapterTranslation
 from ..exceptions import ServerErrors
 from ..server.models import Paginated, ReadChapterResponse
+
+logger = logging.getLogger(__name__)
 
 # An empty body still compresses to a frame of a few bytes, so size cannot decide
 # emptiness on its own — but it rules a file out without opening it, which is what keeps
@@ -345,7 +349,12 @@ class ChapterService:
             previous_id=previous_id,
         )
 
-    def sync(self, novel_id: str, chapters: builtins.list[CrawlerChapter]):
+    def sync(self, novel_id: str, chapters: builtins.list[CrawlerChapter]) -> int:
+        """Store the chapter list a source gave, and return how many chapters the novel has.
+
+        That can be more than were given: a downloaded chapter stays where it was after the
+        source stops listing it, which happens when a site locks or takes down old chapters.
+        """
         with ctx.db.session() as sess:
             vol_id_map: dict[int | None, str] = {
                 v.serial: v.id
@@ -362,6 +371,12 @@ class ChapterService:
                 {serial: chapter.url for serial, chapter in existing.items()},
                 {serial: chapter.url for serial, chapter in wanted.items()},
             )
+            dropped = existing.keys() - set(matched.values())
+            kept = {serial for serial in dropped if existing[serial].is_available}
+            if kept:
+                wanted, matched = _merge_kept(wanted, matched, {s: existing[s] for s in kept})
+                logger.info(f"Kept {len(kept)} downloaded chapter(s) that are no longer listed")
+
             to_insert = wanted.keys() - matched.keys()
             to_delete = existing.keys() - set(matched.values())
             moves = {old: new for new, old in matched.items() if old != new}
@@ -399,7 +414,7 @@ class ChapterService:
                                 is_done=existing[old].is_done,
                                 extra={**existing[old].extra, **wanted[s].get_extras()},
                                 volume_id=vol_id_map.get(wanted[s].volume),
-                            ).model_dump()
+                            ).model_dump(exclude={"created_at"})
                             for s, old in matched.items()
                         ],
                     )
@@ -420,7 +435,23 @@ class ChapterService:
                         ],
                     )
 
+                if kept:
+                    self._recount_volumes(sess, wanted, vol_id_map)
+
                 sess.commit()
+            return len(wanted)
+
+    @staticmethod
+    def _recount_volumes(
+        sess: sq.Session, wanted: dict[int, CrawlerChapter], vol_id_map: dict[int | None, str]
+    ) -> None:
+        counts = Counter(chapter.volume for chapter in wanted.values())
+        for serial, volume_id in vol_id_map.items():
+            sess.exec(
+                sq.update(Volume)
+                .where(sq.col(Volume.id) == volume_id)
+                .values(chapter_count=counts[serial])
+            )
 
     @staticmethod
     @contextmanager
@@ -514,11 +545,50 @@ def _match_serials(existing: dict[int, str], wanted: dict[int, str]) -> dict[int
     return matched
 
 
+def _merge_kept(
+    wanted: dict[int, CrawlerChapter],
+    matched: dict[int, int],
+    kept: dict[int, Chapter],
+) -> tuple[dict[int, CrawlerChapter], dict[int, int]]:
+    """Put the *kept* chapters back into the new list and number the whole again.
+
+    Each goes behind the chapter it used to follow, so the reading order survives.
+    """
+    new_by_old = {old: new for new, old in matched.items()}
+    behind: dict[int, builtins.list[int]] = {}
+    anchor = 0
+    for old in sorted(new_by_old.keys() | kept.keys()):
+        if old in kept:
+            behind.setdefault(anchor, []).append(old)
+        else:
+            anchor = new_by_old[old]
+
+    merged: dict[int, CrawlerChapter] = {}
+    sources: dict[int, int] = {}
+
+    def place_kept(after: int, volume: int | None) -> None:
+        for old in behind.get(after, ()):
+            row = kept[old]
+            sources[len(merged) + 1] = old
+            merged[len(merged) + 1] = CrawlerChapter(
+                id=old, url=row.url, title=row.title, volume=volume
+            )
+
+    serials = sorted(wanted)
+    place_kept(0, wanted[serials[0]].volume if serials else None)
+    for new in serials:
+        if new in matched:
+            sources[len(merged) + 1] = matched[new]
+        merged[len(merged) + 1] = wanted[new]
+        place_kept(new, wanted[new].volume)
+    return merged, sources
+
+
 def _unique_serials(urls: dict[int, str]) -> dict[str, int]:
     serials: dict[str, int] = {}
     repeated: set[str] = set()
     for serial, url in urls.items():
-        key = url.partition("://")[2].rstrip("/") or url
+        key = url.partition("://")[2].removeprefix("www.").rstrip("/") or url
         if key in serials:
             repeated.add(key)
         serials[key] = serial
