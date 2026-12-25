@@ -1,5 +1,5 @@
 {
-  "v": 1798176013,
+  "v": 1798182756,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -369,6 +369,7 @@
     "https://webnovelpub.com/": "Answers a JWT challenge, and behind it a parking network page.",
     "https://webnovelpub.net/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://webnovelpub.pro/": "Domain is parked on parklogic.",
+    "https://webnoveltranslations.com/": "Moved to wntl.net, where the novels have new addresses. The old ones lead to its front page.",
     "https://webnovelupdate.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://whimsicalstargazers.net/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://wnmtl.org/": "Parked. No usable response direct, through the tor pool, or in a browser.",
@@ -465,7 +466,6 @@
     "https://novelasligeras.net/": "d409de359d1171a3d722866fba7f2dfa",
     "https://novelfulll.com/": "fc6b874f756ae5696e493e10159e0b82",
     "https://novelhi.com/": "a267150da8cc9a8e2d521b8a364e9318",
-    "https://novelight.net/": "b9ff1e5f9a4a4fab67f84a7569f426e6",
     "https://novellive.app/": "2263d10c38de47cb5647649f94f57dfc",
     "https://novellive.org/": "2263d10c38de47cb5647649f94f57dfc",
     "https://novelmao.com/": "96f83af29e2c29a3b4788ef63a85e39b",
@@ -479,7 +479,6 @@
     "https://phoenixnovels.com.br/": "5179aa1214f9342752a50eb1fb9b882a",
     "https://ranobe-novels.ru/": "c01b2666c7147f46050da03f6dde63ad",
     "https://ranobelib.me/": "4abccb626476a022964ad9b32eb59067",
-    "https://ranobes.com/": "58961b37e76cb6d63377db14d37588db",
     "https://ranobes.net/": "258340a1925835bbd2033a38fb658d32",
     "https://ranobes.top/": "258340a1925835bbd2033a38fb658d32",
     "https://readlightnovel.me/": "13731ad27f3abb8a72932375df633b1f",
@@ -495,7 +494,6 @@
     "https://tw.m.ixdzs.com/": "cbb7a70d622bdffa28b6c9c7fd6275f5",
     "https://vipnovel.com/": "b681bae9d672f066abdfd904b90903b8",
     "https://webnovelonline.com/": "361e6df883161262013a258d3f814440",
-    "https://webnoveltranslations.com/": "a03224c0dcce86ee958513dc4a3738e0",
     "https://whatsawhizzerwebnovels.com/": "ee45fdee34228e35374bef20e26f1291",
     "https://whitemoonlightnovels.com/": "f20577bc6d82c109f6f3491ff7cff274",
     "https://wuxia.city/": "2f200f37898738b81b83a592d1bc8d9e",
@@ -1359,26 +1357,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/multi/mtlnovel.py"
     },
-    "58961b37e76cb6d63377db14d37588db": {
-      "version": 1785630471,
-      "md5": "00713657f2ab2557903f7e5b231cc0b0",
-      "file_path": "sources/ru/ranobes.py",
-      "language": "ru",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 2,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "58961b37e76cb6d63377db14d37588db",
-      "base_urls": [
-        "https://ranobes.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/ru/ranobes.py"
-    },
     "59ddd8952893c7d9bb4cb4667ca23249": {
       "version": 1780428614,
       "md5": "41761e2e9635a1ed84a592a9c61fa8f2",
@@ -1979,31 +1957,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/f/foxteller.py"
     },
-    "a03224c0dcce86ee958513dc4a3738e0": {
-      "version": 1785613888,
-      "md5": "01239edf0a3ec5c7878017cbae1fec0e",
-      "file_path": "sources/en/w/webnoveltranslations.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 91,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "idMysteries",
-        "kuwoyuki",
-        "mchubby",
-        "yudilee"
-      ],
-      "id": "a03224c0dcce86ee958513dc4a3738e0",
-      "base_urls": [
-        "https://webnoveltranslations.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/webnoveltranslations.py"
-    },
     "a267150da8cc9a8e2d521b8a364e9318": {
       "version": 1775148284,
       "md5": "5908f5f25fe13da0f7beb62bb4c1301d",
@@ -2089,27 +2042,6 @@
         "https://vipnovel.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/v/vipnovel.py"
-    },
-    "b9ff1e5f9a4a4fab67f84a7569f426e6": {
-      "version": 1785352528,
-      "md5": "6846ace8321070c8b71f71944d5f9003",
-      "file_path": "sources/en/n/novelight.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 18,
-      "contributors": [
-        "dipu-bd",
-        "kardigun"
-      ],
-      "id": "b9ff1e5f9a4a4fab67f84a7569f426e6",
-      "base_urls": [
-        "https://novelight.net/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/n/novelight.py"
     },
     "c01b2666c7147f46050da03f6dde63ad": {
       "version": 1775456139,
@@ -2928,7 +2860,7 @@
       "type": "User",
       "user_view_type": "public",
       "site_admin": false,
-      "contributions": 4677
+      "contributions": 4684
     },
     "divyam-gawde": {
       "login": "divyam-gawde",
