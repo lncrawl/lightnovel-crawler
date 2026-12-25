@@ -384,31 +384,36 @@ class TranslationService:
         title_terms = title_result.new_terms
         title = title_result.translations[0] if title_result.translations else chapter.title
 
-        with ctx.db.session() as sess:
-            if not translation:
-                translation = ChapterTranslation(
-                    novel_id=chapter.novel_id,
-                    chapter_serial=chapter.serial,
-                    language=_code(target),
-                    chapter_title=title,
-                    content_hash=content_hash,
-                    extra={"engine": engine} if engine else {},
-                )
-                sess.add(translation)
-            else:
-                extra = dict(**translation.extra)
-                if engine:
-                    extra["engine"] = engine
-                sess.exec(
-                    sq.update(ChapterTranslation)
-                    .where(sq.col(ChapterTranslation.id) == translation.id)
-                    .values(
+        # A translation takes minutes, and a refresh of the novel may have given the chapter
+        # another number meanwhile.
+        with ctx.chapters.holding(chapter.novel_id):
+            chapter = ctx.chapters.get(chapter.id)
+            translation = ctx.chapters.get_chapter_translation(chapter, target)
+            with ctx.db.session() as sess:
+                if not translation:
+                    translation = ChapterTranslation(
+                        novel_id=chapter.novel_id,
+                        chapter_serial=chapter.serial,
+                        language=_code(target),
                         chapter_title=title,
                         content_hash=content_hash,
-                        extra=extra,
+                        extra={"engine": engine} if engine else {},
                     )
-                )
-            sess.commit()
+                    sess.add(translation)
+                else:
+                    extra = dict(**translation.extra)
+                    if engine:
+                        extra["engine"] = engine
+                    sess.exec(
+                        sq.update(ChapterTranslation)
+                        .where(sq.col(ChapterTranslation.id) == translation.id)
+                        .values(
+                            chapter_title=title,
+                            content_hash=content_hash,
+                            extra=extra,
+                        )
+                    )
+                sess.commit()
 
-        ctx.files.save_text(translation.content_file, translated)
+            ctx.files.save_text(translation.content_file, translated)
         self._merge_glossary(chapter.novel_id, target, {**terms, **title_terms})

@@ -217,42 +217,43 @@ class CrawlerService:
             crawler.download_chapter(model)
             crawler.format_chapter(model)
 
-            # A refresh of the novel may have given this chapter another number meanwhile, and
-            # the text is stored under the number.
-            chapter = ctx.chapters.get(chapter_id)
+            # The text is stored under the number of the chapter, which a refresh of the novel may
+            # have changed since, and must not change until all of this is saved.
+            with ctx.chapters.holding(chapter.novel_id):
+                chapter = ctx.chapters.get(chapter_id)
 
-            body = model.body or ""
-            if not model.success or not body:
-                return self._chapter_came_back_empty(chapter, novel, crawler)
+                body = model.body or ""
+                if not model.success or not body:
+                    return self._chapter_came_back_empty(chapter, novel, crawler)
 
-            # save chapter content
-            ctx.files.save_text(chapter.content_file, body)
+                # save chapter content
+                ctx.files.save_text(chapter.content_file, body)
 
-            # detect language from chapter (strong signal)
-            language = ctx.translator.detect_language(body)
-            language = _normalize_language(language)
-            if language and novel.language != language:
-                novel.language = language
+                # detect language from chapter (strong signal)
+                language = ctx.translator.detect_language(body)
+                language = _normalize_language(language)
+                if language and novel.language != language:
+                    novel.language = language
+                    with ctx.db.session() as sess:
+                        sess.merge(novel)
+                        sess.commit()
+
+                # save chapter images
+                ctx.images.sync(chapter, model.images)
+
+                # set extras
+                extra = dict(**chapter.extra)
+                extra.update(model.get_extras())
+                chapter.extra = stamp(extra, crawler.version, crawler.tier)
+
+                # update title and status
+                chapter.is_done = True
+                chapter.title = model.title
+
+                # update db
                 with ctx.db.session() as sess:
-                    sess.merge(novel)
+                    sess.merge(chapter)
                     sess.commit()
-
-            # save chapter images
-            ctx.images.sync(chapter, model.images)
-
-            # set extras
-            extra = dict(**chapter.extra)
-            extra.update(model.get_extras())
-            chapter.extra = stamp(extra, crawler.version, crawler.tier)
-
-            # update title and status
-            chapter.is_done = True
-            chapter.title = model.title
-
-            # update db
-            with ctx.db.session() as sess:
-                sess.merge(chapter)
-                sess.commit()
 
             logger.debug(f"Downloaded chapter: {novel.title}] - Chapter {chapter.serial}")
             return chapter

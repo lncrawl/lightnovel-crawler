@@ -1,11 +1,11 @@
 import builtins
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from itertools import islice
 import logging
-from pathlib import Path
-from typing import Any, NamedTuple
+from threading import Lock, RLock
+from typing import Any, NamedTuple, TypeVar
 
 from sqlalchemy.dialects.postgresql import JSONB
 import sqlmodel as sq
@@ -16,6 +16,7 @@ from ..dao import Chapter, Job, LanguageCode, User, Volume
 from ..dao.chapter import ChapterTranslation
 from ..exceptions import ServerErrors
 from ..server.models import Paginated, ReadChapterResponse
+from ..utils.time_utils import current_timestamp
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,15 @@ _SCAN_CHUNK = 1000
 # because both the download path that writes it and the query that clears it have to agree,
 # and they did not: the clear was built from the column object rather than the key.
 EMPTY_ATTEMPTS_KEY = "empty_attempts"
+
+# Ending of a text file that stepped aside while its chapter gets another number.
+_PARKED = ".moving"
+
+_K = TypeVar("_K", int, str)
+
+# One for every novel. Two refreshes at once would each move the same files.
+_novel_locks: dict[str, RLock] = {}
+_novel_locks_guard = Lock()
 
 
 class EmptyChapter(NamedTuple):
@@ -349,13 +359,23 @@ class ChapterService:
             previous_id=previous_id,
         )
 
+    @contextmanager
+    def holding(self, novel_id: str) -> Iterator[None]:
+        """Keep the chapters of a novel from changing number, while their files are written."""
+        with _novel_locks_guard:
+            lock = _novel_locks.setdefault(novel_id, RLock())
+        with lock:
+            yield
+
     def sync(self, novel_id: str, chapters: builtins.list[CrawlerChapter]) -> int:
         """Store the chapter list a source gave, and return how many chapters the novel has.
 
         That can be more than were given: a downloaded chapter stays where it was after the
         source stops listing it, which happens when a site locks or takes down old chapters.
         """
-        with ctx.db.session() as sess:
+        with self.holding(novel_id), ctx.db.session() as sess:
+            _settle(novel_id)  # what a crash left aside
+
             vol_id_map: dict[int | None, str] = {
                 v.serial: v.id
                 for v in sess.exec(sq.select(Volume).where(Volume.novel_id == novel_id)).all()
@@ -366,150 +386,139 @@ class ChapterService:
                 c.serial: c
                 for c in sess.exec(sq.select(Chapter).where(Chapter.novel_id == novel_id)).all()
             }
+            if existing and not wanted:
+                raise ServerErrors.no_chapters
 
-            matched = _match_serials(
-                {serial: chapter.url for serial, chapter in existing.items()},
-                {serial: chapter.url for serial, chapter in wanted.items()},
-            )
+            matched = _match_serials(existing, wanted)
             dropped = existing.keys() - set(matched.values())
-            kept = {serial for serial in dropped if existing[serial].is_available}
+            kept = {serial: existing[serial] for serial in dropped if existing[serial].is_available}
             if kept:
-                wanted, matched = _merge_kept(wanted, matched, {s: existing[s] for s in kept})
+                wanted, matched = _merge_kept(wanted, matched, kept)
                 logger.info(f"Kept {len(kept)} downloaded chapter(s) that are no longer listed")
 
-            to_insert = wanted.keys() - matched.keys()
-            to_delete = existing.keys() - set(matched.values())
+            to_delete = dropped - kept.keys()
             moves = {old: new for new, old in matched.items() if old != new}
+            # A translation is found by serial, so one that outlived its chapter would show up
+            # under whichever takes the number next.
+            orphans = _translations_of(
+                sess, novel_id, to_delete | (wanted.keys() - existing.keys())
+            )
+            moved = _translations_of(sess, novel_id, moves)
 
-            if to_delete:
+            try:
+                # Text is stored under the number, and a shift moves a run of chapters onto each
+                # other's numbers, so all of it steps aside before anything is renumbered.
+                for row in [*(existing[old] for old in moves), *moved]:
+                    _park(row)
+
                 for serials in _chunks(to_delete):
                     sess.exec(
                         sq.delete(Chapter)
                         .where(sq.col(Chapter.novel_id) == novel_id)
                         .where(sq.col(Chapter.serial).in_(serials))
                     )
-                for serial in to_delete:
-                    ctx.files.resolve(existing[serial].content_file).unlink(True)
+                for orphan in orphans:
+                    sess.delete(orphan)
+                sess.flush()
 
-            # A translation is found by serial, so one that outlived its chapter would show up
-            # under whichever takes the number next.
-            for translation in _translations_of(
-                sess, novel_id, to_delete | (wanted.keys() - existing.keys())
-            ):
-                ctx.files.resolve(translation.content_file).unlink(True)
-                sess.delete(translation)
-            sess.flush()
+                # Negative numbers are free, and both tables hold numbers unique within a novel.
+                for table, name in ((Chapter, "serial"), (ChapterTranslation, "chapter_serial")):
+                    column = sq.col(getattr(table, name))
+                    for serials in _chunks(moves):
+                        sess.exec(
+                            sq.update(table)
+                            .where(sq.col(table.novel_id) == novel_id)
+                            .where(column.in_(serials))
+                            .values({name: -column - 1})
+                            .execution_options(synchronize_session=False)
+                        )
 
-            with self._moving_content(sess, novel_id, moves):
+                now = current_timestamp()
                 if matched:
                     sess.exec(
                         sq.update(Chapter),
                         params=[
-                            Chapter(
-                                id=existing[old].id,
-                                serial=s,
-                                novel_id=novel_id,
-                                url=wanted[s].url,
-                                title=wanted[s].title,
-                                is_done=existing[old].is_done,
-                                extra={**existing[old].extra, **wanted[s].get_extras()},
-                                volume_id=vol_id_map.get(wanted[s].volume),
-                            ).model_dump(exclude={"created_at"})
-                            for s, old in matched.items()
+                            {
+                                "id": existing[old].id,
+                                "serial": new,
+                                "url": wanted[new].url,
+                                "title": wanted[new].title,
+                                "extra": {**existing[old].extra, **wanted[new].get_extras()},
+                                "volume_id": vol_id_map.get(wanted[new].volume),
+                                "updated_at": now,
+                            }
+                            for new, old in matched.items()
                         ],
                     )
-
-                if to_insert:
+                if moved:
                     sess.exec(
-                        sq.insert(Chapter),
+                        sq.update(ChapterTranslation),
                         params=[
-                            Chapter(
-                                serial=s,
-                                novel_id=novel_id,
-                                url=wanted[s].url,
-                                title=wanted[s].title,
-                                extra=wanted[s].get_extras(),
-                                volume_id=vol_id_map.get(wanted[s].volume),
-                            ).model_dump()
-                            for s in to_insert
+                            {"id": item.id, "chapter_serial": moves[item.chapter_serial]}
+                            for item in moved
                         ],
                     )
+                sess.add_all(
+                    Chapter(
+                        serial=serial,
+                        novel_id=novel_id,
+                        url=wanted[serial].url,
+                        title=wanted[serial].title,
+                        extra=wanted[serial].get_extras(),
+                        volume_id=vol_id_map.get(wanted[serial].volume),
+                    )
+                    for serial in wanted.keys() - matched.keys()
+                )
 
                 if kept:
-                    self._recount_volumes(sess, wanted, vol_id_map)
-
+                    counts = Counter(chapter.volume for chapter in wanted.values())
+                    sess.exec(
+                        sq.update(Volume),
+                        params=[
+                            {"id": id, "chapter_count": counts[serial]}
+                            for serial, id in vol_id_map.items()
+                        ],
+                    )
                 sess.commit()
+            except BaseException:
+                sess.rollback()
+                raise
+            finally:
+                _settle(novel_id)
+
+            for orphan in orphans:
+                ctx.files.resolve(orphan.content_file).unlink(True)
             return len(wanted)
 
-    @staticmethod
-    def _recount_volumes(
-        sess: sq.Session, wanted: dict[int, CrawlerChapter], vol_id_map: dict[int | None, str]
-    ) -> None:
-        counts = Counter(chapter.volume for chapter in wanted.values())
-        for serial, volume_id in vol_id_map.items():
-            sess.exec(
-                sq.update(Volume)
-                .where(sq.col(Volume.id) == volume_id)
-                .values(chapter_count=counts[serial])
-            )
 
-    @staticmethod
-    @contextmanager
-    def _moving_content(sess: sq.Session, novel_id: str, moves: dict[int, int]) -> Iterator[None]:
-        """Take stored text along while chapters change number, given as old to new.
-
-        Text is stored under the number, and a shift moves a run of chapters onto each other's
-        numbers, so everything steps aside first and settles once the rows are saved. Should
-        that fail, the files go back to where they were.
-        """
-        if not moves:
-            yield
-            return
-
-        paths = [
-            (Chapter.content_path(novel_id, a), Chapter.content_path(novel_id, b))
-            for a, b in moves.items()
-        ]
-        translations = _translations_of(sess, novel_id, moves)
-        for item in translations:
-            old_path = item.content_file
-            item.chapter_serial = moves[item.chapter_serial]
-            paths.append((old_path, item.content_file))
-
-        # Negative numbers are free, and both tables hold numbers unique within a novel.
-        targets = {item.id: item.chapter_serial for item in translations}
-        for item in translations:
-            item.chapter_serial = -item.chapter_serial - 1
-        for serials in _chunks(moves):
-            sess.exec(
-                sq.update(Chapter)
-                .where(sq.col(Chapter.novel_id) == novel_id)
-                .where(sq.col(Chapter.serial).in_(serials))
-                .values(serial=-sq.col(Chapter.serial) - 1)
-            )
-        sess.flush()
-        for item in translations:
-            item.chapter_serial = targets[item.id]
-
-        aside: builtins.list[tuple[Path, Path, Path]] = []
-        try:
-            for old, new in paths:
-                source = ctx.files.resolve(old)
-                if source.is_file():
-                    parked = source.with_name(f"{source.name}.moving")
-                    source.replace(parked)
-                    aside.append((source, parked, ctx.files.resolve(new)))
-            yield
-        except BaseException:
-            for source, parked, _ in aside:
-                parked.replace(source)
-            raise
-        for _, parked, target in aside:
-            parked.replace(target)
+def _park(row: Chapter | ChapterTranslation) -> None:
+    file = ctx.files.resolve(row.content_file)
+    if file.is_file():
+        file.replace(file.with_name(f"{row.id}{_PARKED}"))
 
 
-def _chunks(serials: Iterable[int]) -> Iterator[list[int]]:
-    ordered = sorted(serials)
+def _settle(novel_id: str) -> None:
+    """Put the files that stepped aside where the database says that they belong.
+
+    It is asked rather than told, so this is right whether or not the new numbers were saved, and
+    also for what a crash left behind.
+    """
+    folder = ctx.files.resolve(Chapter.content_path(novel_id, 0)).parent
+    parked = {file.name.removesuffix(_PARKED): file for file in folder.glob(f"*{_PARKED}")}
+    if not parked:
+        return
+    with ctx.db.session() as sess:
+        for table in (Chapter, ChapterTranslation):
+            for ids in _chunks(parked):
+                for row in sess.exec(sq.select(table).where(sq.col(table.id).in_(ids))).all():
+                    try:
+                        parked[row.id].replace(ctx.files.resolve(row.content_file))
+                    except OSError as e:
+                        logger.warning(f"Could not put back {row.content_file}: {e}")
+
+
+def _chunks(keys: Iterable[_K]) -> Iterator[list[_K]]:
+    ordered = sorted(keys)  # type: ignore[type-var]
     for start in range(0, len(ordered), _ID_CHUNK):
         yield ordered[start : start + _ID_CHUNK]
 
@@ -527,22 +536,36 @@ def _translations_of(
     return found
 
 
-def _match_serials(existing: dict[int, str], wanted: dict[int, str]) -> dict[int, int]:
+def _match_serials(
+    existing: dict[int, Chapter], wanted: dict[int, CrawlerChapter]
+) -> dict[int, int]:
     """Which stored chapter each listed chapter is, as new number to old number.
 
-    The address decides where it can: a site that adds, unlocks or drops a chapter in the middle
-    renumbers everything after it, and matching by number alone would leave every downloaded
-    text one chapter off. The number decides only for the rest, which is what a site that moved
-    or changed its addresses needs, and an address used more than once names no chapter.
+    The address decides, as a site that adds or drops a chapter renumbers everything after it.
+    Chapters sharing an address are paired in order. The number decides only where that cannot:
+    when the site changed every address, or changed this one and kept the title. Otherwise a new
+    chapter would take the text of the one that used to have its number.
     """
-    old_by_url = _unique_serials(existing)
-    new_by_url = _unique_serials(wanted)
-    matched = {new: old_by_url[url] for url, new in new_by_url.items() if url in old_by_url}
+    by_address: dict[str, deque[int]] = defaultdict(deque)
+    for serial in sorted(existing):
+        by_address[_address(existing[serial].url)].append(serial)
+
+    matched: dict[int, int] = {}
+    for serial in sorted(wanted):
+        same = by_address[_address(wanted[serial].url)]
+        if same:
+            matched[serial] = same.popleft()
+
+    all_moved = not matched
     claimed = set(matched.values())
-    for serial in wanted:
-        if serial not in matched and serial in existing and serial not in claimed:
+    for serial in (wanted.keys() & existing.keys()) - matched.keys() - claimed:
+        if all_moved or wanted[serial].title == existing[serial].title:
             matched[serial] = serial
     return matched
+
+
+def _address(url: str) -> str:
+    return url.partition("://")[2].removeprefix("www.").rstrip("/") or url
 
 
 def _merge_kept(
@@ -555,41 +578,24 @@ def _merge_kept(
     Each goes behind the chapter it used to follow, so the reading order survives.
     """
     new_by_old = {old: new for new, old in matched.items()}
-    behind: dict[int, builtins.list[int]] = {}
+    behind: dict[int, builtins.list[int]] = defaultdict(list)
     anchor = 0
     for old in sorted(new_by_old.keys() | kept.keys()):
         if old in kept:
-            behind.setdefault(anchor, []).append(old)
+            behind[anchor].append(old)
         else:
             anchor = new_by_old[old]
 
-    merged: dict[int, CrawlerChapter] = {}
-    sources: dict[int, int] = {}
-
-    def place_kept(after: int, volume: int | None) -> None:
-        for old in behind.get(after, ()):
+    merged: builtins.list[tuple[int | None, CrawlerChapter]] = []
+    for new in [0, *sorted(wanted)]:
+        if new:
+            merged.append((matched.get(new), wanted[new]))
+        volume = wanted[new or min(wanted)].volume
+        for old in behind[new]:
             row = kept[old]
-            sources[len(merged) + 1] = old
-            merged[len(merged) + 1] = CrawlerChapter(
-                id=old, url=row.url, title=row.title, volume=volume
-            )
-
-    serials = sorted(wanted)
-    place_kept(0, wanted[serials[0]].volume if serials else None)
-    for new in serials:
-        if new in matched:
-            sources[len(merged) + 1] = matched[new]
-        merged[len(merged) + 1] = wanted[new]
-        place_kept(new, wanted[new].volume)
-    return merged, sources
-
-
-def _unique_serials(urls: dict[int, str]) -> dict[str, int]:
-    serials: dict[str, int] = {}
-    repeated: set[str] = set()
-    for serial, url in urls.items():
-        key = url.partition("://")[2].removeprefix("www.").rstrip("/") or url
-        if key in serials:
-            repeated.add(key)
-        serials[key] = serial
-    return {key: serial for key, serial in serials.items() if key not in repeated}
+            chapter = CrawlerChapter(id=old, url=row.url, title=row.title, volume=volume)
+            merged.append((old, chapter))
+    return (
+        {serial: chapter for serial, (_, chapter) in enumerate(merged, 1)},
+        {serial: old for serial, (old, _) in enumerate(merged, 1) if old is not None},
+    )
