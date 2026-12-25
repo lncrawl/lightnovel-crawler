@@ -82,12 +82,6 @@ def gather_hidden_imports():
         "passlib.handlers.argon2",
     ]
 
-    for py_file in (ROOT / "sources").rglob("*.py"):
-        rel_path = str(py_file.relative_to(ROOT / "sources"))
-        if all(x[0].isalnum() for x in rel_path.split(os.sep)):
-            module = "sources." + rel_path[:-3].replace(os.sep, ".")
-            hidden.append(module)
-
     return [f"--hidden-import={module}" for module in hidden]
 
 

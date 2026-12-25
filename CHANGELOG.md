@@ -33,7 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **180 Python crawlers are replaced by their definitions**, which cover 201 sites and are updated without a new release. Each was checked against the live site or a recording of it, except FictionPress and RanobeLib, which could not be read in full during the test. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are no longer used, and a crawler you added yourself still serves any site that has no definition.
+- **180 Python crawlers are replaced by their definitions**, which cover 201 sites and are updated without a new release. Each was checked against the live site or a recording of it, except FictionPress and RanobeLib, which could not be read in full during the test. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are no longer used, and a crawler you added yourself still serves any site that has no definition. This is the last version that loads Python crawlers.
 - **The other 266 Python crawlers are gone because their sites closed or cannot be read**, being paid, locked or without any chapters. Most of them were already turned off. The list and the reasons now come from the definitions, so it is kept up to date without a release.
 - **Python 3.11 or newer is required.** Python 3.10 no longer gets security fixes, and the fixed versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
@@ -43,7 +43,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - **A site behind a browser check no longer refuses every request after the check was passed.** Once two such sites had been visited, one was sent the pass of the other, until the attempts ran out.
-- **Being refused by GitHub no longer breaks the check for newer sources.** The app keeps the sources it has, and files it could not download are fetched next time instead of never.
+- **Firefox no longer opens on its Troubleshoot Mode box or says it is already running.** It was killed after every browser check instead of closed, and after a few times it asked what to do.
+- **Being refused by GitHub no longer breaks the check for newer sources.** The app keeps the sources it has and tries again later.
 - **The server starts again with `server-compose.yml`.** It used the newest PostgreSQL, which now refuses to open an existing database, so it is pinned to version 17. If `pgdata/PG_VERSION` says otherwise, set `POSTGRES_VERSION` to that number in `.env`.
 - **The compose files let a browser use tor-pool.** Without `SESSION_PORT_BASE` the browser step was skipped for every site reached through the pool.
 - **The server starts on a fresh install.** Newer FastAPI releases reject an argument it was passing, so `lncrawl app` crashed before opening.

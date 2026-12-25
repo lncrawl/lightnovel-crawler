@@ -6,11 +6,7 @@ on:
     branches:
       - dev
     paths:
-      - "sources/**"
-      - "!sources/_index.json"
-      - "!sources/_index.zip"
       - "scripts/index_gen.py"
-      - "scripts/check_sources.py"
       - "lncrawl/VERSION"
       - ".github/workflows/index-gen.yml"
 
