@@ -37,7 +37,7 @@ dependencies = [
   "httpx>=0.27.0",
   "imap-tools>=1.10.0",
   "jinja2>=3.1.0",
-  "lncrawl-scraper[all]~=1.9,>=1.9.1",
+  "lncrawl-scraper[all]>=1.10.1,<2",
   "lncrawl-sourcelib[fetch]>=0.5.4,<0.6",
   "lncrawl-translator>=0.2.1",
   "lxml>=5.4.0,<7.0.0",
@@ -106,8 +106,9 @@ dev = [
 [tool.uv.pip]
 extra-index-url = ["https://piwheels.org"]
 
-#[tool.uv.sources]
-#lncrawl-scraper = { git = "https://github.com/lncrawl/scraper", branch = "main" }
+# [tool.uv.sources]
+# lncrawl-scraper = { path = "../scraper" }
+# lncrawl-scraper = { git = "https://github.com/lncrawl/scraper", branch = "main" }
 
 [project.urls]
 "Changelog" = "https://github.com/lncrawl/lightnovel-crawler/blob/master/CHANGELOG.md"
