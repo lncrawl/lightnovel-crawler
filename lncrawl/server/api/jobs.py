@@ -22,6 +22,36 @@ from ..security import ensure_user
 # The root router
 router = APIRouter()
 
+_BATCH_TRANSLATIONS = frozenset(
+    [
+        JobType.CHAPTER_TRANSLATION_BATCH,
+        JobType.VOLUME_TRANSLATION,
+        JobType.VOLUME_TRANSLATION_BATCH,
+        JobType.FULL_NOVEL_TRANSLATION,
+        JobType.NOVEL_TRANSLATION_BATCH,
+        JobType.FULL_NOVEL_TRANSLATION_BATCH,
+    ]
+)
+_TRANSLATIONS = _BATCH_TRANSLATIONS | {JobType.CHAPTER_TRANSLATION, JobType.NOVEL_TRANSLATION}
+
+
+def _ensure_replay_allowed(user: User, job: Job) -> None:
+    """Hold a replay to the limits of a new job, as the job may be of another user."""
+    if job.type in _TRANSLATIONS:
+        if not ctx.config.translator.enabled:
+            raise ServerErrors.translation_disabled
+        if not ctx.tier.translation_enabled(user):
+            raise ServerErrors.tier_not_allowed
+        if job.type in _BATCH_TRANSLATIONS and not ctx.tier.batch_translation_enabled(user):
+            raise ServerErrors.tier_not_allowed
+    elif job.type in (JobType.ARTIFACT, JobType.ARTIFACT_BATCH):
+        formats = job.extra.get("formats") or [job.extra.get("format")]
+        if not ctx.tier.enabled_formats(user).issuperset(formats):
+            raise ServerErrors.tier_not_allowed
+    elif job.type == JobType.FULL_NOVEL_BATCH:
+        if not ctx.tier.full_novel_batch_allowed(user):
+            raise ServerErrors.full_novel_not_allowed
+
 
 @router.get(
     "s",
@@ -86,6 +116,7 @@ def replay_job(
     job_id: str = Path(),
 ) -> Job:
     job = ctx.jobs.get(job_id)
+    _ensure_replay_allowed(user, job)
     data = dict(**job.extra)
     if job.type in (JobType.SEARCH_ALL_SOURCES, JobType.SEARCH_SOURCE):
         data["search_results"] = []

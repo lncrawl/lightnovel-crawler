@@ -180,7 +180,8 @@ async def lsp_proxy(ws: WebSocket, token: str = Query()):
     """Proxy WebSocket connections to a dedicated pylsp subprocess."""
     try:
         user = ctx.users.verify_token(token)
-        if not user.is_active and not user.is_admin:
+        # Its settings can name a program to run, so it is not for every user.
+        if not user.is_active or not user.is_admin:
             await ws.close(code=status.WS_1008_POLICY_VIOLATION)
             return
     except Exception:

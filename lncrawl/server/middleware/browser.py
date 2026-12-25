@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-import base64
+import json
 import logging
-import pickle
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 from scraper import Scraper
 from scraper.exceptions import Blocked
@@ -29,6 +28,15 @@ _HOP_BY_HOP = frozenset(
         "content-security-policy-report-only",
     ]
 )
+
+
+def _load_cookies(value: str) -> dict[str, str] | None:
+    """Read back the cookies kept for a site. The visitor can send any value here."""
+    try:
+        data = json.loads(unquote(value))
+    except ValueError:
+        return None
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else None
 
 
 class BrowserNavigation:
@@ -89,7 +97,7 @@ class BrowserNavigation:
         cookies = None
         domain_cookie = request.cookies.get(apex_domain)
         if domain_cookie:
-            cookies = pickle.loads(base64.decodebytes(domain_cookie.encode()))
+            cookies = _load_cookies(domain_cookie)
 
         try:
             resp = scraper.fetch(request.method, path, data=body or None)
@@ -118,7 +126,7 @@ class BrowserNavigation:
         )
         response.set_cookie(
             key=apex_domain,
-            value=base64.encodebytes(pickle.dumps(resp.cookies)).decode(),
+            value=quote(json.dumps(resp.cookies.get_dict())),
         )
 
         if resp.is_redirect:

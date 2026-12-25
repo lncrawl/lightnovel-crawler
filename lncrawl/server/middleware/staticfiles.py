@@ -7,9 +7,25 @@ from starlette.staticfiles import StaticFiles
 
 from ...context import ctx
 from ...dao import ActivityType
-from ...exceptions import ServerErrors
+from ...exceptions import ServerError, ServerErrors
 
 _WHITELIST = frozenset(["novels", "images", "sources"])
+
+
+def _is_public_file(file_path: str) -> bool:
+    """Whether the path names an existing file inside one of the whitelisted folders.
+
+    The path is resolved first. Reading only its first part would accept
+    `novels/../config.json`, which holds the passwords and the token secret.
+    """
+    folder = file_path.split("/")[0]
+    if folder not in _WHITELIST:
+        return False
+    try:
+        file = ctx.files.resolve(file_path).resolve()
+        return file.is_relative_to(ctx.files.resolve(folder).resolve()) and file.is_file()
+    except (OSError, ValueError):
+        return False  # such as a name that is too long or holds a null byte
 
 
 class StaticFilesGuard:
@@ -28,8 +44,7 @@ class StaticFilesGuard:
             return
 
         file_path = path[len(self.prefix) + 1 :]
-        first_part = file_path.split("/")[0]
-        if first_part not in _WHITELIST or not ctx.files.exists(file_path):
+        if not _is_public_file(file_path):
             await ServerErrors.no_such_file.to_response()(scope, receive, send)
             return
 
@@ -42,7 +57,12 @@ class StaticFilesGuard:
             return
 
         loop = asyncio.get_event_loop()
-        user = await loop.run_in_executor(None, lambda: ctx.users.verify_token(token, []))
+        try:
+            user = await loop.run_in_executor(None, lambda: ctx.users.verify_token(token, []))
+        except ServerError as e:
+            # the exception handlers of the app do not cover its middleware
+            await e.to_response()(scope, receive, send)
+            return
         if not user.is_active:
             await ServerErrors.inactive_user.to_response()(scope, receive, send)
             return

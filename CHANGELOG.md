@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [4.14.1] - 2026-12-24
 
+### Security
+
+- **Anyone who could reach the server could read any file on it, without logging in.** That includes `config.json`, which holds the admin password, the token secret and the database, mail and GitHub credentials. Every version from 4.0.0 on is affected, so update right away. If your server is open to the internet, change those credentials afterwards.
+- **A signed-in user could download the settings and the database** through the address of a book.
+- **The language server of the source editor is only for administrators**, as the page already was.
+- **Replaying a job is held to the limits of the user who replays it.**
+
 ### Added
 
 - **Sites without a Python crawler can now come from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. The remaining Python crawlers are unaffected. A setting, off by default, prefers the definition where both exist.
@@ -35,6 +42,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Paid sites no longer fill a book with previews.** On `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.
 - **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
 - **Downloaded text stays with its chapter when a site adds or removes one in the middle.** Everything after that point kept the text of its neighbour. Translations and reading history follow too.
+- **Refreshing a novel keeps what is already downloaded.** Chapters the site no longer lists stay in place, and the authors, cover, synopsis and tags are kept when a site stops giving them.
+- **Jobs that a restart interrupted are finished.** They were marked as done instead, sometimes with nothing downloaded, or stayed unfinished for good.
+- **The desktop app no longer empties a PostgreSQL or MySQL database it fails to upgrade.** It shows the error and leaves the data alone.
 - **An error a source explains is shown as it is**, such as a chapter that needs a membership, instead of as a fault in the app. The command line groups failed chapters by reason.
 - **Ukrainian novels keep their language**, and it can be picked for translation.
 - **Novels added together are fetched in the order they were given.**
