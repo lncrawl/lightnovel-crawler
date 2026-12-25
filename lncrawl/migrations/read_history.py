@@ -2,7 +2,7 @@ from collections import defaultdict
 
 import sqlalchemy as sa
 
-from ..utils.serial_ranges import format_serials, parse_serials
+from ..utils.serial_ranges import expand_ranges, format_serials, parse_ranges
 
 
 def convert_read_history(conn: sa.Connection) -> int:
@@ -52,7 +52,7 @@ def restore_read_history(conn: sa.Connection) -> None:
     for user_id, novel_id, read_at, last_serial, serials in conn.execute(
         sa.text("SELECT user_id, novel_id, read_at, last_serial, serials FROM read_progress")
     ).all():
-        read = parse_serials(serials)
+        read = set(expand_ranges(parse_ranges(serials)))
         found = [
             {
                 "created_at": read_at if serial == last_serial else read_at - 1,

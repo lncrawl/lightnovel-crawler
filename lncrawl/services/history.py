@@ -6,14 +6,27 @@ from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
 from ..context import ctx
-from ..dao import Chapter, Novel, ReadProgress
+from ..dao import Chapter, Novel, ReadProgress, Volume
+from ..exceptions import ServerErrors
 from ..server.models import ContinueReadingResponse, Paginated, ReadHistoryNovel
-from ..utils.serial_ranges import format_serials, parse_serials
+from ..utils.serial_ranges import (
+    Ranges,
+    count_serials,
+    cut_ranges,
+    expand_ranges,
+    format_ranges,
+    join_ranges,
+    parse_ranges,
+    range_of,
+)
 from ..utils.time_utils import current_timestamp
 
 # Novels kept in the reading histories of the whole server. One takes about 400 bytes on
 # PostgreSQL with its indexes, so this stays around 1 GB.
 _MAX_TOTAL = 2_500_000
+
+# Ranges of a novel that a query names one by one.
+_MAX_CONDITIONS = 10
 
 
 class ReadHistoryService:
@@ -26,28 +39,35 @@ class ReadHistoryService:
         chapter_id: str | None = None,
     ) -> dict[str, bool]:
         """The chapters a user has read, among the ones of the given ids."""
-        chapters = sq.select(Chapter.id, Chapter.novel_id, Chapter.serial)
-        for column, value in (
-            (Chapter.novel_id, novel_id),
-            (Chapter.volume_id, volume_id),
-            (Chapter.id, chapter_id),
-        ):
-            if value:
-                chapters = chapters.where(sq.col(column).in_([x.strip() for x in value.split(",")]))
+        novel_ids = _split(novel_id)
+        volume_ids = _split(volume_id)
+        chapter_ids = _split(chapter_id)
 
         with ctx.db.session() as sess:
+            progress = sq.select(ReadProgress.novel_id, ReadProgress.serials).where(
+                ReadProgress.user_id == user_id
+            )
+            chapters = sq.select(Chapter.id, Chapter.novel_id, Chapter.serial)
+            # The novels are looked up first. Neither chapters nor what was read are indexed by
+            # volume, and most novels that are opened have nothing read yet.
+            if novel_ids:
+                progress = progress.where(sq.col(ReadProgress.novel_id).in_(novel_ids))
+            if volume_ids:
+                novels = sq.select(Volume.novel_id).where(sq.col(Volume.id).in_(volume_ids))
+                progress = progress.where(sq.col(ReadProgress.novel_id).in_(novels))
+                chapters = chapters.where(sq.col(Chapter.volume_id).in_(volume_ids))
+            if chapter_ids:
+                novels = sq.select(Chapter.novel_id).where(sq.col(Chapter.id).in_(chapter_ids))
+                progress = progress.where(sq.col(ReadProgress.novel_id).in_(novels))
+                chapters = chapters.where(sq.col(Chapter.id).in_(chapter_ids))
+
+            read = {id: parse_ranges(serials) for id, serials in sess.exec(progress).all()}
+            if not read:
+                return {}
             rows = sess.exec(
-                chapters.join(
-                    ReadProgress, sq.col(ReadProgress.novel_id) == sq.col(Chapter.novel_id)
-                ).where(ReadProgress.user_id == user_id)
+                chapters.where(sq.or_(*(_read_chapters(id, read[id]) for id in read)))
             ).all()
-            progress = sess.exec(
-                sq.select(ReadProgress.novel_id, ReadProgress.serials)
-                .where(ReadProgress.user_id == user_id)
-                .where(sq.col(ReadProgress.novel_id).in_({row[1] for row in rows}))
-            ).all()
-        read = {id: parse_serials(serials) for id, serials in progress}
-        return {id: True for id, novel, serial in rows if serial in read.get(novel, ())}
+        return {id: True for id, novel, serial in rows if range_of(read[novel], serial)}
 
     def list_recent_novels(
         self, user_id: str, offset: int, limit: int
@@ -104,73 +124,91 @@ class ReadHistoryService:
         """
         with ctx.db.session() as sess:
             item = sess.get(ReadProgress, (user_id, novel_id))
-            chapters = sess.exec(
-                sq.select(Chapter.id, Chapter.serial)
-                .where(Chapter.novel_id == novel_id)
-                .order_by(sq.col(Chapter.serial).asc())
-            ).all()
+            read = parse_ranges(item.serials) if item else []
+            serial = 0
+            while True:
+                chapter = sess.exec(
+                    sq.select(Chapter.id, Chapter.serial)
+                    .where(Chapter.novel_id == novel_id)
+                    .where(Chapter.serial >= serial)
+                    .order_by(sq.col(Chapter.serial).asc())
+                    .limit(1)
+                ).first()
+                found = range_of(read, chapter[1]) if chapter else None
+                if found:
+                    serial = found[1] + 1
+                elif chapter or not serial:
+                    break
+                else:
+                    # All are read. Nothing is left out from here on, so this ends with the first.
+                    read, serial = [], 0
 
-        read = parse_serials(item.serials) if item else set()
-        first = chapters[0][0] if chapters else None
         return ContinueReadingResponse(
-            chapter_id=next((id for id, serial in chapters if serial not in read), first),
+            chapter_id=chapter[0] if chapter else None,
             has_history=bool(item),
         )
 
     def add(self, user_id: str, chapter_id: str) -> None:
-        self._change(user_id, chapter_id, lambda read, serial, _: read | {serial})
+        self._change(
+            user_id, chapter_id, lambda read, serial, _: join_ranges([*read, (serial, serial)])
+        )
 
     def add_until(self, user_id: str, chapter_id: str) -> int:
         """Mark a chapter and all chapters before it as read. Returns how many were unread."""
-        return self._change(user_id, chapter_id, lambda read, _, until: read | until())
+        return self._change(
+            user_id, chapter_id, lambda read, _, until: join_ranges([*read, *until()])
+        )
 
     def remove_from(self, user_id: str, chapter_id: str) -> int:
         """Mark a chapter and all chapters after it as unread. Returns how many were read."""
-        return self._change(
-            user_id, chapter_id, lambda read, serial, _: {s for s in read if s < serial}
-        )
+        return self._change(user_id, chapter_id, lambda read, serial, _: cut_ranges(read, serial))
 
     def _change(
         self,
         user_id: str,
         chapter_id: str,
-        change: Callable[[set[int], int, Callable[[], set[int]]], set[int]],
+        change: Callable[[Ranges, int, Callable[[], Ranges]], Ranges],
     ) -> int:
         """Store what *change* makes of the read numbers, and return how many it changed.
 
         It gets the numbers read so far, the one of the chapter, and a function for all numbers
         up to that one.
         """
-        novel_id = ctx.chapters.get(chapter_id).novel_id
+        # This must not wait for `ctx.chapters.holding`. A refresh keeps that for as long as it
+        # saves, and every reader of the novel would take up a thread of the server meanwhile.
         while True:
-            # The numbers must not shift meanwhile.
-            with ctx.chapters.holding(novel_id), ctx.db.session() as sess:
-                serial = ctx.chapters.get(chapter_id).serial
+            with ctx.db.session() as sess:
+                chapter = sess.get(Chapter, chapter_id)
+                if not chapter:
+                    raise ServerErrors.no_such_chapter
+                novel_id, serial = chapter.novel_id, chapter.serial
                 item = sess.get(ReadProgress, (user_id, novel_id))
-                old = parse_serials(item.serials) if item else set()
+                old = parse_ranges(item.serials) if item else []
                 new = change(old, serial, partial(_numbers_until, sess, novel_id, serial))
                 if new == old:
                     return 0
 
+                before, after = count_serials(old), count_serials(new)
                 last_serial, read_at = (item.last_serial, item.read_at) if item else (0, 0)
-                if new > old:
+                if after > before:
                     last_serial, read_at = serial, current_timestamp()
                 values = {"read_at": read_at, **_columns(new, last_serial)}
-                if self._replace(sess, user_id, novel_id, item and item.serials, values):
-                    return len(new ^ old)
+                if self._replace(sess, chapter, user_id, item and item.serials, values):
+                    return abs(after - before)
 
     def _replace(
         self,
         sess: sq.Session,
+        chapter: Chapter,
         user_id: str,
-        novel_id: str,
         old: str | None,
         values: dict[str, Any],
     ) -> bool:
-        """Store the values, unless another server process has changed the row since it was read.
+        """Store the values, unless the row or the number of the chapter changed since it was read.
 
         Row locks would not do, as SQLite has none.
         """
+        novel_id = chapter.novel_id
         if old is None:
             sess.add(ReadProgress(user_id=user_id, novel_id=novel_id, **values))
             try:
@@ -184,6 +222,9 @@ class ReadHistoryService:
             sq.col(ReadProgress.user_id) == user_id,
             sq.col(ReadProgress.novel_id) == novel_id,
             sq.col(ReadProgress.serials) == old,
+            sq.exists()
+            .where(sq.col(Chapter.id) == chapter.id)
+            .where(sq.col(Chapter.serial) == chapter.serial),
         )
         if values["read_count"]:
             result = sess.exec(sq.update(ReadProgress).where(*same).values(**values))
@@ -202,11 +243,21 @@ class ReadHistoryService:
         """Follow the chapters of a novel to their new numbers. The caller commits."""
         if not moves and not deleted:
             return
+        first = min((*moves, *deleted))
         for item in sess.exec(
             sq.select(ReadProgress).where(ReadProgress.novel_id == novel_id).with_for_update()
         ).all():
-            old = parse_serials(item.serials)
-            new = {moves.get(serial, serial) for serial in old if serial not in deleted}
+            old = parse_ranges(item.serials)
+            if old[-1][1] < first:
+                continue
+            new = join_ranges(
+                (number, number)
+                for number in (
+                    moves.get(serial, serial)
+                    for serial in expand_ranges(old)
+                    if serial not in deleted
+                )
+            )
             if not new:
                 sess.delete(item)
             elif new != old or item.last_serial in moves:
@@ -233,19 +284,34 @@ class ReadHistoryService:
             return result.rowcount
 
 
-def _numbers_until(sess: sq.Session, novel_id: str, serial: int) -> set[int]:
-    return set(
-        sess.exec(
-            sq.select(Chapter.serial)
-            .where(Chapter.novel_id == novel_id)
-            .where(Chapter.serial <= serial)
-        ).all()
+def _split(ids: str | None) -> list[str]:
+    return [id.strip() for id in ids.split(",")] if ids else []
+
+
+def _read_chapters(novel_id: str, read: Ranges) -> Any:
+    """A condition for the chapters read of a novel, or for a few more where it would get long."""
+    ranges = read if len(read) <= _MAX_CONDITIONS else [(read[0][0], read[-1][1])]
+    serial = sq.col(Chapter.serial)
+    return sq.and_(
+        sq.col(Chapter.novel_id) == novel_id,
+        sq.or_(*(serial.between(first, last) for first, last in ranges)),
     )
 
 
-def _columns(serials: set[int], last_serial: int) -> dict[str, Any]:
+def _numbers_until(sess: sq.Session, novel_id: str, serial: int) -> Ranges:
+    numbers = sess.exec(
+        sq.select(Chapter.serial)
+        .where(Chapter.novel_id == novel_id)
+        .where(Chapter.serial <= serial)
+    ).all()
+    return [(number, number) for number in numbers]
+
+
+def _columns(ranges: Ranges, last_serial: int) -> dict[str, Any]:
+    if ranges and not range_of(ranges, last_serial):
+        last_serial = ranges[-1][1]
     return {
-        "serials": format_serials(serials),
-        "read_count": len(serials),
-        "last_serial": last_serial if last_serial in serials else max(serials, default=0),
+        "serials": format_ranges(ranges),
+        "read_count": count_serials(ranges),
+        "last_serial": last_serial,
     }
