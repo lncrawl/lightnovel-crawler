@@ -43,10 +43,21 @@ jobs:
       - name: ⚙️ Generate Index
         run: uv run python ./scripts/index_gen.py
 
-      - name: ✅ Commit and Push Index
+      - name: ✅ Commit Index
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Generate source index
+          skip_push: true
+
+      # Another commit can reach the branch while the index is being built.
+      - name: 🚀 Push Index
+        run: |
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1
 
       - name: 📤 Upload artifact
         uses: actions/upload-artifact@v7
