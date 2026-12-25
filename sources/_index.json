@@ -1,5 +1,5 @@
 {
-  "v": 1798203539,
+  "v": 1798204148,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -526,7 +526,7 @@
     "6ef17917ddbd5d2bbea8b18cb55d5876": {
       "version": 1785434952,
       "md5": "2799674e80aa5e27e5b9ac7fc23c287c",
-      "file_path": "sources/en/w/wuxiaworldcom.py",
+      "file_path": "sources/en/wuxiaworldcom.py",
       "language": "en",
       "has_manga": false,
       "can_login": false,
@@ -541,12 +541,12 @@
       "base_urls": [
         "https://www.wuxiaworld.com/"
       ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/wuxiaworldcom.py"
+      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/wuxiaworldcom.py"
     },
     "dcec8e25f9345d9bb8468a18d22b5c92": {
       "version": 1784829411,
       "md5": "02772b5c1483fd32f6622d4de5a4bcd4",
-      "file_path": "sources/en/l/literotica.py",
+      "file_path": "sources/en/literotica.py",
       "language": "en",
       "has_manga": false,
       "can_login": false,
@@ -561,7 +561,7 @@
       "base_urls": [
         "https://www.literotica.com/"
       ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/l/literotica.py"
+      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/literotica.py"
     }
   },
   "contributors": {
