@@ -152,7 +152,7 @@ class ScraperService:
         if chromium:
             from scraper import CdpSolver
 
-            return CdpSolver(executable=chromium, mode=mode)
+            return CdpSolver(executable=chromium, mode=mode, args=["--test-type"])
 
         logger.info("No browser executable found; challenges will not be solved")
         return None

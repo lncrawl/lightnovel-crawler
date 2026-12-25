@@ -28,9 +28,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Python 3.11 or newer is required.** Python 3.10 no longer gets security fixes, and the fixed versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again**, at Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
+- **A site that needs a click opens its browser window after 45 seconds at most, and the terminal says so.** It took up to two minutes before, without a word.
 
 ### Fixed
 
+- **A site behind a browser check no longer refuses every request after the check was passed.** Once two such sites had been visited, one was sent the pass of the other, until the attempts ran out.
 - **Being refused by GitHub no longer breaks the check for newer sources.** The app keeps the sources it has, and files it could not download are fetched next time instead of never.
 - **The server starts again with `server-compose.yml`.** It used the newest PostgreSQL, which now refuses to open an existing database, so it is pinned to version 17. If `pgdata/PG_VERSION` says otherwise, set `POSTGRES_VERSION` to that number in `.env`.
 - **The compose files let a browser use tor-pool.** Without `SESSION_PORT_BASE` the browser step was skipped for every site reached through the pool.

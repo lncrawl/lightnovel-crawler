@@ -661,9 +661,8 @@ class CrawlerConfig(_Section):
 
         `auto` starts hidden and opens a window only if that fails, so a challenge nothing can
         answer on its own arrives in front of you instead of failing quietly — and it waits
-        longer once it is visible, because somebody is there to finish it. Hiding costs
-        nothing on its own: measured across 46 challenged sites, a hidden browser gets past
-        every one a visible browser gets past, just as fast. `auto` also stays hidden wherever
+        longer once it is visible, because somebody is there to finish it. Some sites
+        only let you through once you have clicked a box in it. `auto` also stays hidden wherever
         no window could be seen, such as a server or a container, so it is safe to leave set.
 
         `headless` never opens a window, and a challenge that needs one simply fails. `headed`
