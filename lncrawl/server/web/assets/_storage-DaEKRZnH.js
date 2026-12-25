@@ -1,0 +1,1 @@
+var e={getItem:async e=>window.localStorage.getItem(e),setItem:async(e,t)=>window.localStorage.setItem(e,t),removeItem:async e=>window.localStorage.removeItem(e)};export{e as t};
