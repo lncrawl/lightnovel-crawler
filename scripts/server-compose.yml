@@ -14,8 +14,6 @@ services:
           memory: "64M"
 
   postgres:
-    # Must match pgdata/PG_VERSION: a newer PostgreSQL cannot open the data of an older one.
-    # If yours is not 17, set POSTGRES_VERSION in .env. Upgrading needs a dump and restore.
     image: postgres:${POSTGRES_VERSION:-17}-alpine
     restart: unless-stopped
     shm_size: 128mb
@@ -23,7 +21,6 @@ services:
       POSTGRES_DB: lncrawl
       POSTGRES_USER: pguser
       POSTGRES_PASSWORD: pgpass
-      # Images from 18 on look elsewhere by default, and refuse to start with this mount.
       PGDATA: /var/lib/postgresql/data
     volumes:
       - ./pgdata:/var/lib/postgresql/data
