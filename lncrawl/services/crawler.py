@@ -9,7 +9,6 @@ from scraper import extract_host
 
 from ..context import ctx
 from ..core import Chapter as CrawlerChapter, Crawler, Novel as CrawlerNovel, SearchResult
-from ..core.models import NOVEL_METADATA_FIELDS
 from ..core.tiers import describe, is_stale, stamp
 from ..dao import Chapter, ChapterImage, Novel
 from ..enums import LanguageCode
@@ -126,7 +125,7 @@ class CrawlerService:
             novel.manga = model.is_manga or crawler.has_manga
             novel.mtl = model.is_mtl or crawler.has_mtl
             novel.synopsis = model.synopsis
-            novel.tags = list(dict.fromkeys(list(model.genres or []) + list(model.tags or [])))
+            novel.tags = model.tags or []
             novel.rtl = model.is_rtl or False
             novel.volume_count = len(model.volumes)
             novel.chapter_count = len(model.chapters)
@@ -141,11 +140,6 @@ class CrawlerService:
             # update novel extra
             extra = dict(**novel.extra)
             extra.update(model.get_extras())
-            metadata = model.get_metadata()
-            extra.update(metadata)
-            for field in NOVEL_METADATA_FIELDS:
-                if field not in metadata:
-                    extra.pop(field, None)
             novel.extra = stamp(extra, crawler.version, crawler.tier)
 
             # save updates

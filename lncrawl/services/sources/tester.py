@@ -55,11 +55,6 @@ def run_crawler_test(
         meta("manga", str(novel.is_manga))
         meta("MTL", str(novel.is_mtl))
         meta("tags", ", ".join(novel.tags))
-        for key, value in novel.get_metadata().items():
-            if isinstance(value, list):
-                meta(key, ", ".join(map(str, value)))
-            else:
-                meta(key, str(value))
         meta("extras", str(novel.get_extras()))
         meta("volumes", f"{len(novel.volumes)}")
         meta("chapters", f"{len(novel.chapters)}")

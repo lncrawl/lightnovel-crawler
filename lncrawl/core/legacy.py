@@ -32,16 +32,6 @@ class LegacyCrawler(CrawlerTemplate):
         self.is_rtl: bool = False
         self.novel_synopsis: str = ""
         self.novel_tags: list[str] = []
-        self.novel_status: str | None = None
-        self.novel_genres: list[str] = []
-        self.alternative_titles: list[str] = []
-        self.translators: list[str] = []
-        self.editors: list[str] = []
-        self.original_publisher: str = ""
-        self.english_publisher: str = ""
-        self.novel_edition: str = ""
-        self.novelupdates_url: str = ""
-        self.novel_is_adult: bool | None = None
         self.volumes: list[dict | Volume] = []
         self.chapters: list[dict | Chapter] = []
 
@@ -147,16 +137,6 @@ class LegacyCrawler(CrawlerTemplate):
             self.is_rtl = novel.is_rtl or False
             self.novel_synopsis = novel.synopsis or ""
             self.novel_tags = []
-            self.novel_status = None
-            self.novel_genres = []
-            self.alternative_titles = []
-            self.translators = []
-            self.editors = []
-            self.original_publisher = ""
-            self.english_publisher = ""
-            self.novel_edition = ""
-            self.novelupdates_url = ""
-            self.novel_is_adult = None
             self.volumes = []
             self.chapters = []
 
@@ -174,16 +154,6 @@ class LegacyCrawler(CrawlerTemplate):
             novel.author = self.novel_author
             novel.synopsis = self.novel_synopsis
             novel.tags = self.novel_tags
-            novel.status = self.novel_status
-            novel.alternative_titles = self.alternative_titles
-            novel.genres = self.novel_genres
-            novel.translators = self.translators
-            novel.editors = self.editors
-            novel.original_publisher = self.original_publisher
-            novel.english_publisher = self.english_publisher
-            novel.edition = self.novel_edition
-            novel.is_adult = self.novel_is_adult
-            novel.novelupdates_url = self.novelupdates_url
             novel.volumes = [Volume(**v) for v in self.volumes]
             novel.chapters = [Chapter(**c) for c in self.chapters]
 

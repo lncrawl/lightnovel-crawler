@@ -32,18 +32,6 @@ br + br {
   margin: 15px 0;
   letter-spacing: 0.2;
 }
-#intro .metadata {
-  margin: 15px 0;
-  opacity: 0.85;
-}
-#intro .metadata dt {
-  font-weight: 600;
-  opacity: 0.6;
-  margin-top: 4px;
-}
-#intro .metadata dd {
-  margin: 0 0 4px 0;
-}
 #intro .footer {
   opacity: 0.8;
 }

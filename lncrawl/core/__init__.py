@@ -14,16 +14,7 @@ if TYPE_CHECKING:
     from .cleaner import TextCleaner
     from .crawler import Crawler
     from .legacy import LegacyCrawler
-    from .models import (
-        NOVEL_METADATA_FIELDS,
-        Chapter,
-        CombinedSearchResult,
-        Novel,
-        NovelStatus,
-        SearchResult,
-        Volume,
-        parse_status,
-    )
+    from .models import Chapter, CombinedSearchResult, Novel, SearchResult, Volume
     from .taskman import TaskManager
     from .template import CrawlerTemplate, SoupTemplate
 
@@ -33,14 +24,11 @@ __all__ = [
     "Scraper",
     "TaskManager",
     "TextCleaner",
-    "NOVEL_METADATA_FIELDS",
     "Novel",
-    "NovelStatus",
     "Volume",
     "Chapter",
     "SearchResult",
     "CombinedSearchResult",
-    "parse_status",
     "CrawlerTemplate",
     "LegacyCrawler",
     "SoupTemplate",
@@ -53,14 +41,11 @@ _LAZY: dict[str, str] = {
     "TextCleaner": ".cleaner",
     "Crawler": ".crawler",
     "LegacyCrawler": ".legacy",
-    "NOVEL_METADATA_FIELDS": ".models",
     "Chapter": ".models",
     "CombinedSearchResult": ".models",
     "Novel": ".models",
-    "NovelStatus": ".models",
     "SearchResult": ".models",
     "Volume": ".models",
-    "parse_status": ".models",
     "TaskManager": ".taskman",
     "CrawlerTemplate": ".template",
     "SoupTemplate": ".template",

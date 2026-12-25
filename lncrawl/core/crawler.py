@@ -15,61 +15,12 @@ from ..context import ctx
 from ..exceptions import LNException
 from ..utils.file_tools import atomic_write
 from ..utils.text_tools import format_title, normalize
-from .models import Chapter, Novel, SearchResult, Volume, parse_status
+from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import LEGACY
 
 if TYPE_CHECKING:
     from requests import Response
     from scraper import Diagnosis, Scraper
-
-
-def _as_list(value: Any) -> list[Any]:
-    if value is None:
-        return []
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, (list, tuple, set)):
-        return list(value)
-    return [value]
-
-
-def _clean_names(value: Any) -> list[str]:
-    result: list[str] = []
-    seen = set()
-    for item in _as_list(value):
-        name = str(item).strip() if item is not None else ""
-        if name and name not in seen:
-            seen.add(name)
-            result.append(name)
-    return result
-
-
-def _clean_genres(value: Any) -> list[str]:
-    result: list[str] = []
-    seen = set()
-    for item in _as_list(value):
-        genre = normalize(str(item).strip()) if item is not None else ""
-        if genre and genre not in seen:
-            seen.add(genre)
-            result.append(genre)
-    return result
-
-
-def _clean_alt_titles(value: Any, title: str) -> list[str]:
-    result: list[str] = []
-    seen = set()
-    title_key = title.casefold()
-    for item in _as_list(value):
-        alt = str(item).strip() if item is not None else ""
-        key = alt.casefold()
-        if alt and key != title_key and key not in seen:
-            seen.add(key)
-            result.append(alt)
-    return result
-
-
-def _clean_text(value: Any) -> str:
-    return str(value).strip() if value is not None else ""
 
 
 class Crawler(ABC):
@@ -78,7 +29,6 @@ class Crawler(ABC):
     language = ""
     has_mtl = False
     has_manga = False
-    is_adult = False  # the whole source serves adult content
 
     can_login = False
     can_search = False
@@ -332,17 +282,6 @@ class Crawler(ABC):
         novel.title = format_title(novel.title)
         novel.author = ", ".join(filter(None, map(format_title, novel.author.split(","))))
         novel.tags = list(filter(None, map(normalize, set(novel.tags or []))))
-        novel.status = parse_status(novel.status)
-        novel.alternative_titles = _clean_alt_titles(novel.alternative_titles, novel.title)
-        novel.genres = _clean_genres(novel.genres)
-        novel.translators = _clean_names(novel.translators)
-        novel.editors = _clean_names(novel.editors)
-        novel.original_publisher = _clean_text(novel.original_publisher)
-        novel.english_publisher = _clean_text(novel.english_publisher)
-        novel.edition = _clean_text(novel.edition)
-        novel.novelupdates_url = _clean_text(novel.novelupdates_url)
-        if self.is_adult:
-            novel.is_adult = True
 
         total_volumes = len(novel.volumes)
         total_chapters = len(novel.chapters)

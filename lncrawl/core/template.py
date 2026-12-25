@@ -6,7 +6,7 @@ from scraper import PageSoup
 from ..context import ctx
 from ..exceptions import LNException
 from .crawler import Crawler
-from .models import Chapter, Novel, SearchResult, Volume, parse_status as to_status
+from .models import Chapter, Novel, SearchResult, Volume
 
 logger = logging.getLogger(__name__)
 
@@ -31,11 +31,6 @@ class SoupTemplate(CrawlerTemplate):
     novel_author_selector = 'meta[property="og:author"], meta[name="author"]'
     novel_tags_selector = 'meta[property="og:tag"], meta[name="keywords"]'
     novel_synopsis_selector = 'meta[property="og:description"], meta[name="description"]'
-    novel_alt_titles_selector = ""
-    novel_status_selector = ""
-    novel_genres_selector = ""
-    novel_translators_selector = ""
-    novel_editors_selector = ""
 
     volume_list_reverse = False
     volume_list_selector = ""
@@ -85,36 +80,6 @@ class SoupTemplate(CrawlerTemplate):
             self.parse_summary(soup, novel)
         except Exception:
             ctx.logger.warn("Failed to parse novel synopsis", exc_info=True)
-
-        try:
-            self.parse_alternative_titles(soup, novel)
-        except Exception:
-            ctx.logger.warn("Failed to parse novel alternative titles", exc_info=True)
-
-        try:
-            self.parse_status(soup, novel)
-        except Exception:
-            ctx.logger.warn("Failed to parse novel status", exc_info=True)
-
-        try:
-            self.parse_genres(soup, novel)
-        except Exception:
-            ctx.logger.warn("Failed to parse novel genres", exc_info=True)
-
-        try:
-            self.parse_translators(soup, novel)
-        except Exception:
-            ctx.logger.warn("Failed to parse novel translators", exc_info=True)
-
-        try:
-            self.parse_editors(soup, novel)
-        except Exception:
-            ctx.logger.warn("Failed to parse novel editors", exc_info=True)
-
-        try:
-            self.parse_extra_metadata(soup, novel)
-        except Exception:
-            ctx.logger.warn("Failed to parse novel extra metadata", exc_info=True)
 
         try:
             novel.volumes = []
@@ -231,54 +196,6 @@ class SoupTemplate(CrawlerTemplate):
             content = str(meta_tag.get("content") or "") if meta_tag else ""
             holder = PageSoup.create(f"<p>{content}</p>").select_one("p")
             novel.synopsis = self.cleaner.extract_contents(holder)
-
-    def parse_alternative_titles(self, soup: PageSoup, novel: Novel) -> None:
-        """Parse and set the novel alternative titles"""
-        if not self.novel_alt_titles_selector:
-            return
-        novel.alternative_titles = [
-            t
-            for t in (tag.text.strip() for tag in soup.select(self.novel_alt_titles_selector))
-            if t
-        ]
-
-    def parse_status(self, soup: PageSoup, novel: Novel) -> None:
-        """Parse and set the novel status"""
-        if not self.novel_status_selector:
-            return
-        tag = soup.select_one(self.novel_status_selector)
-        if tag:
-            novel.status = to_status(tag.text)
-
-    def parse_genres(self, soup: PageSoup, novel: Novel) -> None:
-        """Parse and set the novel genres"""
-        if not self.novel_genres_selector:
-            return
-        novel.genres = [
-            t for t in (tag.text.strip() for tag in soup.select(self.novel_genres_selector)) if t
-        ]
-
-    def parse_translators(self, soup: PageSoup, novel: Novel) -> None:
-        """Parse and set the novel translators"""
-        if not self.novel_translators_selector:
-            return
-        novel.translators = [
-            t
-            for t in (tag.text.strip() for tag in soup.select(self.novel_translators_selector))
-            if t
-        ]
-
-    def parse_editors(self, soup: PageSoup, novel: Novel) -> None:
-        """Parse and set the novel editors"""
-        if not self.novel_editors_selector:
-            return
-        novel.editors = [
-            t for t in (tag.text.strip() for tag in soup.select(self.novel_editors_selector)) if t
-        ]
-
-    def parse_extra_metadata(self, soup: PageSoup, novel: Novel) -> None:
-        """Parse extra novel metadata: publishers, edition, adult flag and NovelUpdates link."""
-        pass
 
     # ------------------------------------------------------------------------- #
     # Parser methods for Volume list

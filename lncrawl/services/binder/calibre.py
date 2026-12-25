@@ -10,7 +10,6 @@ from ...assets.images import default_cover_image
 from ...context import ctx
 from ...dao import Artifact, LanguageCode, Novel, OutputFormat
 from ...exceptions import AbortedException, ServerErrors
-from .metadata import get_metadata
 
 logger = logging.getLogger(__name__)
 
@@ -69,8 +68,6 @@ def __parse_option_string(value: str) -> list[Option]:
 
 def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
     """Build the ordered conversion options shared by both backends."""
-    metadata = get_metadata(novel.extra)
-    publisher = metadata.english_publisher or metadata.original_publisher or novel.url
     options: list[Option] = []
     options += [
         ("enable-heuristics", None),
@@ -83,7 +80,7 @@ def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
         ("authors", novel.authors),
         ("tags", ",".join(novel.tags)),
         ("series", novel.title),
-        ("publisher", publisher),
+        ("publisher", novel.url),
         ("book-producer", "Lightnovel Crawler"),
     ]
     language = artifact.language or novel.language
