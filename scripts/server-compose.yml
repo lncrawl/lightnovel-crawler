@@ -14,7 +14,7 @@ services:
           memory: "64M"
 
   postgres:
-    image: postgres:alpine
+    image: postgres:17-alpine
     restart: unless-stopped
     shm_size: 128mb
     environment:
