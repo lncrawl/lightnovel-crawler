@@ -14,7 +14,9 @@ services:
           memory: "64M"
 
   postgres:
-    image: postgres:alpine
+    # Never a floating tag: a new major version cannot open the data of an older one, and
+    # from 18 on the image refuses this mount and exits. Changing it needs a dump and restore.
+    image: postgres:17-alpine
     restart: unless-stopped
     shm_size: 128mb
     environment:
