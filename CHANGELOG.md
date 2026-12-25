@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The server starts on a fresh install.** Newer FastAPI releases reject an argument it was passing, so `lncrawl app` crashed before opening.
 - **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
 - **An update of the app uses the crawlers it brings.** Copies downloaded by the previous version went on being used instead, so fixes in a release could stay hidden.
+- **The Windows installer clears out the previous version.** Crawlers that a release removed stayed behind and went on being used.
 - **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
 - **Paid sites no longer fill a book with previews.** On `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.

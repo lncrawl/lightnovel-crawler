@@ -46,6 +46,11 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 Name: "addtopath";   Description: "Add {#MyAppName} to PATH (for command-line use)"; GroupDescription: "Additional tasks:"; Flags: unchecked
 
+[InstallDelete]
+; An upgrade only adds and overwrites files. Every crawler left in here is loaded, and goes before
+; the definition that replaced it, so a removed one would stay in use for good.
+Type: filesandordirs; Name: "{app}\_internal"
+
 [Files]
 Source: "..\dist\lncrawl\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
