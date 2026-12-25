@@ -20,7 +20,6 @@ starting work in its area** — they hold the recipes and invariants this file o
 
 | Skill                    | Use when                                                                          |
 | ------------------------ | --------------------------------------------------------------------------------- |
-| `add-source`             | Creating/fixing a source crawler; anything in `sources/` or `lncrawl/templates/`  |
 | `triage-source-issues`   | Working the tracker's `source`/`source-issue` backlog; bulk host probing          |
 | `add-api-endpoint`       | Server routes, security, DTOs, pagination, errors (`server/`)                     |
 | `add-job-type`           | Job kinds, handlers, scheduler behavior (`services/scheduler/`, `services/jobs/`) |
@@ -50,8 +49,8 @@ Run without make: `uv run python -m lncrawl [args]`.
 
 `uv run python -m lncrawl dev check-sources` is the code validator: it imports and instantiates
 every crawler offline, asserts the delegation surface each base class promises, and fails if a
-crawler in `sources/_index.json` no longer loads. Run it after anything that touches `core/`,
-`lncrawl/templates/` or a batch of sources.
+crawler in `sources/_index.json` no longer loads. Run it after anything that touches `core/`
+or a batch of sources.
 
 **No automated test suite** — `test.py` is a scratchpad. Validate with lint, then exercise the
 real thing, e.g.:
@@ -118,18 +117,20 @@ Full contracts and the add-a-job-type recipe: **`add-job-type` skill**.
 
 Sources live in [sources/](sources/) grouped by language; user sources load from
 `ctx.config.crawler.user_sources`. Base classes in [lncrawl/core/](lncrawl/core/):
-`Crawler` (abstract) → `CrawlerTemplate` → `SoupTemplate` (declarative selectors — **the base
-for all new sources**) and `LegacyCrawler` (the classic `read_novel_info`/`download_chapter_body`
+`Crawler` (abstract) → `CrawlerTemplate` → `SoupTemplate` (declarative selectors) and `LegacyCrawler` (the classic `read_novel_info`/`download_chapter_body`
 API most existing sources use — kept so they keep loading, never a base for new work).
 **A source never drives a browser**: the scraper escalates to one on its own evidence, and a
 page whose HTML is not its content is fetched with `self.scraper.render_soup(url, wait_for=…)`
 — preferring an API the site's own front-end calls when one exists, but rendering rather than
-giving up when one does not. Shared site-engine templates (WordPress/Madara, NovelFull, …)
-live in [lncrawl/templates/](lncrawl/templates/) — subclassing one is usually a ~10-line
-source. New sources are not written here: they are definitions in `lncrawl/sources`. Its `disabled/`
+giving up when one does not. [core/generic.py](lncrawl/core/generic.py) guesses at a site
+nobody has described, when `generic_fallback` is on.
+
+**New sources are not written here.** They are definitions in `lncrawl/sources`, and the skills for
+adding and fixing them are in that repository (`make setup` clones it to `../sources`). Its `disabled/`
 folder also records the sites that are turned off and why, which `load_disabled` reads. A Python
 crawler here outranks that record, so turning a site off takes both: an entry there, and the
-crawler or its `base_url` removed here. **A rebuilt site needs a parser fix instead.** Everything else: **`add-source` skill**.
+crawler or its `base_url` removed here. A file in the user's folder that no index lists outranks
+neither, so an old download cannot take a site back. **A rebuilt site needs a parser fix instead.**
 
 Declarative specs from [lncrawl/sources](https://github.com/lncrawl/sources) are the second tier.
 `spec_sync.py` mirrors the published manifest into `APP_DIR/sources-v2` and `spec_tier.py` turns

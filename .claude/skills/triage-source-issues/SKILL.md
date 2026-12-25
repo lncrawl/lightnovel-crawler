@@ -19,7 +19,7 @@ Every issue lands in one of these, and only the last needs a source written:
 | already supported | host is in the corpus | close, naming the source file |
 | duplicate | another open issue names the same host | close against the oldest |
 | dead host | probe says parked / DNS gone / refuses | turn it off in `disabled/` of `lncrawl/sources`, delete its crawler here, close |
-| out of scope | not a novel site, or has no chapter list to read | close with the reason |
+| out of scope | nothing to read: no stories or no chapter list | close with the reason |
 | real work | host answers and is not supported | write the source |
 
 **Match against the corpus by parsing `base_url` out of every source file, not by grepping for
@@ -45,7 +45,8 @@ the oldest. Expect clusters, not pairs.
 
 ## Judgement calls that should not be automated
 
-Close a request as out of scope only when there is nothing to read. Things that look
+Close a request as out of scope only when there is nothing to read. **What a site publishes is
+never a reason**, adult stories included. Things that look
 out of scope and are not: a site whose requester supplies a URL that *does* carry a chapter
 list, and forum-hosted serial fiction where threadmarks are the chapter list. A fanfiction
 archive nobody would call a light novel is still scrapable, and "not a light novel" is a
