@@ -5,6 +5,10 @@ from ..context import ctx
 from ..core.taskman import TaskManager
 from ..dao import Chapter, Novel, ReadHistory
 from ..server.models import ContinueReadingResponse, Paginated, ReadHistoryNovel
+from ..utils.time_utils import current_timestamp
+
+# Read marks kept on the whole server. One takes about 500 bytes on PostgreSQL with its indexes.
+_MAX_TOTAL = 5_000_000
 
 
 class ReadHistoryService:
@@ -184,6 +188,87 @@ class ReadHistoryService:
             except IntegrityError:
                 sess.rollback()
                 return
+
+    def add_until(self, user_id: str, chapter_id: str) -> int:
+        """Mark a chapter and all chapters before it as read. Returns how many were unread."""
+        chapter = ctx.chapters.get(chapter_id)
+        with ctx.db.session() as sess:
+            read = (
+                sq.select(ReadHistory.chapter_id)
+                .where(ReadHistory.user_id == user_id)
+                .where(ReadHistory.novel_id == chapter.novel_id)
+                .scalar_subquery()
+            )
+            unread = (
+                sq.select(Chapter.id, Chapter.volume_id)
+                .where(Chapter.novel_id == chapter.novel_id)
+                .where(Chapter.serial <= chapter.serial)
+                .where(sq.col(Chapter.id).not_in(read))
+                .order_by(sq.col(Chapter.serial).asc())
+            )
+            for attempt in range(3):
+                rows = sess.exec(unread).all()
+                if not rows:
+                    return 0
+                # The times rise with the chapters, so that the last one is where reading
+                # stopped, and the first ones are the first to go when there are too many.
+                start = current_timestamp() - len(rows) + 1
+                try:
+                    sess.exec(
+                        sq.insert(ReadHistory),
+                        params=[
+                            {
+                                "user_id": user_id,
+                                "chapter_id": row_id,
+                                "novel_id": chapter.novel_id,
+                                "volume_id": volume_id,
+                                "created_at": start + index,
+                            }
+                            for index, (row_id, volume_id) in enumerate(rows)
+                        ],
+                    )
+                    sess.commit()
+                    break
+                except IntegrityError:
+                    sess.rollback()  # the reader marked one of them at the same moment
+                    if attempt == 2:
+                        raise
+        self.taskman.submit_task(self.prune, user_id)
+        return len(rows)
+
+    def remove_from(self, user_id: str, chapter_id: str) -> int:
+        """Mark a chapter and all chapters after it as unread. Returns how many were read."""
+        chapter = ctx.chapters.get(chapter_id)
+        with ctx.db.session() as sess:
+            later = (
+                sq.select(Chapter.id)
+                .where(Chapter.novel_id == chapter.novel_id)
+                .where(Chapter.serial >= chapter.serial)
+                .scalar_subquery()
+            )
+            result = sess.exec(
+                sq.delete(ReadHistory)
+                .where(sq.col(ReadHistory.user_id) == user_id)
+                .where(sq.col(ReadHistory.novel_id) == chapter.novel_id)
+                .where(sq.col(ReadHistory.chapter_id).in_(later))
+            )
+            sess.commit()
+            return result.rowcount
+
+    def prune_total(self) -> int:
+        """Delete the oldest marks of the server beyond the total it keeps."""
+        with ctx.db.session() as sess:
+            newest_to_go = sess.exec(
+                sq.select(ReadHistory.id)
+                .order_by(sq.desc(ReadHistory.id))
+                .offset(_MAX_TOTAL)
+                .limit(1)
+            ).first()
+            if newest_to_go is None:
+                return 0
+            result = sess.exec(sq.delete(ReadHistory).where(sq.col(ReadHistory.id) <= newest_to_go))
+            sess.commit()
+            return result.rowcount
 
     def prune(self, user_id: str) -> None:
         user = ctx.users.get(user_id)

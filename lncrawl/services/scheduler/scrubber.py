@@ -27,6 +27,7 @@ class Scrubber:
         scrubber.delete_expired_tokens()
         scrubber.delete_inactive_users()
         scrubber.delete_old_activities()
+        scrubber.delete_old_read_marks()
 
     def __init__(self, signal=Event()) -> None:
         self.signal = signal
@@ -192,6 +193,11 @@ class Scrubber:
                 )
             )
             sess.commit()
+
+    def delete_old_read_marks(self):
+        total = ctx.history.prune_total()
+        if total > 0:
+            logger.info(f"Deleted {total} old read marks")
 
     def recover_empty_chapters(self):
         found = ctx.chapters.find_stored_empty(untried_only=True)

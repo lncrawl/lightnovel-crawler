@@ -17,6 +17,21 @@ from .middleware.staticfiles import CustomStaticFiles, StaticFilesGuard
 
 web_dir = (Path(__file__).parent / "web").resolve()
 
+# On Windows the registry decides these, and an install that lists `.js` as plain text leaves
+# the page blank: a browser refuses to run a module that is not served as a script.
+for _suffix, _type in {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+    ".webmanifest": "application/manifest+json",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".ico": "image/vnd.microsoft.icon",
+}.items():
+    mimetypes.add_type(_type, _suffix)
+
 
 def _find_web_file(path: str) -> Path | None:
     """The file under web_dir that `path` names, or None if there is no such file.

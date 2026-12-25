@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Novels show whether they are ongoing or completed, their other titles and their translators**, where the definition of the site reads them. E-books carry them too.
 
+- **Mark chapters read up to any chapter**, or unread from it on, in the chapter list.
+
 ### Changed
 
 - **180 Python crawlers are replaced by their definitions**, which cover 201 sites and are updated without a new release. Each was checked against the live site or a recording of it, except FictionPress and RanobeLib, which could not be read in full during the test. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are no longer used, and a crawler you added yourself still serves any site that has no definition.
@@ -54,6 +56,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Words are no longer joined where a page wraps its lines.** This applies to the Python crawlers, and to chapters downloaded from now on.
 - **An e-book is no longer cut short by a stray character in a title or a comment in a chapter.** The file was saved half written and shown as finished. Any other error while writing it is now reported too.
 - **A crawl no longer fails while it shuts down** when one of its progress bars was still open.
+- **The page is no longer blank on some Windows installs.** Where the registry lists `.js` files as plain text, the app repeated that and browsers refused to run it.
+- **Chapters no longer turn unread on their own.** Only the newest 500 read chapters of a basic account were kept, so a long novel lost its first marks and Continue Reading went back to the start. It is 15,000 now, 50,000 for premium and unlimited for VIP, with at most 5 million on the whole server.
 - **Tables in a chapter keep their rows and cells**, such as the status screens of Royal Road stories, and The Wandering Inn keeps its coloured text.
 - **Converting to other formats works for a novel without an author, and no longer hangs on long output.** Titles with `&` or `<` are fine too.
 - **The reader tries again after a failed download.** An old failure used to be shown for good.
