@@ -10,7 +10,6 @@ logger = logging.getLogger(__name__)
 
 class DdxSss(LegacyCrawler):
     base_url = [
-        "https://www.ddxss.cc/",
         "https://www.ddtxt8.cc/",
     ]
     request_rate_limit = 20

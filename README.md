@@ -42,7 +42,7 @@ Currently **515 sources** across 11 languages, served by **136 crawlers** and **
 
 <!-- auto generated source count -->
 
-[![The web app](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novels.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novels.png)
+[![The web app](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/discover.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/discover.png)
 
 > **For personal use only.** Novels are published under their own terms and copyright. Use this app for personal
 > backups of content you have legitimate access to. Do not redistribute or sell other people's work.
@@ -133,10 +133,11 @@ accounts, as the Docker image does.
 3. Follow the progress under **Requests**.
 4. Read the novel in the browser or download the files.
 
-|                                                                                                                                                                                                             |                                                                                                                                                                                                                |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Crawlers](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/crawlers.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/crawlers.png) | [![Requests](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/requests.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/requests.png)    |
-| [![Reader](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/reader.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/reader.png)       | [![Libraries](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/libraries.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/libraries.png) |
+|                                                                                                                                                                                                                |                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Novels](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novels.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novels.png)          | [![Requests](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/requests.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/requests.png) |
+| [![Novel page](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novel.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novel.png)        | [![Reader](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/reader.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/reader.png)       |
+| [![Libraries](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/libraries.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/libraries.png) | [![Crawlers](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/crawlers.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/crawlers.png) |
 
 The app has a built-in tutorial that explains each page.
 

@@ -14,8 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **144 Python crawlers are replaced by their definitions**, which cover 162 sites and are updated without a new release. Each was checked against the live site or a recording of it. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are deleted, and files you added yourself are kept.
-- **Another 176 Python crawlers are gone because their sites are.** Every one of them was already turned off. The list of closed sites and the reasons now come from the definitions, so it is kept up to date without a release.
+- **154 Python crawlers are replaced by their definitions**, which cover 173 sites and are updated without a new release. Each was checked against the live site or a recording of it. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are deleted, and files you added yourself are kept.
+- **Another 201 Python crawlers are gone because their sites are.** Most of them were already turned off. The list of closed sites and the reasons now come from the definitions, so it is kept up to date without a release.
 - **Python 3.10 or newer is required.** Python 3.9 no longer gets security fixes, and current versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again**, at Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **An update of the app uses the crawlers it brings.** Copies downloaded by the previous version went on being used instead, so fixes in a release could stay hidden.
 - **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
+- **Paid sites no longer fill a book with previews.** On `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.
 - **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
 - **Saving a novel from two threads at once no longer drops parts of it.**
 - **A batch with a failed job is reported as failed** rather than successful.
