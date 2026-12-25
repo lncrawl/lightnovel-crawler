@@ -1706,7 +1706,7 @@ requires-dist = [
     { name = "humanize", specifier = ">=4.0.0" },
     { name = "imap-tools", specifier = ">=1.10.0" },
     { name = "lncrawl-scraper", extras = ["all"], specifier = "~=1.9,>=1.9.1" },
-    { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.5.0,<0.6" },
+    { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.5.2,<0.6" },
     { name = "lncrawl-translator", specifier = ">=0.2.1" },
     { name = "lxml", specifier = ">=5.4.0,<7.0.0" },
     { name = "passlib", extras = ["argon2"], specifier = ">=1.7.0" },
@@ -1781,7 +1781,7 @@ all = [
 
 [[package]]
 name = "lncrawl-sourcelib"
-version = "0.5.1"
+version = "0.5.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1793,9 +1793,9 @@ dependencies = [
     { name = "soupsieve", version = "2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
     { name = "soupsieve", version = "4.1.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/de/84/4fb72cd7344834fdc4277364e8be40b6813644baf1ace499b1f73bb6dd2d/lncrawl_sourcelib-0.5.1.tar.gz", hash = "sha256:45378b384edc5015c2d636741d9e61f79fb46ae432b8b1001506576850f1362c", size = 312280, upload-time = "2026-12-25T08:37:54.818Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/68/be/068717de478936f4bf016cf8289ecae175bed6e63540646a7f10b065192b/lncrawl_sourcelib-0.5.2.tar.gz", hash = "sha256:f9538a316a77dfd830aeeb52a6ae53754d9a52a8d1902db2d87ac3e97427a015", size = 313224, upload-time = "2026-12-25T14:23:58.501Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/d9/c964e25c99cbf9aa6ee52f8ce628d6d972dd448c096cc82f58b6e36229a8/lncrawl_sourcelib-0.5.1-py3-none-any.whl", hash = "sha256:501128fe03f45c97c0dd49f1d5803ac0e7ebb6eb86fb17fffa37ca6e9ea2f8df", size = 118296, upload-time = "2026-12-25T08:37:53.238Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/d4/7a0bed736ef4847de10cb1e51860c0c8dd85d1c5896ad49ef8d56a010e7e/lncrawl_sourcelib-0.5.2-py3-none-any.whl", hash = "sha256:125121070f352d9496e7edd22265b4d855b8ac1010b6816654831063f485830e", size = 118620, upload-time = "2026-12-25T14:23:57.153Z" },
 ]
 
 [package.optional-dependencies]

@@ -39,7 +39,7 @@ dependencies = [
   "humanize>=4.0.0",
   "imap-tools>=1.10.0",
   "lncrawl-scraper[all]~=1.9,>=1.9.1",
-  "lncrawl-sourcelib[fetch]>=0.5.0,<0.6",
+  "lncrawl-sourcelib[fetch]>=0.5.2,<0.6",
   "lncrawl-translator>=0.2.1",
   "lxml>=5.4.0,<7.0.0",
   "passlib[argon2]>=1.7.0",
