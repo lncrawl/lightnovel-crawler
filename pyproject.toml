@@ -37,7 +37,7 @@ dependencies = [
   "httpx>=0.27.0",
   "imap-tools>=1.10.0",
   "jinja2>=3.1.0",
-  "lncrawl-scraper[all]>=1.10.1,<2",
+  "lncrawl-scraper[all]>=1.10.2,<2",
   "lncrawl-sourcelib[fetch]>=0.5.4,<0.6",
   "lncrawl-translator>=0.2.1",
   "lxml>=5.4.0,<7.0.0",
@@ -177,8 +177,6 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/check_sources.py" = ["SIM117"]
-# Contributed one file at a time, so they are held to the basic rules only
-"sources/**" = ["UP", "B", "C4", "SIM"]
 # A migration that has run is history
 "lncrawl/migrations/versions/**" = ["UP", "B", "C4", "SIM"]
 

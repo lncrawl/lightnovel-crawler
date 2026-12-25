@@ -18,19 +18,19 @@ Every issue lands in one of these, and only the last needs a source written:
 | --- | --- | --- |
 | already supported | host is in the corpus | close, naming the source file |
 | duplicate | another open issue names the same host | close against the oldest |
-| dead host | probe says parked / DNS gone / refuses | turn it off in `disabled/` of `lncrawl/sources`, delete its crawler here, close |
+| dead host | probe says parked / DNS gone / refuses | turn it off in `disabled/` of `lncrawl/sources`, close |
 | out of scope | nothing to read: no stories or no chapter list | close with the reason |
 | real work | host answers and is not supported | write the source |
 
-**Match against the corpus by parsing `base_url` out of every source file, not by grepping for
-URLs.** Grep over-counts badly — a URL in a comment, a docstring or a `search` path reads as
-support. Walk `sources/` with `ast` and collect the `base_url` assignment from each class.
+**Match against the file names in `specs/` and `disabled/` of `lncrawl/sources`, not by grepping for
+URLs.** Each file is named after its host. Grep over-counts badly — a URL in a comment or a search
+path reads as support.
 
 Two traps in the host-normalising code itself, both of which produced wrong answers here:
 
 - `"www.example.com".lstrip("www.")` strips a *character set*, not a prefix — it also eats the
   leading letters of hosts like `wuxiaworld.ru`. Slice the prefix explicitly.
-- A relative `Path("sources")` resolves against the subprocess's cwd, silently yielding an
+- A relative `Path("specs")` resolves against the subprocess's cwd, silently yielding an
   empty corpus and classifying everything as unsupported. Use an absolute path and **raise if
   the corpus comes back empty** rather than reporting zeroes.
 

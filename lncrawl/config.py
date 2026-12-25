@@ -589,12 +589,11 @@ class CrawlerConfig(_Section):
     def spec_sources(self) -> Path | None:
         """The definitions repository holding declarative specs, or None.
 
-        Synced into the app directory like the Python sources are. A sibling checkout is
-        preferred when present, which is what a contributor working on both has.
+        Synced into the app directory. A sibling checkout is preferred when present, which is what
+        a contributor working on both has.
 
-        A candidate must hold both `specs/` and `base/`. This repository has a `sources/`
-        directory of its own holding the Python tier, so testing for one subdirectory would let
-        an unrelated folder answer for the definitions repository.
+        A candidate must hold both `specs/` and `base/`, so that an unrelated folder of the same
+        name does not answer for the definitions repository.
         """
         configured = os.getenv("LNCRAWL_SPECS_PATH")
         candidates = [Path(configured)] if configured else []
@@ -604,21 +603,6 @@ class CrawlerConfig(_Section):
             if (candidate / "specs").is_dir() and (candidate / "base").is_dir():
                 return candidate
         return None
-
-    @property
-    def use_spec_sources(self) -> bool:
-        """Prefer Declarative Sources (Experimental).
-
-        Read a site from its YAML definition instead of its Python crawler when both exist. Off by
-        default: the definitions are still being migrated and many are not verified against the
-        live site. Sites that only have a definition use it either way. Takes effect the next time
-        the sources are loaded.
-        """
-        return self._get("use_spec_sources", False)
-
-    @use_spec_sources.setter
-    def use_spec_sources(self, v: bool) -> None:
-        self._set("use_spec_sources", v)
 
     @property
     def can_use_browser(self) -> bool:
@@ -791,15 +775,6 @@ class CrawlerConfig(_Section):
     @archive_max_age.setter
     def archive_max_age(self, v: float) -> None:
         self._set("archive_max_age", _at_least("archive_max_age", v, 0.0))
-
-    @property
-    def index_file_download_url(self) -> str:
-        """Sources Index Download URL.
-
-        Where the app downloads the official list of site sources from. This is built in and does
-        not appear in your settings file.
-        """
-        return "https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/sources/_index.zip"
 
     @property
     def ignore_images(self) -> bool:

@@ -10,8 +10,7 @@ network).
 Run from repo root:
   uv run python scripts/check_sources.py
 
-Nothing is changed. Turn off a site that closed in `disabled/` of lncrawl/sources, and delete
-its Python crawler here, which would go on serving it.
+Nothing is changed. Turn off a site that closed in `disabled/` of lncrawl/sources.
 
 Pass --include-rejected to also probe the sites that are turned off. One that answers again is
 reported separately. Check that it still has its novels before turning it back on, because a

@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 class FetchService:
     """Shared HTTP client for non-crawl traffic (translator service, Calibre
-    API, favicons, source index).
+    API, favicons, published sources).
 
     One scraper for the process, from `ctx.scraper.plain()`. A job's abort signal is
     passed per request rather than assigned to the session, so nothing a caller sets

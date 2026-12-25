@@ -1,9 +1,8 @@
 """Keeping a local copy of the published declarative sources.
 
 The definitions repository publishes a manifest naming every file with its digest, so one small
-request answers whether anything changed. Hooks are Python and run in this process, which is the
-same trust the synced Python crawlers already get. The digests catch a damaged or half-deployed
-copy, not a compromised publisher.
+request answers whether anything changed. Hooks are Python and run in this process, so the
+publisher is trusted. The digests catch a damaged or half-deployed copy, not a compromised one.
 """
 
 from __future__ import annotations

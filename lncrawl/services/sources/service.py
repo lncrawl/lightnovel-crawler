@@ -24,9 +24,8 @@ from .helper import (
     create_crawler_info,
     create_disabled_item,
     create_source_item,
-    load_offline_source,
+    load_source,
     remove_downloaded,
-    save_source,
 )
 from .local import load_local, remove_local, save_local
 from .spec_sync import load_disabled, sync_specs, unpack_specs
@@ -34,9 +33,6 @@ from .spec_tier import available, load_specs
 from .tester import run_crawler_test
 
 logger = logging.getLogger(__name__)
-
-# Failed downloads after which a sync leaves the rest for the next one.
-MAX_FAILED_DOWNLOADS = 5
 
 # Seconds before the published declarative sources are checked again.
 SPEC_SYNC_INTERVAL = 60
@@ -57,9 +53,10 @@ class Sources:
 
     @property
     def version(self) -> int:
+        """When the newest of the sources was written, in UNIX seconds."""
         if not hasattr(self, "_index"):
             raise ServerErrors.source_not_loaded
-        return self._index.v
+        return max([self._index.v, *(item.version for item in list(self.sources.values()))])
 
     @property
     def etag(self) -> str:
@@ -105,7 +102,9 @@ class Sources:
         def loader():
             # load offline sources first
             self._unpack_specs()
-            self.load_index(load_offline_source(sync_remote))
+            if sync_remote:
+                remove_downloaded()
+            self.load_index(load_source(ctx.config.crawler.local_index_file))
 
             # check online sources update
             if sync_remote:
@@ -122,17 +121,9 @@ class Sources:
             logger.warning(f"Could not check for newer sources, using the current ones: {e}")
 
     def update(self, ignore_cache=False) -> None:
-        # Specs first, so that a new Python index and new specs cost one reload between them.
-        newer = None
-        specs_changed = self._update_specs(ignore_cache)
-        try:
-            newer = self._update_crawlers(ignore_cache)
-        finally:
-            if newer is not None:
-                self.load_index(newer)
-                logger.info("Source synced.")
-            elif specs_changed and hasattr(self, "_index"):
-                self.load_index(self._index)
+        if self._update_specs(ignore_cache) and hasattr(self, "_index"):
+            self.load_index(self._index)
+            logger.info("Source synced.")
 
     def _unpack_specs(self) -> None:
         """Use the specs this build carries until the first download. A source checkout has none."""
@@ -145,11 +136,7 @@ class Sources:
             logger.warning(f"Could not unpack the declarative sources: {e}")
 
     def _update_specs(self, ignore_cache: bool) -> bool:
-        """Download the published specs. True if there is something new to load.
-
-        Never raises: the Python crawlers do not depend on it, and the copy already here still
-        works.
-        """
+        """Download the published specs. True if there is something new to load."""
         target = ctx.config.crawler.synced_specs
         if ctx.config.crawler.spec_sources not in (None, target) or (target / ".git").exists():
             # A checkout is in use, and it is the contributor's to update.
@@ -166,61 +153,6 @@ class Sources:
                 return sync_specs(target, self._signal)
         except AbortedException:
             return False
-        except Exception as e:
-            logger.warning(f"Could not update the declarative sources: {e}")
-            return False
-
-    def _update_crawlers(self, ignore_cache: bool) -> CrawlerIndex | None:
-        """Download the newer Python crawlers. Returns the index to load, if there is one."""
-        try:
-            with self._sync_lock:
-                if self._signal.is_set():
-                    return None
-
-                logger.info(f"Sync online sources (current={self.version})")
-                online_index = ctx.github.fetch_online_source(ignore_cache)
-                if not hasattr(self, "_index"):
-                    return None
-                if online_index.v <= self._index.v:
-                    logger.info("Sources are up to date")
-                    return None
-
-                # download latest source files
-                failed = 0
-                crawlers = dict(online_index.crawlers)
-                for id, source in online_index.crawlers.items():
-                    if self._signal.is_set():
-                        return None
-                    current = self._index.crawlers.get(id)
-                    if current and current.version >= source.version:
-                        continue
-                    try:
-                        # A refused server stays refused, and asking again prolongs it.
-                        if failed < MAX_FAILED_DOWNLOADS:
-                            ctx.github.download_online_source(source.file_path)
-                            logger.debug(f"Downloaded source: {source.file_path}")
-                            continue
-                    except Exception as e:
-                        logger.warning(f"Failed to download source: {source.file_path}: {e}")
-                    failed += 1
-                    if current:
-                        crawlers[id] = current
-                    else:
-                        del crawlers[id]
-
-                # The index must describe the files that are here. Claiming the online version
-                # after a failure would stop the missing ones from ever being fetched.
-                if failed:
-                    logger.warning(f"{failed} sources were not updated. Will retry on next sync.")
-                    online_index = online_index.model_copy(
-                        update={"v": self._index.v, "crawlers": crawlers}
-                    )
-
-                remove_downloaded(keep=online_index)
-                save_source(ctx.config.crawler.user_index_file, online_index)
-                return online_index
-        except AbortedException:
-            return None
 
     def load_index(self, index: CrawlerIndex) -> None:
         try:
@@ -246,19 +178,12 @@ class Sources:
 
     def _load_tiers(self) -> None:
         # import legacy crawlers (TODO: to be discontinued)
-        root = ctx.config.crawler.user_sources
-        listed = {info.file_path for info in self._index.crawlers.values()}
-        published: list[Path] = []
-        unlisted: list[Path] = []
-        for file in root.glob("**/*.py"):
-            known = file.relative_to(root.parent).as_posix() in listed
-            (published if known else unlisted).append(file)
-        self.load_crawlers(*ctx.config.crawler.local_sources.glob("**/*.py"), *published)
+        self.load_crawlers(*ctx.config.crawler.local_sources.glob("**/*.py"))
 
         # load the new specs tier
         self.load_specs()
 
-        self.load_unlisted(*unlisted)
+        self.load_user_crawlers(*ctx.config.crawler.user_sources.glob("**/*.py"))
 
         # what an administrator changed here comes before either
         for crawler in load_local():
@@ -273,8 +198,8 @@ class Sources:
                 return
             self.add_crawler(crawler)
 
-    def load_unlisted(self, *files: Path) -> None:
-        """Load the files in the download folder that no index lists, for the hosts left over.
+    def load_user_crawlers(self, *files: Path) -> None:
+        """Load the Python files in the user's folder, for the hosts left over.
 
         They are crawlers somebody added, or ones that a version before 4.15 downloaded and never
         deleted. Nothing tells the two apart, so neither may take a host from the definitions, be it
@@ -291,15 +216,13 @@ class Sources:
     def load_specs(self):
         """Register the spec tier, if there is one.
 
-        A spec serves its host when no Python crawler claims it. Replacing one is opt-in, because
-        the spec would win whether or not it still works. Silent when the definitions directory or
-        the interpreter is absent.
+        A Python crawler put into the `sources` folder of the app keeps its host. Silent when the
+        definitions directory or the interpreter is absent.
         """
-        replace = ctx.config.crawler.use_spec_sources
         for host, crawler in load_specs(ctx.config.crawler.spec_sources).items():
             if self._signal.is_set():
                 return
-            if replace or host not in self.sources:
+            if host not in self.sources:
                 self.add_crawler(crawler)
 
     def load_disabled(self) -> None:
@@ -330,19 +253,11 @@ class Sources:
         )
 
     def add_crawler(self, crawler: type[Crawler]):
-        # add to index if not available
-        name = crawler.__name__
         cid = getattr(crawler, "__id__")  # crawler id
         tier = getattr(crawler, "tier", LEGACY)
-        if tier == SPEC:
-            # Never from the index: it lists the Python tier only, and a cached entry would keep
-            # describing the spec as it was before a sync.
-            info = create_crawler_info(crawler)
-        elif cid in self._index.crawlers:
-            info = self._index.crawlers[cid]
-        else:
-            logger.info(f"Found non-indexed crawler: {name}")
-            info = create_crawler_info(crawler)
+        info = create_crawler_info(crawler)
+        if tier == LEGACY:
+            logger.info(f"Found a Python crawler: {crawler.__name__}")
 
         # skip this crawler if something already registered outranks it
         current = self.crawlers.get(cid)

@@ -23,58 +23,26 @@ def load_source(file: Path) -> CrawlerIndex:
     return CrawlerIndex.model_validate_json(json_str)
 
 
-def save_source(file: Path, content: CrawlerIndex):
-    file.parent.mkdir(parents=True, exist_ok=True)
-    json_str = content.model_dump_json(indent=2)
-    file.write_text(json_str, encoding="utf-8")
+def remove_downloaded() -> None:
+    """Delete the Python crawlers that a version before 4.15 downloaded. Definitions replaced them.
 
-
-def remove_downloaded(keep: CrawlerIndex | None = None) -> None:
-    """Delete the downloaded crawlers, except the ones that *keep* lists.
-
-    A copy left behind goes on serving its hosts ahead of whatever replaced it. Only what the last
-    saved index lists was downloaded, so a file somebody added themselves is never touched.
+    Only what its saved index lists was downloaded, so a file somebody added themselves is never
+    touched. The index goes as well, so that putting one of them back by hand works.
     """
     saved = ctx.config.crawler.user_index_file
     if not saved.is_file():
         return
     root = ctx.config.crawler.user_sources.resolve()
-    listed = {info.file_path for info in keep.crawlers.values()} if keep else set()
-    for info in load_source(saved).crawlers.values():
-        file = (root.parent / info.file_path).resolve()
-        if info.file_path in listed or not file.is_relative_to(root) or not file.is_file():
-            continue
-        file.unlink()
-        logger.info(f"Removed a downloaded source: {info.file_path}")
-
-
-def load_offline_source(check_user=True) -> CrawlerIndex:
-    # get local index
-    local_file = ctx.config.crawler.local_index_file
-    local_index = load_source(local_file)
-
-    if not check_user:
-        return local_index
-
-    # get user index. use local index if not available
-    user_file = ctx.config.crawler.user_index_file
-    if not user_file.is_file():
-        return local_index
-    user_index = load_source(user_file)
-
-    # check latest index. use local index if it is latest
-    if user_index.v < local_index.v:
-        # This build carries every crawler in its index, and newer than what was downloaded.
-        remove_downloaded()
-        # Saved, so that the next sync knows what the files here are measured against.
-        save_source(user_file, local_index)
-        return local_index
-    return user_index
-
-
-def has_method(crawler: type[Crawler], method: str):
-    """Checks if crawler has a callable method"""
-    return hasattr(crawler, method) and callable(getattr(crawler, method))
+    try:
+        for info in load_source(saved).crawlers.values():
+            file = (root.parent / info.file_path).resolve()
+            if file.is_relative_to(root) and file.is_file():
+                file.unlink()
+                logger.info(f"Removed a downloaded source: {info.file_path}")
+        saved.unlink()
+    except (OSError, ValueError) as e:
+        # They serve nothing that a definition does, so the app can start with them.
+        logger.warning(f"Could not remove the crawlers downloaded earlier: {e!r}")
 
 
 def batch_import(*files: Path):

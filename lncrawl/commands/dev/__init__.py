@@ -3,7 +3,6 @@ import typer
 from .chapters import recover_empty_chapters
 from .explain import explain
 from .migrate import app as migrate
-from .sources import check_sources
 
 app = typer.Typer(
     help="Run development commands.",
@@ -11,11 +10,6 @@ app = typer.Typer(
 )
 
 app.add_typer(migrate, name="migrate", hidden=True)
-
-app.command(
-    "check-sources",
-    help="Import and instantiate every source crawler offline.",
-)(check_sources)
 
 app.command(
     "explain",

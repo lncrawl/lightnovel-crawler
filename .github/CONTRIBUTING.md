@@ -2,7 +2,7 @@
 
 Thanks for contributing! The most common contributions are:
 
-- **Sources**: adding or fixing support for a novel site, mostly in [lncrawl/sources](https://github.com/lncrawl/sources)
+- **Sources**: adding or fixing support for a novel site, in [lncrawl/sources](https://github.com/lncrawl/sources)
 - **Bug fixes**: fixing crashes, wrong output, or server issues
 - **Features**: new capabilities in the CLI or web server
 
@@ -52,8 +52,8 @@ Run `make lint` before opening a PR and fix any errors it reports.
 
 ## Adding a source
 
-Sources are moving out of this repository. A new source is a YAML file in
-[lncrawl/sources](https://github.com/lncrawl/sources), and you do not need this repository to write one.
+Sources are not in this repository. Each one is a YAML file in
+[lncrawl/sources](https://github.com/lncrawl/sources), and you do not need this repository to write or fix one.
 
 The quickest way is to
 [request the site](https://github.com/lncrawl/sources/issues/new?template=new-source.yml) with a link to one
@@ -83,24 +83,7 @@ uv run python -m lncrawl crawl "https://example.com/novel/some-book" --first 3 -
 The app never updates the checkout. Run `git pull` in it when you want the latest sources. Set
 `LNCRAWL_SPECS_PATH` if your checkout is somewhere else.
 
-### Fixing a source that is still Python
-
-The sites that have not moved yet are in `sources/`, one Python file each. A fix to one of these is welcome.
-If the site needs more than a small change, a definition in `lncrawl/sources` is better, and the Python file
-can be deleted once that is published.
-
-After a change, check that every crawler still loads, then crawl the site:
-
-```bash
-uv run python -m lncrawl dev check-sources
-uv run python -m lncrawl crawl "https://example.com/novel/some-book" --first 3 -f epub
-```
-
-Open the EPUB and read a chapter. A crawl can finish without an error and still contain empty chapters or
-advertising.
-
-Do not commit `sources/_index.json`, `sources/_index.zip` or `SOURCES.md`. CI regenerates them after your PR
-is merged.
+Do not commit `sources/_index.json`, `sources/_index.zip` or `SOURCES.md`. CI regenerates them.
 
 ---
 
