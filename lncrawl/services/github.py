@@ -6,6 +6,7 @@ from pathlib import Path
 import time
 
 from ..context import ctx
+from ..core.tiers import SPEC
 from ..dao import User
 from ..exceptions import ServerErrors
 from ..server.models import CrawlerIndex, PRCreateRequest, PRResponse
@@ -72,6 +73,10 @@ class GitHubService:
         req: PRCreateRequest,
     ) -> PRResponse:
         source = ctx.sources.get_source(domain)
+        if source.tier == SPEC:
+            raise ServerErrors.invalid_input.with_extra(
+                f"This source is not a Python crawler. Edit it at {source.github_url}"
+            )
 
         branch = f"fix/{domain}"
         title = req.title.strip().capitalize()

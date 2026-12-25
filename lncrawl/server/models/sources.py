@@ -33,6 +33,8 @@ class _CommonSourceInfo(BaseModel):
     @computed_field  # type: ignore[misc]
     @property
     def github_url(self) -> str:
+        if self.file_path.endswith(".yaml"):
+            return GithubClient.get_spec_view_link(self.file_path)
         return GithubClient.get_remote_view_link(self.file_path)
 
 

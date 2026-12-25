@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **A setting to read sites from declarative definitions**, off by default. They are still being migrated, and one that has gone stale would replace a Python crawler that works.
+- **Sites without a Python crawler can now come from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. Existing crawlers are unaffected. A setting, off by default, prefers the definition where both exist.
 
 - **Novels record more about themselves**: status, genres, alternative titles, translators, editors and publishers, wherever a source reports them.
 

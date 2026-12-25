@@ -574,6 +574,12 @@ class CrawlerConfig(_Section):
         return self.user_sources / "_index.json"
 
     @cached_property
+    def synced_specs(self) -> Path:
+        """Where the published declarative specs are downloaded to."""
+        return APP_DIR / "sources-v2"
+
+    # Not cached: the synced copy does not exist until the first download finishes.
+    @property
     def spec_sources(self) -> Path | None:
         """The definitions repository holding declarative specs, or None.
 
@@ -586,8 +592,8 @@ class CrawlerConfig(_Section):
         """
         configured = os.getenv("LNCRAWL_SPECS_PATH")
         candidates = [Path(configured)] if configured else []
-        candidates.append(APP_DIR / "sources-v2")
         candidates.append(ROOT_DIR.parent.parent / "sources")
+        candidates.append(self.synced_specs)
         for candidate in candidates:
             if (candidate / "specs").is_dir() and (candidate / "base").is_dir():
                 return candidate
@@ -595,12 +601,12 @@ class CrawlerConfig(_Section):
 
     @property
     def use_spec_sources(self) -> bool:
-        """Use Declarative Sources (Experimental).
+        """Prefer Declarative Sources (Experimental).
 
         Read a site from its YAML definition instead of its Python crawler when both exist. Off by
         default: the definitions are still being migrated and many are not verified against the
-        live site. They are not downloaded for you, so this does nothing until a checkout of the
-        definitions repository is present. Takes effect the next time the sources are loaded.
+        live site. Sites that only have a definition use it either way. Takes effect the next time
+        the sources are loaded.
         """
         return self._get("use_spec_sources", False)
 

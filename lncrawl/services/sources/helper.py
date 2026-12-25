@@ -11,7 +11,7 @@ from scraper import extract_host, validate_url
 
 from ...context import ctx
 from ...core import Crawler
-from ...core.tiers import LEGACY
+from ...core.tiers import LEGACY, SPEC
 from ...server.models import CrawlerIndex, CrawlerInfo, SourceItem
 from ...utils.log_sink import replace_logger
 from ...utils.time_utils import current_timestamp
@@ -151,7 +151,10 @@ def create_crawler_info(crawler: type[Crawler]):
 
     local_root = ctx.config.crawler.local_sources.parent
     user_root = ctx.config.crawler.user_sources.parent
-    if file.is_relative_to(local_root):
+    if getattr(crawler, "tier", LEGACY) == SPEC:
+        # Relative to the definitions repository, wherever its copy happens to be.
+        file_path = f"specs/{file.name}"
+    elif file.is_relative_to(local_root):
         file_path = file.relative_to(local_root).as_posix()
     elif file.is_relative_to(user_root):
         file_path = file.relative_to(user_root).as_posix()

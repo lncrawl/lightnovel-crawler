@@ -22,7 +22,7 @@ def list_supported_sources():
     return JSONResponse(
         content=[item.model_dump() for item in result],
         headers={
-            "ETag": str(ctx.sources.version),
+            "ETag": ctx.sources.etag,
             "Cache-Control": "public, max-age=14400",
         },
     )

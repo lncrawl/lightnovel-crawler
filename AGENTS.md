@@ -130,6 +130,12 @@ source. There is no scaffold command; copy a similar source. `sources/_rejected.
 hosts that stopped serving relevant content — **a rebuilt site belongs in a parser fix, not in
 there**. Everything else: **`add-source` skill**.
 
+Declarative specs from [lncrawl/sources](https://github.com/lncrawl/sources) are the second tier.
+`spec_sync.py` mirrors the published manifest into `APP_DIR/sources-v2` and `spec_tier.py` turns
+each file into a `Crawler`. A spec serves a host only when no Python crawler claims it, unless
+`use_spec_sources` is on. The sync is all or nothing, never raises, and leaves a sibling checkout
+or `LNCRAWL_SPECS_PATH` alone. Specs are never written to the source index.
+
 ### Persistence
 
 SQLModel/SQLAlchemy; models in [lncrawl/dao/](lncrawl/dao/) (all extend `BaseTable`: UUID id,

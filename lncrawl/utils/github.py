@@ -7,6 +7,7 @@ from ..exceptions import ServerErrors
 
 _GITHUB_API = "https://api.github.com"
 _GITHUB_REPO = "lncrawl/lightnovel-crawler"
+_SPECS_REPO = "lncrawl/sources"
 _GITHUB_OWNER = _GITHUB_REPO.split("/")[0]
 _DEFAULT_BRANCH = "dev"
 
@@ -41,6 +42,10 @@ class GithubClient:
     @staticmethod
     def get_remote_view_link(file_path: str, branch: str = _DEFAULT_BRANCH):
         return f"https://github.com/{_GITHUB_REPO}/blob/{branch}/{file_path.strip('/')}"
+
+    @staticmethod
+    def get_spec_view_link(file_path: str) -> str:
+        return f"https://github.com/{_SPECS_REPO}/blob/main/{file_path.strip('/')}"
 
     @staticmethod
     def get_remote_edit_link(file_path: str, branch: str = _DEFAULT_BRANCH):
