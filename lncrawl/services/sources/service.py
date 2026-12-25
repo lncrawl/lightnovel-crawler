@@ -28,6 +28,9 @@ from .tester import run_crawler_test
 
 logger = logging.getLogger(__name__)
 
+# Failed downloads after which a sync leaves the rest for the next one.
+MAX_FAILED_DOWNLOADS = 5
+
 
 class Sources:
     def __init__(self) -> None:
@@ -83,10 +86,17 @@ class Sources:
 
             # check online sources update
             if sync_remote:
-                self.update()
+                self.try_update()
 
         self._loader = Thread(target=loader, daemon=True)
         self._loader.start()
+
+    def try_update(self) -> None:
+        """Update if possible. The sources already loaded are good enough when it is not."""
+        try:
+            self.update()
+        except Exception as e:
+            logger.warning(f"Could not check for newer sources, using the current ones: {e}")
 
     def update(self, ignore_cache=False) -> None:
         try:
@@ -102,11 +112,9 @@ class Sources:
                     logger.info("Sources are up to date")
                     return
 
-                # save the latest index
-                user_file = ctx.config.crawler.user_index_file
-                save_source(user_file, online_index)
-
                 # download latest source files
+                failed = 0
+                crawlers = dict(online_index.crawlers)
                 for id, source in online_index.crawlers.items():
                     if self._signal.is_set():
                         return
@@ -114,13 +122,28 @@ class Sources:
                     if current and current.version >= source.version:
                         continue
                     try:
-                        ctx.github.download_online_source(source.file_path)
-                        logger.debug(f"Downloaded source: {source.file_path}")
-                    except Exception:
-                        logger.warning(
-                            f"Failed to download source: {source.file_path}",
-                            exc_info=ctx.logger.is_info,
-                        )
+                        # A refused server stays refused, and asking again prolongs it.
+                        if failed < MAX_FAILED_DOWNLOADS:
+                            ctx.github.download_online_source(source.file_path)
+                            logger.debug(f"Downloaded source: {source.file_path}")
+                            continue
+                    except Exception as e:
+                        logger.warning(f"Failed to download source: {source.file_path}: {e}")
+                    failed += 1
+                    if current:
+                        crawlers[id] = current
+                    else:
+                        del crawlers[id]
+
+                # The index must describe the files that are here. Claiming the online version
+                # after a failure would stop the missing ones from ever being fetched.
+                if failed:
+                    logger.warning(f"{failed} sources were not updated. Will retry on next sync.")
+                    online_index = online_index.model_copy(
+                        update={"v": self._index.v, "crawlers": crawlers}
+                    )
+
+                save_source(ctx.config.crawler.user_index_file, online_index)
 
             # load the online index
             self.load_index(online_index)

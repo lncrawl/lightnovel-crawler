@@ -59,7 +59,7 @@ def get_source_diagnosis(domain: str = Path()) -> SourceDiagnosis:
     summary="Get source crawler file content",
 )
 def get_source_code(domain: str) -> str:
-    ctx.sources.update()
+    ctx.sources.try_update()
     return ctx.github.get_source_code(domain)
 
 

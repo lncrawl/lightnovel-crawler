@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **Being refused by GitHub no longer breaks the check for newer sources.** The app keeps the sources it has, and files it could not download are fetched next time instead of never.
 - **The server starts again with `server-compose.yml`.** It used the newest PostgreSQL, which now refuses to open an existing database, so it is pinned to version 17. If `pgdata/PG_VERSION` says otherwise, set `POSTGRES_VERSION` to that number in `.env`.
 - **The tor-pool dashboard in `server-compose.yml` is no longer open to the internet.** It was published on every interface with authentication off. Use an SSH tunnel to reach it from elsewhere.
 - **The compose files let a browser use tor-pool.** Without `SESSION_PORT_BASE` the browser step was skipped for every site reached through the pool.
