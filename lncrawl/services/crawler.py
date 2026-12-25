@@ -106,6 +106,8 @@ class CrawlerService:
 
             # get or create novel object
             novel = ctx.novels.find_by_url(novel_url)
+            if novel and not model.chapters and ctx.chapters.list_ids(novel.id, limit=1):
+                raise ServerErrors.no_chapters  # before anything of the novel is overwritten
             if not novel:
                 with ctx.db.session() as sess:
                     novel = Novel(

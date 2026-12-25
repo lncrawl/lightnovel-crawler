@@ -480,14 +480,14 @@ class ChapterService:
                         ],
                     )
                 sess.commit()
+                # Before the parked files come back, as one of them can take the same path.
+                for orphan in orphans:
+                    ctx.files.resolve(orphan.content_file).unlink(True)
             except BaseException:
                 sess.rollback()
                 raise
             finally:
                 _settle(novel_id)
-
-            for orphan in orphans:
-                ctx.files.resolve(orphan.content_file).unlink(True)
             return len(wanted)
 
 
