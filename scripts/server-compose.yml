@@ -113,9 +113,7 @@ services:
       # They stay inside the compose network.
       SESSION_PORT_BASE: "19600"
     ports:
-      # Loopback only: authentication is off, so whoever reaches this controls the pool.
-      # From elsewhere, tunnel in: ssh -L 23458:127.0.0.1:23458 <server>
-      - "127.0.0.1:23458:8080"
+      - "0.0.0.0:23458:8080"
     volumes:
       - tordata:/var/lib/tor
     labels:
