@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Administrators can add and edit sources on their own server.** A site is added from the link of one of its novels where a known template reads it, and a change is used right away, before it is published. Pull requests for declarative definitions go to `lncrawl/sources`, which the server's GitHub token needs write access to.
 
+- **Novels show whether they are ongoing or completed, their other titles and their translators**, where the definition of the site reads them. E-books carry them too.
+
 ### Changed
 
 - **154 Python crawlers are replaced by their definitions**, which cover 173 sites and are updated without a new release. Each was checked against the live site or a recording of it. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are deleted, and files you added yourself are kept.

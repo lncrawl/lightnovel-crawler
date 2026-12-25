@@ -69,6 +69,10 @@ def to_novel(source: Any, novel: Novel) -> None:
     novel.tags = list(source.tags or [])
     if source.language:
         novel.language = source.language
+    # Kept with the novel's extras. Set even when empty, so a refresh clears what is gone.
+    novel.status = source.status
+    novel.alt_titles = list(source.alt_titles)
+    novel.translators = list(source.translators)
     novel.is_manga = source.is_manga
     novel.is_mtl = source.is_mtl
 

@@ -11,6 +11,7 @@ from ...assets.epub import epub_chapter_xhtml, epub_cover_xhtml, epub_style_css
 from ...context import ctx
 from ...dao import Artifact, Chapter, LanguageCode, Novel, Volume
 from ...exceptions import AbortedException
+from .details import novel_details, translators
 
 logger = logging.getLogger(__name__)
 
@@ -51,12 +52,16 @@ def build_intro(novel: Novel) -> epub.EpubHtml:
     title = html.escape(novel.title)
     authors = html.escape(novel.authors or "")
     url = html.escape(novel.url)
+    details = "".join(
+        f"<p><b>{label}:</b> {html.escape(value)}</p>" for label, value in novel_details(novel)
+    )
     content = RE_WHITESPACE.sub(
         "",
         f"""
     <div id="intro">
         <h1>{title}</h1>
         <h3>{authors}</h3>
+        <div class="details">{details}</div>
         <div class="synopsis">
             {synopsis}
         </div>
@@ -154,6 +159,18 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     book.set_title(novel.title)
     if novel.authors:
         book.add_author(novel.authors)
+    for index, name in enumerate(translators(novel)):
+        book.add_metadata("DC", "contributor", name, {"id": f"translator-{index}"})
+        book.add_metadata(
+            None,
+            "meta",
+            "trl",
+            {
+                "refines": f"#translator-{index}",
+                "property": "role",
+                "scheme": "marc:relators",
+            },
+        )
     if novel.language:
         book.set_language(artifact.language or novel.language)
     if novel.synopsis:
