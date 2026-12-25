@@ -1,5 +1,5 @@
 {
-  "v": 1798192359,
+  "v": 1798193534,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -21,6 +21,7 @@
     "https://888novel.com/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://9kqw.com/": "This domain has expired. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://activetranslations.xyz/": "Blank webpage. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://aixdzs.com/": "The site moved to ixdzs.tw. Checked 2026-12-25.",
     "https://alightnovel.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://allnovel.org/": "Every path redirects to novelfull.com, which this repository already serves under its own name: a search URL and a novel-list URL both land on that home page with the query dropped. Probed 2026-08-09. Nothing is lost by disabling it, and leaving it registered means two specs racing to serve one site.",
     "https://allnovelxo.com/": "No response direct or through the tor pool.",
@@ -95,12 +96,15 @@
     "https://ddtxt8.cc/": "Its chapter links forward to another site, where the same number belongs to a different book. The list is right and every chapter would be from the wrong novel. Checked 2026-12-25.",
     "https://ddxss.cc/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://doctruyenonline.vn/": "One link and 43 characters of text; nothing is served, rendered or not. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://dragontea.ink/": "The site scrambles the text of its chapters on purpose, so that it reads only in its own pages. Checked 2026-12-25.",
     "https://dsrealmtranslations.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://dto.to/": "No response direct, through the tor pool, or in a browser.",
     "https://earlynovel.net/": "No response direct or through the tor pool.",
     "https://ebotnovel.com/": "Answers a Namecheap page saying the domain registration expired.",
     "https://englishnovel.org/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://engnovel.com/": "Parked. No usable response direct, through the tor pool, or in a browser.",
+    "https://es.mtlnovel.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
+    "https://es.mtlnovels.com/": "The domain is parked and no longer serves novels. Checked 2026-12-25.",
     "https://eternaltranslation.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://fanstranslations.com/": "No response direct or through the tor pool.",
     "https://faqwiki.us/": "No longer provides lightnovels. Recorded by lightnovel-crawler before 2026-12-25.",
@@ -114,6 +118,7 @@
     "https://forums.spacebattles.com/": "2026-08-12: a forum. Its novel-shaped links are board indexes, not novels.",
     "https://foxteller.com/": "The site scrambles the text of its chapters and unlocks it only in its own reader. The definition below reads everything but the text. Checked 2026-12-25.",
     "https://fr.annas-archive.org/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://fr.mtlnovel.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://fr.mtlnovels.com/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://freefullnovel.com/": "No response direct or through the tor pool.",
     "https://freelightnovel.com/": "The domain is parked and no longer serves novels. Checked 2026-12-25.",
@@ -137,6 +142,7 @@
     "https://hs2ppe.co.uk/": "No longer provides lightnovels. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://hto.to/": "No usable content direct, through the tor pool, or in a browser.",
     "https://hwasansect.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://id.mtlnovel.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://id.mtlnovels.com/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://idleturtle-translations.com/": "2026-08-12: the chapter list is the site's navigation menu — 229 rows under ul.navi sub-menus, with nothing in any entry-content. Three novels in total, and scoping one novel's chapters out of a global menu is fragile enough to be worth a decision before writing it.",
     "https://idqidian.us/": "No usable content direct, through the tor pool, or in a browser.",
@@ -152,7 +158,8 @@
     "https://isekaiscan.com/": "Domain is parked on parklogic.",
     "https://isekaiscan.eu/": "No response direct or through the tor pool.",
     "https://isohungrytls.com/": "Renders empty: no links, no text. Recorded by lightnovel-crawler before 2026-12-25.",
-    "https://ixdzs.tw/": "The site limits how much one visitor may read and shut this one out after a page. The definition below has not been confirmed on it yet. Checked 2026-12-25.",
+    "https://ixdzs8.com/": "The site moved to ixdzs.tw. Checked 2026-12-25.",
+    "https://ixdzs8.tw/": "The site moved to ixdzs.tw. Checked 2026-12-25.",
     "https://jieruihao.cn/": "Unavailable. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://jobnib.com/": "The reader now serves a preview and locks the rest of each chapter behind an unlock step, on a new theme that nothing below matches. Checked 2026-12-24.",
     "https://jpmtl.com/": "The domain is parked and no longer serves novels. Checked 2026-12-25.",
@@ -187,6 +194,7 @@
     "https://lightnovelworld.com/": "Serves a Light Novel World platform shutdown notice: 4 KB, one link, no novels.",
     "https://listnovel.com/": "Redirects to an ad click tracker.",
     "https://ln.hako.re/": "Moved to https://ln.hako.vn. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://ln.hako.vn/": "The site scrambles the text of its chapters on purpose, so that it reads only in its own pages. Checked 2026-12-25.",
     "https://lnindo.org/": "Not crawler friendly. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://lnmao.org/": "Redirects to an advertising gateway. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://lnmtlfr.com/": "No response direct, through the tor pool, or in a browser.",
@@ -204,6 +212,7 @@
     "https://m.novelhold.com/": "Domain is parked. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://m.readlightnovel.cc/": "The domain is parked and no longer serves novels. Checked 2026-12-25.",
     "https://m.romanticlovebooks.com/": "Web server is down. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://m.shuhaige.net/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://m.sofanovel.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://m.wanben.org/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://m.webnovel.com/": "2026-08-12: a paid platform reachable but not readable. The catalog renders 5 chapter links of a full book, and the ones it shows are bonus chapters; lock markers and coin wording sit beside them. Same for m.webnovel.com, which serves the identical 137 KB shell.",
@@ -239,6 +248,8 @@
     "https://mostnovel.com/": "The domain now redirects to an unrelated gambling site.",
     "https://mtled-novels.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://mtlnation.com/": "The home page answers again, but every novel and chapter it links is a 404. Checked 2026-12-24.",
+    "https://mtlnovel.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
+    "https://mtlnovels.com/": "The domain is parked and no longer serves novels. Checked 2026-12-25.",
     "https://mtlreader.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://mtlsquad.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://mto.to/": "The connection is closed on every path: direct, the tor pool and a browser.",
@@ -263,6 +274,7 @@
     "https://novel35.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://novelall.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://novelasligera.com/": "No response direct, through the tor pool, or in a browser.",
+    "https://novelasligeras.net/": "The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.",
     "https://novelbin.com/": "No response direct, through the tor pool, or in a browser.",
     "https://novelbin.me/": "No response direct, through the tor pool, or in a browser.",
     "https://novelbin.net/": "Answers a JWT challenge, and behind it a parking lander with no links.",
@@ -311,7 +323,8 @@
     "https://novelsemperor.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://novelshome.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://novelsite.net/": "No response direct or through the tor pool.",
-    "https://novelsonline.org/": "The server behind the site does not answer. The definition below was written for its old address, novelsonline.net, and has not been confirmed. Checked 2026-12-25.",
+    "https://novelsonline.net/": "The site moved to novelsonline.org, and the server there does not answer. Checked 2026-12-25.",
+    "https://novelsonline.org/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://novelspread.com/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://novelsquare.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://novelsrock.com/": "Domain is parked on parklogic.",
@@ -334,6 +347,7 @@
     "https://p2wt.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://pandamanga.xyz/": "Answers a 1 KB doorway page reading 'Click here to enter'.",
     "https://pandamtl.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
+    "https://pandanovel.co/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://pandanovel.org/": "Answers the same JWT challenge as a cluster of parked domains; the host throttles hard enough that what is behind it could not be read.",
     "https://pawread.com/": "2026-08-12: a paid platform. The novel page links exactly one chapter and the chapter page answers with a 337-character teaser headed 'Chapter 67 (Teaser)'. Nothing else is served, rendered or not.",
     "https://perpetualdaydreams.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
@@ -341,6 +355,7 @@
     "https://phoenixnovels.com.br/": "Copy protected. A visitor gets every chapter as pictures of the text under a watermark, with a capture blocker, so there is no text to read. Seen 2026-12-25.",
     "https://pianmanga.com/": "Answers a 1 KB doorway page reading 'Click here to enter'.",
     "https://quanben.me/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
+    "https://quotev.com/": "The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.",
     "https://radishfiction.com/": "Not a novel source. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://raeitranslations.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://randomnovel.com/": "No response direct or through the tor pool.",
@@ -357,10 +372,12 @@
     "https://readlightnovels.net/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://readlitenovel.com/": "Answers with an empty body direct, through the tor pool and in a browser.",
     "https://readmanganato.com/": "No response direct, through the tor pool, or in a browser.",
+    "https://readmtl.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://readnovelz.net/": "No response direct or through the tor pool.",
     "https://readonlinenovels.com/": "The domain is parked and no longer serves novels. Checked 2026-12-25.",
     "https://readscafe.com/": "Bad gateway. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://readwebnovels.net/": "Answers the same JWT challenge as a cluster of parked domains; the host throttles hard enough that what is behind it could not be read.",
+    "https://reaperscans.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://rebirth.online/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://reincarnationpalace.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://requiemtls.com/": "The site protects its text: letters are swapped and drawn back with a special font, and a bot check stands in front of the pages. Checked 2026-12-25.",
@@ -369,6 +386,7 @@
     "https://shinsori.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://shiraoritranslation.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://shubaowb.com/": "2026-08-12: L9 Managed JavaScript challenge the ladder does not clear. Same name as shubaow.net, which is added, but a different install.",
+    "https://shuhaige.net/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://shw5.cc/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://sj.uukanshu.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://sj.uukanshu.net/": "The connection is closed on every path: direct, the tor pool and a browser.",
@@ -380,6 +398,7 @@
     "https://steambunlightnovel.com/": "No usable content direct, through the tor pool, or in a browser.",
     "https://sunovels.com/": "2026-08-11: a paid platform. Its own novel payload says so — lockedChaptersPercentage 95 on a 991-chapter novel. A Next.js site with no chapter list in the served markup either; the payload carries only firstChapter and lastChapter.",
     "https://supernovel.net/": "Answers the same JWT challenge as a cluster of parked domains; the host throttles hard enough that what is behind it could not be read.",
+    "https://syosetu.org/": "The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.",
     "https://systemtranslation.com/": "No response direct or through the tor pool.",
     "https://t.shuqi.com/": "2026-08-12: an app shell. The novel page is 485 characters inside #app, with no h1 and no chapter list.",
     "https://tamagotl.com/": "Domain is parked on parklogic.",
@@ -395,12 +414,14 @@
     "https://travistranslations.com/": "Answers with an empty body direct, through the tor pool and in a browser.",
     "https://truyentr.info/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://tw.27k.net/": "No usable content direct, through the tor pool, or in a browser.",
+    "https://tw.m.ixdzs.com/": "The site moved to ixdzs.tw. Checked 2026-12-25.",
     "https://tw.uukanshu.net/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://untamedalley.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://usefulnovel.com/": "No response direct or through the tor pool.",
     "https://uukanshu.net/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://veratales.com/": "No response direct, through the tor pool, or in a browser.",
     "https://viewnovel.net/": "No response direct or through the tor pool.",
+    "https://vipnovel.com/": "The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.",
     "https://visorikigai.net/": "Domain is parked. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://volarenovels.com/": "2026-08-11: redirects to wuxiaworld.com/page/volare-novels. The host was absorbed and is not a separate source.",
     "https://vozer.io/": "2026-08-12: not a novel source. It redirects to voznovel.com, which is a summary and wiki site — a novel page's repeated shape is character cards, its title says 'Tóm tắt cốt truyện' (plot summary), and no chapter route exists: /danh-sach-chuong and /chuong-1 are 404 and ?tab=chapters returns the same page.",
@@ -411,6 +432,7 @@
     "https://webnovelindonesia.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://webnovelonline.com/": "The site is now a front for another one and answers a crawler with \"Forbidden: automated client detected\". Checked 2026-12-25.",
     "https://webnovelonline.net/": "Answers with an empty body direct, through the tor pool and in a browser.",
+    "https://webnovelover.com/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://webnovelpub.com/": "Answers a JWT challenge, and behind it a parking network page.",
     "https://webnovelpub.net/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://webnovelpub.pro/": "Domain is parked on parklogic.",
@@ -463,116 +485,36 @@
     "https://zinnovel.com/": "Domain is parked on parklogic."
   },
   "supported": {
-    "http://es.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "http://es.mtlnovels.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "http://fr.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "http://id.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "http://www.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "http://www.mtlnovels.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
     "https://18.foxaholic.com/": "4a7f2dd3ebdb72eb35b9aa50cdebe390",
     "https://aquareader.net/": "960d88753fe3337dd74a1c4299a7956f",
     "https://aquareader.org/": "960d88753fe3337dd74a1c4299a7956f",
     "https://centralnovel.com/": "10fcb6cda7d6ad8908224f58984f9398",
-    "https://docln.net/": "fbce7b836b1292fc48340c46292969f7",
-    "https://dragontea.ink/": "3d15a901fb32bf0124860e42e534a6d9",
-    "https://dummynovels.com/": "035cd89ff16448e5a694739e66f2c262",
-    "https://es.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "https://es.mtlnovels.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
     "https://f-w-o.com/": "553a1e4deba430c68189a6de0f997fa3",
     "https://foxaholic.com/": "4a7f2dd3ebdb72eb35b9aa50cdebe390",
-    "https://fr.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
     "https://global.foxaholic.com/": "4a7f2dd3ebdb72eb35b9aa50cdebe390",
     "https://gravitytales.com/": "63513425d38bb46e1eb7ec7104ee700a",
-    "https://id.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "https://ixdzs8.com/": "cbb7a70d622bdffa28b6c9c7fd6275f5",
-    "https://ixdzs8.tw/": "cbb7a70d622bdffa28b6c9c7fd6275f5",
-    "https://katreadingcafe.com/": "d138992787c95ecbbcb37bf2aada1379",
     "https://lightnovelpub.me/": "2263d10c38de47cb5647649f94f57dfc",
-    "https://ln.hako.vn/": "fbce7b836b1292fc48340c46292969f7",
-    "https://m.shuhaige.net/": "dac7b1af29c3a7ab5b9247e895eea3a2",
     "https://mydramanovel.com/": "778d528e412328260497daade6b0ced7",
-    "https://novelasligeras.net/": "d409de359d1171a3d722866fba7f2dfa",
     "https://novelfulll.com/": "fc6b874f756ae5696e493e10159e0b82",
     "https://novellive.app/": "2263d10c38de47cb5647649f94f57dfc",
     "https://novellive.org/": "2263d10c38de47cb5647649f94f57dfc",
-    "https://novelsonline.net/": "501a9aa027d2fb448ae39be45a197473",
     "https://noveltrust.com/": "2263d10c38de47cb5647649f94f57dfc",
-    "https://pandanovel.co/": "c98577fef91275679f4c42584c906d4a",
     "https://ranobelib.me/": "4abccb626476a022964ad9b32eb59067",
     "https://ranobes.net/": "258340a1925835bbd2033a38fb658d32",
     "https://ranobes.top/": "258340a1925835bbd2033a38fb658d32",
     "https://readlightnovel.me/": "13731ad27f3abb8a72932375df633b1f",
-    "https://readmtl.com/": "443d2e33a6a48198c7d09b5db584f2bd",
-    "https://reaperscans.com/": "f8daa513089b83880d8b56dc38daa625",
     "https://skydemonorder.com/": "ca6ec52c4708a78679667b8953914766",
-    "https://syosetu.org/": "6b823650e90e6aded6791efc2cb91f31",
     "https://tl.rulate.ru/": "471d50a723cadec8b69b9829e09ba7d6",
-    "https://tw.m.ixdzs.com/": "cbb7a70d622bdffa28b6c9c7fd6275f5",
-    "https://vipnovel.com/": "b681bae9d672f066abdfd904b90903b8",
-    "https://www.aixdzs.com/": "cbb7a70d622bdffa28b6c9c7fd6275f5",
-    "https://www.banxia.cc/": "93bff9ed386d79b0bd94389087c7d838",
     "https://www.chereads.com/": "1cfe31cb41f5bdd6287dde4da36a442a",
     "https://www.f-w-o.com/": "553a1e4deba430c68189a6de0f997fa3",
-    "https://www.fanfiction.net/": "14aaaf5ffaea6a3d3fb3bf29df292e6b",
     "https://www.fictionpress.com/": "ed2e10ed53d06b93305e8a2425f9645d",
     "https://www.foxaholic.com/": "4a7f2dd3ebdb72eb35b9aa50cdebe390",
     "https://www.literotica.com/": "dcec8e25f9345d9bb8468a18d22b5c92",
-    "https://www.mtlnovel.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "https://www.mtlnovels.com/": "560dfc4e6b4f4026553927f23eb1a9dd",
-    "https://www.novelhall.com/": "0353bbad51cf3b322d8337f245cc5c42",
-    "https://www.quotev.com/": "5d2837e1dfeaeb287163d4b4de9f752e",
     "https://www.readlightnovel.me/": "13731ad27f3abb8a72932375df633b1f",
-    "https://www.shuhaige.net/": "dac7b1af29c3a7ab5b9247e895eea3a2",
-    "https://www.webnovelover.com/": "1b0d8887a59db25a33205a0e1244c5ce",
     "https://www.wuxialeague.com/": "42b6bd3a604803bec62e2733327408dd",
-    "https://www.wuxiaworld.com/": "6ef17917ddbd5d2bbea8b18cb55d5876",
-    "https://www.xbanxia.com/": "93bff9ed386d79b0bd94389087c7d838"
+    "https://www.wuxiaworld.com/": "6ef17917ddbd5d2bbea8b18cb55d5876"
   },
   "crawlers": {
-    "0353bbad51cf3b322d8337f245cc5c42": {
-      "version": 1775063705,
-      "md5": "a2de3decc7d9724401e34114f9766aee",
-      "file_path": "sources/en/n/novelhall.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": true,
-      "request_rate_limit": 3.0,
-      "total_commits": 69,
-      "contributors": [
-        "Seven0492",
-        "dipu-bd",
-        "jere344",
-        "yudilee"
-      ],
-      "id": "0353bbad51cf3b322d8337f245cc5c42",
-      "base_urls": [
-        "https://www.novelhall.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/n/novelhall.py"
-    },
-    "035cd89ff16448e5a694739e66f2c262": {
-      "version": 1775148284,
-      "md5": "8444ae1fe02aafdd3b5584645fd146e1",
-      "file_path": "sources/en/d/dummynovels.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 8,
-      "contributors": [
-        "dipu-bd",
-        "idMysteries"
-      ],
-      "id": "035cd89ff16448e5a694739e66f2c262",
-      "base_urls": [
-        "https://dummynovels.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/d/dummynovels.py"
-    },
     "10fcb6cda7d6ad8908224f58984f9398": {
       "version": 1798190021,
       "md5": "d1a45f7e2fe278cd83b1b94549aeebd1",
@@ -617,48 +559,6 @@
         "https://www.readlightnovel.me/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/r/readlightnovelorg.py"
-    },
-    "14aaaf5ffaea6a3d3fb3bf29df292e6b": {
-      "version": 1775456139,
-      "md5": "0d5c078eb90f86cfeb9e70f0b3f1c8aa",
-      "file_path": "sources/en/f/fanfiction.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 19,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "14aaaf5ffaea6a3d3fb3bf29df292e6b",
-      "base_urls": [
-        "https://www.fanfiction.net/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/f/fanfiction.py"
-    },
-    "1b0d8887a59db25a33205a0e1244c5ce": {
-      "version": 1775456139,
-      "md5": "de3e6534482da78d34669b252f9eb887",
-      "file_path": "sources/id/webnovelover.py",
-      "language": "id",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": true,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 72,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "yudilee"
-      ],
-      "id": "1b0d8887a59db25a33205a0e1244c5ce",
-      "base_urls": [
-        "https://www.webnovelover.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/id/webnovelover.py"
     },
     "1cfe31cb41f5bdd6287dde4da36a442a": {
       "version": 1784833170,
@@ -725,28 +625,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/r/ranobes.py"
     },
-    "3d15a901fb32bf0124860e42e534a6d9": {
-      "version": 1775063705,
-      "md5": "dfbd03fe27b64bc47c6cdba7c16ea2bb",
-      "file_path": "sources/en/d/dragon_tea.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 20,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "mesmerlord"
-      ],
-      "id": "3d15a901fb32bf0124860e42e534a6d9",
-      "base_urls": [
-        "https://dragontea.ink/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/d/dragon_tea.py"
-    },
     "42b6bd3a604803bec62e2733327408dd": {
       "version": 1775063705,
       "md5": "8ab4f760b118f708ec1d71e0754376e4",
@@ -766,26 +644,6 @@
         "https://www.wuxialeague.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/w/wuxialeague.py"
-    },
-    "443d2e33a6a48198c7d09b5db584f2bd": {
-      "version": 1798190021,
-      "md5": "7bb28855a7d4d5f07a98506571fb78c5",
-      "file_path": "sources/en/r/readmtl.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": true,
-      "request_rate_limit": 3.0,
-      "total_commits": 2,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "443d2e33a6a48198c7d09b5db584f2bd",
-      "base_urls": [
-        "https://readmtl.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/r/readmtl.py"
     },
     "471d50a723cadec8b69b9829e09ba7d6": {
       "version": 1775063705,
@@ -859,29 +717,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/ru/ranobelib.py"
     },
-    "501a9aa027d2fb448ae39be45a197473": {
-      "version": 1780428614,
-      "md5": "03ea7a82ae477bf62e9acf825ca3f933",
-      "file_path": "sources/en/n/novelsonline.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 82,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "yudilee",
-        "zerty"
-      ],
-      "id": "501a9aa027d2fb448ae39be45a197473",
-      "base_urls": [
-        "https://novelsonline.net/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/n/novelsonline.py"
-    },
     "553a1e4deba430c68189a6de0f997fa3": {
       "version": 1798190021,
       "md5": "4b46e334299ab82cc39f4e50715ec59a",
@@ -905,62 +740,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/f/fantasyworldonline.py"
     },
-    "560dfc4e6b4f4026553927f23eb1a9dd": {
-      "version": 1798174913,
-      "md5": "637fc4c7f17760d3fd38ef5d3fa5a5ed",
-      "file_path": "sources/multi/mtlnovel.py",
-      "language": "multi",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": true,
-      "request_rate_limit": 3.0,
-      "total_commits": 32,
-      "contributors": [
-        "CryZFix",
-        "Galunid",
-        "dipu-bd",
-        "kuwoyuki",
-        "yudilee"
-      ],
-      "id": "560dfc4e6b4f4026553927f23eb1a9dd",
-      "base_urls": [
-        "https://www.mtlnovel.com/",
-        "https://id.mtlnovel.com/",
-        "https://fr.mtlnovel.com/",
-        "https://es.mtlnovel.com/",
-        "https://www.mtlnovels.com/",
-        "https://es.mtlnovels.com/",
-        "http://www.mtlnovel.com/",
-        "http://id.mtlnovel.com/",
-        "http://fr.mtlnovel.com/",
-        "http://es.mtlnovel.com/",
-        "http://www.mtlnovels.com/",
-        "http://es.mtlnovels.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/multi/mtlnovel.py"
-    },
-    "5d2837e1dfeaeb287163d4b4de9f752e": {
-      "version": 1775063705,
-      "md5": "a177665e3c227fb286516d7fb60ffbb5",
-      "file_path": "sources/multi/quotev.py",
-      "language": "multi",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 10,
-      "contributors": [
-        "dipu-bd",
-        "idMysteries"
-      ],
-      "id": "5d2837e1dfeaeb287163d4b4de9f752e",
-      "base_urls": [
-        "https://www.quotev.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/multi/quotev.py"
-    },
     "63513425d38bb46e1eb7ec7104ee700a": {
       "version": 1798190021,
       "md5": "31691e3ef6e0184184e0d2e1c16a153c",
@@ -980,26 +759,6 @@
         "https://gravitytales.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/g/gravitytales.py"
-    },
-    "6b823650e90e6aded6791efc2cb91f31": {
-      "version": 1784833170,
-      "md5": "a126c0beb435c70191fde05fb25f4ef6",
-      "file_path": "sources/ja/syosetuorg.py",
-      "language": "ja",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 2.0,
-      "total_commits": 11,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "6b823650e90e6aded6791efc2cb91f31",
-      "base_urls": [
-        "https://syosetu.org/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/ja/syosetuorg.py"
     },
     "6ef17917ddbd5d2bbea8b18cb55d5876": {
       "version": 1785434952,
@@ -1042,30 +801,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/m/mydramanovel.py"
     },
-    "93bff9ed386d79b0bd94389087c7d838": {
-      "version": 1798190021,
-      "md5": "58514a7ae8c1f1fd9e2dc640415f08cc",
-      "file_path": "sources/zh/xbanxia.py",
-      "language": "zh",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 27,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "jere344",
-        "zGadli"
-      ],
-      "id": "93bff9ed386d79b0bd94389087c7d838",
-      "base_urls": [
-        "https://www.xbanxia.com/",
-        "https://www.banxia.cc/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/zh/xbanxia.py"
-    },
     "960d88753fe3337dd74a1c4299a7956f": {
       "version": 1798190021,
       "md5": "e210d7e6bd8a5f0ddaee763acb07f9e2",
@@ -1093,50 +828,6 @@
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/a/aquamanga.py"
     },
-    "b681bae9d672f066abdfd904b90903b8": {
-      "version": 1798190021,
-      "md5": "c14b02465416fe846d8b023bb1aa1c0d",
-      "file_path": "sources/en/v/vipnovel.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": true,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 73,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "kuwoyuki",
-        "yudilee"
-      ],
-      "id": "b681bae9d672f066abdfd904b90903b8",
-      "base_urls": [
-        "https://vipnovel.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/v/vipnovel.py"
-    },
-    "c98577fef91275679f4c42584c906d4a": {
-      "version": 1785434952,
-      "md5": "1ec2b4c3ed6fd8629f62e3c2fadfc8e3",
-      "file_path": "sources/en/p/pandanovelco.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 8,
-      "contributors": [
-        "dipu-bd",
-        "jere344"
-      ],
-      "id": "c98577fef91275679f4c42584c906d4a",
-      "base_urls": [
-        "https://pandanovel.co/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/p/pandanovelco.py"
-    },
     "ca6ec52c4708a78679667b8953914766": {
       "version": 1777234754,
       "md5": "c0364a9b9363ccb836e6e80d72028ec9",
@@ -1157,92 +848,6 @@
         "https://skydemonorder.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/s/skydemonorder.py"
-    },
-    "cbb7a70d622bdffa28b6c9c7fd6275f5": {
-      "version": 1775063705,
-      "md5": "4eed87dc4b6759d9cd2dbde395a43717",
-      "file_path": "sources/zh/ixdzs.py",
-      "language": "zh",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 9,
-      "contributors": [
-        "dipu-bd",
-        "junqili259"
-      ],
-      "id": "cbb7a70d622bdffa28b6c9c7fd6275f5",
-      "base_urls": [
-        "https://ixdzs8.tw/",
-        "https://ixdzs8.com/",
-        "https://tw.m.ixdzs.com/",
-        "https://www.aixdzs.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/zh/ixdzs.py"
-    },
-    "d138992787c95ecbbcb37bf2aada1379": {
-      "version": 1784829411,
-      "md5": "2447e832882352142833392a91ecf1bd",
-      "file_path": "sources/en/k/katreadingcafe.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 9,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "d138992787c95ecbbcb37bf2aada1379",
-      "base_urls": [
-        "https://katreadingcafe.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/k/katreadingcafe.py"
-    },
-    "d409de359d1171a3d722866fba7f2dfa": {
-      "version": 1775456139,
-      "md5": "dcb51dab15788c5b277780d5317c6ddc",
-      "file_path": "sources/es/novelasligeras.py",
-      "language": "es",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 6,
-      "contributors": [
-        "CxRxExO",
-        "dipu-bd"
-      ],
-      "id": "d409de359d1171a3d722866fba7f2dfa",
-      "base_urls": [
-        "https://novelasligeras.net/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/es/novelasligeras.py"
-    },
-    "dac7b1af29c3a7ab5b9247e895eea3a2": {
-      "version": 1785622925,
-      "md5": "e1be0367e9a847728ab52d5509ed8e39",
-      "file_path": "sources/zh/shuhaige.py",
-      "language": "zh",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 6,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "dac7b1af29c3a7ab5b9247e895eea3a2",
-      "base_urls": [
-        "https://www.shuhaige.net/",
-        "https://m.shuhaige.net/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/zh/shuhaige.py"
     },
     "dcec8e25f9345d9bb8468a18d22b5c92": {
       "version": 1784829411,
@@ -1284,51 +889,6 @@
         "https://www.fictionpress.com/"
       ],
       "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/f/fictionpress.py"
-    },
-    "f8daa513089b83880d8b56dc38daa625": {
-      "version": 1784829411,
-      "md5": "aeba4e23dfda409502a1ec37eececebf",
-      "file_path": "sources/en/r/reaperscans.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 0.9,
-      "total_commits": 27,
-      "contributors": [
-        "SirGryphin",
-        "dipu-bd",
-        "idMysteries",
-        "kuwoyuki"
-      ],
-      "id": "f8daa513089b83880d8b56dc38daa625",
-      "base_urls": [
-        "https://reaperscans.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/r/reaperscans.py"
-    },
-    "fbce7b836b1292fc48340c46292969f7": {
-      "version": 1784829411,
-      "md5": "77258680883f47f9ca3986e2a553d12e",
-      "file_path": "sources/vi/lnhakone.py",
-      "language": "vi",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": true,
-      "request_rate_limit": 3.0,
-      "total_commits": 16,
-      "contributors": [
-        "dipu-bd",
-        "jere344"
-      ],
-      "id": "fbce7b836b1292fc48340c46292969f7",
-      "base_urls": [
-        "https://ln.hako.vn/",
-        "https://docln.net/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/vi/lnhakone.py"
     },
     "fc6b874f756ae5696e493e10159e0b82": {
       "version": 1785654988,
@@ -1680,7 +1240,7 @@
       "type": "User",
       "user_view_type": "public",
       "site_admin": false,
-      "contributions": 4698
+      "contributions": 4710
     },
     "divyam-gawde": {
       "login": "divyam-gawde",
