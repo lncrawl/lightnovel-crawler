@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **Sites without a Python crawler can now come from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. The remaining Python crawlers are unaffected. A setting, off by default, prefers the definition where both exist.
+- **Sites are now read from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. They replace the Python crawlers this app used to carry.
 
 - **Administrators can add and edit sources on their own server.** A site is added from the link of one of its novels where a known template reads it, and a change is used right away, before it is published. Pull requests for declarative definitions go to `lncrawl/sources`, which the server's GitHub token needs write access to.
 
@@ -21,8 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **180 Python crawlers are replaced by their definitions**, which cover 203 sites and are updated without a new release. Each was checked against the live site or a recording of it, except FictionPress and RanobeLib, which could not be read in full during the test. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are no longer used, and a crawler you added yourself still serves any site that has no definition.
-- **Another 267 Python crawlers are gone because their sites closed or cannot be read**, being paid, locked or without any chapters. Most of them were already turned off. The list and the reasons now come from the definitions, so it is kept up to date without a release.
+- **180 Python crawlers are replaced by their definitions**, which cover 201 sites and are updated without a new release. Each was checked against the live site or a recording of it, except FictionPress and RanobeLib, which could not be read in full during the test. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are no longer used, and a crawler you added yourself still serves any site that has no definition.
+- **The other 266 Python crawlers are gone because their sites closed or cannot be read**, being paid, locked or without any chapters. Most of them were already turned off. The list and the reasons now come from the definitions, so it is kept up to date without a release.
 - **Python 3.11 or newer is required.** Python 3.10 no longer gets security fixes, and the fixed versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again**, at Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
@@ -36,9 +36,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
 - **An update of the app uses the crawlers it brings.** Copies downloaded by the previous version went on being used instead, so fixes in a release could stay hidden.
 - **The Windows installer clears out the previous version.** Crawlers that a release removed stayed behind and went on being used.
-- **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
+- **Three sources were quietly returning part of a book**: `novelphoenix` and `tl.rulate.ru` stopped at 100 chapters, and `lightnovelstranslations` at the first volume.
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
-- **Paid sites no longer fill a book with previews.** On `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.
+- **Paid sites no longer fill a book with previews.** On `wuxiaworld.com`, `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.
 - **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
 - **Downloaded text stays with its chapter when a site adds or removes one in the middle.** Everything after that point kept the text of its neighbour. Translations and reading history follow too.
 - **Refreshing a novel keeps what is already downloaded.** Chapters the site no longer lists stay in place, and the authors, cover, synopsis and tags are kept when a site stops giving them.

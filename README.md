@@ -254,8 +254,7 @@ members. This part of the app is a separate library, [lncrawl-scraper](https://g
 [SOURCES.md](https://github.com/lncrawl/lightnovel-crawler/blob/dev/SOURCES.md) lists every
 supported site, and the sites that were turned off with the reason for each.
 
-Most sites are described by a YAML definition in [lncrawl/sources](https://github.com/lncrawl/sources). The rest still
-have a Python crawler in this repository and are being moved there.
+Every site is described by a YAML definition in [lncrawl/sources](https://github.com/lncrawl/sources).
 
 To get a new site supported, [open a request](https://github.com/lncrawl/sources/issues/new?template=new-source.yml) with
 a link to one of its novels, or [write the definition yourself](https://github.com/lncrawl/sources#add-or-fix-a-source).
