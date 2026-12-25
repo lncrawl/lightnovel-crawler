@@ -19,7 +19,7 @@ last update time. Click it to open the crawler file.
 ## Sources
 <!-- auto generated supported sources list -->
 
-We are supporting 345 sources and 450 crawlers.
+We are supporting 514 sources with 311 crawlers and 327 [definitions](https://github.com/lncrawl/sources).
 
 ### `~` Unknown
 
@@ -32,132 +32,132 @@ We are supporting 345 sources and 450 crawlers.
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://es.mtlnovel.com/" target="_blank">http://es.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://es.mtlnovels.com/" target="_blank">http://es.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://fr.mtlnovel.com/" target="_blank">http://fr.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://fr.mtlnovels.com/" target="_blank">http://fr.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://id.mtlnovel.com/" target="_blank">http://id.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://id.mtlnovels.com/" target="_blank">http://id.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://www.mtlnovel.com/" target="_blank">http://www.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://www.mtlnovels.com/" target="_blank">http://www.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://18.foxaholic.com/" target="_blank">https://18.foxaholic.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://es.mtlnovel.com/" target="_blank">https://es.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://es.mtlnovels.com/" target="_blank">https://es.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://foxaholic.com/" target="_blank">https://foxaholic.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fr.mtlnovel.com/" target="_blank">https://fr.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fr.mtlnovels.com/" target="_blank">https://fr.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://global.foxaholic.com/" target="_blank">https://global.foxaholic.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://id.mtlnovel.com/" target="_blank">https://id.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://id.mtlnovels.com/" target="_blank">https://id.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://my.w.tt/" target="_blank">https://my.w.tt/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/wattpad.py" title="24 December 2026 03:07:31 PM (UTC+0)">76</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/wattpad.py" title="24 December 2026 03:07:31 PM (UTC+0)">76</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wtr-lab.com/" target="_blank">https://wtr-lab.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/wtrlab.py" title="24 December 2026 11:43:46 AM (UTC+0)">27</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/wtrlab.py" title="24 December 2026 11:43:46 AM (UTC+0)">27</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.foxaholic.com/" target="_blank">https://www.foxaholic.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/foxaholic.py" title="23 July 2026 05:56:51 PM (UTC+0)">85</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.mtlnovel.com/" target="_blank">https://www.mtlnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.mtlnovels.com/" target="_blank">https://www.mtlnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/mtlnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">31</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novelupdates.com/" target="_blank">https://www.novelupdates.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/novelupdates.py" title="23 July 2026 06:59:30 PM (UTC+0)">16</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/novelupdates.py" title="23 July 2026 06:59:30 PM (UTC+0)">16</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.quotev.com/" target="_blank">https://www.quotev.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/quotev.py" title="01 April 2026 05:15:05 PM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/quotev.py" title="01 April 2026 05:15:05 PM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.wattpad.com/" target="_blank">https://www.wattpad.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/wattpad.py" title="24 December 2026 03:07:31 PM (UTC+0)">76</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/wattpad.py" title="24 December 2026 03:07:31 PM (UTC+0)">76</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.webfic.com/" target="_blank">https://www.webfic.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/multi/webfic.py" title="06 May 2026 05:05:04 PM (UTC+0)">8</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/multi/webfic.py" title="06 May 2026 05:05:04 PM (UTC+0)">8</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 </tbody>
@@ -174,18 +174,13 @@ We are supporting 345 sources and 450 crawlers.
 <th>Contributors</th>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://kolnovel.com/" target="_blank">https://kolnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ar/kolnovel.py" title="24 December 2026 03:54:07 PM (UTC+0)">2</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rewayat.club/" target="_blank">https://rewayat.club/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ar/rewayatclub.py" title="12 June 2026 08:44:54 PM (UTC+0)">15</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rewayat.club.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sunovels.com/" target="_blank">https://sunovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ar/sunovels.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ar/sunovels.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 </tbody>
@@ -203,1213 +198,2143 @@ We are supporting 345 sources and 450 crawlers.
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://lightnovels.live/" target="_blank">http://lightnovels.live/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelme.py" title="09 May 2026 06:08:01 PM (UTC+0)">13</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelme.py" title="09 May 2026 06:08:01 PM (UTC+0)">13</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://readlightnovel.online/" target="_blank">http://readlightnovel.online/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelreader.py" title="02 April 2026 04:44:44 PM (UTC+0)">21</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelreader.py" title="02 April 2026 04:44:44 PM (UTC+0)">21</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://readonlinenovels.com/" target="_blank">http://readonlinenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readonlinenovels.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readonlinenovels.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/amritoo"><img src="https://avatars.githubusercontent.com/u/45586379?v=4&s=24" alt="amritoo" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="http://zenithnovels.com/" target="_blank">http://zenithnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/z/zenithnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">21</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/z/zenithnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">21</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://69shuba.cx/" target="_blank">https://69shuba.cx/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shuba.cx.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://87percenttranslation.wordpress.com/" target="_blank">https://87percenttranslation.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/87percenttranslation.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://88tangeatdrinkread.wordpress.com/" target="_blank">https://88tangeatdrinkread.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/8/88tang.py" title="01 April 2026 05:15:05 PM (UTC+0)">73</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/88tangeatdrinkread.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://9ethtranslations.wordpress.com/" target="_blank">https://9ethtranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/9ethtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://aerialrain.com/" target="_blank">https://aerialrain.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/aerialrain.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://aikiragroup.wordpress.com/" target="_blank">https://aikiragroup.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/aikiragroup.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://akatsukitranslations.com/" target="_blank">https://akatsukitranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akatsukitranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://allnovel.org/" target="_blank">https://allnovel.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/allnovel.py" title="22 March 2026 09:34:05 AM (UTC+0)">49</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/allnovel.py" title="22 March 2026 09:34:05 AM (UTC+0)">49</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://allnovelfull.com/" target="_blank">https://allnovelfull.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/allnovelfull.py" title="02 September 2025 06:36:20 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/allnovelfull.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://allnovelfull.net/" target="_blank">https://allnovelfull.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/allnovelfull.py" title="02 September 2025 06:36:20 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/allnovelfull.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://am4lynne.wordpress.com/" target="_blank">https://am4lynne.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/am4lynne.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://amarytranslations.blogspot.com/" target="_blank">https://amarytranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/amarytranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://americanfaux.com/" target="_blank">https://americanfaux.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/americanfaux.py" title="01 April 2026 05:15:05 PM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/americanfaux.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ameryedge.com/" target="_blank">https://ameryedge.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ameryedge.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ancientheartloss.wordpress.com/" target="_blank">https://ancientheartloss.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/ancientheartloss.py" title="01 April 2026 05:15:05 PM (UTC+0)">77</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ancientheartloss.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://api.babelnovel.com/" target="_blank">https://api.babelnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/babelnovel.py" title="13 May 2026 11:40:54 AM (UTC+0)">35</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/b/babelnovel.py" title="13 May 2026 11:40:54 AM (UTC+0)">35</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://aquareader.net/" target="_blank">https://aquareader.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/aquamanga.py" title="13 June 2026 10:10:06 PM (UTC+0)">95</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/aquamanga.py" title="13 June 2026 10:10:06 PM (UTC+0)">95</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://aquareader.org/" target="_blank">https://aquareader.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/aquamanga.py" title="13 June 2026 10:10:06 PM (UTC+0)">95</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/aquamanga.py" title="13 June 2026 10:10:06 PM (UTC+0)">95</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://arcanetranslations.com/" target="_blank">https://arcanetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/arcanetranslations.py" title="22 March 2026 09:34:05 AM (UTC+0)">4</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/arcanetranslations.py" title="22 March 2026 09:34:05 AM (UTC+0)">4</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://asianhobbyist.com/" target="_blank">https://asianhobbyist.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asianhobbyist.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://asianovel.net/" target="_blank">https://asianovel.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asianovel.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://asurascans.com/" target="_blank">https://asurascans.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/asurascans.py" title="01 August 2026 07:51:28 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/asurascans.py" title="01 August 2026 07:51:28 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://automtl.wordpress.com/" target="_blank">https://automtl.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/automtl.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/automtl.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://avertranslation.blogspot.com/" target="_blank">https://avertranslation.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/avertranslation.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://babelnovel.com/" target="_blank">https://babelnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/babelnovel.py" title="13 May 2026 11:40:54 AM (UTC+0)">35</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/b/babelnovel.py" title="13 May 2026 11:40:54 AM (UTC+0)">35</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://baihetales.wordpress.com/" target="_blank">https://baihetales.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baihetales.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bakapervert.wordpress.com/" target="_blank">https://bakapervert.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/bakapervert.py" title="01 April 2026 05:15:05 PM (UTC+0)">74</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bakapervert.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://baobeitranslation6.blogspot.com/" target="_blank">https://baobeitranslation6.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baobeitranslation6.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://bednovel.com/" target="_blank">https://bednovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bednovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://blackcattranslation.wordpress.com/" target="_blank">https://blackcattranslation.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blackcattranslation.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://blacklotusnovel.com/" target="_blank">https://blacklotusnovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blacklotusnovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://bednovel.com/" target="_blank">https://bednovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/bednovel.py" title="02 April 2026 04:44:15 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://blleattl.site/" target="_blank">https://blleattl.site/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blleattl.site.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://blreads.tech/" target="_blank">https://blreads.tech/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blreads.tech.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://bltranslation.blogspot.com/" target="_blank">https://bltranslation.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bltranslation.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://bookhamster.ru/" target="_blank">https://bookhamster.ru/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bookhamster.ru.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://booknet.com/" target="_blank">https://booknet.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/booknet.py" title="29 July 2026 07:15:28 PM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/b/booknet.py" title="29 July 2026 07:15:28 PM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://botitranslation.com/" target="_blank">https://botitranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/botitranslation.py" title="25 December 2026 01:02:27 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/b/botitranslation.py" title="25 December 2026 01:02:27 AM (UTC+0)">1</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://cabinfourtranslations.wordpress.com/" target="_blank">https://cabinfourtranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cabinfourtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://candytreatstl.wordpress.com/" target="_blank">https://candytreatstl.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/candytreatstl.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cangji.net/" target="_blank">https://cangji.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/cangji.py" title="02 August 2026 11:53:49 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cangji.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://cclawtranslations.home.blog/" target="_blank">https://cclawtranslations.home.blog/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cclawtranslations.home.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://cetranslation.blogspot.com/" target="_blank">https://cetranslation.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cetranslation.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://chipoholictranslations.blogspot.com/" target="_blank">https://chipoholictranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chipoholictranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://chireads.com/" target="_blank">https://chireads.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chireads.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ckandawrites.online/" target="_blank">https://ckandawrites.online/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/ckandawrites.online.py" title="01 August 2026 08:21:48 PM (UTC+0)">3</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ckandawrites.online.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://cloudtls.wordpress.com/" target="_blank">https://cloudtls.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cloudtls.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://cntranslations.com/" target="_blank">https://cntranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cntranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://coffeemanga.io/" target="_blank">https://coffeemanga.io/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/coffeemanga.py" title="06 April 2026 06:15:39 AM (UTC+0)">22</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/c/coffeemanga.py" title="06 April 2026 06:15:39 AM (UTC+0)">22</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://creativenovels.com/" target="_blank">https://creativenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/creativenovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">37</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/creativenovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://crescentmoon.blog/" target="_blank">https://crescentmoon.blog/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/crescentmoon.py" title="01 April 2026 05:15:05 PM (UTC+0)">62</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/c/crescentmoon.py" title="01 April 2026 05:15:05 PM (UTC+0)">62</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://crumblyn.com/" target="_blank">https://crumblyn.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crumblyn.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://d3wynightunr0lls.wordpress.com/" target="_blank">https://d3wynightunr0lls.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/d3wynightunr0lls.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://daotranslate.com/" target="_blank">https://daotranslate.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/daotranslate.py" title="23 July 2026 05:56:51 PM (UTC+0)">24</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/d/daotranslate.py" title="23 July 2026 05:56:51 PM (UTC+0)">24</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://daotranslate.us/" target="_blank">https://daotranslate.us/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/daotranslate.py" title="23 July 2026 05:56:51 PM (UTC+0)">24</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/d/daotranslate.py" title="23 July 2026 05:56:51 PM (UTC+0)">24</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://darktranslation.com/" target="_blank">https://darktranslation.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/darktranslation.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://demonlordtl.com/" target="_blank">https://demonlordtl.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/demonlordtl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://demontranslations.com/" target="_blank">https://demontranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/demontrans.py" title="06 April 2026 06:15:39 AM (UTC+0)">71</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/demontranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://dewdrop-library.online/" target="_blank">https://dewdrop-library.online/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dewdrop-library.online.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://deyonnaa.blogspot.com/" target="_blank">https://deyonnaa.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/deyonnaa.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://dhh-workshop.blogspot.com/" target="_blank">https://dhh-workshop.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dhh-workshop.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://divinedaolibrary.com/" target="_blank">https://divinedaolibrary.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/divinedaolibrary.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dmtranslationscn.com/" target="_blank">https://dmtranslationscn.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/dmtrans.py" title="01 April 2026 05:15:05 PM (UTC+0)">65</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dmtranslationscn.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://dndtranslation.blogspot.com/" target="_blank">https://dndtranslation.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dndtranslation.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dobelyuwai.wordpress.com/" target="_blank">https://dobelyuwai.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/dobelyuwai.py" title="06 April 2026 06:15:39 AM (UTC+0)">85</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dobelyuwai.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dobytranslations.com/" target="_blank">https://dobytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/dobytranslations.py" title="01 August 2026 08:21:48 PM (UTC+0)">3</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/d/dobytranslations.py" title="01 August 2026 08:21:48 PM (UTC+0)">3</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://domentranslations.wordpress.com/" target="_blank">https://domentranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/domentranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://donovelsdreamofbettertranslations.wordpress.com/" target="_blank">https://donovelsdreamofbettertranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/donovelsdreamofbettertranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://dragonholictranslations.com/" target="_blank">https://dragonholictranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragonholictranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dragontea.ink/" target="_blank">https://dragontea.ink/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/dragon_tea.py" title="01 April 2026 05:15:05 PM (UTC+0)">20</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/d/dragon_tea.py" title="01 April 2026 05:15:05 PM (UTC+0)">20</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://dreamsofjianghu.ca/" target="_blank">https://dreamsofjianghu.ca/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamsofjianghu.ca.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dreamy-translations.com/" target="_blank">https://dreamy-translations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/dreamytranslations.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamy-translations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://dreamytranslations.com/" target="_blank">https://dreamytranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamytranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://drowsic.com/" target="_blank">https://drowsic.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/drowsic.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dummynovels.com/" target="_blank">https://dummynovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/dummynovels.py" title="02 April 2026 04:44:44 PM (UTC+0)">8</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/d/dummynovels.py" title="02 April 2026 04:44:44 PM (UTC+0)">8</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://duskblossoms.com/" target="_blank">https://duskblossoms.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/duskblossoms.py" title="01 August 2026 04:14:09 PM (UTC+0)">90</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/d/duskblossoms.py" title="01 August 2026 04:14:09 PM (UTC+0)">90</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://eatapplepies.com/" target="_blank">https://eatapplepies.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/e/eatapplepies.py" title="02 August 2026 01:31:49 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/eatapplepies.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ebotnovel.com/" target="_blank">https://ebotnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/e/ebotnovel.py" title="23 July 2024 06:12:46 PM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/e/ebotnovel.py" title="23 July 2024 06:12:46 PM (UTC+0)">2</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://en.skyworldtl.com/" target="_blank">https://en.skyworldtl.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/en.skyworldtl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ensjtrans.wordpress.com/" target="_blank">https://ensjtrans.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ensjtrans.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://etudetranslations.com/" target="_blank">https://etudetranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/etudetranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://euricette.com/" target="_blank">https://euricette.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/euricette.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://exiledrebelsscanlations.com/" target="_blank">https://exiledrebelsscanlations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/e/exiledrebels.py" title="01 April 2026 05:15:05 PM (UTC+0)">71</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/amritoo"><img src="https://avatars.githubusercontent.com/u/45586379?v=4&s=24" alt="amritoo" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/exiledrebelsscanlations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://experimentaltranslations.com/" target="_blank">https://experimentaltranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/experimentaltranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://f-w-o.com/" target="_blank">https://f-w-o.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fantasyworldonline.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/fantasyworldonline.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://fanmtl.com/" target="_blank">https://fanmtl.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fanmtl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://fansmtl.com/" target="_blank">https://fansmtl.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fansmtl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://faqwiki.xyz/" target="_blank">https://faqwiki.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/faqwiki.py" title="01 August 2026 11:44:02 AM (UTC+0)">16</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/faqwiki.xyz.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fenrirealm.com/" target="_blank">https://fenrirealm.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fenrirealm.py" title="26 April 2026 08:18:39 PM (UTC+0)">7</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/fenrirealm.py" title="26 April 2026 08:18:39 PM (UTC+0)">7</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://freewebnovel.com/" target="_blank">https://freewebnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/freewebnovel.py" title="24 December 2026 11:43:46 AM (UTC+0)">39</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/freewebnovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://fringecapybara.com/" target="_blank">https://fringecapybara.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fringecapybara.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://frozensama.blogspot.com/" target="_blank">https://frozensama.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/frozensama.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://fufuzone.blogspot.com/" target="_blank">https://fufuzone.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fufuzone.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://funbook.su/" target="_blank">https://funbook.su/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/funbook.su.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://futiledevices.blog/" target="_blank">https://futiledevices.blog/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/futiledevices.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://fuyu-novel.my.id/" target="_blank">https://fuyu-novel.my.id/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fuyu-novel.my.id.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://fuyuneko.org/" target="_blank">https://fuyuneko.org/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fuyuneko.org.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://galacticnovels.com/" target="_blank">https://galacticnovels.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/galacticnovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://genzany.com/" target="_blank">https://genzany.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/genzany.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://godofabc.blogspot.com/" target="_blank">https://godofabc.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/godofabc.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gooseberrytl.wordpress.com/" target="_blank">https://gooseberrytl.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/g/gooseberrytl.py" title="02 August 2026 06:20:32 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gooseberrytl.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gravitytales.com/" target="_blank">https://gravitytales.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/g/gravitytales.py" title="01 August 2026 12:46:19 PM (UTC+0)">23</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/g/gravitytales.py" title="01 August 2026 12:46:19 PM (UTC+0)">23</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://gunbusternovels.wordpress.com/" target="_blank">https://gunbusternovels.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gunbusternovels.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://harkeneliwood.wordpress.com/" target="_blank">https://harkeneliwood.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/harkeneliwood.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://headcanontl.wordpress.com/" target="_blank">https://headcanontl.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/headcanontl.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://hidamarisoutranslations.com/" target="_blank">https://hidamarisoutranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hidamarisoutranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://hiohbye.wordpress.com/" target="_blank">https://hiohbye.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hiohbye.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hiraethtranslation.com/" target="_blank">https://hiraethtranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/h/hiraethtranslation.py" title="01 August 2026 07:51:28 PM (UTC+0)">91</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hiraethtranslation.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://hollywoodnovels.blogspot.com/" target="_blank">https://hollywoodnovels.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hollywoodnovels.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://home.novel-gate.com/" target="_blank">https://home.novel-gate.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelgate.py" title="03 April 2026 06:55:06 PM (UTC+0)">27</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelgate.py" title="03 April 2026 06:55:06 PM (UTC+0)">27</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hostednovel.com/" target="_blank">https://hostednovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/h/hostednovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hostednovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://houseofhoeni.com/" target="_blank">https://houseofhoeni.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/houseofhoeni.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://htranslate.blogspot.com/" target="_blank">https://htranslate.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/htranslate.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://hugginglove.blogspot.com/" target="_blank">https://hugginglove.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hugginglove.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hui3r.wordpress.com/" target="_blank">https://hui3r.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/h/hui3r.py" title="06 April 2026 06:15:39 AM (UTC+0)">73</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hui3r.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://hvb25.blogspot.com/" target="_blank">https://hvb25.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hvb25.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hyacinthbloom.com/" target="_blank">https://hyacinthbloom.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/h/hyacinthbloom.py" title="02 August 2026 01:31:49 PM (UTC+0)">5</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/h/hyacinthbloom.py" title="02 August 2026 01:31:49 PM (UTC+0)">5</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://icantreadjapanese.wordpress.com/" target="_blank">https://icantreadjapanese.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/icantreadjapanese.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ifreedom.su/" target="_blank">https://ifreedom.su/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ifreedom.su.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://illanovels.com/" target="_blank">https://illanovels.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/illanovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://illusia.com.br/" target="_blank">https://illusia.com.br/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/illusia.com.br.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ilover18novel.blogspot.com/" target="_blank">https://ilover18novel.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ilover18novel.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://imoutosite.wordpress.com/" target="_blank">https://imoutosite.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/imoutosite.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://inadequatetranslations.wordpress.com/" target="_blank">https://inadequatetranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/i/inadequatetrans.py" title="01 April 2026 05:15:05 PM (UTC+0)">72</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inadequatetranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://infinitenoveltranslations.net/" target="_blank">https://infinitenoveltranslations.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/i/infinitetrans.py" title="01 April 2026 05:15:05 PM (UTC+0)">70</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/infinitenoveltranslations.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://inkytranslator.blogspot.com/" target="_blank">https://inkytranslator.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inkytranslator.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://isotls.com/" target="_blank">https://isotls.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/i/isotls.py" title="01 April 2026 05:15:05 PM (UTC+0)">66</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/isotls.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://itoshiikoto.wordpress.com/" target="_blank">https://itoshiikoto.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itoshiikoto.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://itsame-translations.com/" target="_blank">https://itsame-translations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itsame-translations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://itslovetranslation.blogspot.com/" target="_blank">https://itslovetranslation.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itslovetranslation.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://jadelanterns.space/" target="_blank">https://jadelanterns.space/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jadelanterns.space.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://jaomix.ru/" target="_blank">https://jaomix.ru/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jaomix.ru.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://jcgtranslations.blogspot.com/" target="_blank">https://jcgtranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jcgtranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jpmtl.com/" target="_blank">https://jpmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/j/jpmtl.py" title="06 April 2026 06:15:39 AM (UTC+0)">69</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/j/jpmtl.py" title="06 April 2026 06:15:39 AM (UTC+0)">69</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jrnovels.com/" target="_blank">https://jrnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/j/jrnovels.py" title="02 August 2026 09:22:09 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jrnovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://justatranslatortranslations.com/" target="_blank">https://justatranslatortranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/j/justatrans.py" title="06 April 2026 06:15:39 AM (UTC+0)">70</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/justatranslatortranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://justforfuntrans.com/" target="_blank">https://justforfuntrans.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/justforfuntrans.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://kaede726.blogspot.com/" target="_blank">https://kaede726.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaede726.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kaoritranslation.blogspot.com/" target="_blank">https://kaoritranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/kaoritranslation.py" title="02 August 2026 12:33:56 PM (UTC+0)">2</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaoritranslation.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://katreadingcafe.com/" target="_blank">https://katreadingcafe.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/katreadingcafe.py" title="23 July 2026 05:56:51 PM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/k/katreadingcafe.py" title="23 July 2026 05:56:51 PM (UTC+0)">9</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kinkytranslations.com/" target="_blank">https://kinkytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/kinkytranslations.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kinkytranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://kinokura.wordpress.com/" target="_blank">https://kinokura.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kinokura.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://kirikotranslations.wordpress.com/" target="_blank">https://kirikotranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kirikotranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://kissmanga.in/" target="_blank">https://kissmanga.in/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/kissmanga.py" title="06 April 2026 06:15:39 AM (UTC+0)">94</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kissmanga.in.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://kktranslates.home.blog/" target="_blank">https://kktranslates.home.blog/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kktranslates.home.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://knoxt.space/" target="_blank">https://knoxt.space/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/knoxt.space.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://knoxt.space/" target="_blank">https://knoxt.space/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/knoxt.py" title="01 August 2026 10:22:05 PM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://kolnovel.com/" target="_blank">https://kolnovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kolnovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://konkon.ink/" target="_blank">https://konkon.ink/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/konkon.py" title="02 August 2026 09:26:55 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/k/konkon.py" title="02 August 2026 09:26:55 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://labnovel.ru/" target="_blank">https://labnovel.ru/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/labnovel.ru.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ladasblmtl.blogspot.com/" target="_blank">https://ladasblmtl.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/ladasblmtl.py" title="02 August 2026 08:01:54 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ladasblmtl.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lazybirdtranslations.wordpress.com/" target="_blank">https://lazybirdtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/ladybirdtrans.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lazybirdtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lazygirltranslations.com/" target="_blank">https://lazygirltranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lazygirltranslations.py" title="02 April 2026 04:44:44 PM (UTC+0)">16</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lazygirltranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://leafstudio.site/" target="_blank">https://leafstudio.site/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/leafstudio.py" title="23 July 2026 05:56:51 PM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/leafstudio.site.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lemontreetranslations.wordpress.com/" target="_blank">https://lemontreetranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lemontree.py" title="01 April 2026 05:15:05 PM (UTC+0)">71</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lemontreetranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://librarynovel.com/" target="_blank">https://librarynovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/librarynovel.py" title="02 April 2026 04:44:44 PM (UTC+0)">25</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/librarynovel.py" title="02 April 2026 04:44:44 PM (UTC+0)">25</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://libread.com/" target="_blank">https://libread.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/libread_com.py" title="02 April 2026 04:44:15 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/libread.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://libread.org/" target="_blank">https://libread.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/libread_org.py" title="02 April 2026 04:44:15 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/libread_org.py" title="02 April 2026 04:44:15 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovel.world/" target="_blank">https://lightnovel.world/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelworld.py" title="01 April 2026 05:15:05 PM (UTC+0)">65</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelworld.py" title="01 April 2026 05:15:05 PM (UTC+0)">65</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelheaven.com/" target="_blank">https://lightnovelheaven.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelheaven.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lightnovelheaven.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelpub.me/" target="_blank">https://lightnovelpub.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelpub.org/" target="_blank">https://lightnovelpub.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelpuborg.py" title="02 August 2026 08:50:36 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelpuborg.py" title="02 August 2026 08:50:36 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovels.live/" target="_blank">https://lightnovels.live/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelme.py" title="09 May 2026 06:08:01 PM (UTC+0)">13</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelme.py" title="09 May 2026 06:08:01 PM (UTC+0)">13</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelstranslations.com/" target="_blank">https://lightnovelstranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovetrans.py" title="24 December 2026 11:43:46 AM (UTC+0)">22</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lightnovelstranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://liliesareflowers.blogspot.com/" target="_blank">https://liliesareflowers.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/liliesareflowers.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnmtl.com/" target="_blank">https://lnmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lnmtl.py" title="12 June 2026 08:44:54 PM (UTC+0)">106</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmtl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnreader.org/" target="_blank">https://lnreader.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelreader.py" title="02 April 2026 04:44:44 PM (UTC+0)">21</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelreader.py" title="02 April 2026 04:44:44 PM (UTC+0)">21</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lorenovels.com/" target="_blank">https://lorenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lorenovels.py" title="25 December 2026 01:02:16 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lorenovels.py" title="25 December 2026 01:02:16 AM (UTC+0)">1</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://lynxtls.wordpress.com/" target="_blank">https://lynxtls.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lynxtls.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://m.readlightnovel.cc/" target="_blank">https://m.readlightnovel.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readlightnovelcc.py" title="02 April 2026 04:44:44 PM (UTC+0)">17</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readlightnovelcc.py" title="02 April 2026 04:44:44 PM (UTC+0)">17</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://m.webnovel.com/" target="_blank">https://m.webnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/webnovel.py" title="25 December 2026 01:02:13 AM (UTC+0)">104</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/webnovel.py" title="25 December 2026 01:02:13 AM (UTC+0)">104</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://machineslicedbread.xyz/" target="_blank">https://machineslicedbread.xyz/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/machineslicedbread.xyz.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://mangabuddy.com/" target="_blank">https://mangabuddy.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mangabuddy.py" title="02 April 2026 04:44:44 PM (UTC+0)">11</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mangabuddy.py" title="02 April 2026 04:44:44 PM (UTC+0)">11</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
+<td><a href="https://mangaread.org/" target="_blank">https://mangaread.org/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mangaread.org.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://mangarosie.love/" target="_blank">https://mangarosie.love/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mangarosie.py" title="06 April 2026 06:15:39 AM (UTC+0)">94</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mangarosie.py" title="06 April 2026 06:15:39 AM (UTC+0)">94</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://mangarosie.me/" target="_blank">https://mangarosie.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mangarosie.py" title="06 April 2026 06:15:39 AM (UTC+0)">94</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mangarosie.py" title="06 April 2026 06:15:39 AM (UTC+0)">94</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mangatoon.mobi/" target="_blank">https://mangatoon.mobi/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mangatoon.py" title="02 April 2026 04:44:44 PM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mangatoon.py" title="02 April 2026 04:44:44 PM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://mangatx.com/" target="_blank">https://mangatx.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mangatx.py" title="02 April 2026 04:44:44 PM (UTC+0)">93</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mangatx.py" title="02 April 2026 04:44:44 PM (UTC+0)">93</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://maplesan9.wordpress.com/" target="_blank">https://maplesan9.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/maplesantl.py" title="02 August 2026 09:22:09 AM (UTC+0)">3</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/maplesan9.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://maplesantl.com/" target="_blank">https://maplesantl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/maplesantl.py" title="02 August 2026 09:22:09 AM (UTC+0)">3</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/maplesantl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://marinetl.xyz/" target="_blank">https://marinetl.xyz/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/marinetl.xyz.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://meionovel.id/" target="_blank">https://meionovel.id/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meionovel.id.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://meionovels.com/" target="_blank">https://meionovels.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meionovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://meiraevetranslation.wordpress.com/" target="_blank">https://meiraevetranslation.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meiraevetranslation.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://miatranslation.wordpress.com/" target="_blank">https://miatranslation.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miatranslation.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://michilun.wordpress.com/" target="_blank">https://michilun.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/michilun.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://midorikagetranslation.wordpress.com/" target="_blank">https://midorikagetranslation.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/midorikagetranslation.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://mikazuki2017.wordpress.com/" target="_blank">https://mikazuki2017.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mikazuki2017.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://milousarchive.com/" target="_blank">https://milousarchive.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/milousarchive.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://mioscorner.com/" target="_blank">https://mioscorner.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mioscorner.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://miraisaesang.blogspot.com/" target="_blank">https://miraisaesang.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miraisaesang.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://miraslation.net/" target="_blank">https://miraslation.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/miraslation.py" title="01 April 2026 05:15:05 PM (UTC+0)">66</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miraslation.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://mixer3007.wordpress.com/" target="_blank">https://mixer3007.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mixer3007.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://moonlaxnovel.wordpress.com/" target="_blank">https://moonlaxnovel.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlaxnovel.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://moonlittranslates.wordpress.com/" target="_blank">https://moonlittranslates.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlittranslates.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://mvlempyr.com/" target="_blank">https://mvlempyr.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mvlempyr.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://mvlempyr.io/" target="_blank">https://mvlempyr.io/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mvlempyr.io.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://mwmtranslations.wordpress.com/" target="_blank">https://mwmtranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mwmtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mydramanovel.com/" target="_blank">https://mydramanovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mydramanovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mydramanovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mysticalmerries.com/" target="_blank">https://mysticalmerries.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mysticalmerries.py" title="01 April 2026 05:15:05 PM (UTC+0)">71</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/mysticalmerries.py" title="01 April 2026 05:15:05 PM (UTC+0)">71</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://noicetranslations.blogspot.com/" target="_blank">https://noicetranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/noicetranslations.py" title="02 August 2026 11:53:49 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://mznrgntranslations.blogspot.com/" target="_blank">https://mznrgntranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mznrgntranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ncode.syosetu.com/" target="_blank">https://ncode.syosetu.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ncode.syosetu.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://neocloudtranslations.wordpress.com/" target="_blank">https://neocloudtranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/neocloudtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://neverlandtranslations.wordpress.com/" target="_blank">https://neverlandtranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/neverlandtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://nightingale33song.blogspot.com/" target="_blank">https://nightingale33song.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nightingale33song.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ninetysevenkoi.wordpress.com/" target="_blank">https://ninetysevenkoi.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ninetysevenkoi.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://nirellavtranslation.wordpress.com/" target="_blank">https://nirellavtranslation.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nirellavtranslation.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://nobadnovel.com/" target="_blank">https://nobadnovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nobadnovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://nobody-translations.blogspot.com/" target="_blank">https://nobody-translations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nobody-translations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://noicetranslations.blogspot.com/" target="_blank">https://noicetranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noicetranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://noodlebrainsquad.org/" target="_blank">https://noodlebrainsquad.org/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noodlebrainsquad.org.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novel-bin.net/" target="_blank">https://novel-bin.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novel-bin.net.py" title="02 August 2026 08:59:02 PM (UTC+0)">4</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel-bin.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novel178.wordpress.com/" target="_blank">https://novel178.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel178.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novel27.com/" target="_blank">https://novel27.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novel27.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novel27.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelarrow.com/" target="_blank">https://novelarrow.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelarrow.py" title="23 July 2026 05:56:51 PM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelarrow.py" title="23 July 2026 05:56:51 PM (UTC+0)">2</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelbin.net/" target="_blank">https://novelbin.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelbin.net.py" title="29 November 2022 03:01:01 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://novelbuddy.com/" target="_blank">https://novelbuddy.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelbuddy.py" title="24 December 2026 11:43:46 AM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://novelbuddy.io/" target="_blank">https://novelbuddy.io/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelbuddy.py" title="24 December 2026 11:43:46 AM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://novelbuddy.me/" target="_blank">https://novelbuddy.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelbuddy.py" title="24 December 2026 11:43:46 AM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelbin.net.py" title="29 November 2022 03:01:01 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelbuddy.com/" target="_blank">https://novelbuddy.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelbuddy.io/" target="_blank">https://novelbuddy.io/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.io.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelbuddy.me/" target="_blank">https://novelbuddy.me/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.me.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelcool.com/" target="_blank">https://novelcool.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelcool.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://noveldeglace.com/" target="_blank">https://noveldeglace.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveldeglace.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfire.net/" target="_blank">https://novelfire.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelfire.py" title="24 December 2026 03:07:31 PM (UTC+0)">19</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfire.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.com/" target="_blank">https://novelfull.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelfull.py" title="24 December 2026 03:07:31 PM (UTC+0)">52</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelfull.in/" target="_blank">https://novelfull.in/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.in.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.me/" target="_blank">https://novelfull.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelfullme.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.me.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.net/" target="_blank">https://novelfull.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelfull.py" title="24 December 2026 03:07:31 PM (UTC+0)">52</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfulll.com/" target="_blank">https://novelfulll.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelfulll.py" title="02 August 2026 07:16:28 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelfulll.py" title="02 August 2026 07:16:28 AM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelhard.com/" target="_blank">https://novelhard.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelhard.py" title="06 April 2026 06:15:39 AM (UTC+0)">71</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelhard.py" title="06 April 2026 06:15:39 AM (UTC+0)">71</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelheal.wordpress.com/" target="_blank">https://novelheal.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelheal.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelhi.com/" target="_blank">https://novelhi.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelhi.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelhi.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelight.net/" target="_blank">https://novelight.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelight.py" title="29 July 2026 07:15:28 PM (UTC+0)">18</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelight.py" title="29 July 2026 07:15:28 PM (UTC+0)">18</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/kardigun"><img src="https://avatars.githubusercontent.com/u/193339894?v=4&s=24" alt="kardigun" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novellatte.blogspot.com/" target="_blank">https://novellatte.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novellatte.py" title="02 August 2026 11:53:49 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novellatte.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novellive.app/" target="_blank">https://novellive.app/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novellive.org/" target="_blank">https://novellive.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelmao.com/" target="_blank">https://novelmao.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelmao.py" title="02 June 2026 02:48:19 AM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelmao.py" title="02 June 2026 02:48:19 AM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelnextz.com/" target="_blank">https://novelnextz.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelnextz.py" title="01 April 2024 04:04:16 AM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelnextz.py" title="01 April 2024 04:04:16 AM (UTC+0)">9</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://novelphoenix.com/" target="_blank">https://novelphoenix.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelphoenix.py" title="24 December 2026 11:43:46 AM (UTC+0)">2</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://novelokur.com.tr/" target="_blank">https://novelokur.com.tr/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelokur.com.tr.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelphoenix.com/" target="_blank">https://novelphoenix.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelphoenix.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelping.com/" target="_blank">https://novelping.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelping.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelrare.com/" target="_blank">https://novelrare.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelrare.py" title="24 December 2026 03:54:07 PM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelrare.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novels.pl/" target="_blank">https://novels.pl/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelspl.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelspl.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelscanalations.wordpress.com/" target="_blank">https://novelscanalations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscanalations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelscroll.com/" target="_blank">https://novelscroll.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscroll.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelsonline.net/" target="_blank">https://novelsonline.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelsonline.py" title="02 June 2026 07:30:14 PM (UTC+0)">82</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelsonline.py" title="02 June 2026 07:30:14 PM (UTC+0)">82</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noveltrust.com/" target="_blank">https://noveltrust.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novellive.py" title="02 August 2026 06:57:30 AM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelworldtranslations.blogspot.com/" target="_blank">https://novelworldtranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelworldtranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelww.com/" target="_blank">https://novelww.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelww.py" title="06 April 2026 06:15:39 AM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelww.py" title="06 April 2026 06:15:39 AM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novgo.net/" target="_blank">https://novgo.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/allnovelfull.py" title="02 September 2025 06:36:20 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novgo.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novlove.com/" target="_blank">https://novlove.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novlove.py" title="30 May 2025 03:42:49 AM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novlove.py" title="30 May 2025 03:42:49 AM (UTC+0)">2</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nyx-translation.com/" target="_blank">https://nyx-translation.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/nyxtranslation.py" title="01 April 2026 05:15:05 PM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nyx-translation.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nyxtranslation.home.blog/" target="_blank">https://nyxtranslation.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/nyxtranslation.py" title="01 April 2026 05:15:05 PM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nyxtranslation.home.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://oasistranslations.wordpress.com/" target="_blank">https://oasistranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oasistranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://one-fourthassed.blogspot.com/" target="_blank">https://one-fourthassed.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/one-fourthassed.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://oniichancorner.wordpress.com/" target="_blank">https://oniichancorner.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oniichancorner.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oniichanyamete.moe/" target="_blank">https://oniichanyamete.moe/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/o/oniichanyamete.py" title="02 August 2026 08:01:54 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oniichanyamete.moe.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ontimestory.eu/" target="_blank">https://ontimestory.eu/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/o/ontimestory.py" title="02 August 2026 11:53:49 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ontimestory.eu.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://oppatranslations.com/" target="_blank">https://oppatranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oppatranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://orchidtalestranslations.wordpress.com/" target="_blank">https://orchidtalestranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/orchidtalestranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ossantl.my.id/" target="_blank">https://ossantl.my.id/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ossantl.my.id.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://otakutl.blogspot.com/" target="_blank">https://otakutl.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/o/otakutl.py" title="02 August 2026 12:33:56 PM (UTC+0)">2</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/otakutl.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://oyensblog.com/" target="_blank">https://oyensblog.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oyensblog.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pandanovel.co/" target="_blank">https://pandanovel.co/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/p/pandanovelco.py" title="30 July 2026 06:09:12 PM (UTC+0)">8</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/p/pandanovelco.py" title="30 July 2026 06:09:12 PM (UTC+0)">8</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://peachpitting.com/" target="_blank">https://peachpitting.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/p/peachpitting.py" title="02 August 2026 06:20:32 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/p/peachpitting.py" title="02 August 2026 06:20:32 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://penandpapertranslations.com/" target="_blank">https://penandpapertranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/penandpapertranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://pengsocietyofdanmei.wordpress.com/" target="_blank">https://pengsocietyofdanmei.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pengsocietyofdanmei.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://penguin-squad.com/" target="_blank">https://penguin-squad.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/p/penguinsquad.py" title="02 August 2026 09:26:55 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/p/penguinsquad.py" title="02 August 2026 09:26:55 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://pianmanga.com/" target="_blank">https://pianmanga.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/p/pianmanga.py" title="06 April 2026 06:15:39 AM (UTC+0)">92</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/p/pianmanga.py" title="06 April 2026 06:15:39 AM (UTC+0)">92</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://puretl.com/" target="_blank">https://puretl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/p/puretl.py" title="03 April 2026 06:55:06 PM (UTC+0)">15</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://piaotia.com/" target="_blank">https://piaotia.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piaotia.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://piaotian.com/" target="_blank">https://piaotian.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piaotian.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://pink-grapes.blogspot.com/" target="_blank">https://pink-grapes.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pink-grapes.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://pinkmuffinyum.wordpress.com/" target="_blank">https://pinkmuffinyum.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pinkmuffinyum.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://piperpickups.wpcomstaging.com/" target="_blank">https://piperpickups.wpcomstaging.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piperpickups.wpcomstaging.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://polterglast.blogspot.com/" target="_blank">https://polterglast.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/polterglast.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://primodialtranslation.com/" target="_blank">https://primodialtranslation.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/primodialtranslation.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ptwxz.com/" target="_blank">https://ptwxz.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ptwxz.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://ptz-ora.com/" target="_blank">https://ptz-ora.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ptz-ora.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://puretl.com/" target="_blank">https://puretl.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/puretl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://purplelytranslations.com/" target="_blank">https://purplelytranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/purplelytranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://putttytranslations.wordpress.com/" target="_blank">https://putttytranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/putttytranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://quillofchaos.com/" target="_blank">https://quillofchaos.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/quillofchaos.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://qxbluish.wordpress.com/" target="_blank">https://qxbluish.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/qxbluish.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://r18novel.com/" target="_blank">https://r18novel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/r18novel.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/r18novel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobes.net/" target="_blank">https://ranobes.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/ranobes.py" title="24 December 2026 11:43:46 AM (UTC+0)">38</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/ranobes.py" title="24 December 2026 11:43:46 AM (UTC+0)">38</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobes.top/" target="_blank">https://ranobes.top/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/ranobes.py" title="24 December 2026 11:43:46 AM (UTC+0)">38</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/ranobes.py" title="24 December 2026 11:43:46 AM (UTC+0)">38</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://re-library.com/" target="_blank">https://re-library.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/relibrary.py" title="23 July 2026 05:56:51 PM (UTC+0)">17</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/re-library.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readlightnovel.me/" target="_blank">https://readlightnovel.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readlightnovel.today/" target="_blank">https://readlightnovel.today/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readmtl.com/" target="_blank">https://readmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readmtl.py" title="10 October 2022 07:53:33 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readmtl.py" title="10 October 2022 07:53:33 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://readnovel.eu/" target="_blank">https://readnovel.eu/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readnovel.eu.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readnovelfull.com/" target="_blank">https://readnovelfull.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readnovelfull.py" title="04 October 2022 12:43:55 PM (UTC+0)">73</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readnovelfull.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readonlinenovels.com/" target="_blank">https://readonlinenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readonlinenovels.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readonlinenovels.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/amritoo"><img src="https://avatars.githubusercontent.com/u/45586379?v=4&s=24" alt="amritoo" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readwebnovels.net/" target="_blank">https://readwebnovels.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readwebnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">73</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readwebnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">73</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://readwn.com/" target="_blank">https://readwn.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readwn.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://reaperscans.com/" target="_blank">https://reaperscans.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/reaperscans.py" title="23 July 2026 05:56:51 PM (UTC+0)">27</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/reaperscans.py" title="23 July 2026 05:56:51 PM (UTC+0)">27</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://redlighttranslations.blogspot.com/" target="_blank">https://redlighttranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/redlighttranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://requiemtls.com/" target="_blank">https://requiemtls.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/requiemtls.py" title="23 July 2026 05:56:51 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/requiemtls.py" title="23 July 2026 05:56:51 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://revengernovel.com/" target="_blank">https://revengernovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/revengernovel.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://rpgnoob.wordpress.com/" target="_blank">https://rpgnoob.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/rpgnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">76</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://rpgnovels.com/" target="_blank">https://rpgnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/rpgnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">76</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://rubymaybetranslations.com/" target="_blank">https://rubymaybetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/rubymaybetranslations.py" title="02 August 2026 08:39:54 AM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/revengernovel.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://rj-translations.blogspot.com/" target="_blank">https://rj-translations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rj-translations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://royalroad.com/" target="_blank">https://royalroad.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/royalroad.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://royaltywrites.com.ng/" target="_blank">https://royaltywrites.com.ng/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/royaltywrites.com.ng.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://rpgnoob.wordpress.com/" target="_blank">https://rpgnoob.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rpgnoob.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://rpgnovels.com/" target="_blank">https://rpgnovels.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rpgnovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://rubymaybetranslations.com/" target="_blank">https://rubymaybetranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rubymaybetranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://sabishiidesu.com/" target="_blank">https://sabishiidesu.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sabishiidesu.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sammyandpassion.com/" target="_blank">https://sammyandpassion.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/sammyandpassion.py" title="02 August 2026 01:31:49 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sammyandpassion.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://secondlifetranslations.com/" target="_blank">https://secondlifetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/secondlifetranslations.py" title="01 April 2026 05:15:05 PM (UTC+0)">8</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/secondlifetranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://shallotnoodle.wordpress.com/" target="_blank">https://shallotnoodle.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shallotnoodle.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shalvationtranslations.wordpress.com/" target="_blank">https://shalvationtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/shalvation.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shalvationtranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shanghaifantasy.com/" target="_blank">https://shanghaifantasy.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/shanghaifantasy.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shanghaifantasy.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://shmtranslations.com/" target="_blank">https://shmtranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shmtranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://silvernekoscanlations.home.blog/" target="_blank">https://silvernekoscanlations.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/silvernekoscanlations.py" title="02 August 2026 06:20:32 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/silvernekoscanlations.home.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://skydemonorder.com/" target="_blank">https://skydemonorder.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/skydemonorder.py" title="26 April 2026 08:19:14 PM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/s/skydemonorder.py" title="26 April 2026 08:19:14 PM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://skythewood.blogspot.com/" target="_blank">https://skythewood.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skythewood.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sleepytranslations.com/" target="_blank">https://sleepytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/sleepytrans.py" title="06 April 2026 06:15:39 AM (UTC+0)">18</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sleepytranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://slimeytranslations.wordpress.com/" target="_blank">https://slimeytranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/slimeytranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://smnovels.com/" target="_blank">https://smnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/smnovels.py" title="01 April 2026 05:15:05 PM (UTC+0)">63</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/smnovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://snowycodex.com/" target="_blank">https://snowycodex.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/i/snowycodex.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/snowycodex.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://sodadays.blogspot.com/" target="_blank">https://sodadays.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sodadays.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sonicmtl.com/" target="_blank">https://sonicmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/sonicmtl.py" title="22 March 2026 09:34:05 AM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sonicmtl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://sousetsuka.com/" target="_blank">https://sousetsuka.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sousetsuka.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://souzoukai.home.blog/" target="_blank">https://souzoukai.home.blog/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/souzoukai.home.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://stabbingwithasyringe.home.blog/" target="_blank">https://stabbingwithasyringe.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/stabbingwithasyringe.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/stabbingwithasyringe.home.blog.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://starlitscrolls.com/" target="_blank">https://starlitscrolls.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starlitscrolls.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://starrynightranslate.com/" target="_blank">https://starrynightranslate.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starrynightranslate.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://stattuce.blogspot.com/" target="_blank">https://stattuce.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/stattuce.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://sugarxwater.wordpress.com/" target="_blank">https://sugarxwater.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sugarxwater.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://sugoitranslations.wordpress.com/" target="_blank">https://sugoitranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sugoitranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://sutekisteaktranslations.com/" target="_blank">https://sutekisteaktranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sutekisteaktranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://suzurantranslations.wordpress.com/" target="_blank">https://suzurantranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/suzurantranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://taffygirl13.wordpress.com/" target="_blank">https://taffygirl13.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/taffygirl13.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://taptotale.com/" target="_blank">https://taptotale.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/taptotale.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://teanovel.com/" target="_blank">https://teanovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/teanovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://thenightwithoutthedawn.blogspot.com/" target="_blank">https://thenightwithoutthedawn.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thenightwithoutthedawn.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://thisseatisbored.com/" target="_blank">https://thisseatisbored.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thisseatisbored.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tigertranslations.org/" target="_blank">https://tigertranslations.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/t/tigertranslations.py" title="06 April 2026 06:15:39 AM (UTC+0)">8</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tigertranslations.org.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://tiramisutl.com/" target="_blank">https://tiramisutl.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tiramisutl.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://toasteful.com/" target="_blank">https://toasteful.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/toasteful.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tocqidianunderground.blogspot.com/" target="_blank">https://tocqidianunderground.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/q/qidianunderground.py" title="23 July 2026 05:56:51 PM (UTC+0)">16</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/q/qidianunderground.py" title="23 July 2026 05:56:51 PM (UTC+0)">16</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tomotranslations.com/" target="_blank">https://tomotranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/t/tomotrans.py" title="02 April 2026 04:44:44 PM (UTC+0)">15</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tomotranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://toonily.com/" target="_blank">https://toonily.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/t/toonily.py" title="02 April 2026 04:44:44 PM (UTC+0)">95</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/toonily.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://torablue.blogspot.com/" target="_blank">https://torablue.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/torablue.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://translatingsloth.blogspot.com/" target="_blank">https://translatingsloth.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translatingsloth.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://translatinotaku.net/" target="_blank">https://translatinotaku.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translatinotaku.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://translation.craneanime.xyz/" target="_blank">https://translation.craneanime.xyz/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translation.craneanime.xyz.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://transweaver.com/" target="_blank">https://transweaver.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/transweaver.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://tranzgeek.wordpress.com/" target="_blank">https://tranzgeek.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tranzgeek.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://tseirptranslations.com/" target="_blank">https://tseirptranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tseirptranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://translatinotaku.net/" target="_blank">https://translatinotaku.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/t/translatinotaku.py" title="01 August 2026 07:51:28 PM (UTC+0)">91</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://turtleraine.com/" target="_blank">https://turtleraine.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/turtleraine.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://tuziyiyis.blogspot.com/" target="_blank">https://tuziyiyis.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tuziyiyis.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://unrivalled.site/" target="_blank">https://unrivalled.site/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/unrivalled.site.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://velicresrealm.com/" target="_blank">https://velicresrealm.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/velicresrealm.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://versevoyageworld.com/" target="_blank">https://versevoyageworld.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/versevoyageworld.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://vipnovel.com/" target="_blank">https://vipnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/v/vipnovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/v/vipnovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://virlyce.com/" target="_blank">https://virlyce.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/virlyce.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://vistranslations.wordpress.com/" target="_blank">https://vistranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/v/vistrans.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vistranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://vmnovels.com/" target="_blank">https://vmnovels.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vmnovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://volarereads.com/" target="_blank">https://volarereads.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/volarereads.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wanderinginn.com/" target="_blank">https://wanderinginn.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wanderinginn.py" title="06 April 2026 06:15:39 AM (UTC+0)">69</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wanderinginn.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://watdameow.wordpress.com/" target="_blank">https://watdameow.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/watdameow.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wbnovel.com/" target="_blank">https://wbnovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wbnovel.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://weavingadreaminadream.wordpress.com/" target="_blank">https://weavingadreaminadream.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/weavingadreaminadream.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://webnovelonline.com/" target="_blank">https://webnovelonline.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/webnovelonlinecom.py" title="30 July 2026 05:51:36 PM (UTC+0)">17</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/webnovelonlinecom.py" title="30 July 2026 05:51:36 PM (UTC+0)">17</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://webnoveltranslations.com/" target="_blank">https://webnoveltranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/webnoveltranslations.py" title="01 August 2026 07:51:28 PM (UTC+0)">91</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/webnoveltranslations.py" title="01 August 2026 07:51:28 PM (UTC+0)">91</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wetriedtls.com/" target="_blank">https://wetriedtls.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wetriedtls.py" title="25 December 2026 01:02:23 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wetriedtls.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://whatsawhizzerwebnovels.com/" target="_blank">https://whatsawhizzerwebnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/whatsawhizzerwebnovels.py" title="24 December 2026 03:54:07 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/whatsawhizzerwebnovels.py" title="24 December 2026 03:54:07 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://whitemoonlightnovels.com/" target="_blank">https://whitemoonlightnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/whitemoonlightnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/whitemoonlightnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://whitemoonlighttranslations.com/" target="_blank">https://whitemoonlighttranslations.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whitemoonlighttranslations.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://whiteskytranslations.wordpress.com/" target="_blank">https://whiteskytranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whiteskytranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wondernovels.com/" target="_blank">https://wondernovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wondernovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">18</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wondernovels.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://woopread.com/" target="_blank">https://woopread.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/woopread.py" title="02 April 2026 04:44:44 PM (UTC+0)">13</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/woopread.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wordrain69.com/" target="_blank">https://wordrain69.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wordrain.py" title="13 June 2026 07:28:32 PM (UTC+0)">11</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wordrain69.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wordstotellfeelingstoshow.com/" target="_blank">https://wordstotellfeelingstoshow.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wordstotellfeelingstoshow.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wujizun.com/" target="_blank">https://wujizun.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wujizun.py" title="06 April 2026 06:15:39 AM (UTC+0)">83</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wujizun.py" title="06 April 2026 06:15:39 AM (UTC+0)">83</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxia.city/" target="_blank">https://wuxia.city/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiacity.py" title="02 April 2026 04:44:44 PM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxiacity.py" title="02 April 2026 04:44:44 PM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxia.click/" target="_blank">https://wuxia.click/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiaclick.py" title="24 December 2026 11:43:46 AM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxia.click.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wuxiabox.com/" target="_blank">https://wuxiabox.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiabox.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wuxiasky.net/" target="_blank">https://wuxiasky.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiasky.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wuxiaspot.com/" target="_blank">https://wuxiaspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wuxiaworld.eu/" target="_blank">https://wuxiaworld.eu/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.eu.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.name/" target="_blank">https://wuxiaworld.name/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiaworldio.py" title="01 April 2026 05:15:05 PM (UTC+0)">27</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxiaworldio.py" title="01 April 2026 05:15:05 PM (UTC+0)">27</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.site/" target="_blank">https://wuxiaworld.site/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiaworldsite.py" title="24 December 2026 03:54:07 PM (UTC+0)">13</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.site.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.allnovel.org/" target="_blank">https://www.allnovel.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/allnovel.py" title="22 March 2026 09:34:05 AM (UTC+0)">49</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/a/allnovel.py" title="22 March 2026 09:34:05 AM (UTC+0)">49</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.asianhobbyist.com/" target="_blank">https://www.asianhobbyist.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/asianhobbyist.py" title="01 April 2026 05:15:05 PM (UTC+0)">18</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.asianovel.net/" target="_blank">https://www.asianovel.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/asianovel_net.py" title="23 July 2026 05:56:51 PM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/kardigun"><img src="https://avatars.githubusercontent.com/u/193339894?v=4&s=24" alt="kardigun" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.botitranslation.com/" target="_blank">https://www.botitranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/b/botitranslation.py" title="25 December 2026 01:02:27 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/b/botitranslation.py" title="25 December 2026 01:02:27 AM (UTC+0)">1</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.chereads.com/" target="_blank">https://www.chereads.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/chereads.py" title="23 July 2026 06:59:30 PM (UTC+0)">14</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/c/chereads.py" title="23 July 2026 06:59:30 PM (UTC+0)">14</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.chickengege.org/" target="_blank">https://www.chickengege.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/c/chickengege.py" title="03 April 2026 06:55:06 PM (UTC+0)">13</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/c/chickengege.py" title="03 April 2026 06:55:06 PM (UTC+0)">13</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.divinedaolibrary.com/" target="_blank">https://www.divinedaolibrary.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/d/divinedaolibrary.py" title="06 April 2026 06:15:39 AM (UTC+0)">7</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.f-w-o.com/" target="_blank">https://www.f-w-o.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fantasyworldonline.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/fantasyworldonline.py" title="06 April 2026 06:15:39 AM (UTC+0)">74</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.fanfiction.net/" target="_blank">https://www.fanfiction.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fanfiction.py" title="06 April 2026 06:15:39 AM (UTC+0)">19</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/fanfiction.py" title="06 April 2026 06:15:39 AM (UTC+0)">19</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.fanmtl.com/" target="_blank">https://www.fanmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fanmtl.py" title="01 August 2026 07:51:28 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.fansmtl.com/" target="_blank">https://www.fansmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fansmtl.py" title="02 August 2026 02:35:56 PM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.fictionpress.com/" target="_blank">https://www.fictionpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fictionpress.py" title="06 April 2026 06:15:39 AM (UTC+0)">20</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/fictionpress.py" title="06 April 2026 06:15:39 AM (UTC+0)">20</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.flying-lines.com/" target="_blank">https://www.flying-lines.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/flyinglines.py" title="13 May 2026 11:40:54 AM (UTC+0)">16</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/flyinglines.py" title="13 May 2026 11:40:54 AM (UTC+0)">16</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.foxteller.com/" target="_blank">https://www.foxteller.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/foxteller.py" title="02 April 2026 04:44:44 PM (UTC+0)">11</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/foxteller.py" title="02 April 2026 04:44:44 PM (UTC+0)">11</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.freelightnovel.com/" target="_blank">https://www.freelightnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/freelightnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">14</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/f/freelightnovel.py" title="01 April 2026 05:15:05 PM (UTC+0)">14</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.fringecapybara.com/" target="_blank">https://www.fringecapybara.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fringecapybara.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.fuyuneko.org/" target="_blank">https://www.fuyuneko.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/f/fuyuneko.py" title="01 April 2026 05:15:05 PM (UTC+0)">68</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.inkitt.com/" target="_blank">https://www.inkitt.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/i/inkitt.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/i/inkitt.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.isotls.com/" target="_blank">https://www.isotls.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/i/isotls.py" title="01 April 2026 05:15:05 PM (UTC+0)">66</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.kitenovel.com/" target="_blank">https://www.kitenovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/k/kitenovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">7</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/k/kitenovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">7</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.lightnovelpub.org/" target="_blank">https://www.lightnovelpub.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelpuborg.py" title="02 August 2026 08:50:36 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelpuborg.py" title="02 August 2026 08:50:36 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.literotica.com/" target="_blank">https://www.literotica.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/literotica.py" title="23 July 2026 05:56:51 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/literotica.py" title="23 July 2026 05:56:51 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.lnreader.org/" target="_blank">https://www.lnreader.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/l/lightnovelreader.py" title="02 April 2026 04:44:44 PM (UTC+0)">21</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/l/lightnovelreader.py" title="02 April 2026 04:44:44 PM (UTC+0)">21</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.machineslicedbread.xyz/" target="_blank">https://www.machineslicedbread.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/machineslicedbread.py" title="02 August 2026 07:16:28 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
-<td><a href="https://www.mangaread.org/" target="_blank">https://www.mangaread.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mangaread.py" title="06 April 2026 06:15:39 AM (UTC+0)">94</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.meganovel.com/" target="_blank">https://www.meganovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/meganovel.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.miraslation.net/" target="_blank">https://www.miraslation.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/miraslation.py" title="01 April 2026 05:15:05 PM (UTC+0)">66</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.mvlempyr.com/" target="_blank">https://www.mvlempyr.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mvlempyr.py" title="01 August 2026 07:51:28 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.mvlempyr.io/" target="_blank">https://www.mvlempyr.io/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/m/mvlempyr.py" title="01 August 2026 07:51:28 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.nobadnovel.com/" target="_blank">https://www.nobadnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/nobadnovel.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
-<td><a href="https://www.novelcool.com/" target="_blank">https://www.novelcool.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelcool.py" title="02 June 2026 07:30:14 PM (UTC+0)">40</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.novelfull.in/" target="_blank">https://www.novelfull.in/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelfullin.py" title="02 August 2026 07:31:03 PM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/m/meganovel.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novelhall.com/" target="_blank">https://www.novelhall.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelhall.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelhall.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novelmtl.com/" target="_blank">https://www.novelmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelmtl.py" title="06 January 2025 04:08:51 PM (UTC+0)">8</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelmtl.py" title="06 January 2025 04:08:51 PM (UTC+0)">8</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novelpassion.com/" target="_blank">https://www.novelpassion.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelpassion.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelpassion.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novelpub.com/" target="_blank">https://www.novelpub.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelpub.py" title="10 December 2022 10:50:11 PM (UTC+0)">18</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelpub.py" title="10 December 2022 10:50:11 PM (UTC+0)">18</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/Galunid"><img src="https://avatars.githubusercontent.com/u/10298730?v=4&s=24" alt="Galunid" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novels.pl/" target="_blank">https://www.novels.pl/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelspl.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelspl.py" title="02 April 2026 04:44:44 PM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.novelupdates.cc/" target="_blank">https://www.novelupdates.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/n/novelupdatescc.py" title="02 April 2026 04:44:44 PM (UTC+0)">70</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.oppatranslations.com/" target="_blank">https://www.oppatranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/o/oppatrans.py" title="01 April 2026 05:15:05 PM (UTC+0)">68</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/n/novelupdatescc.py" title="02 April 2026 04:44:44 PM (UTC+0)">70</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.pandamanga.xyz/" target="_blank">https://www.pandamanga.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/p/pandamanga.py" title="10 October 2022 04:20:28 PM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/p/pandamanga.py" title="10 October 2022 04:20:28 PM (UTC+0)">2</a></td>
 <td><a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.readlightnovel.cc/" target="_blank">https://www.readlightnovel.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readlightnovelcc.py" title="02 April 2026 04:44:44 PM (UTC+0)">17</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readlightnovelcc.py" title="02 April 2026 04:44:44 PM (UTC+0)">17</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.readlightnovel.me/" target="_blank">https://www.readlightnovel.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.readlightnovel.today/" target="_blank">https://www.readlightnovel.today/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/r/readlightnovelorg.py" title="01 April 2026 05:15:05 PM (UTC+0)">80</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.readwn.com/" target="_blank">https://www.readwn.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/readwn.py" title="22 March 2026 09:34:05 AM (UTC+0)">12</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a> <a href="https://github.com/mesmerlord"><img src="https://avatars.githubusercontent.com/u/76161333?v=4&s=24" alt="mesmerlord" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.royalroad.com/" target="_blank">https://www.royalroad.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/r/royalroad.py" title="23 July 2026 05:56:51 PM (UTC+0)">94</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a> <a href="https://github.com/needKVAS"><img src="https://avatars.githubusercontent.com/u/43537033?v=4&s=24" alt="needKVAS" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.scribblehub.com/" target="_blank">https://www.scribblehub.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/scribblehub.py" title="02 June 2026 07:30:14 PM (UTC+0)">50</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/s/scribblehub.py" title="02 June 2026 07:30:14 PM (UTC+0)">50</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.sonicmtl.com/" target="_blank">https://www.sonicmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/s/sonicmtl.py" title="22 March 2026 09:34:05 AM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.tapread.com/" target="_blank">https://www.tapread.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/t/tapread.py" title="01 April 2026 05:15:05 PM (UTC+0)">60</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/t/tapread.py" title="01 April 2026 05:15:05 PM (UTC+0)">60</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.teanovel.com/" target="_blank">https://www.teanovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/t/teanovel.py" title="23 July 2026 06:59:30 PM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.virlyce.com/" target="_blank">https://www.virlyce.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/v/virlyce.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.volarenovels.com/" target="_blank">https://www.volarenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/v/volarenovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">66</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/v/volarenovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">66</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.webnovel.com/" target="_blank">https://www.webnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/webnovel.py" title="25 December 2026 01:02:13 AM (UTC+0)">104</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/webnovel.py" title="25 December 2026 01:02:13 AM (UTC+0)">104</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.webnovelpub.com/" target="_blank">https://www.webnovelpub.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/webnovelpub.py" title="06 January 2025 04:08:51 PM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/webnovelpub.py" title="06 January 2025 04:08:51 PM (UTC+0)">2</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://www.webtoons.com/" target="_blank">https://www.webtoons.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/webtoon.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/webtoon.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.wuxia.blog/" target="_blank">https://www.wuxia.blog/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiablog.py" title="06 April 2026 06:15:39 AM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxiablog.py" title="06 April 2026 06:15:39 AM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.wuxiabox.com/" target="_blank">https://www.wuxiabox.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiabox.py" title="03 November 2024 02:48:34 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.wuxialeague.com/" target="_blank">https://www.wuxialeague.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxialeague.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxialeague.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.wuxiamtl.com/" target="_blank">https://www.wuxiamtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiamtl.py" title="22 March 2026 09:34:05 AM (UTC+0)">4</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxiamtl.py" title="22 March 2026 09:34:05 AM (UTC+0)">4</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.wuxiapub.com/" target="_blank">https://www.wuxiapub.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiapub.py" title="22 March 2026 09:34:05 AM (UTC+0)">4</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxiapub.py" title="22 March 2026 09:34:05 AM (UTC+0)">4</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/zerty"><img src="https://avatars.githubusercontent.com/u/4232921?v=4&s=24" alt="zerty" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.wuxiasky.net/" target="_blank">https://www.wuxiasky.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/a/asianovel_net.py" title="23 July 2026 05:56:51 PM (UTC+0)">10</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/kardigun"><img src="https://avatars.githubusercontent.com/u/193339894?v=4&s=24" alt="kardigun" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.wuxiaspot.com/" target="_blank">https://www.wuxiaspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiaspot.py" title="06 January 2025 04:08:51 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.wuxiaworld.com/" target="_blank">https://www.wuxiaworld.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/w/wuxiaworldcom.py" title="30 July 2026 06:09:12 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/en/w/wuxiaworldcom.py" title="30 July 2026 06:09:12 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://wyrdtranslations.blogspot.com/" target="_blank">https://wyrdtranslations.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wyrdtranslations.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://xiaowaz.fr/" target="_blank">https://xiaowaz.fr/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xiaowaz.fr.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xperimentalhamid.com/" target="_blank">https://xperimentalhamid.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/x/xperimentalhamid.py" title="02 August 2026 11:24:22 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xperimentalhamid.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://yumeneijiworks.com/" target="_blank">https://yumeneijiworks.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yumeneijiworks.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://yunyuntranslations.wordpress.com/" target="_blank">https://yunyuntranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yunyuntranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://yuritranslations.wordpress.com/" target="_blank">https://yuritranslations.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yuritranslations.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zetrotranslation.com/" target="_blank">https://zetrotranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/en/z/zetrotranslation.py" title="06 April 2026 06:15:39 AM (UTC+0)">97</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a> <a href="https://github.com/kuwoyuki"><img src="https://avatars.githubusercontent.com/u/51709703?v=4&s=24" alt="kuwoyuki" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zetrotranslation.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://zkytl.wordpress.com/" target="_blank">https://zkytl.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zkytl.wordpress.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1424,30 +2349,20 @@ We are supporting 345 sources and 450 crawlers.
 <th>Version</th>
 <th>Contributors</th>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://cclawtranslations.home.blog/" target="_blank">https://cclawtranslations.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/es/domentranslations.py" title="06 April 2026 06:15:39 AM (UTC+0)">75</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://domentranslations.wordpress.com/" target="_blank">https://domentranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/es/domentranslations.py" title="06 April 2026 06:15:39 AM (UTC+0)">75</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelaenespanol.com/" target="_blank">https://novelaenespanol.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/es/novelaenespanol.py" title="02 August 2026 11:53:49 AM (UTC+0)">3</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelaenespanol.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelasligeras.net/" target="_blank">https://novelasligeras.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/es/novelasligeras.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/es/novelasligeras.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.skynovels.net/" target="_blank">https://www.skynovels.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/es/skynovels.py" title="01 August 2026 10:22:05 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://skynovels.net/" target="_blank">https://skynovels.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skynovels.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1462,30 +2377,15 @@ We are supporting 345 sources and 450 crawlers.
 <th>Version</th>
 <th>Contributors</th>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://chireads.com/" target="_blank">https://chireads.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/fr/chireads.py" title="31 July 2026 04:21:17 AM (UTC+0)">14</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelfr.com/" target="_blank">https://lightnovelfr.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/fr/lightnovelfr.py" title="01 August 2026 08:21:48 PM (UTC+0)">3</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/fr/lightnovelfr.py" title="01 August 2026 08:21:48 PM (UTC+0)">3</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://noveldeglace.com/" target="_blank">https://noveldeglace.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/fr/noveldeglace.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfrance.fr/" target="_blank">https://novelfrance.fr/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/fr/novelfrance.py" title="17 May 2026 09:25:25 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfrance.fr.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
 <td></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://xiaowaz.fr/" target="_blank">https://xiaowaz.fr/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/fr/xiaowaz.py" title="06 April 2026 06:15:39 AM (UTC+0)">11</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 </tbody>
 </table>
@@ -1501,74 +2401,49 @@ We are supporting 345 sources and 450 crawlers.
 <th>Contributors</th>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="http://zhi-end.blogspot.co.id/" target="_blank">http://zhi-end.blogspot.co.id/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/zhiend.py" title="02 April 2026 04:44:44 PM (UTC+0)">67</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="http://zhi-end.blogspot.com/" target="_blank">http://zhi-end.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/zhiend.py" title="02 April 2026 04:44:44 PM (UTC+0)">67</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://darktranslation.com/" target="_blank">https://darktranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/darktrans.py" title="01 April 2026 05:15:05 PM (UTC+0)">69</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://fuyu-novel.my.id/" target="_blank">https://fuyu-novel.my.id/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/fuyunovel.py" title="01 August 2026 08:21:48 PM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://grensia.blogspot.com/" target="_blank">https://grensia.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/grensia_blogspot.py" title="01 April 2026 05:15:05 PM (UTC+0)">8</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/grensia.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://indowebnovel.com/" target="_blank">https://indowebnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/indowebnovel.py" title="24 December 2026 11:43:46 AM (UTC+0)">66</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/id/indowebnovel.py" title="24 December 2026 11:43:46 AM (UTC+0)">66</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://indowebnovel.id/" target="_blank">https://indowebnovel.id/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/indowebnovel.py" title="24 December 2026 11:43:46 AM (UTC+0)">66</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/id/indowebnovel.py" title="24 December 2026 11:43:46 AM (UTC+0)">66</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://meionovel.id/" target="_blank">https://meionovel.id/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/meionovel.py" title="02 April 2026 04:44:44 PM (UTC+0)">68</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://meionovels.com/" target="_blank">https://meionovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/meionovel.py" title="02 April 2026 04:44:44 PM (UTC+0)">68</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelgo.id/" target="_blank">https://novelgo.id/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/novelgo.py" title="02 April 2026 04:44:44 PM (UTC+0)">19</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelgo.id.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelringan.com/" target="_blank">https://novelringan.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/novelringan.py" title="06 April 2026 06:15:39 AM (UTC+0)">63</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/id/novelringan.py" title="06 April 2026 06:15:39 AM (UTC+0)">63</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noveltoon.mobi/" target="_blank">https://noveltoon.mobi/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/noveltoon.py" title="06 April 2026 06:15:39 AM (UTC+0)">10</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/id/noveltoon.py" title="06 April 2026 06:15:39 AM (UTC+0)">10</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://wbnovel.com/" target="_blank">https://wbnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/wbnovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">67</a></td>
+<td><a href="https://www.webnovelover.com/" target="_blank">https://www.webnovelover.com/</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/id/webnovelover.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.webnovelover.com/" target="_blank">https://www.webnovelover.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/id/webnovelover.py" title="06 April 2026 06:15:39 AM (UTC+0)">72</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/yudilee"><img src="https://avatars.githubusercontent.com/u/7065691?v=4&s=24" alt="yudilee" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://zhi-end.blogspot.co.id/" target="_blank">https://zhi-end.blogspot.co.id/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhi-end.blogspot.co.id.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://zhi-end.blogspot.com/" target="_blank">https://zhi-end.blogspot.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhi-end.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1583,14 +2458,9 @@ We are supporting 345 sources and 450 crawlers.
 <th>Version</th>
 <th>Contributors</th>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://ncode.syosetu.com/" target="_blank">https://ncode.syosetu.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ja/syosetu.py" title="23 July 2026 06:59:30 PM (UTC+0)">27</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://syosetu.org/" target="_blank">https://syosetu.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ja/syosetuorg.py" title="23 July 2026 06:59:30 PM (UTC+0)">11</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ja/syosetuorg.py" title="23 July 2026 06:59:30 PM (UTC+0)">11</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 </tbody>
@@ -1608,33 +2478,28 @@ We are supporting 345 sources and 450 crawlers.
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blnovels.net/" target="_blank">https://blnovels.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/pt/blnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">24</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/pt/blnovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">24</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://centralnovel.com/" target="_blank">https://centralnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/pt/centralnovel.py" title="23 July 2026 05:56:51 PM (UTC+0)">15</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/pt/centralnovel.py" title="23 July 2026 05:56:51 PM (UTC+0)">15</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://illusia.com.br/" target="_blank">https://illusia.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/pt/illusia.py" title="02 April 2026 04:44:44 PM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelmania.com.br/" target="_blank">https://novelmania.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/pt/novelmania_com_br.py" title="02 June 2026 07:30:14 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelmania.com.br.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://phoenixnovels.com.br/" target="_blank">https://phoenixnovels.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/pt/phoenixnovels.py" title="02 April 2026 04:44:44 PM (UTC+0)">5</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/pt/phoenixnovels.py" title="02 April 2026 04:44:44 PM (UTC+0)">5</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tsundoku.com.br/" target="_blank">https://tsundoku.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/pt/tsundoku.py" title="02 August 2026 01:31:49 PM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tsundoku.com.br.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1651,68 +2516,43 @@ We are supporting 345 sources and 450 crawlers.
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://author.today/" target="_blank">https://author.today/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/authortoday.py" title="23 July 2026 05:56:51 PM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://bookhamster.ru/" target="_blank">https://bookhamster.ru/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/ifreedom.py" title="24 December 2026 03:54:07 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://funbook.su/" target="_blank">https://funbook.su/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/ifreedom.py" title="24 December 2026 03:54:07 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://ifreedom.su/" target="_blank">https://ifreedom.su/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/ifreedom.py" title="24 December 2026 03:54:07 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://jaomix.ru/" target="_blank">https://jaomix.ru/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/jaomix.py" title="23 July 2026 05:56:51 PM (UTC+0)">13</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/idMysteries"><img src="https://avatars.githubusercontent.com/u/11484976?v=4&s=24" alt="idMysteries" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/watzeedzad"><img src="https://avatars.githubusercontent.com/u/16551821?v=4&s=24" alt="watzeedzad" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://labnovel.ru/" target="_blank">https://labnovel.ru/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/labnovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ru/authortoday.py" title="23 July 2026 05:56:51 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://litnet.com/" target="_blank">https://litnet.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/litnet.py" title="29 July 2026 07:15:28 PM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ru/litnet.py" title="29 July 2026 07:15:28 PM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobe-novels.ru/" target="_blank">https://ranobe-novels.ru/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/ranobenovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">5</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ru/ranobenovel.py" title="06 April 2026 06:15:39 AM (UTC+0)">5</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobelib.me/" target="_blank">https://ranobelib.me/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/ranobelib.py" title="23 July 2026 05:56:51 PM (UTC+0)">13</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ru/ranobelib.py" title="23 July 2026 05:56:51 PM (UTC+0)">13</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/needKVAS"><img src="https://avatars.githubusercontent.com/u/43537033?v=4&s=24" alt="needKVAS" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobes.com/" target="_blank">https://ranobes.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/ranobes.py" title="02 August 2026 12:27:51 AM (UTC+0)">2</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ru/ranobes.py" title="02 August 2026 12:27:51 AM (UTC+0)">2</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://renovels.org/" target="_blank">https://renovels.org/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/renovels.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/renovels.org.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tl.rulate.ru/" target="_blank">https://tl.rulate.ru/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/rulate.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/ru/rulate.py" title="01 April 2026 05:15:05 PM (UTC+0)">11</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a> <a href="https://github.com/needKVAS"><img src="https://avatars.githubusercontent.com/u/43537033?v=4&s=24" alt="needKVAS" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.ru/" target="_blank">https://wuxiaworld.ru/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/ru/wuxiaworld_ru.py" title="02 August 2026 11:53:49 AM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.ru.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1729,23 +2569,18 @@ We are supporting 345 sources and 450 crawlers.
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fenrirscans.com/" target="_blank">https://fenrirscans.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/tr/fenrirscan.py" title="31 July 2026 04:21:17 AM (UTC+0)">5</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/tr/fenrirscan.py" title="31 July 2026 04:21:17 AM (UTC+0)">5</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnmakineceviri.blogspot.com/" target="_blank">https://lnmakineceviri.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/tr/lnmakineceviri.py" title="02 August 2026 12:33:56 PM (UTC+0)">2</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://novelokur.com.tr/" target="_blank">https://novelokur.com.tr/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/tr/novelokur.py" title="02 August 2026 02:06:11 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmakineceviri.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://turkcenoveloku.blogspot.com/" target="_blank">https://turkcenoveloku.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/tr/turkcenoveloku.py" title="02 August 2026 12:33:56 PM (UTC+0)">1</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/turkcenoveloku.blogspot.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1762,18 +2597,28 @@ We are supporting 345 sources and 450 crawlers.
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://docln.net/" target="_blank">https://docln.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/vi/lnhakone.py" title="23 July 2026 05:56:51 PM (UTC+0)">16</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/vi/lnhakone.py" title="23 July 2026 05:56:51 PM (UTC+0)">16</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ln.hako.vn/" target="_blank">https://ln.hako.vn/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/vi/lnhakone.py" title="23 July 2026 05:56:51 PM (UTC+0)">16</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/vi/lnhakone.py" title="23 July 2026 05:56:51 PM (UTC+0)">16</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyenfull.live/" target="_blank">https://truyenfull.live/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/vi/truenfull.py" title="25 December 2026 02:49:24 AM (UTC+0)">11</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.live.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://truyenfull.today/" target="_blank">https://truyenfull.today/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.today.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://truyenfull.vn/" target="_blank">https://truyenfull.vn/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.vn.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1789,113 +2634,113 @@ We are supporting 345 sources and 450 crawlers.
 <th>Contributors</th>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://69shuba.cx/" target="_blank">https://69shuba.cx/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/69shuba.cx.py" title="23 July 2026 05:56:51 PM (UTC+0)">31</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Aeterno8"><img src="https://avatars.githubusercontent.com/u/109911779?v=4&s=24" alt="Aeterno8" height="24"/></a> <a href="https://github.com/Zokhoi"><img src="https://avatars.githubusercontent.com/u/20432565?v=4&s=24" alt="Zokhoi" height="24"/></a></td>
+<td><a href="https://dmxs.org/" target="_blank">https://dmxs.org/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dmxs.org.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ixdzs8.com/" target="_blank">https://ixdzs8.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ixdzs8.tw/" target="_blank">https://ixdzs8.tw/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://m.shuhaige.net/" target="_blank">https://m.shuhaige.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/shuhaige.py" title="01 August 2026 10:22:05 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/shuhaige.py" title="01 August 2026 10:22:05 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novel543.com/" target="_blank">https://novel543.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel543.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://powanjuan.cc/" target="_blank">https://powanjuan.cc/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/powanjuan.cc.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://shubaow.net/" target="_blank">https://shubaow.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shubaow.net.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://trxs.cc/" target="_blank">https://trxs.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/trxs.py" title="06 April 2026 06:15:39 AM (UTC+0)">5</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/trxs.cc.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tw.m.ixdzs.com/" target="_blank">https://tw.m.ixdzs.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://twkan.com/" target="_blank">https://twkan.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/twkan.com.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://uukanshu.cc/" target="_blank">https://uukanshu.cc/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/uukanshu.cc.yaml" title="25 December 2026 03:59:53 AM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.69shu.com/" target="_blank">https://www.69shu.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/69shuba.py" title="01 August 2026 04:14:09 PM (UTC+0)">28</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/69shuba.py" title="01 August 2026 04:14:09 PM (UTC+0)">28</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Aeterno8"><img src="https://avatars.githubusercontent.com/u/109911779?v=4&s=24" alt="Aeterno8" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.69shuba.com/" target="_blank">https://www.69shuba.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/69shuba.py" title="01 August 2026 04:14:09 PM (UTC+0)">28</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/69shuba.py" title="01 August 2026 04:14:09 PM (UTC+0)">28</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Aeterno8"><img src="https://avatars.githubusercontent.com/u/109911779?v=4&s=24" alt="Aeterno8" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.aixdzs.com/" target="_blank">https://www.aixdzs.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/ixdzs.py" title="01 April 2026 05:15:05 PM (UTC+0)">9</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.banxia.cc/" target="_blank">https://www.banxia.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/xbanxia.py" title="01 April 2026 05:15:05 PM (UTC+0)">26</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/xbanxia.py" title="01 April 2026 05:15:05 PM (UTC+0)">26</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.bq99.cc/" target="_blank">https://www.bq99.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/shw5.py" title="06 April 2026 06:15:39 AM (UTC+0)">23</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/shw5.py" title="06 April 2026 06:15:39 AM (UTC+0)">23</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.ddtxt8.cc/" target="_blank">https://www.ddtxt8.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/ddxsss.py" title="23 July 2026 05:56:51 PM (UTC+0)">12</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/ddxsss.py" title="23 July 2026 05:56:51 PM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Zokhoi"><img src="https://avatars.githubusercontent.com/u/20432565?v=4&s=24" alt="Zokhoi" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.ddxss.cc/" target="_blank">https://www.ddxss.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/ddxsss.py" title="23 July 2026 05:56:51 PM (UTC+0)">12</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Zokhoi"><img src="https://avatars.githubusercontent.com/u/20432565?v=4&s=24" alt="Zokhoi" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.novel543.com/" target="_blank">https://www.novel543.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/novel543.py" title="02 April 2026 04:44:44 PM (UTC+0)">7</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.piaotia.com/" target="_blank">https://www.piaotia.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/piaotian.py" title="29 July 2026 07:15:28 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Zokhoi"><img src="https://avatars.githubusercontent.com/u/20432565?v=4&s=24" alt="Zokhoi" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.piaotian.com/" target="_blank">https://www.piaotian.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/piaotian.py" title="29 July 2026 07:15:28 PM (UTC+0)">9</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Zokhoi"><img src="https://avatars.githubusercontent.com/u/20432565?v=4&s=24" alt="Zokhoi" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.powanjuan.cc/" target="_blank">https://www.powanjuan.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/powanjuan.py" title="06 April 2026 06:15:39 AM (UTC+0)">6</a></td>
-<td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
-</tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
-<td><a href="https://www.ptwxz.com/" target="_blank">https://www.ptwxz.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/piaotian.py" title="29 July 2026 07:15:28 PM (UTC+0)">9</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/ddxsss.py" title="23 July 2026 05:56:51 PM (UTC+0)">12</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/Zokhoi"><img src="https://avatars.githubusercontent.com/u/20432565?v=4&s=24" alt="Zokhoi" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.shuhaige.net/" target="_blank">https://www.shuhaige.net/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/shuhaige.py" title="01 August 2026 10:22:05 PM (UTC+0)">6</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/shuhaige.py" title="01 August 2026 10:22:05 PM (UTC+0)">6</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.shw5.cc/" target="_blank">https://www.shw5.cc/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/shw5.py" title="06 April 2026 06:15:39 AM (UTC+0)">23</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/shw5.py" title="06 April 2026 06:15:39 AM (UTC+0)">23</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/CryZFix"><img src="https://avatars.githubusercontent.com/u/13964422?v=4&s=24" alt="CryZFix" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.xbanxia.com/" target="_blank">https://www.xbanxia.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/xbanxia.py" title="01 April 2026 05:15:05 PM (UTC+0)">26</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/xbanxia.py" title="01 April 2026 05:15:05 PM (UTC+0)">26</a></td>
 <td><a href="https://github.com/dipu-bd"><img src="https://avatars.githubusercontent.com/u/5158124?v=4&s=24" alt="dipu-bd" height="24"/></a> <a href="https://github.com/SirGryphin"><img src="https://avatars.githubusercontent.com/u/36343615?v=4&s=24" alt="SirGryphin" height="24"/></a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://www.xbiquge345.com/" target="_blank">https://www.xbiquge345.com/</a></td>
-<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/82c5e91e2cb88a479388ace8cb615cbb3562dc5b/sources/zh/xbiquge345.py" title="25 December 2026 01:02:20 AM (UTC+0)">1</a></td>
+<td><a href="https://github.com/lncrawl/lightnovel-crawler/blob/d1195ac10a7943aaedda522afa099b03b98a6e84/sources/zh/xbiquge345.py" title="25 December 2026 01:02:20 AM (UTC+0)">1</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -1911,7 +2756,7 @@ an empty book.
 
 <!-- auto generated rejected sources list -->
 
-We have rejected 231 sources due to the following reasons.
+We have rejected 227 sources due to the following reasons.
 
 <table>
 <tbody>
@@ -1951,9 +2796,6 @@ We have rejected 231 sources due to the following reasons.
 <tr><td><a href="https://4scanlation.com/" target="_blank">https://4scanlation.com/</a></td>
 <td>Domain expired</td>
 </tr>
-<tr><td><a href="https://69shu.me/" target="_blank">https://69shu.me/</a></td>
-<td>Site is down</td>
-</tr>
 <tr><td><a href="https://888novel.com/" target="_blank">https://888novel.com/</a></td>
 <td>Domain is for sale</td>
 </tr>
@@ -1961,9 +2803,6 @@ We have rejected 231 sources due to the following reasons.
 <td>Site is down</td>
 </tr>
 <tr><td><a href="https://amnesiactl.com/" target="_blank">https://amnesiactl.com/</a></td>
-<td>Site is down</td>
-</tr>
-<tr><td><a href="https://ancientheartloss.com/" target="_blank">https://ancientheartloss.com/</a></td>
 <td>Site is down</td>
 </tr>
 <tr><td><a href="https://anime-sama.fr/" target="_blank">https://anime-sama.fr/</a></td>
@@ -2389,9 +3228,6 @@ We have rejected 231 sources due to the following reasons.
 <tr><td><a href="https://travistranslations.com/" target="_blank">https://travistranslations.com/</a></td>
 <td>Site is down</td>
 </tr>
-<tr><td><a href="https://truyentr.info/" target="_blank">https://truyentr.info/</a></td>
-<td>Site is down</td>
-</tr>
 <tr><td><a href="https://tunovelaligera.com/" target="_blank">https://tunovelaligera.com/</a></td>
 <td>Broken. Chapters does not load</td>
 </tr>
@@ -2567,9 +3403,6 @@ We have rejected 231 sources due to the following reasons.
 <td>Site is down</td>
 </tr>
 <tr><td><a href="https://www.wuxianovelhub.com/" target="_blank">https://www.wuxianovelhub.com/</a></td>
-<td>Site is down</td>
-</tr>
-<tr><td><a href="https://www.wuxiap.com/" target="_blank">https://www.wuxiap.com/</a></td>
 <td>Site is down</td>
 </tr>
 <tr><td><a href="https://www.wuxiar.com/" target="_blank">https://www.wuxiar.com/</a></td>

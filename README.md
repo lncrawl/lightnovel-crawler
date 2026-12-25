@@ -42,7 +42,7 @@ re-downloads of the stories you follow.
 
 <!-- auto generated source count -->
 
-Currently **345 sources** across 11 languages, served by **450 crawlers**.
+Currently **514 sources** across 11 languages, served by **311 crawlers** and **327 definitions**.
 
 <!-- auto generated source count -->
 
