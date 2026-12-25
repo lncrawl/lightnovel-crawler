@@ -228,13 +228,14 @@ class ReadHistoryService:
                         ],
                     )
                     sess.commit()
-                    break
                 except IntegrityError:
                     sess.rollback()  # the reader marked one of them at the same moment
                     if attempt == 2:
                         raise
-        self.taskman.submit_task(self.prune, user_id)
-        return len(rows)
+                    continue
+                self.taskman.submit_task(self.prune, user_id)
+                return len(rows)
+        return 0
 
     def remove_from(self, user_id: str, chapter_id: str) -> int:
         """Mark a chapter and all chapters after it as unread. Returns how many were read."""
