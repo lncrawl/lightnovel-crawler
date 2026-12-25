@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 # how long stop() waits for all worker threads to exit, in seconds
 _STOP_TIMEOUT = 30
 
+# how long a worker waits after an unexpected error, such as a database that is down
+_ERROR_PAUSE = 5
+
 
 def run_scrubber(signal: Event) -> None:
     Scrubber.run(signal)
@@ -95,5 +98,6 @@ class JobScheduler:
                 break
             except Exception:
                 logger.error("Unexpected error in scheduler", exc_info=True)
+                self._signal.wait(_ERROR_PAUSE)
         if self.running:
             logger.warning(f"Worker {current_thread().name!r} exited while scheduler is running")

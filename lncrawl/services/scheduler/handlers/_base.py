@@ -168,13 +168,10 @@ class BatchHandler(BaseHandler):
     def process(self) -> bool:
         self._log_entry()
 
+        # A job that is running already was interrupted. It runs again whatever its children
+        # say, because they do not tell whether it got around to creating all of them.
         if self.job.is_running:
             self.children = ctx.jobs.get_children(self.job.id)
-            for job in self.children:
-                if not job.is_done:
-                    break
-            else:
-                return self._set_success()
 
         return self._guarded(self._increment)
 

@@ -860,14 +860,33 @@ class JobService:
             )
             stmt = stmt.where(sq.or_(sq.col(Job.depends_on).is_(None), dep_is_done))
 
-            job_is_new = sq.and_(
+            # A running job that nobody holds was interrupted by a restart. Its own step is
+            # still to do as long as everything counted so far came from its children.
+            child = aliased(Job)
+            settled_by_children = (
+                sq.select(
+                    sq.func.coalesce(
+                        sq.func.sum(
+                            sq.case(
+                                (sq.col(child.is_done).is_(True), child.total), else_=child.done
+                            )
+                        ),
+                        0,
+                    )
+                )
+                .where(child.parent_job_id == Job.id)
+                .correlate(Job)
+                .scalar_subquery()
+            )
+            job_is_interrupted = sq.and_(
                 Job.status == JobStatus.RUNNING,
-                Job.done == 0,
+                sq.col(Job.is_done).is_(False),
+                sq.col(Job.done) <= settled_by_children,
             )
             stmt = stmt.where(
                 sq.or_(
                     Job.status == JobStatus.PENDING,
-                    job_is_new,
+                    job_is_interrupted,
                 )
             )
 
