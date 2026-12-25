@@ -1,6 +1,8 @@
 import builtins
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from itertools import islice
+from pathlib import Path
 from typing import Any, NamedTuple
 
 from sqlalchemy.dialects.postgresql import JSONB
@@ -356,54 +358,168 @@ class ChapterService:
                 for c in sess.exec(sq.select(Chapter).where(Chapter.novel_id == novel_id)).all()
             }
 
-            wk = set(wanted.keys())
-            ek = set(existing.keys())
-            to_insert = wk - ek
-            to_delete = ek - wk
-            to_update = ek & wk
-
-            if to_insert:
-                sess.exec(
-                    sq.insert(Chapter),
-                    params=[
-                        Chapter(
-                            serial=s,
-                            novel_id=novel_id,
-                            url=wanted[s].url,
-                            title=wanted[s].title,
-                            extra=wanted[s].get_extras(),
-                            volume_id=vol_id_map.get(wanted[s].volume),
-                        ).model_dump()
-                        for s in to_insert
-                    ],
-                )
-
-            if to_update:
-                sess.exec(
-                    sq.update(Chapter),
-                    params=[
-                        Chapter(
-                            id=existing[s].id,
-                            serial=s,
-                            novel_id=novel_id,
-                            url=wanted[s].url,
-                            title=wanted[s].title,
-                            is_done=existing[s].is_done,
-                            extra={**existing[s].extra, **wanted[s].get_extras()},
-                            volume_id=vol_id_map.get(wanted[s].volume),
-                        ).model_dump()
-                        for s in to_update
-                    ],
-                )
+            matched = _match_serials(
+                {serial: chapter.url for serial, chapter in existing.items()},
+                {serial: chapter.url for serial, chapter in wanted.items()},
+            )
+            to_insert = wanted.keys() - matched.keys()
+            to_delete = existing.keys() - set(matched.values())
+            moves = {old: new for new, old in matched.items() if old != new}
 
             if to_delete:
-                sess.exec(
-                    sq.delete(Chapter)
-                    .where(sq.col(Chapter.novel_id) == novel_id)
-                    .where(sq.col(Chapter.serial).in_(to_delete))
-                )
+                for serials in _chunks(to_delete):
+                    sess.exec(
+                        sq.delete(Chapter)
+                        .where(sq.col(Chapter.novel_id) == novel_id)
+                        .where(sq.col(Chapter.serial).in_(serials))
+                    )
                 for serial in to_delete:
-                    file = existing[serial].content_file
-                    ctx.files.resolve(file).unlink(True)
+                    ctx.files.resolve(existing[serial].content_file).unlink(True)
 
-            sess.commit()
+            # A translation is found by serial, so one that outlived its chapter would show up
+            # under whichever takes the number next.
+            for translation in _translations_of(
+                sess, novel_id, to_delete | (wanted.keys() - existing.keys())
+            ):
+                ctx.files.resolve(translation.content_file).unlink(True)
+                sess.delete(translation)
+            sess.flush()
+
+            with self._moving_content(sess, novel_id, moves):
+                if matched:
+                    sess.exec(
+                        sq.update(Chapter),
+                        params=[
+                            Chapter(
+                                id=existing[old].id,
+                                serial=s,
+                                novel_id=novel_id,
+                                url=wanted[s].url,
+                                title=wanted[s].title,
+                                is_done=existing[old].is_done,
+                                extra={**existing[old].extra, **wanted[s].get_extras()},
+                                volume_id=vol_id_map.get(wanted[s].volume),
+                            ).model_dump()
+                            for s, old in matched.items()
+                        ],
+                    )
+
+                if to_insert:
+                    sess.exec(
+                        sq.insert(Chapter),
+                        params=[
+                            Chapter(
+                                serial=s,
+                                novel_id=novel_id,
+                                url=wanted[s].url,
+                                title=wanted[s].title,
+                                extra=wanted[s].get_extras(),
+                                volume_id=vol_id_map.get(wanted[s].volume),
+                            ).model_dump()
+                            for s in to_insert
+                        ],
+                    )
+
+                sess.commit()
+
+    @staticmethod
+    @contextmanager
+    def _moving_content(sess: sq.Session, novel_id: str, moves: dict[int, int]) -> Iterator[None]:
+        """Take stored text along while chapters change number, given as old to new.
+
+        Text is stored under the number, and a shift moves a run of chapters onto each other's
+        numbers, so everything steps aside first and settles once the rows are saved. Should
+        that fail, the files go back to where they were.
+        """
+        if not moves:
+            yield
+            return
+
+        paths = [
+            (Chapter.content_path(novel_id, a), Chapter.content_path(novel_id, b))
+            for a, b in moves.items()
+        ]
+        translations = _translations_of(sess, novel_id, moves)
+        for item in translations:
+            old_path = item.content_file
+            item.chapter_serial = moves[item.chapter_serial]
+            paths.append((old_path, item.content_file))
+
+        # Negative numbers are free, and both tables hold numbers unique within a novel.
+        targets = {item.id: item.chapter_serial for item in translations}
+        for item in translations:
+            item.chapter_serial = -item.chapter_serial - 1
+        for serials in _chunks(moves):
+            sess.exec(
+                sq.update(Chapter)
+                .where(sq.col(Chapter.novel_id) == novel_id)
+                .where(sq.col(Chapter.serial).in_(serials))
+                .values(serial=-sq.col(Chapter.serial) - 1)
+            )
+        sess.flush()
+        for item in translations:
+            item.chapter_serial = targets[item.id]
+
+        aside: builtins.list[tuple[Path, Path, Path]] = []
+        try:
+            for old, new in paths:
+                source = ctx.files.resolve(old)
+                if source.is_file():
+                    parked = source.with_name(f"{source.name}.moving")
+                    source.replace(parked)
+                    aside.append((source, parked, ctx.files.resolve(new)))
+            yield
+        except BaseException:
+            for source, parked, _ in aside:
+                parked.replace(source)
+            raise
+        for _, parked, target in aside:
+            parked.replace(target)
+
+
+def _chunks(serials: Iterable[int]) -> Iterator[list[int]]:
+    ordered = sorted(serials)
+    for start in range(0, len(ordered), _ID_CHUNK):
+        yield ordered[start : start + _ID_CHUNK]
+
+
+def _translations_of(
+    sess: sq.Session, novel_id: str, serials: Iterable[int]
+) -> list[ChapterTranslation]:
+    found: list[ChapterTranslation] = []
+    for chunk in _chunks(serials):
+        found += sess.exec(
+            sq.select(ChapterTranslation)
+            .where(ChapterTranslation.novel_id == novel_id)
+            .where(sq.col(ChapterTranslation.chapter_serial).in_(chunk))
+        ).all()
+    return found
+
+
+def _match_serials(existing: dict[int, str], wanted: dict[int, str]) -> dict[int, int]:
+    """Which stored chapter each listed chapter is, as new number to old number.
+
+    The address decides where it can: a site that adds, unlocks or drops a chapter in the middle
+    renumbers everything after it, and matching by number alone would leave every downloaded
+    text one chapter off. The number decides only for the rest, which is what a site that moved
+    or changed its addresses needs, and an address used more than once names no chapter.
+    """
+    old_by_url = _unique_serials(existing)
+    new_by_url = _unique_serials(wanted)
+    matched = {new: old_by_url[url] for url, new in new_by_url.items() if url in old_by_url}
+    claimed = set(matched.values())
+    for serial in wanted:
+        if serial not in matched and serial in existing and serial not in claimed:
+            matched[serial] = serial
+    return matched
+
+
+def _unique_serials(urls: dict[int, str]) -> dict[str, int]:
+    serials: dict[str, int] = {}
+    repeated: set[str] = set()
+    for serial, url in urls.items():
+        key = url.partition("://")[2].rstrip("/") or url
+        if key in serials:
+            repeated.add(key)
+        serials[key] = serial
+    return {key: serial for key, serial in serials.items() if key not in repeated}

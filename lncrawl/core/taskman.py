@@ -194,6 +194,7 @@ class TaskManager:
             unit=unit,
             disable=disable_bar,
         )
+        reported: set[str] = set()
         try:
             for future in as_completed(futures, timeout):
                 if signal.is_set():
@@ -208,7 +209,10 @@ class TaskManager:
                     signal.set()
                     raise
                 except Exception as e:
-                    bar.write(repr(e))
+                    # Once each, or a book with hundreds of locked chapters buries the rest.
+                    if repr(e) not in reported:
+                        reported.add(repr(e))
+                        bar.write(repr(e))
                     yield None
                 finally:
                     bar.update()

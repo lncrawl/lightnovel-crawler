@@ -9,7 +9,7 @@ from scraper import failure_kind
 from ....context import ctx
 from ....core.diagnosis import describe, diagnosis_extra
 from ....dao import Job, JobStatus
-from ....exceptions import AbortedException, ScraperErrorGroup
+from ....exceptions import AbortedException, LNException, ScraperErrorGroup
 from ....utils.error_tools import full_traceback, unexpected_message
 from ....utils.time_utils import current_timestamp
 
@@ -123,6 +123,10 @@ class BaseHandler(ABC):
             return self._set_failure(e.message, e)
         except ScraperErrorGroup as e:
             return self._set_diagnosed(e)
+        except LNException as e:
+            # Raised on purpose and worded for a reader, such as a chapter that needs a
+            # membership, so the message is the explanation.
+            return self._set_failure(str(e) or unexpected_message(e), e)
         except Exception as e:
             action = self.job.type.name.lower().replace("_", " ")
             return self._set_failure(unexpected_message(e, action), e)

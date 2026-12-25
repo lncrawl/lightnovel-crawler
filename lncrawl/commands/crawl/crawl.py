@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from itertools import chain
 import logging
 
 from rich import print
@@ -10,6 +11,32 @@ from ...enums import OutputFormat
 from .app import app
 
 logger = logging.getLogger(__name__)
+
+
+def _failures_by_reason(failed: dict[str, str]) -> list[tuple[str, list[int]]]:
+    """Chapter numbers sharing the first line of an error, the most common one first."""
+    ids = list(failed)
+    groups: dict[str, list[int]] = {}
+    # In batches, because SQLite limits how many ids one query may name.
+    for chapter in chain.from_iterable(
+        ctx.chapters.get_many(ids[i : i + 500]) for i in range(0, len(ids), 500)
+    ):
+        # Most messages name the address, which would put every chapter in a group of its own.
+        reason = failed[chapter.id].replace(chapter.url, "").strip().partition("\n")[0].rstrip(" :")
+        groups.setdefault(reason, []).append(chapter.serial)
+    return sorted(groups.items(), key=lambda item: (-len(item[1]), min(item[1])))
+
+
+def _as_ranges(numbers: list[int], limit: int = 5) -> str:
+    """`1-3, 7` for 1, 2, 3 and 7, cut short after *limit* ranges."""
+    ranges: list[list[int]] = []
+    for number in sorted(numbers):
+        if ranges and number == ranges[-1][1] + 1:
+            ranges[-1][1] = number
+        else:
+            ranges.append([number, number])
+    text = ", ".join(f"{a}" if a == b else f"{a}-{b}" for a, b in ranges[:limit])
+    return f"{text} and more" if len(ranges) > limit else text
 
 
 @app.command(help="Crawl from novel page URL.")
@@ -196,15 +223,15 @@ def crawl(
             continue
         chapter_image_ids += ctx.images.list_ids(chapter_id=chapter.id)
 
-    failed_chapters = [
-        chapter_id for future, chapter_id in chapter_futures.items() if has_failed(future)
-    ]
+    failed_chapters = {
+        chapter_id: str(future.exception()) or type(future.exception()).__name__
+        for future, chapter_id in chapter_futures.items()
+        if has_failed(future)
+    }
     if failed_chapters:
         print(f"[red]{len(failed_chapters)} chapter(s) failed to download[/red]")
-        for chapter in ctx.chapters.get_many(failed_chapters[:10]):
-            print(f"[red]- Chapter {chapter.serial}: {chapter.title}[/red]")
-        if len(failed_chapters) > 10:
-            print(f"[red]... and {len(failed_chapters) - 10} more[/red]")
+        for reason, serials in _failures_by_reason(failed_chapters)[:10]:
+            console.print(f"- Chapter {_as_ranges(serials)}: {reason}", style="red", markup=False)
 
     # download chapter images
     image_futures = {

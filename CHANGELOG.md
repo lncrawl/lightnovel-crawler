@@ -32,6 +32,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
 - **Paid sites no longer fill a book with previews.** On `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.
 - **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
+- **Downloaded text stays with its chapter when a site adds or removes one in the middle.** Everything after that point kept the text of its neighbour. Translations and reading history follow too.
+- **An error a source explains is shown as it is**, such as a chapter that needs a membership, instead of as a fault in the app. The command line groups failed chapters by reason.
+- **Ukrainian novels keep their language**, and it can be picked for translation.
+- **Novels added together are fetched in the order they were given.**
 - **Saving a novel from two threads at once no longer drops parts of it.**
 - **A batch with a failed job is reported as failed** rather than successful.
 - **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.

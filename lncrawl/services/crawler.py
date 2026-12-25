@@ -212,6 +212,10 @@ class CrawlerService:
             crawler.download_chapter(model)
             crawler.format_chapter(model)
 
+            # A refresh of the novel may have given this chapter another number meanwhile, and
+            # the text is stored under the number.
+            chapter = ctx.chapters.get(chapter_id)
+
             body = model.body or ""
             if not model.success or not body:
                 return self._chapter_came_back_empty(chapter, novel, crawler)
