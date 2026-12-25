@@ -18,6 +18,7 @@ from collections.abc import Iterable
 import hashlib
 import logging
 from pathlib import Path
+import re
 from typing import Any
 
 from ...core import Crawler
@@ -26,7 +27,7 @@ from ...core.tiers import SPEC
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["available", "load_specs", "to_novel"]
+__all__ = ["available", "is_spec", "load_specs", "parse_spec", "to_novel"]
 
 
 def available() -> bool:
@@ -154,6 +155,34 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]
     # the value stamped on stored content is already normalised to a string in core/tiers.py.
     setattr(SpecCrawler, "version", _mtime(path))
     return SpecCrawler
+
+
+def is_spec(content: str) -> bool:
+    """Whether *content* is a definition rather than a Python crawler."""
+    return re.search(r"^spec:\s*\d", content, re.MULTILINE) is not None
+
+
+def parse_spec(root: Path | None, host: str, content: str) -> type[Crawler]:
+    """A Crawler for a definition that is not on disk, such as one being edited.
+
+    The bases and hooks it names are still read from *root*.
+    """
+    if root is None:
+        raise RuntimeError("The declarative sources have not been downloaded yet")
+    if not available():
+        raise RuntimeError(_requirement_hint())
+
+    from sourcelib import SourceSpec  # type: ignore[import-not-found]
+    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
+    from sourcelib.spec.inherit import resolve_document  # type: ignore[import-not-found]
+    from sourcelib.spec.parse import parse_yaml  # type: ignore[import-not-found]
+
+    host = normalise_host(host)
+    path = root / "specs" / f"{host}.yaml"
+    spec = SourceSpec.model_validate(resolve_document(parse_yaml(content), root=root, origin=path))
+    if spec.base_url is None or normalise_host(str(spec.base_url)) != host:
+        raise RuntimeError(f"The definition is for {spec.base_url}, not for {host}")
+    return build_crawler(spec, root, host, path)
 
 
 def _mtime(path: Path) -> int:

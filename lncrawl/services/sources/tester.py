@@ -8,10 +8,13 @@ from scraper import extract_base
 from lncrawl.context import ctx
 from lncrawl.core import Chapter, Crawler, Novel, PageSoup
 from lncrawl.services.sources.helper import extract_crawlers
+from lncrawl.services.sources.spec_tier import is_spec, parse_spec
 from lncrawl.utils.log_sink import LogSink
 
 
-def parse_content(host: str, content: str):
+def parse_content(host: str, content: str) -> type[Crawler]:
+    if is_spec(content):
+        return parse_spec(ctx.config.crawler.spec_sources, host, content)
     mod_name = hashlib.md5(content.encode()).hexdigest()
     module = types.ModuleType(mod_name)
     module.__file__ = f"{mod_name}_test.py"
@@ -89,10 +92,11 @@ def run_crawler_test(
     constructor = parse_content(origin, content)
     show_crawler_cls(constructor)
 
-    # Pipe the crawler's internal log sink to our stdout emitter.
+    # Pipe the crawler's internal log sink to our stdout emitter. A definition has no module of
+    # its own to log from, so it has none.
     crawler_log_sink = getattr(constructor, "__logs__", None)
-    assert isinstance(crawler_log_sink, LogSink)
-    crawler_log_sink.attach(emit)
+    if isinstance(crawler_log_sink, LogSink):
+        crawler_log_sink.attach(emit)
 
     step("Initializing crawler")
     crawler = constructor(
