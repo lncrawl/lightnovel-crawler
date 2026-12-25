@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from importlib import util
 import logging
+import math
 import threading
 from typing import TYPE_CHECKING, Any
 
@@ -24,6 +25,9 @@ if TYPE_CHECKING:
     )
 
 logger = logging.getLogger(__name__)
+
+# Pictures per second to ask of a host that is not known to mind
+IMAGE_RATE_LIMIT = 5.0
 
 
 class ScraperService:
@@ -51,6 +55,7 @@ class ScraperService:
         self._plain: Scraper | None = None
         self._solver: BrowserSolver | None = None
         self._solver_ready = False
+        self._image_hosts: set[str] = set()
 
     # ------------------------------------------------------------------------- #
     # Configuration
@@ -373,6 +378,31 @@ class ScraperService:
         state.memory.profile(url).interval = interval
         state.memory.touch()
         state.pacer.learn(state.memory.key(url), interval)
+
+    def pace_images(self, url: str) -> None:
+        """Let the host serving *url* be asked for pictures at `IMAGE_RATE_LIMIT`.
+
+        A source declares the rate of its own origin only. Pictures mostly come from
+        another host, which would get the pause meant for reading pages, and a comic has
+        hundreds of them to a chapter.
+
+        Once per host and process, and never where something was learned: a host that
+        pushed back keeps the wider gap that earned it.
+        """
+        state = self.state
+        key = state.memory.key(url)
+        with self._lock:
+            if key in self._image_hosts:
+                return
+            self._image_hosts.add(key)
+
+        # A success is remembered with the interval in force, so the default means unknown
+        default = state.pacer.policy.interval
+        known = state.memory.profile(url).interval
+        if known > 0 and not math.isclose(known, default):
+            return
+        if math.isclose(state.pacer.interval_for(key), default):
+            self.set_rate_limit(url, IMAGE_RATE_LIMIT)
 
     def unchanged(self, url: str, signal: Any | None = None) -> bool:
         """True when *url* answers 304 to the validators last seen for it.

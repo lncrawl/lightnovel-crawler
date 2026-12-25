@@ -238,6 +238,8 @@ class Crawler(ABC):
             os.utime(output_file)
             return
 
+        if url.startswith("http"):
+            ctx.scraper.pace_images(url)
         img = self.scraper.get_image(url)
         if img.mode not in ("L", "RGB", "YCbCr", "RGBX"):
             if img.mode == "RGBa":

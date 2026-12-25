@@ -44,6 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Refreshing a novel keeps what is already downloaded.** Chapters the site no longer lists stay in place, and the authors, cover, synopsis and tags are kept when a site stops giving them.
 - **Jobs that a restart interrupted are finished.** They were marked as done instead, sometimes with nothing downloaded, or stayed unfinished for good.
 - **The desktop app no longer empties a PostgreSQL or MySQL database it fails to upgrade.** It shows the error and leaves the data alone.
+- **Comics download several times faster.** Pictures waited as long between two requests as pages do. An episode with 220 pictures now takes about a minute and a half instead of five.
 - **An error a source explains is shown as it is**, such as a chapter that needs a membership, instead of as a fault in the app. The command line groups failed chapters by reason.
 - **Ukrainian novels keep their language**, and it can be picked for translation.
 - **Novels added together are fetched in the order they were given.**
