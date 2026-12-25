@@ -19,7 +19,7 @@ last update time. Click it to open the crawler file.
 ## Sources
 <!-- auto generated supported sources list -->
 
-We are supporting 559 sources with 0 crawlers and 559 [definitions](https://github.com/lncrawl/sources).
+We are supporting 564 sources with 0 crawlers and 564 [definitions](https://github.com/lncrawl/sources).
 
 ### `ar` Arabic
 
@@ -30,9 +30,9 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 <th>Version</th>
 <th>Contributors</th>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rewayat.club/" target="_blank">https://rewayat.club/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rewayat.club.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rewayat.club.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -50,2492 +50,2512 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://69shu.com/" target="_blank">https://69shu.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shu.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shu.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://69shuba.com/" target="_blank">https://69shuba.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shuba.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shuba.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://69shuba.cx/" target="_blank">https://69shuba.cx/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shuba.cx.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/69shuba.cx.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://87percenttranslation.wordpress.com/" target="_blank">https://87percenttranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/87percenttranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/87percenttranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://88tangeatdrinkread.wordpress.com/" target="_blank">https://88tangeatdrinkread.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/88tangeatdrinkread.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/88tangeatdrinkread.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://98novels.com/" target="_blank">https://98novels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/98novels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/98novels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://9ethtranslations.wordpress.com/" target="_blank">https://9ethtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/9ethtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/9ethtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://abysswhispers.in/" target="_blank">https://abysswhispers.in/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/abysswhispers.in.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/abysswhispers.in.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://acupofhalfmoon.wordpress.com/" target="_blank">https://acupofhalfmoon.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/acupofhalfmoon.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/acupofhalfmoon.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://adcaelumtranslations.wordpress.com/" target="_blank">https://adcaelumtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/adcaelumtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/adcaelumtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://aerialrain.com/" target="_blank">https://aerialrain.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/aerialrain.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/aerialrain.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://aikiragroup.wordpress.com/" target="_blank">https://aikiragroup.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/aikiragroup.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/aikiragroup.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://akatsukitranslations.com/" target="_blank">https://akatsukitranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akatsukitranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akatsukitranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://akknovel.com/" target="_blank">https://akknovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akknovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akknovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://allnovelfull.com/" target="_blank">https://allnovelfull.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/allnovelfull.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/allnovelfull.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://allnovelfull.net/" target="_blank">https://allnovelfull.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/allnovelfull.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/allnovelfull.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://am4lynne.wordpress.com/" target="_blank">https://am4lynne.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/am4lynne.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/am4lynne.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://amarytranslations.blogspot.com/" target="_blank">https://amarytranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/amarytranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/amarytranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://americanfaux.com/" target="_blank">https://americanfaux.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/americanfaux.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/americanfaux.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ameryedge.com/" target="_blank">https://ameryedge.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ameryedge.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ameryedge.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ancientheartloss.wordpress.com/" target="_blank">https://ancientheartloss.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ancientheartloss.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ancientheartloss.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://arsbltranslations.wordpress.com/" target="_blank">https://arsbltranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/arsbltranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/arsbltranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://asianhobbyist.com/" target="_blank">https://asianhobbyist.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asianhobbyist.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asianhobbyist.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://asianovel.net/" target="_blank">https://asianovel.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asianovel.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asianovel.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://asurascans.com/" target="_blank">https://asurascans.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asurascans.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/asurascans.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://athenatls.com/" target="_blank">https://athenatls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/athenatls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/athenatls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://avertranslation.blogspot.com/" target="_blank">https://avertranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/avertranslation.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/avertranslation.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://awanderingpotato.com/" target="_blank">https://awanderingpotato.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/awanderingpotato.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/awanderingpotato.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://azurechronicles.com/" target="_blank">https://azurechronicles.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/azurechronicles.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/azurechronicles.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://babelnovel.com/" target="_blank">https://babelnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/babelnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/babelnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://baihetales.wordpress.com/" target="_blank">https://baihetales.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baihetales.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baihetales.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://baka-tsuki.org/" target="_blank">https://baka-tsuki.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baka-tsuki.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baka-tsuki.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bakapervert.wordpress.com/" target="_blank">https://bakapervert.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bakapervert.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bakapervert.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://banxia.cc/" target="_blank">https://banxia.cc/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/banxia.cc.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/banxia.cc.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://baobeitranslation6.blogspot.com/" target="_blank">https://baobeitranslation6.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baobeitranslation6.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/baobeitranslation6.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://barnnn.blogspot.com/" target="_blank">https://barnnn.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/barnnn.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/barnnn.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bedboundedpotato.com/" target="_blank">https://bedboundedpotato.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bedboundedpotato.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bedboundedpotato.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bednovel.com/" target="_blank">https://bednovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bednovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bednovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://beereads.space/" target="_blank">https://beereads.space/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/beereads.space.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/beereads.space.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bella-novels.blogspot.com/" target="_blank">https://bella-novels.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bella-novels.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bella-novels.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blackcattranslation.wordpress.com/" target="_blank">https://blackcattranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blackcattranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blackcattranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blacklotusnovel.com/" target="_blank">https://blacklotusnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blacklotusnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blacklotusnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blleattl.site/" target="_blank">https://blleattl.site/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blleattl.site.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blleattl.site.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blogspot-translatedstories.blogspot.com/" target="_blank">https://blogspot-translatedstories.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blogspot-translatedstories.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blogspot-translatedstories.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bloodcoretl.com/" target="_blank">https://bloodcoretl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bloodcoretl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bloodcoretl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bloomingtranslation.home.blog/" target="_blank">https://bloomingtranslation.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bloomingtranslation.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bloomingtranslation.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blreads.tech/" target="_blank">https://blreads.tech/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blreads.tech.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blreads.tech.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blsnacks.wordpress.com/" target="_blank">https://blsnacks.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blsnacks.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blsnacks.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bltranslation.blogspot.com/" target="_blank">https://bltranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bltranslation.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bltranslation.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://blume-verse.com/" target="_blank">https://blume-verse.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blume-verse.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/blume-verse.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bobateatranslations.com/" target="_blank">https://bobateatranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bobateatranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bobateatranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bookhamster.ru/" target="_blank">https://bookhamster.ru/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bookhamster.ru.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bookhamster.ru.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://botitranslation.com/" target="_blank">https://botitranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/botitranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/botitranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://bravonovel.com/" target="_blank">https://bravonovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bravonovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://brokenmondays.com/" target="_blank">https://brokenmondays.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/brokenmondays.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/brokenmondays.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bytetranslations.com/" target="_blank">https://bytetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bytetranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bytetranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cabinfourtranslations.wordpress.com/" target="_blank">https://cabinfourtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cabinfourtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cabinfourtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://candytreatstl.wordpress.com/" target="_blank">https://candytreatstl.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/candytreatstl.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/candytreatstl.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cangji.net/" target="_blank">https://cangji.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cangji.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cangji.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://capriciousonline.wordpress.com/" target="_blank">https://capriciousonline.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/capriciousonline.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/capriciousonline.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cclawtranslations.home.blog/" target="_blank">https://cclawtranslations.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cclawtranslations.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cclawtranslations.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://centralnovel.com/" target="_blank">https://centralnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/centralnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/centralnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cetranslation.blogspot.com/" target="_blank">https://cetranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cetranslation.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cetranslation.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://charvi-novel.blogspot.com/" target="_blank">https://charvi-novel.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/charvi-novel.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/charvi-novel.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://chereads.com/" target="_blank">https://chereads.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chereads.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chereads.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://chipoholictranslations.blogspot.com/" target="_blank">https://chipoholictranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chipoholictranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chipoholictranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://chireads.com/" target="_blank">https://chireads.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chireads.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/chireads.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cindertl.com/" target="_blank">https://cindertl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cindertl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cindertl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ckandawrites.online/" target="_blank">https://ckandawrites.online/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ckandawrites.online.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ckandawrites.online.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cloudtls.wordpress.com/" target="_blank">https://cloudtls.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cloudtls.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cloudtls.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cntranslations.com/" target="_blank">https://cntranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cntranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cntranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://comizy.io/" target="_blank">https://comizy.io/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/comizy.io.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/comizy.io.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cookiepastatranslations.com/" target="_blank">https://cookiepastatranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cookiepastatranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/cookiepastatranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://creativenovels.com/" target="_blank">https://creativenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/creativenovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/creativenovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://crescentmoon.blog/" target="_blank">https://crescentmoon.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crescentmoon.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crescentmoon.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://crimsontranslations.com/" target="_blank">https://crimsontranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crimsontranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crimsontranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://crumblyn.com/" target="_blank">https://crumblyn.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crumblyn.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/crumblyn.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://curspe.com/" target="_blank">https://curspe.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/curspe.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/curspe.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://d3wynightunr0lls.wordpress.com/" target="_blank">https://d3wynightunr0lls.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/d3wynightunr0lls.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/d3wynightunr0lls.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://darktranslation.com/" target="_blank">https://darktranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/darktranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/darktranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://darktranslations.wordpress.com/" target="_blank">https://darktranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/darktranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/darktranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dasuitl.com/" target="_blank">https://dasuitl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dasuitl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dasuitl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://daylightscanlationcom.wordpress.com/" target="_blank">https://daylightscanlationcom.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/daylightscanlationcom.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/daylightscanlationcom.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://demonlordtl.com/" target="_blank">https://demonlordtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/demonlordtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/demonlordtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://demontranslations.com/" target="_blank">https://demontranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/demontranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/demontranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dewdrop-library.online/" target="_blank">https://dewdrop-library.online/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dewdrop-library.online.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dewdrop-library.online.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dewdroptl.in/" target="_blank">https://dewdroptl.in/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dewdroptl.in.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dewdroptl.in.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://deyonnaa.blogspot.com/" target="_blank">https://deyonnaa.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/deyonnaa.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/deyonnaa.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dhh-workshop.blogspot.com/" target="_blank">https://dhh-workshop.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dhh-workshop.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dhh-workshop.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://divinedaolibrary.com/" target="_blank">https://divinedaolibrary.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/divinedaolibrary.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/divinedaolibrary.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dmtranslationscn.com/" target="_blank">https://dmtranslationscn.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dmtranslationscn.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dmtranslationscn.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dndtranslation.blogspot.com/" target="_blank">https://dndtranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dndtranslation.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dndtranslation.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dobelyuwai.wordpress.com/" target="_blank">https://dobelyuwai.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dobelyuwai.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dobelyuwai.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dobytranslations.com/" target="_blank">https://dobytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dobytranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dobytranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://domentranslations.wordpress.com/" target="_blank">https://domentranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/domentranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/domentranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://donovelsdreamofbettertranslations.wordpress.com/" target="_blank">https://donovelsdreamofbettertranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/donovelsdreamofbettertranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/donovelsdreamofbettertranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://draconictls.com/" target="_blank">https://draconictls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/draconictls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/draconictls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dragonholictranslations.com/" target="_blank">https://dragonholictranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragonholictranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragonholictranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dragonsheaven.com/" target="_blank">https://dragonsheaven.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragonsheaven.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragonsheaven.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dragontl.net/" target="_blank">https://dragontl.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragontl.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dragontl.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dreamsofjianghu.ca/" target="_blank">https://dreamsofjianghu.ca/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamsofjianghu.ca.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamsofjianghu.ca.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dreamy-translations.com/" target="_blank">https://dreamy-translations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamy-translations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamy-translations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dreamytranslations.com/" target="_blank">https://dreamytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamytranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dreamytranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://drowsic.com/" target="_blank">https://drowsic.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/drowsic.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/drowsic.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://drunkentls.wordpress.com/" target="_blank">https://drunkentls.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/drunkentls.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/drunkentls.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dummynovels.com/" target="_blank">https://dummynovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dummynovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dummynovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://duskblossoms.com/" target="_blank">https://duskblossoms.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/duskblossoms.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/duskblossoms.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://eatapplepies.com/" target="_blank">https://eatapplepies.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/eatapplepies.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/eatapplepies.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ebanglalibrary.com/" target="_blank">https://ebanglalibrary.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ebanglalibrary.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ebanglalibrary.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://en.skyworldtl.com/" target="_blank">https://en.skyworldtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/en.skyworldtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/en.skyworldtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://en.wikisource.org/" target="_blank">https://en.wikisource.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/en.wikisource.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/en.wikisource.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ensjtrans.wordpress.com/" target="_blank">https://ensjtrans.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ensjtrans.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ensjtrans.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://eternalune.com/" target="_blank">https://eternalune.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/eternalune.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/eternalune.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://etudetranslations.com/" target="_blank">https://etudetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/etudetranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/etudetranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://euricette.com/" target="_blank">https://euricette.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/euricette.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/euricette.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://everythingsweet.me/" target="_blank">https://everythingsweet.me/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/everythingsweet.me.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/everythingsweet.me.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://exiledrebelsscanlations.com/" target="_blank">https://exiledrebelsscanlations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/exiledrebelsscanlations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/exiledrebelsscanlations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://experimentaltranslations.com/" target="_blank">https://experimentaltranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/experimentaltranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/experimentaltranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://exploreandtry.blogspot.com/" target="_blank">https://exploreandtry.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/exploreandtry.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/exploreandtry.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://f-w-o.com/" target="_blank">https://f-w-o.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/f-w-o.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/f-w-o.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fanfiction.net/" target="_blank">https://fanfiction.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fanfiction.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fanfiction.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fanmtl.com/" target="_blank">https://fanmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fanmtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fanmtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fansmtl.com/" target="_blank">https://fansmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fansmtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fansmtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://faqwiki.xyz/" target="_blank">https://faqwiki.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/faqwiki.xyz.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/faqwiki.xyz.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fiction.live/" target="_blank">https://fiction.live/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fiction.live.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fiction.live.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fictionpress.com/" target="_blank">https://fictionpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fictionpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fictionpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fictionzone.net/" target="_blank">https://fictionzone.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fictionzone.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fictionzone.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fluffytranslations.home.blog/" target="_blank">https://fluffytranslations.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fluffytranslations.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fluffytranslations.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://flyonthewalls.blog/" target="_blank">https://flyonthewalls.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/flyonthewalls.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/flyonthewalls.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://foolishtranslationss.wordpress.com/" target="_blank">https://foolishtranslationss.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/foolishtranslationss.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/foolishtranslationss.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://foxaholic.com/" target="_blank">https://foxaholic.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/foxaholic.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/foxaholic.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://foxswuxia.wordpress.com/" target="_blank">https://foxswuxia.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/foxswuxia.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/foxswuxia.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://freewebnovel.com/" target="_blank">https://freewebnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/freewebnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/freewebnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fringecapybara.com/" target="_blank">https://fringecapybara.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fringecapybara.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fringecapybara.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://frozensama.blogspot.com/" target="_blank">https://frozensama.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/frozensama.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/frozensama.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fufuzone.blogspot.com/" target="_blank">https://fufuzone.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fufuzone.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fufuzone.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://funbook.su/" target="_blank">https://funbook.su/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/funbook.su.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/funbook.su.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://futiledevices.blog/" target="_blank">https://futiledevices.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/futiledevices.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/futiledevices.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fuyu-novel.my.id/" target="_blank">https://fuyu-novel.my.id/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fuyu-novel.my.id.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fuyu-novel.my.id.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fuyuneko.org/" target="_blank">https://fuyuneko.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fuyuneko.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fuyuneko.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gadgetizedpanda.com/" target="_blank">https://gadgetizedpanda.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gadgetizedpanda.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gadgetizedpanda.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gadgetizedpanda.net/" target="_blank">https://gadgetizedpanda.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gadgetizedpanda.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gadgetizedpanda.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://galacticnovels.com/" target="_blank">https://galacticnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/galacticnovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/galacticnovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://genesistudio.com/" target="_blank">https://genesistudio.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/genesistudio.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/genesistudio.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://genzany.com/" target="_blank">https://genzany.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/genzany.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/genzany.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://global.foxaholic.com/" target="_blank">https://global.foxaholic.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/global.foxaholic.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/global.foxaholic.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://goblinslate.com/" target="_blank">https://goblinslate.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/goblinslate.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/goblinslate.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://godofabc.blogspot.com/" target="_blank">https://godofabc.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/godofabc.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/godofabc.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gooseberrytl.wordpress.com/" target="_blank">https://gooseberrytl.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gooseberrytl.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gooseberrytl.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gravitytales.com/" target="_blank">https://gravitytales.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gravitytales.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gravitytales.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://greenz.com/" target="_blank">https://greenz.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/greenz.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/greenz.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://gunbusternovels.wordpress.com/" target="_blank">https://gunbusternovels.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gunbusternovels.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/gunbusternovels.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hangukhub.com/" target="_blank">https://hangukhub.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hangukhub.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hangukhub.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hangulplanet.com/" target="_blank">https://hangulplanet.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hangulplanet.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hangulplanet.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hannietranslation.wordpress.com/" target="_blank">https://hannietranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hannietranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hannietranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://harkeneliwood.wordpress.com/" target="_blank">https://harkeneliwood.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/harkeneliwood.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/harkeneliwood.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://headcanontl.wordpress.com/" target="_blank">https://headcanontl.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/headcanontl.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/headcanontl.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hibiscuspavilion.wordpress.com/" target="_blank">https://hibiscuspavilion.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hibiscuspavilion.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hibiscuspavilion.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hidamarisoutranslations.com/" target="_blank">https://hidamarisoutranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hidamarisoutranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hidamarisoutranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hiohbye.wordpress.com/" target="_blank">https://hiohbye.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hiohbye.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hiohbye.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hiraethtranslation.com/" target="_blank">https://hiraethtranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hiraethtranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hiraethtranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hirayatales.com/" target="_blank">https://hirayatales.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hirayatales.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hirayatales.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hollywoodnovels.blogspot.com/" target="_blank">https://hollywoodnovels.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hollywoodnovels.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hollywoodnovels.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://honeyfeed.fm/" target="_blank">https://honeyfeed.fm/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/honeyfeed.fm.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/honeyfeed.fm.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hostednovel.com/" target="_blank">https://hostednovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hostednovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hostednovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://houseofhoeni.com/" target="_blank">https://houseofhoeni.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/houseofhoeni.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/houseofhoeni.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://howdeadhowdead.blogspot.com/" target="_blank">https://howdeadhowdead.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/howdeadhowdead.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/howdeadhowdead.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hoxionia.com/" target="_blank">https://hoxionia.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hoxionia.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hoxionia.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://htranslate.blogspot.com/" target="_blank">https://htranslate.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/htranslate.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/htranslate.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hugginglove.blogspot.com/" target="_blank">https://hugginglove.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hugginglove.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hugginglove.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hui3r.wordpress.com/" target="_blank">https://hui3r.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hui3r.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hui3r.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hvb25.blogspot.com/" target="_blank">https://hvb25.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hvb25.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hvb25.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://hyacinthbloom.com/" target="_blank">https://hyacinthbloom.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hyacinthbloom.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/hyacinthbloom.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://icantreadjapanese.wordpress.com/" target="_blank">https://icantreadjapanese.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/icantreadjapanese.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/icantreadjapanese.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ifreedom.su/" target="_blank">https://ifreedom.su/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ifreedom.su.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ifreedom.su.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://illanovels.com/" target="_blank">https://illanovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/illanovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/illanovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://illusia.com.br/" target="_blank">https://illusia.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/illusia.com.br.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/illusia.com.br.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ilover18novel.blogspot.com/" target="_blank">https://ilover18novel.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ilover18novel.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ilover18novel.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://imoutosite.wordpress.com/" target="_blank">https://imoutosite.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/imoutosite.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/imoutosite.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://inadequatetranslations.wordpress.com/" target="_blank">https://inadequatetranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inadequatetranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inadequatetranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://indowebnovel.id/" target="_blank">https://indowebnovel.id/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/indowebnovel.id.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/indowebnovel.id.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://infinitenoveltranslations.net/" target="_blank">https://infinitenoveltranslations.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/infinitenoveltranslations.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/infinitenoveltranslations.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://inkhubnovels.xyz/" target="_blank">https://inkhubnovels.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inkhubnovels.xyz.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inkhubnovels.xyz.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://inkytranslator.blogspot.com/" target="_blank">https://inkytranslator.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inkytranslator.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inkytranslator.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://inoveltranslation.com/" target="_blank">https://inoveltranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inoveltranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/inoveltranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://isotls.com/" target="_blank">https://isotls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/isotls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/isotls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://itoshiikoto.wordpress.com/" target="_blank">https://itoshiikoto.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itoshiikoto.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itoshiikoto.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://itsame-translations.com/" target="_blank">https://itsame-translations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itsame-translations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itsame-translations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://itslovetranslation.blogspot.com/" target="_blank">https://itslovetranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itslovetranslation.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/itslovetranslation.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jadelanterns.space/" target="_blank">https://jadelanterns.space/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jadelanterns.space.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jadelanterns.space.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jaomix.ru/" target="_blank">https://jaomix.ru/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jaomix.ru.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jaomix.ru.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://japtem.com/" target="_blank">https://japtem.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/japtem.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/japtem.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jaybrooke0.wordpress.com/" target="_blank">https://jaybrooke0.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jaybrooke0.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jaybrooke0.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jcgtranslations.blogspot.com/" target="_blank">https://jcgtranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jcgtranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jcgtranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://jennyfavorites.wordpress.com/" target="_blank">https://jennyfavorites.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jennyfavorites.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jrnovels.com/" target="_blank">https://jrnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jrnovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jrnovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://justatranslatortranslations.com/" target="_blank">https://justatranslatortranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/justatranslatortranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/justatranslatortranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://justforfuntrans.com/" target="_blank">https://justforfuntrans.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/justforfuntrans.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/justforfuntrans.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kaede726.blogspot.com/" target="_blank">https://kaede726.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaede726.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaede726.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kaoritranslation.blogspot.com/" target="_blank">https://kaoritranslation.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaoritranslation.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaoritranslation.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://katreadingcafe.com/" target="_blank">https://katreadingcafe.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/katreadingcafe.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/katreadingcafe.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kaystls.site/" target="_blank">https://kaystls.site/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaystls.site.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kaystls.site.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kinkytranslations.com/" target="_blank">https://kinkytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kinkytranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kinkytranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kinokura.wordpress.com/" target="_blank">https://kinokura.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kinokura.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kinokura.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kirikotranslations.wordpress.com/" target="_blank">https://kirikotranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kirikotranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kirikotranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://kissmanga.in/" target="_blank">https://kissmanga.in/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kissmanga.in.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kissmanga.in.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kitchennovel.com/" target="_blank">https://kitchennovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kitchennovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kitchennovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kktranslates.home.blog/" target="_blank">https://kktranslates.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kktranslates.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kktranslates.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://knoxt.space/" target="_blank">https://knoxt.space/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/knoxt.space.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/knoxt.space.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kolnovel.com/" target="_blank">https://kolnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kolnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kolnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://labnovel.ru/" target="_blank">https://labnovel.ru/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/labnovel.ru.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/labnovel.ru.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ladasblmtl.blogspot.com/" target="_blank">https://ladasblmtl.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ladasblmtl.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ladasblmtl.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lazybirdtranslations.wordpress.com/" target="_blank">https://lazybirdtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lazybirdtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lazybirdtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lazygirltranslations.com/" target="_blank">https://lazygirltranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lazygirltranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lazygirltranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://leafstudio.site/" target="_blank">https://leafstudio.site/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/leafstudio.site.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/leafstudio.site.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lemontreetranslations.wordpress.com/" target="_blank">https://lemontreetranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lemontreetranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lemontreetranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lhaozitranslation.com/" target="_blank">https://lhaozitranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lhaozitranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lhaozitranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://libread.com/" target="_blank">https://libread.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/libread.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/libread.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelheaven.com/" target="_blank">https://lightnovelheaven.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lightnovelheaven.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lightnovelheaven.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lightnovelstranslations.com/" target="_blank">https://lightnovelstranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lightnovelstranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lightnovelstranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://liliesareflowers.blogspot.com/" target="_blank">https://liliesareflowers.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/liliesareflowers.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/liliesareflowers.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://literotica.com/" target="_blank">https://literotica.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/literotica.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://littlepandatranslations.com/" target="_blank">https://littlepandatranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/littlepandatranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/littlepandatranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnmtl.com/" target="_blank">https://lnmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnori.com/" target="_blank">https://lnori.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnori.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnori.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://localizermeerkat.github.io/" target="_blank">https://localizermeerkat.github.io/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/localizermeerkat.github.io.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/localizermeerkat.github.io.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://localizermeerkat.pages.dev/" target="_blank">https://localizermeerkat.pages.dev/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/localizermeerkat.pages.dev.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/localizermeerkat.pages.dev.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lorenovels.com/" target="_blank">https://lorenovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lorenovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lorenovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lovelyblossoms.com/" target="_blank">https://lovelyblossoms.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lovelyblossoms.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lovelyblossoms.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://luminaretranslations.com/" target="_blank">https://luminaretranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/luminaretranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/luminaretranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lunoxscans.com/" target="_blank">https://lunoxscans.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lunoxscans.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lunoxscans.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lynxtls.wordpress.com/" target="_blank">https://lynxtls.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lynxtls.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lynxtls.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://machineslicedbread.xyz/" target="_blank">https://machineslicedbread.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/machineslicedbread.xyz.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/machineslicedbread.xyz.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mainichitl.com/" target="_blank">https://mainichitl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mainichitl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mainichitl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mandarinmikan.wordpress.com/" target="_blank">https://mandarinmikan.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mandarinmikan.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mandarinmikan.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://mangaread.org/" target="_blank">https://mangaread.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mangaread.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mangaread.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://manlyflower.com/" target="_blank">https://manlyflower.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/manlyflower.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/manlyflower.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://maplesan9.wordpress.com/" target="_blank">https://maplesan9.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/maplesan9.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/maplesan9.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://maplesantl.com/" target="_blank">https://maplesantl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/maplesantl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/maplesantl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://marinetl.xyz/" target="_blank">https://marinetl.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/marinetl.xyz.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/marinetl.xyz.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://marooncloud.blogspot.com/" target="_blank">https://marooncloud.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/marooncloud.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/marooncloud.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mattreadingtranslations.com/" target="_blank">https://mattreadingtranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mattreadingtranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mattreadingtranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://megatranslations5.wordpress.com/" target="_blank">https://megatranslations5.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/megatranslations5.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/megatranslations5.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://meionovel.id/" target="_blank">https://meionovel.id/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meionovel.id.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meionovel.id.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://meionovels.com/" target="_blank">https://meionovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meionovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meionovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://meiraevetranslation.wordpress.com/" target="_blank">https://meiraevetranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meiraevetranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/meiraevetranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://miatranslation.wordpress.com/" target="_blank">https://miatranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miatranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miatranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://michilun.wordpress.com/" target="_blank">https://michilun.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/michilun.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/michilun.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://midnightrambles.in/" target="_blank">https://midnightrambles.in/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/midnightrambles.in.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/midnightrambles.in.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://midorikagetranslation.wordpress.com/" target="_blank">https://midorikagetranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/midorikagetranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/midorikagetranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mikazuki2017.wordpress.com/" target="_blank">https://mikazuki2017.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mikazuki2017.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mikazuki2017.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://milousarchive.com/" target="_blank">https://milousarchive.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/milousarchive.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/milousarchive.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://minitranslations.blogspot.com/" target="_blank">https://minitranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/minitranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/minitranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mioscorner.com/" target="_blank">https://mioscorner.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mioscorner.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mioscorner.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://miraisaesang.blogspot.com/" target="_blank">https://miraisaesang.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miraisaesang.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miraisaesang.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://miraslation.net/" target="_blank">https://miraslation.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miraslation.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/miraslation.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mixer3007.wordpress.com/" target="_blank">https://mixer3007.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mixer3007.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mixer3007.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mochiguma.com/" target="_blank">https://mochiguma.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mochiguma.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mochiguma.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mofumofutranslationblog.wordpress.com/" target="_blank">https://mofumofutranslationblog.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mofumofutranslationblog.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mofumofutranslationblog.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://moodylit.com/" target="_blank">https://moodylit.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moodylit.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moodylit.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://moonlaxnovel.wordpress.com/" target="_blank">https://moonlaxnovel.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlaxnovel.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlaxnovel.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://moonlightteatime.com/" target="_blank">https://moonlightteatime.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlightteatime.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlightteatime.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://moonlittranslates.wordpress.com/" target="_blank">https://moonlittranslates.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlittranslates.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlittranslates.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://moonwhalecove.com/" target="_blank">https://moonwhalecove.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonwhalecove.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonwhalecove.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mtlnovel.me/" target="_blank">https://mtlnovel.me/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mtlnovel.me.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mtlnovel.me.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mvlempyr.com/" target="_blank">https://mvlempyr.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mvlempyr.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mvlempyr.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mvlempyr.io/" target="_blank">https://mvlempyr.io/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mvlempyr.io.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mvlempyr.io.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mwmtranslations.wordpress.com/" target="_blank">https://mwmtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mwmtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mwmtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mznrgntranslations.blogspot.com/" target="_blank">https://mznrgntranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mznrgntranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/mznrgntranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ncode.syosetu.com/" target="_blank">https://ncode.syosetu.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ncode.syosetu.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ncode.syosetu.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://neocloudtranslations.wordpress.com/" target="_blank">https://neocloudtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/neocloudtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/neocloudtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://neverlandtranslations.wordpress.com/" target="_blank">https://neverlandtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/neverlandtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/neverlandtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nightingale33song.blogspot.com/" target="_blank">https://nightingale33song.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nightingale33song.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nightingale33song.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nightjarreads.com/" target="_blank">https://nightjarreads.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nightjarreads.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nightjarreads.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ninetysevenkoi.wordpress.com/" target="_blank">https://ninetysevenkoi.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ninetysevenkoi.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ninetysevenkoi.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nirellavtranslation.wordpress.com/" target="_blank">https://nirellavtranslation.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nirellavtranslation.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nirellavtranslation.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nobadnovel.com/" target="_blank">https://nobadnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nobadnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nobadnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nobody-translations.blogspot.com/" target="_blank">https://nobody-translations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nobody-translations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nobody-translations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noicetranslations.blogspot.com/" target="_blank">https://noicetranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noicetranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noicetranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nononosanctuary.xyz/" target="_blank">https://nononosanctuary.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nononosanctuary.xyz.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nononosanctuary.xyz.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noodlebrainsquad.org/" target="_blank">https://noodlebrainsquad.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noodlebrainsquad.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noodlebrainsquad.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nopa15.wordpress.com/" target="_blank">https://nopa15.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nopa15.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nopa15.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novatls.com/" target="_blank">https://novatls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novatls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novatls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novel-bin.net/" target="_blank">https://novel-bin.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel-bin.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel-bin.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novel178.wordpress.com/" target="_blank">https://novel178.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel178.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel178.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelangel.com/" target="_blank">https://novelangel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelangel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelangel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelarrow.com/" target="_blank">https://novelarrow.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelarrow.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelarrow.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelbuddy.com/" target="_blank">https://novelbuddy.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelbuddy.io/" target="_blank">https://novelbuddy.io/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.io.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.io.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelbuddy.me/" target="_blank">https://novelbuddy.me/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.me.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbuddy.me.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelbun.com/" target="_blank">https://novelbun.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbun.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelbun.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelceo.com/" target="_blank">https://novelceo.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelceo.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelceo.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelcool.com/" target="_blank">https://novelcool.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelcool.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelcool.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noveldeglace.com/" target="_blank">https://noveldeglace.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveldeglace.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveldeglace.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfire.net/" target="_blank">https://novelfire.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfire.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfire.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.com/" target="_blank">https://novelfull.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.in/" target="_blank">https://novelfull.in/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.in.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.in.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.me/" target="_blank">https://novelfull.me/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.me.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.me.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfull.net/" target="_blank">https://novelfull.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfull.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelhall.com/" target="_blank">https://novelhall.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelhall.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelhall.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelheal.wordpress.com/" target="_blank">https://novelheal.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelheal.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelheal.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelib.com/" target="_blank">https://novelib.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelib.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelib.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelight.net/" target="_blank">https://novelight.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelight.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelight.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novellatte.blogspot.com/" target="_blank">https://novellatte.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novellatte.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novellatte.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novellumina.com/" target="_blank">https://novellumina.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novellumina.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novellumina.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelnice.com/" target="_blank">https://novelnice.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelnice.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelnice.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelokur.com.tr/" target="_blank">https://novelokur.com.tr/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelokur.com.tr.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelokur.com.tr.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelphoenix.com/" target="_blank">https://novelphoenix.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelphoenix.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelphoenix.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelping.com/" target="_blank">https://novelping.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelping.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelping.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelrare.com/" target="_blank">https://novelrare.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelrare.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelrare.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelscanalations.wordpress.com/" target="_blank">https://novelscanalations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscanalations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscanalations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelscroll.com/" target="_blank">https://novelscroll.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscroll.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscroll.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelsdynasty.com/" target="_blank">https://novelsdynasty.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelsdynasty.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelsdynasty.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noveltoon.mobi/" target="_blank">https://noveltoon.mobi/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveltoon.mobi.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveltoon.mobi.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelversetranslations.com/" target="_blank">https://novelversetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelversetranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelversetranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelworldtranslations.blogspot.com/" target="_blank">https://novelworldtranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelworldtranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelworldtranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://noveostories.com/" target="_blank">https://noveostories.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveostories.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/noveostories.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novgo.net/" target="_blank">https://novgo.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novgo.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novgo.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nyx-translation.com/" target="_blank">https://nyx-translation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nyx-translation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nyx-translation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://nyxtranslation.home.blog/" target="_blank">https://nyxtranslation.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nyxtranslation.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/nyxtranslation.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oasistranslations.wordpress.com/" target="_blank">https://oasistranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oasistranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oasistranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oceanstale.com/" target="_blank">https://oceanstale.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oceanstale.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oceanstale.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://one-fourthassed.blogspot.com/" target="_blank">https://one-fourthassed.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/one-fourthassed.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/one-fourthassed.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oniichancorner.wordpress.com/" target="_blank">https://oniichancorner.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oniichancorner.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oniichancorner.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oniichanyamete.moe/" target="_blank">https://oniichanyamete.moe/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oniichanyamete.moe.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oniichanyamete.moe.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ontimestory.eu/" target="_blank">https://ontimestory.eu/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ontimestory.eu.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ontimestory.eu.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oppatranslations.com/" target="_blank">https://oppatranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oppatranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oppatranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://orchidtalestranslations.wordpress.com/" target="_blank">https://orchidtalestranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/orchidtalestranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/orchidtalestranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://orientalrabbit.wordpress.com/" target="_blank">https://orientalrabbit.wordpress.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/orientalrabbit.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ossantl.my.id/" target="_blank">https://ossantl.my.id/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ossantl.my.id.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ossantl.my.id.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://otakutl.blogspot.com/" target="_blank">https://otakutl.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/otakutl.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/otakutl.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://oyensblog.com/" target="_blank">https://oyensblog.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oyensblog.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/oyensblog.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pageintranslation.com/" target="_blank">https://pageintranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pageintranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pageintranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://panda-translations.com/" target="_blank">https://panda-translations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/panda-translations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/panda-translations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pasteltales.com/" target="_blank">https://pasteltales.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pasteltales.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pasteltales.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://peachpitting.com/" target="_blank">https://peachpitting.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/peachpitting.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/peachpitting.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://peachpuff.in/" target="_blank">https://peachpuff.in/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/peachpuff.in.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/peachpuff.in.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://penandpapertranslations.com/" target="_blank">https://penandpapertranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/penandpapertranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/penandpapertranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pengsocietyofdanmei.wordpress.com/" target="_blank">https://pengsocietyofdanmei.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pengsocietyofdanmei.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pengsocietyofdanmei.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://penguin-squad.com/" target="_blank">https://penguin-squad.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/penguin-squad.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/penguin-squad.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://peonynoveltl.blogspot.com/" target="_blank">https://peonynoveltl.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/peonynoveltl.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/peonynoveltl.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://phoenixwalktranslations.com/" target="_blank">https://phoenixwalktranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/phoenixwalktranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/phoenixwalktranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://piaotia.com/" target="_blank">https://piaotia.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piaotia.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piaotia.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://piaotian.com/" target="_blank">https://piaotian.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piaotian.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piaotian.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pienovels.com/" target="_blank">https://pienovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pienovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pienovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pigcow-translations.com/" target="_blank">https://pigcow-translations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pigcow-translations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pigcow-translations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pink-grapes.blogspot.com/" target="_blank">https://pink-grapes.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pink-grapes.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pink-grapes.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pinkmuffinyum.wordpress.com/" target="_blank">https://pinkmuffinyum.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pinkmuffinyum.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pinkmuffinyum.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://piperpickups.com/" target="_blank">https://piperpickups.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piperpickups.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piperpickups.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://piperpickups.wpcomstaging.com/" target="_blank">https://piperpickups.wpcomstaging.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piperpickups.wpcomstaging.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/piperpickups.wpcomstaging.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://plumlizi.com/" target="_blank">https://plumlizi.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/plumlizi.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/plumlizi.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://polterglast.blogspot.com/" target="_blank">https://polterglast.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/polterglast.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/polterglast.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://primodialtranslation.com/" target="_blank">https://primodialtranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/primodialtranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/primodialtranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ptwxz.com/" target="_blank">https://ptwxz.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ptwxz.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ptwxz.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ptz-ora.com/" target="_blank">https://ptz-ora.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ptz-ora.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ptz-ora.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://puffinfolio.com/" target="_blank">https://puffinfolio.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/puffinfolio.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/puffinfolio.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://puretl.com/" target="_blank">https://puretl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/puretl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/puretl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://purplelytranslations.com/" target="_blank">https://purplelytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/purplelytranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/purplelytranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://putttytranslations.wordpress.com/" target="_blank">https://putttytranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/putttytranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/putttytranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://quillofchaos.com/" target="_blank">https://quillofchaos.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/quillofchaos.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/quillofchaos.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://qxbluish.wordpress.com/" target="_blank">https://qxbluish.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/qxbluish.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/qxbluish.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://r18novel.com/" target="_blank">https://r18novel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/r18novel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/r18novel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://racoochoco.com/" target="_blank">https://racoochoco.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/racoochoco.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/racoochoco.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://raeinovels.com/" target="_blank">https://raeinovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/raeinovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/raeinovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://raindroptranslations.blogspot.com/" target="_blank">https://raindroptranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/raindroptranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/raindroptranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobes.net/" target="_blank">https://ranobes.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobes.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobes.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobes.top/" target="_blank">https://ranobes.top/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobes.top.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobes.top.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ravenarchives.com/" target="_blank">https://ravenarchives.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ravenarchives.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ravenarchives.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://razure.org/" target="_blank">https://razure.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/razure.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/razure.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://re-library.com/" target="_blank">https://re-library.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/re-library.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/re-library.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readerstream.wordpress.com/" target="_blank">https://readerstream.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readerstream.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readerstream.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readgon.com/" target="_blank">https://readgon.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readgon.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readgon.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readhive.org/" target="_blank">https://readhive.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readhive.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readhive.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readnovel.eu/" target="_blank">https://readnovel.eu/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readnovel.eu.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readnovel.eu.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readnovelfull.com/" target="_blank">https://readnovelfull.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readnovelfull.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readnovelfull.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://readwn.com/" target="_blank">https://readwn.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readwn.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/readwn.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://redlighttranslations.blogspot.com/" target="_blank">https://redlighttranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/redlighttranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/redlighttranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://redpanda-translations.com/" target="_blank">https://redpanda-translations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/redpanda-translations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/redpanda-translations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://revengernovel.com/" target="_blank">https://revengernovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/revengernovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/revengernovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rj-translations.blogspot.com/" target="_blank">https://rj-translations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rj-translations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rj-translations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rottentranslations.com/" target="_blank">https://rottentranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rottentranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rottentranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rottentranslations.wordpress.com/" target="_blank">https://rottentranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rottentranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rottentranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://royalroad.com/" target="_blank">https://royalroad.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/royalroad.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/royalroad.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://royaltywrites.com.ng/" target="_blank">https://royaltywrites.com.ng/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/royaltywrites.com.ng.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/royaltywrites.com.ng.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rpgnoob.wordpress.com/" target="_blank">https://rpgnoob.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rpgnoob.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rpgnoob.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rpgnovels.com/" target="_blank">https://rpgnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rpgnovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rpgnovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://rubymaybetranslations.com/" target="_blank">https://rubymaybetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rubymaybetranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/rubymaybetranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sabertoothtl.com/" target="_blank">https://sabertoothtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sabertoothtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sabertoothtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sabishiidesu.com/" target="_blank">https://sabishiidesu.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sabishiidesu.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sabishiidesu.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sakhyulations.com/" target="_blank">https://sakhyulations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sakhyulations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sakhyulations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sammyandpassion.com/" target="_blank">https://sammyandpassion.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sammyandpassion.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sammyandpassion.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://scribblehub.com/" target="_blank">https://scribblehub.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/scribblehub.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/scribblehub.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://secondlifetranslations.com/" target="_blank">https://secondlifetranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/secondlifetranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/secondlifetranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sereneandtranquil.wordpress.com/" target="_blank">https://sereneandtranquil.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sereneandtranquil.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sereneandtranquil.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shallotnoodle.wordpress.com/" target="_blank">https://shallotnoodle.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shallotnoodle.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shallotnoodle.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shalvationtranslations.wordpress.com/" target="_blank">https://shalvationtranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shalvationtranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shalvationtranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shanghaifantasy.com/" target="_blank">https://shanghaifantasy.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shanghaifantasy.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shanghaifantasy.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shmtranslations.com/" target="_blank">https://shmtranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shmtranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shmtranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://silvernekoscanlations.home.blog/" target="_blank">https://silvernekoscanlations.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/silvernekoscanlations.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/silvernekoscanlations.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://skydemonorder.com/" target="_blank">https://skydemonorder.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skydemonorder.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skydemonorder.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://skythewood.blogspot.com/" target="_blank">https://skythewood.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skythewood.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skythewood.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sleepytranslations.com/" target="_blank">https://sleepytranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sleepytranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sleepytranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://slimeytranslations.wordpress.com/" target="_blank">https://slimeytranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/slimeytranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/slimeytranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://smnovels.com/" target="_blank">https://smnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/smnovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/smnovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://snowycodex.com/" target="_blank">https://snowycodex.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/snowycodex.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/snowycodex.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://soafp.com/" target="_blank">https://soafp.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/soafp.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/soafp.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sodadays.blogspot.com/" target="_blank">https://sodadays.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sodadays.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sodadays.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sonicmtl.com/" target="_blank">https://sonicmtl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sonicmtl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sonicmtl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sousaku.blog/" target="_blank">https://sousaku.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sousaku.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sousaku.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sousetsuka.com/" target="_blank">https://sousetsuka.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sousetsuka.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sousetsuka.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://souzoukai.home.blog/" target="_blank">https://souzoukai.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/souzoukai.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/souzoukai.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://spaceformemory.wordpress.com/" target="_blank">https://spaceformemory.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/spaceformemory.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/spaceformemory.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://stabbingwithasyringe.home.blog/" target="_blank">https://stabbingwithasyringe.home.blog/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/stabbingwithasyringe.home.blog.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/stabbingwithasyringe.home.blog.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://starlit-tales.com/" target="_blank">https://starlit-tales.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starlit-tales.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starlit-tales.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://starlitscrolls.com/" target="_blank">https://starlitscrolls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starlitscrolls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starlitscrolls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://starrynightranslate.com/" target="_blank">https://starrynightranslate.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starrynightranslate.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/starrynightranslate.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://stattuce.blogspot.com/" target="_blank">https://stattuce.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/stattuce.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/stattuce.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://storiesrealm.com/" target="_blank">https://storiesrealm.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/storiesrealm.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/storiesrealm.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sugarxwater.wordpress.com/" target="_blank">https://sugarxwater.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sugarxwater.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sugarxwater.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sugoitranslations.wordpress.com/" target="_blank">https://sugoitranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sugoitranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sugoitranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sutekisteaktranslations.com/" target="_blank">https://sutekisteaktranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sutekisteaktranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sutekisteaktranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://suzurantranslations.wordpress.com/" target="_blank">https://suzurantranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/suzurantranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/suzurantranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sweetdreamstranslations.blogspot.com/" target="_blank">https://sweetdreamstranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sweetdreamstranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/sweetdreamstranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://system707.com/" target="_blank">https://system707.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/system707.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/system707.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://taffygirl13.wordpress.com/" target="_blank">https://taffygirl13.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/taffygirl13.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/taffygirl13.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://talesinthevalley.com/" target="_blank">https://talesinthevalley.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/talesinthevalley.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/talesinthevalley.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://taptotale.com/" target="_blank">https://taptotale.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/taptotale.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/taptotale.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://teanovel.com/" target="_blank">https://teanovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/teanovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/teanovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://thenightwithoutthedawn.blogspot.com/" target="_blank">https://thenightwithoutthedawn.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thenightwithoutthedawn.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thenightwithoutthedawn.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://thenoobtranslator.com/" target="_blank">https://thenoobtranslator.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thenoobtranslator.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thenoobtranslator.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://thesylthorian.com/" target="_blank">https://thesylthorian.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thesylthorian.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thesylthorian.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://thisseatisbored.com/" target="_blank">https://thisseatisbored.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thisseatisbored.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thisseatisbored.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tigertranslations.org/" target="_blank">https://tigertranslations.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tigertranslations.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tigertranslations.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tiramisutl.com/" target="_blank">https://tiramisutl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tiramisutl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tiramisutl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tlbyviridescent.blogspot.com/" target="_blank">https://tlbyviridescent.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tlbyviridescent.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tlbyviridescent.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://toasteful.com/" target="_blank">https://toasteful.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/toasteful.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/toasteful.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tomotranslations.com/" target="_blank">https://tomotranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tomotranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tomotranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://toonily.com/" target="_blank">https://toonily.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/toonily.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/toonily.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://torablue.blogspot.com/" target="_blank">https://torablue.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/torablue.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/torablue.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://transcendentaltls.com/" target="_blank">https://transcendentaltls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/transcendentaltls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/transcendentaltls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://translatingsloth.blogspot.com/" target="_blank">https://translatingsloth.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translatingsloth.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translatingsloth.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://translatinotaku.net/" target="_blank">https://translatinotaku.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translatinotaku.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translatinotaku.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://translation.craneanime.xyz/" target="_blank">https://translation.craneanime.xyz/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translation.craneanime.xyz.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/translation.craneanime.xyz.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://transweaver.com/" target="_blank">https://transweaver.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/transweaver.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/transweaver.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tranzgeek.wordpress.com/" target="_blank">https://tranzgeek.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tranzgeek.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tranzgeek.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://trialntried.wordpress.com/" target="_blank">https://trialntried.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/trialntried.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/trialntried.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tseirptranslations.com/" target="_blank">https://tseirptranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tseirptranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tseirptranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tslilyarchive.store/" target="_blank">https://tslilyarchive.store/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tslilyarchive.store.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tslilyarchive.store.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tunovelaligera.com/" target="_blank">https://tunovelaligera.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tunovelaligera.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tunovelaligera.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://turtleraine.com/" target="_blank">https://turtleraine.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/turtleraine.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/turtleraine.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tuziyiyis.blogspot.com/" target="_blank">https://tuziyiyis.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tuziyiyis.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tuziyiyis.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://twomoonslibrary.com/" target="_blank">https://twomoonslibrary.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/twomoonslibrary.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/twomoonslibrary.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://unlimitednovelfailures.mangamatters.com/" target="_blank">https://unlimitednovelfailures.mangamatters.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/unlimitednovelfailures.mangamatters.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/unlimitednovelfailures.mangamatters.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://unrivalled.site/" target="_blank">https://unrivalled.site/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/unrivalled.site.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/unrivalled.site.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://velicresrealm.com/" target="_blank">https://velicresrealm.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/velicresrealm.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/velicresrealm.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://versevoyageworld.com/" target="_blank">https://versevoyageworld.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/versevoyageworld.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/versevoyageworld.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://virlyce.com/" target="_blank">https://virlyce.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/virlyce.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/virlyce.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://vistranslations.wordpress.com/" target="_blank">https://vistranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vistranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vistranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://vmnovels.com/" target="_blank">https://vmnovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vmnovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vmnovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://volarereads.com/" target="_blank">https://volarereads.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/volarereads.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/volarereads.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://vritrascans.com/" target="_blank">https://vritrascans.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vritrascans.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/vritrascans.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wanderinginn.com/" target="_blank">https://wanderinginn.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wanderinginn.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wanderinginn.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://watdameow.wordpress.com/" target="_blank">https://watdameow.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/watdameow.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/watdameow.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wattpad.com/" target="_blank">https://wattpad.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wattpad.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wattpad.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wbnovel.com/" target="_blank">https://wbnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wbnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wbnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://weavingadreaminadream.wordpress.com/" target="_blank">https://weavingadreaminadream.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/weavingadreaminadream.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/weavingadreaminadream.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://webfic.com/" target="_blank">https://webfic.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/webfic.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/webfic.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa">🖼️</span></td>
 <td><a href="https://webtoons.com/" target="_blank">https://webtoons.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/webtoons.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/webtoons.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wetriedtls.com/" target="_blank">https://wetriedtls.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wetriedtls.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wetriedtls.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://whimsicalreads.com/" target="_blank">https://whimsicalreads.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whimsicalreads.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whimsicalreads.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://whitemoonlighttranslations.com/" target="_blank">https://whitemoonlighttranslations.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whitemoonlighttranslations.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whitemoonlighttranslations.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://whiteskytranslations.wordpress.com/" target="_blank">https://whiteskytranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whiteskytranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/whiteskytranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://willothewisp.to/" target="_blank">https://willothewisp.to/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/willothewisp.to.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/willothewisp.to.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wntl.net/" target="_blank">https://wntl.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wntl.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wntl.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wondernovels.com/" target="_blank">https://wondernovels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wondernovels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wondernovels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://woopread.com/" target="_blank">https://woopread.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/woopread.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/woopread.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wordrain69.com/" target="_blank">https://wordrain69.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wordrain69.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wordrain69.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wordstotellfeelingstoshow.com/" target="_blank">https://wordstotellfeelingstoshow.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wordstotellfeelingstoshow.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wordstotellfeelingstoshow.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wujizun.com/" target="_blank">https://wujizun.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wujizun.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wujizun.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxia.click/" target="_blank">https://wuxia.click/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxia.click.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxia.click.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiabox.com/" target="_blank">https://wuxiabox.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiabox.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiabox.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiadreams.com/" target="_blank">https://wuxiadreams.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiadreams.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiadreams.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiasky.net/" target="_blank">https://wuxiasky.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiasky.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiasky.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiasociety.com/" target="_blank">https://wuxiasociety.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiasociety.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiasociety.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaspot.com/" target="_blank">https://wuxiaspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.com/" target="_blank">https://wuxiaworld.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.eu/" target="_blank">https://wuxiaworld.eu/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.eu.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.eu.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.site/" target="_blank">https://wuxiaworld.site/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.site.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.site.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wwyxhqc.wordpress.com/" target="_blank">https://wwyxhqc.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wwyxhqc.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wwyxhqc.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wyrdtranslations.blogspot.com/" target="_blank">https://wyrdtranslations.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wyrdtranslations.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wyrdtranslations.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xantandminions.wordpress.com/" target="_blank">https://xantandminions.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xantandminions.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xantandminions.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xbanxia.com/" target="_blank">https://xbanxia.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xbanxia.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xbanxia.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xiaowaz.fr/" target="_blank">https://xiaowaz.fr/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xiaowaz.fr.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xiaowaz.fr.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xperimentalhamid.com/" target="_blank">https://xperimentalhamid.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xperimentalhamid.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xperimentalhamid.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xtraordinarytl.com/" target="_blank">https://xtraordinarytl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xtraordinarytl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xtraordinarytl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://yumeneijiworks.com/" target="_blank">https://yumeneijiworks.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yumeneijiworks.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yumeneijiworks.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://yunyuntranslations.wordpress.com/" target="_blank">https://yunyuntranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yunyuntranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yunyuntranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://yuritranslations.wordpress.com/" target="_blank">https://yuritranslations.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yuritranslations.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/yuritranslations.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zetrotranslation.com/" target="_blank">https://zetrotranslation.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zetrotranslation.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zetrotranslation.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zhuzhiteahouse.com/" target="_blank">https://zhuzhiteahouse.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhuzhiteahouse.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhuzhiteahouse.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zirusmusings.net/" target="_blank">https://zirusmusings.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zirusmusings.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zirusmusings.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zkytl.wordpress.com/" target="_blank">https://zkytl.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zkytl.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zkytl.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2553,17 +2573,17 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelaenespanol.com/" target="_blank">https://novelaenespanol.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelaenespanol.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelaenespanol.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://saitoutl.com/" target="_blank">https://saitoutl.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/saitoutl.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/saitoutl.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://skynovels.net/" target="_blank">https://skynovels.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skynovels.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/skynovels.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2581,22 +2601,22 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fr.wikisource.org/" target="_blank">https://fr.wikisource.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fr.wikisource.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/fr.wikisource.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://j-garden.fr/" target="_blank">https://j-garden.fr/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/j-garden.fr.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/j-garden.fr.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelfrance.fr/" target="_blank">https://novelfrance.fr/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfrance.fr.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelfrance.fr.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://warriorlegendtrad.wordpress.com/" target="_blank">https://warriorlegendtrad.wordpress.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/warriorlegendtrad.wordpress.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/warriorlegendtrad.wordpress.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2614,27 +2634,27 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://grensia.blogspot.com/" target="_blank">https://grensia.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/grensia.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/grensia.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://indowebnovel.com/" target="_blank">https://indowebnovel.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/indowebnovel.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/indowebnovel.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelgo.id/" target="_blank">https://novelgo.id/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelgo.id.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelgo.id.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zhi-end.blogspot.co.id/" target="_blank">https://zhi-end.blogspot.co.id/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhi-end.blogspot.co.id.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhi-end.blogspot.co.id.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://zhi-end.blogspot.com/" target="_blank">https://zhi-end.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhi-end.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/zhi-end.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2652,22 +2672,22 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://akatsuki-novels.com/" target="_blank">https://akatsuki-novels.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akatsuki-novels.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/akatsuki-novels.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kakuyomu.jp/" target="_blank">https://kakuyomu.jp/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kakuyomu.jp.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kakuyomu.jp.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pixiv.net/" target="_blank">https://pixiv.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pixiv.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/pixiv.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://solispia.com/" target="_blank">https://solispia.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/solispia.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/solispia.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2685,7 +2705,7 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://thebukuz.com/" target="_blank">https://thebukuz.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thebukuz.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/thebukuz.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2703,12 +2723,12 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelmania.com.br/" target="_blank">https://novelmania.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelmania.com.br.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelmania.com.br.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tsundoku.com.br/" target="_blank">https://tsundoku.com.br/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tsundoku.com.br.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tsundoku.com.br.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2726,42 +2746,47 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://litnet.com/" target="_blank">https://litnet.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/litnet.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/litnet.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobe-novels.ru/" target="_blank">https://ranobe-novels.ru/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobe-novels.ru.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobe-novels.ru.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobe.me/" target="_blank">https://ranobe.me/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobe.me.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobe.me.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobelib.me/" target="_blank">https://ranobelib.me/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobelib.me.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobelib.me.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ranobes.com/" target="_blank">https://ranobes.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobes.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ranobes.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://renovels.org/" target="_blank">https://renovels.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/renovels.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/renovels.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ru.wikisource.org/" target="_blank">https://ru.wikisource.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ru.wikisource.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ru.wikisource.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
+<td></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://tl.rulate.ru/" target="_blank">https://tl.rulate.ru/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tl.rulate.ru.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.ru/" target="_blank">https://wuxiaworld.ru/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.ru.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.ru.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2779,12 +2804,12 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnmakineceviri.blogspot.com/" target="_blank">https://lnmakineceviri.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmakineceviri.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmakineceviri.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://turkcenoveloku.blogspot.com/" target="_blank">https://turkcenoveloku.blogspot.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/turkcenoveloku.blogspot.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/turkcenoveloku.blogspot.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2802,47 +2827,47 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://docln.net/" target="_blank">https://docln.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/docln.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/docln.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dtruyen.com/" target="_blank">https://dtruyen.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dtruyen.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dtruyen.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyencom.com/" target="_blank">https://truyencom.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyencom.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyencom.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyenfull.live/" target="_blank">https://truyenfull.live/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.live.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.live.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyenfull.today/" target="_blank">https://truyenfull.today/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.today.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.today.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyenfull.vn/" target="_blank">https://truyenfull.vn/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.vn.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenfull.vn.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyenhoan.com/" target="_blank">https://truyenhoan.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenhoan.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenhoan.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://truyenyy.mobi/" target="_blank">https://truyenyy.mobi/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenyy.mobi.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/truyenyy.mobi.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wetruyen.com/" target="_blank">https://wetruyen.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wetruyen.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wetruyen.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2860,112 +2885,112 @@ We are supporting 559 sources with 0 crawlers and 559 [definitions](https://gith
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://17k.com/" target="_blank">https://17k.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/17k.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/17k.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://256wx.org/" target="_blank">https://256wx.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/256wx.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/256wx.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://52shuku.net/" target="_blank">https://52shuku.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/52shuku.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/52shuku.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://biquge365.net/" target="_blank">https://biquge365.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/biquge365.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/biquge365.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://bixiange.top/" target="_blank">https://bixiange.top/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bixiange.top.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/bixiange.top.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://book.qq.com/" target="_blank">https://book.qq.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/book.qq.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/book.qq.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://czbooks.net/" target="_blank">https://czbooks.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/czbooks.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/czbooks.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://dmxs.org/" target="_blank">https://dmxs.org/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dmxs.org.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/dmxs.org.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://esjzone.cc/" target="_blank">https://esjzone.cc/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/esjzone.cc.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/esjzone.cc.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ffxs8.com/" target="_blank">https://ffxs8.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ffxs8.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ffxs8.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://ixdzs.tw/" target="_blank">https://ixdzs.tw/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ixdzs.tw.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/ixdzs.tw.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://jpxs123.cc/" target="_blank">https://jpxs123.cc/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jpxs123.cc.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/jpxs123.cc.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://kanunu8.com/" target="_blank">https://kanunu8.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kanunu8.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/kanunu8.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novel543.com/" target="_blank">https://novel543.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel543.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novel543.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://powanjuan.cc/" target="_blank">https://powanjuan.cc/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/powanjuan.cc.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/powanjuan.cc.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://shubaow.net/" target="_blank">https://shubaow.net/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shubaow.net.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shubaow.net.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://trxs.cc/" target="_blank">https://trxs.cc/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/trxs.cc.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/trxs.cc.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://tw.hjwzw.com/" target="_blank">https://tw.hjwzw.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tw.hjwzw.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/tw.hjwzw.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://twkan.com/" target="_blank">https://twkan.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/twkan.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/twkan.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://uukanshu.cc/" target="_blank">https://uukanshu.cc/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/uukanshu.cc.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/uukanshu.cc.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wtr-lab.com/" target="_blank">https://wtr-lab.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wtr-lab.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/wtr-lab.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://xbiquge345.com/" target="_blank">https://xbiquge345.com/</a></td>
-<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xbiquge345.com.yaml" title="25 December 2026 03:14:57 PM (UTC+0)">definition</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/xbiquge345.com.yaml" title="25 December 2026 03:36:38 PM (UTC+0)">definition</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -2981,7 +3006,7 @@ an empty book.
 
 <!-- auto generated rejected sources list -->
 
-We have rejected 488 sources due to the following reasons.
+We have rejected 486 sources due to the following reasons.
 
 <table>
 <tbody>
@@ -2989,7 +3014,7 @@ We have rejected 488 sources due to the following reasons.
 <th>Rejection Cause</th>
 </tr>
 <tr><td><a href="https://18.foxaholic.com/" target="_blank">https://18.foxaholic.com/</a></td>
-<td>This section holds only stories for adults, which are not collected here. Checked 2026-12-25.</td>
+<td>Not confirmed yet. A bot check stands in front of every page, and it has not been passed so far. Checked 2026-12-25.</td>
 </tr>
 <tr><td><a href="https://1ksy.com/" target="_blank">https://1ksy.com/</a></td>
 <td>Web server is down. Recorded by lightnovel-crawler before 2026-12-25.</td>
@@ -3554,9 +3579,6 @@ We have rejected 488 sources due to the following reasons.
 </tr>
 <tr><td><a href="https://listnovel.com/" target="_blank">https://listnovel.com/</a></td>
 <td>Redirects to an ad click tracker.</td>
-</tr>
-<tr><td><a href="https://literotica.com/" target="_blank">https://literotica.com/</a></td>
-<td>The site publishes adult stories only, which this collection does not cover. Checked 2026-12-25.</td>
 </tr>
 <tr><td><a href="https://ln.hako.re/" target="_blank">https://ln.hako.re/</a></td>
 <td>Moved to https://ln.hako.vn. Recorded by lightnovel-crawler before 2026-12-25.</td>
@@ -4214,9 +4236,6 @@ We have rejected 488 sources due to the following reasons.
 </tr>
 <tr><td><a href="https://tipnovel.com/" target="_blank">https://tipnovel.com/</a></td>
 <td>No response direct or through the tor pool.</td>
-</tr>
-<tr><td><a href="https://tl.rulate.ru/" target="_blank">https://tl.rulate.ru/</a></td>
-<td>2026-08-12: confirmed login-gated, and it is the chapters rather than the list. The book page lists its rows to anyone — 36 on the novel measured, with the paid ones marked — but the chapter page answers with 529 characters of page furniture and no prose.</td>
 </tr>
 <tr><td><a href="https://toc.qidianunderground.org/" target="_blank">https://toc.qidianunderground.org/</a></td>
 <td>Parked. No usable response direct, through the tor pool, or in a browser.</td>

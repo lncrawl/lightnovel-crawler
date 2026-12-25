@@ -1,5 +1,5 @@
 {
-  "v": 1798211696,
+  "v": 1798212998,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -8,7 +8,7 @@
     "pypi": "https://pypi.org/project/lightnovel-crawler/4.14.0/"
   },
   "rejected": {
-    "https://18.foxaholic.com/": "This section holds only stories for adults, which are not collected here. Checked 2026-12-25.",
+    "https://18.foxaholic.com/": "Not confirmed yet. A bot check stands in front of every page, and it has not been passed so far. Checked 2026-12-25.",
     "https://1ksy.com/": "Web server is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://1stkissnovel.love/": "No response direct or through the tor pool.",
     "https://1stkissnovel.org/": "Domain is parked on parklogic.",
@@ -197,7 +197,6 @@
     "https://lightnovelsonl.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://lightnovelworld.com/": "Serves a Light Novel World platform shutdown notice: 4 KB, one link, no novels.",
     "https://listnovel.com/": "Redirects to an ad click tracker.",
-    "https://literotica.com/": "The site publishes adult stories only, which this collection does not cover. Checked 2026-12-25.",
     "https://ln.hako.re/": "Moved to https://ln.hako.vn. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://ln.hako.vn/": "The site scrambles the text of its chapters on purpose, so that it reads only in its own pages. Checked 2026-12-25.",
     "https://lnindo.org/": "Not crawler friendly. Recorded by lightnovel-crawler before 2026-12-25.",
@@ -417,7 +416,6 @@
     "https://tapread.com/": "A paid platform. Of three novels checked, 6 to 13 chapters were free out of 180 to 1,060. Checked 2026-12-25.",
     "https://tiknovel.com/": "No longer provides lightnovels. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://tipnovel.com/": "No response direct or through the tor pool.",
-    "https://tl.rulate.ru/": "2026-08-12: confirmed login-gated, and it is the chapters rather than the list. The book page lists its rows to anyone — 36 on the novel measured, with the paid ones marked — but the chapter page answers with 529 characters of page furniture and no prose.",
     "https://toc.qidianunderground.org/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://tocqidianunderground.blogspot.com/": "An old blog of link lists. The links lead to other sites, some through a paid link shortener, and it holds no chapters of its own. Checked 2026-12-25.",
     "https://toon69.com/": "Domain is parked on parklogic.",
