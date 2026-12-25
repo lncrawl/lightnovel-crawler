@@ -19,7 +19,10 @@ import re
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
-from ..core import Chapter, Novel, PageSoup, SoupTemplate
+from scraper import PageSoup
+
+from .models import Chapter, Novel
+from .template import SoupTemplate
 
 logger = logging.getLogger(__name__)
 

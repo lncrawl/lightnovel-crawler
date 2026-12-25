@@ -317,18 +317,6 @@ class AppConfig(_Section):
         return APP_DIR
 
     @property
-    def openai_key(self) -> Annotated[str, Sensitive]:
-        """OpenAI API Key.
-
-        Your key for OpenAI or compatible APIs. Leave empty if you do not use those features.
-        """
-        return self._get("openai_api_key", "")
-
-    @openai_key.setter
-    def openai_key(self, v: str) -> None:
-        self._set("openai_api_key", v)
-
-    @property
     def github_token(self) -> Annotated[str, Sensitive]:
         """Github Token.
 

@@ -20,7 +20,7 @@ def get_config(
     Get configuration value by path name.
 
     Examples:
-        lncrawl config get app openai_api_key
+        lncrawl config get app admin_email
         lncrawl config get mail smtp_port -f yaml
         lncrawl config get crawler runner_concurrency
     """

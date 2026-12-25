@@ -246,13 +246,19 @@ class Sources:
 
     def _load_tiers(self) -> None:
         # import legacy crawlers (TODO: to be discontinued)
-        self.load_crawlers(
-            *ctx.config.crawler.local_sources.glob("**/*.py"),
-            *ctx.config.crawler.user_sources.glob("**/*.py"),
-        )
+        root = ctx.config.crawler.user_sources
+        listed = {info.file_path for info in self._index.crawlers.values()}
+        published: list[Path] = []
+        unlisted: list[Path] = []
+        for file in root.glob("**/*.py"):
+            known = file.relative_to(root.parent).as_posix() in listed
+            (published if known else unlisted).append(file)
+        self.load_crawlers(*ctx.config.crawler.local_sources.glob("**/*.py"), *published)
 
         # load the new specs tier
         self.load_specs()
+
+        self.load_unlisted(*unlisted)
 
         # what an administrator changed here comes before either
         for crawler in load_local():
@@ -266,6 +272,21 @@ class Sources:
             if self._signal.is_set():
                 return
             self.add_crawler(crawler)
+
+    def load_unlisted(self, *files: Path) -> None:
+        """Load the files in the download folder that no index lists, for the hosts left over.
+
+        They are crawlers somebody added, or ones that a version before 4.15 downloaded and never
+        deleted. Nothing tells the two apart, so neither may take a host from the definitions, be it
+        served or turned off there.
+        """
+        known = {*self.sources, *load_disabled(ctx.config.crawler.spec_sources)}
+        for crawler in batch_import(*files):
+            if self._signal.is_set():
+                return
+            crawler.base_url = [url for url in crawler.base_url if extract_host(url) not in known]
+            if crawler.base_url:
+                self.add_crawler(crawler)
 
     def load_specs(self):
         """Register the spec tier, if there is one.
@@ -322,7 +343,6 @@ class Sources:
         else:
             logger.info(f"Found non-indexed crawler: {name}")
             info = create_crawler_info(crawler)
-            self._index.crawlers[cid] = info
 
         # skip this crawler if something already registered outranks it
         current = self.crawlers.get(cid)
@@ -545,7 +565,7 @@ class Sources:
         Deliberately not registered as a source: it has no `base_url`, answers for any
         host, and must never be mistaken for one that has been verified against the site.
         """
-        from ...templates.generic import GenericCrawler
+        from ...core.generic import GenericCrawler
 
         origin = f"{urlsplit(url).scheme or 'https'}://{urlsplit(url).netloc}/"
         ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
