@@ -5,6 +5,8 @@ import logging
 from pathlib import Path
 import time
 
+import httpx
+
 from ..context import ctx
 from ..core.tiers import SPEC
 from ..dao import User
@@ -12,6 +14,8 @@ from ..exceptions import ServerErrors
 from ..server.models import CrawlerIndex, PRCreateRequest, PRResponse
 from ..utils.event_lock import EventLock
 from ..utils.github import GithubClient
+from .sources.local import check_spec, spec_file
+from .sources.spec_tier import is_spec
 
 logger = logging.getLogger(__name__)
 
@@ -54,17 +58,15 @@ class GitHubService:
         return file.read_text(encoding="utf-8")
 
     def fetch_source_pr(self, domain: str) -> PRResponse:
+        ctx.sources.ensure_load()
+        source = ctx.sources.sources.get(domain)
+        in_specs = source is None or source.tier == SPEC
         branch = f"fix/{domain}"
-        with GithubClient() as gh:
+        with GithubClient.for_specs() if in_specs else GithubClient() as gh:
             pr = gh.find_open_pr(branch)
             if not pr:
                 raise ServerErrors.not_found.with_extra("No PR found for the domain")
-
-            return PRResponse(
-                url=pr["html_url"],
-                number=pr["number"],
-                branch=pr["head"]["ref"],
-            )
+            return _as_response(pr)
 
     def create_source_pr(
         self,
@@ -72,46 +74,82 @@ class GitHubService:
         domain: str,
         req: PRCreateRequest,
     ) -> PRResponse:
-        source = ctx.sources.get_source(domain)
-        if source.tier == SPEC:
-            raise ServerErrors.invalid_input.with_extra(
-                f"This source is not a Python crawler. Edit it at {source.github_url}"
-            )
+        """Propose *req* to the repository its kind of source lives in.
 
+        A definition may be for a site nobody has yet, or one that has a Python crawler.
+        """
+        if is_spec(req.content):
+            problems = check_spec(domain, req.content)
+            if problems:
+                raise ServerErrors.invalid_input.with_extra(problems[0].describe())
+            file_path = spec_file(domain)
+            client = GithubClient.for_specs()
+        else:
+            source = ctx.sources.get_source(domain)
+            if source.tier == SPEC:
+                raise ServerErrors.invalid_input.with_extra(
+                    "This source is a definition, which starts with `spec: 1`"
+                )
+            file_path = source.file_path
+            client = GithubClient()
+
+        with client as gh:
+            try:
+                return self._propose(gh, user, domain, file_path, req)
+            except httpx.HTTPStatusError as err:
+                if err.response.status_code in (401, 403, 404):
+                    raise ServerErrors.server_error.with_extra(
+                        f"The GitHub token of this server cannot write to {gh.repo}"
+                    ) from err
+                raise
+
+    def _propose(
+        self,
+        gh: GithubClient,
+        user: User,
+        domain: str,
+        file_path: str,
+        req: PRCreateRequest,
+    ) -> PRResponse:
         branch = f"fix/{domain}"
-        title = req.title.strip().capitalize()
+        title = req.title.strip().capitalize() or f"Update {domain}"
         body = req.body
 
         user_hash = hashlib.shake_256(user.email.encode()).hexdigest(6)
         labels = ["source-update", f"user:{user_hash}"]
 
-        with GithubClient() as gh:
-            pr = gh.find_open_pr(branch)
-            if not pr:
-                gh.ensure_branch(branch)
+        pr = gh.find_open_pr(branch)
+        if not pr:
+            gh.ensure_branch(branch)
 
-            committed = gh.commit_file(
-                message=title,
+        committed = gh.commit_file(
+            message=title,
+            branch=branch,
+            content=req.content,
+            file_path=file_path,
+            user_name=user.name or "Server User",
+            user_email=user.email,
+        )
+        if file_path.startswith("specs/"):
+            # A site there is either served or turned off, never both.
+            gh.delete_file(
+                message=f"Turn {domain} back on",
                 branch=branch,
-                content=req.content,
-                file_path=source.file_path,
-                user_name=user.name or "Server User",
-                user_email=user.email,
+                file_path=file_path.replace("specs/", "disabled/", 1),
             )
 
-            if pr:
-                gh.update_pr(pr["number"], title, body)
-            elif not committed:
-                raise ServerErrors.invalid_input.with_extra(
-                    "Source content is identical to the current version"
-                )
-            else:
-                pr = gh.create_pr(title, body, branch)
-
-            gh.add_labels(pr["number"], labels)
-
-            return PRResponse(
-                url=pr["html_url"],
-                number=pr["number"],
-                branch=pr["head"]["ref"],
+        if pr:
+            gh.update_pr(pr["number"], title, body)
+        elif not committed:
+            raise ServerErrors.invalid_input.with_extra(
+                "Source content is identical to the current version"
             )
+        else:
+            pr = gh.create_pr(title, body, branch)
+
+        gh.add_labels(pr["number"], labels)
+        return _as_response(pr)
+
+
+def _as_response(pr: dict) -> PRResponse:
+    return PRResponse(url=pr["html_url"], number=pr["number"], branch=pr["head"]["ref"])

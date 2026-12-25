@@ -24,6 +24,7 @@ from .helper import (
     load_offline_source,
     save_source,
 )
+from .local import load_local, remove_local, save_local
 from .spec_sync import sync_specs
 from .spec_tier import available, load_specs
 from .tester import run_crawler_test
@@ -59,8 +60,10 @@ class Sources:
     @property
     def etag(self) -> str:
         """Changes whenever the list of sources does, whichever tier the change came from."""
-        specs = max((i.version for i in self.sources.values() if i.tier == SPEC), default=0)
-        return f"{self.version}-{len(self.sources)}-{specs}"
+        items = list(self.sources.values())
+        specs = max((i.version for i in items if i.tier == SPEC), default=0)
+        local = sum(i.version for i in items if i.is_local)
+        return f"{self.version}-{len(items)}-{specs}-{local}"
 
     def is_rejected(self, url: str) -> str | None:
         host = extract_host(url)
@@ -227,6 +230,10 @@ class Sources:
                 # load the new specs tier
                 self.load_specs()
 
+                # what an administrator changed here comes before either
+                for crawler in load_local():
+                    self.add_local(crawler)
+
                 self.log_tier_tally()
         except AbortedException:
             pass
@@ -295,6 +302,34 @@ class Sources:
             if self._signal.is_set():
                 return
             self.add_source(url, info, tier)
+
+    def add_local(self, crawler: type[Crawler]) -> None:
+        """Serve the hosts of *crawler* with it, whatever else claims them."""
+        info = create_crawler_info(crawler)
+        self.info[info.id] = info
+        self.crawlers[info.id] = crawler
+        for url in crawler.base_url:
+            item = create_source_item(url, info, self.rejected, getattr(crawler, "tier", LEGACY))
+            item.is_local = True
+            self.sources[item.domain] = item
+            self._store.insert(normalize_url(url), item.domain)
+
+    def save_local(self, domain: str, content: str) -> SourceItem:
+        """Serve *domain* on this server with *content* from now on."""
+        self.ensure_load()
+        host = self.get_domain(f"https://{domain}/")
+        for crawler in save_local(host, content, self.sources.get(host)):
+            self.add_local(crawler)
+        return self.get_source(host)
+
+    def remove_local(self, domain: str) -> SourceItem | None:
+        """Go back to the published source for *domain*. None if nothing is published."""
+        self.ensure_load()
+        host = extract_host(f"https://{domain}/")
+        if not remove_local(host, self.sources.get(host)):
+            raise ServerErrors.not_found.with_extra(f"{host} has no local source")
+        self.load_index(self._index)
+        return self.sources.get(host)
 
     def add_source(self, url: str, info: CrawlerInfo, tier: str = LEGACY):
         item = create_source_item(url, info, self.rejected, tier)

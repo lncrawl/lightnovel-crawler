@@ -3,7 +3,7 @@ import hashlib
 import types
 from typing import Any
 
-from scraper import extract_base
+from scraper import extract_base, extract_host
 
 from lncrawl.context import ctx
 from lncrawl.core import Chapter, Crawler, Novel, PageSoup
@@ -21,7 +21,7 @@ def parse_content(host: str, content: str) -> type[Crawler]:
     exec(compile(content, module.__file__, "exec"), module.__dict__)
     for constructor in extract_crawlers(module):
         for url in constructor.base_url:
-            if host == extract_base(url):
+            if extract_host(host) == extract_host(url):
                 return constructor
     raise RuntimeError(f"No crawler found for {host}")
 

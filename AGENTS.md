@@ -136,6 +136,11 @@ each file into a `Crawler`. A spec serves a host only when no Python crawler cla
 `use_spec_sources` is on. The sync is all or nothing, never raises, and leaves a sibling checkout
 or `LNCRAWL_SPECS_PATH` alone. Specs are never written to the source index.
 
+What an administrator adds or edits on a server is kept in `APP_DIR/sources-local` by `local.py` and
+serves its hosts ahead of both tiers, without a reload. No sync touches that folder, and a file in it is
+dropped once the same text is published. New sources are always definitions, and pull requests for them go
+to `lncrawl/sources`, so the server's GitHub token needs write access to both repositories.
+
 ### Persistence
 
 SQLModel/SQLAlchemy; models in [lncrawl/dao/](lncrawl/dao/) (all extend `BaseTable`: UUID id,

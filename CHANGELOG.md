@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Sites without a Python crawler can now come from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. Existing crawlers are unaffected. A setting, off by default, prefers the definition where both exist.
 
+- **Administrators can add and edit sources on their own server.** A site is added from the link of one of its novels where a known template reads it, and a change is used right away, before it is published. Pull requests for declarative definitions go to `lncrawl/sources`, which the server's GitHub token needs write access to.
+
 - **Novels record more about themselves**: status, genres, alternative titles, translators, editors and publishers, wherever a source reports them.
 
 ### Changed

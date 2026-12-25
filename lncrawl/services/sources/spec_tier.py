@@ -162,27 +162,28 @@ def is_spec(content: str) -> bool:
     return re.search(r"^spec:\s*\d", content, re.MULTILINE) is not None
 
 
-def parse_spec(root: Path | None, host: str, content: str) -> type[Crawler]:
-    """A Crawler for a definition that is not on disk, such as one being edited.
+def parse_spec(
+    root: Path | None, host: str, content: str, file: Path | None = None
+) -> type[Crawler]:
+    """A Crawler for a definition that is not among the published ones, such as one being edited.
 
-    The bases and hooks it names are still read from *root*.
+    The bases and hooks it names are still read from *root*. *file* is where the content is kept,
+    if it is.
     """
     if root is None:
         raise RuntimeError("The declarative sources have not been downloaded yet")
     if not available():
         raise RuntimeError(_requirement_hint())
 
-    from sourcelib import SourceSpec  # type: ignore[import-not-found]
-    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
-    from sourcelib.spec.inherit import resolve_document  # type: ignore[import-not-found]
-    from sourcelib.spec.parse import parse_yaml  # type: ignore[import-not-found]
+    from sourcelib.repository import Repository, normalise_host  # type: ignore
 
     host = normalise_host(host)
-    path = root / "specs" / f"{host}.yaml"
-    spec = SourceSpec.model_validate(resolve_document(parse_yaml(content), root=root, origin=path))
-    if spec.base_url is None or normalise_host(str(spec.base_url)) != host:
-        raise RuntimeError(f"The definition is for {spec.base_url}, not for {host}")
-    return build_crawler(spec, root, host, path)
+    repository = Repository(root)
+    path = repository.spec_path(host)
+    problems = repository.problems(path, content)
+    if problems:
+        raise RuntimeError("\n".join(f"line {p.line}: {p}" if p.line else str(p) for p in problems))
+    return build_crawler(repository.read(path, content), root, host, file or path)
 
 
 def _mtime(path: Path) -> int:

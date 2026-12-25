@@ -75,6 +75,11 @@ class SourceItem(_CommonSourceInfo):
         "'legacy' for a Python crawler. Decides precedence when both exist.",
     )
 
+    is_local: bool = Field(
+        default=False,
+        description="True if an administrator added or edited this source on this server",
+    )
+
     def __hash__(self) -> int:
         return hash(self.domain)
 
@@ -82,6 +87,45 @@ class SourceItem(_CommonSourceInfo):
 class CrawlerTestRequest(BaseModel):
     url: str = Field(..., description="Novel URL to fetch with the crawler")
     content: str = Field(..., description="Crawler source code to test")
+
+
+class SourceContent(BaseModel):
+    content: str = Field(..., description="Source code or definition")
+
+
+class SourceProblem(BaseModel):
+    line: int | None = Field(
+        default=None, description="Line it is on, or None if the document has none for it"
+    )
+    field: str = Field(default="", description="Dotted path of the field")
+    message: str = Field(..., description="What is wrong")
+
+    def describe(self) -> str:
+        where = f"line {self.line}: " if self.line else ""
+        return where + (f"{self.field}: {self.message}" if self.field else self.message)
+
+
+class SourceDraftRequest(BaseModel):
+    url: str = Field(..., description="Address of a novel on the site")
+
+
+class DraftAttempt(BaseModel):
+    base: str = Field(..., description="Name of the base that was tried")
+    chapters: int = Field(default=0, description="Chapters it found")
+    readable: int = Field(default=0, description="Sampled chapters it could read")
+    sampled: int = Field(default=0, description="Chapters it was asked to read")
+
+
+class SourceDraft(BaseModel):
+    """The first version of a definition, made from a link."""
+
+    host: str = Field(..., description="Domain the definition is for")
+    url: str = Field(..., description="Novel it was tried on")
+    text: str = Field(default="", description="The definition. A blank one if nothing matched")
+    base: str | None = Field(default=None, description="Base that reads the site, if one does")
+    known: bool = Field(default=False, description="True if the site already has a source")
+    error: str | None = Field(default=None, description="Why the site could not be read")
+    attempts: list[DraftAttempt] = Field(default=[], description="How each base did")
 
 
 class PRCreateRequest(BaseModel):

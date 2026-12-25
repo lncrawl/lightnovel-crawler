@@ -578,6 +578,11 @@ class CrawlerConfig(_Section):
         """Where the published declarative specs are downloaded to."""
         return APP_DIR / "sources-v2"
 
+    @cached_property
+    def local_edits(self) -> Path:
+        """Where the sources added or edited on this server are kept. No sync touches it."""
+        return APP_DIR / "sources-local"
+
     # Not cached: the synced copy does not exist until the first download finishes.
     @property
     def spec_sources(self) -> Path | None:

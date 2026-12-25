@@ -1,15 +1,25 @@
+import asyncio
+from collections.abc import AsyncGenerator
+from typing import Any
+
 from fastapi import APIRouter, Body, Path, Query, Security
 from fastapi.responses import StreamingResponse
+from scraper import validate_url
 
 from ...context import ctx
 from ...dao import ActivityType, User
 from ...exceptions import ServerErrors
+from ...services.sources.local import check_spec, draft_source, spec_schema
 from ..models import (
     CrawlerTestRequest,
     PRCreateRequest,
     PRResponse,
+    SourceContent,
     SourceDiagnosis,
+    SourceDraft,
+    SourceDraftRequest,
     SourceItem,
+    SourceProblem,
 )
 from ..security import ensure_admin, ensure_user
 
@@ -32,6 +42,36 @@ def list_sources(
     for item in result:
         item.total_novels = count.get(item.domain, 0)
     return result
+
+
+@router.get(
+    "s/schema",
+    summary="Get the JSON Schema of a source definition",
+)
+def get_spec_schema() -> dict[str, Any]:
+    return spec_schema()
+
+
+@router.post(
+    "s/draft",
+    summary="Write a source definition from a novel URL (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=SourceDraft,
+)
+async def create_source_draft(req: SourceDraftRequest = Body(...)) -> StreamingResponse:
+    if not validate_url(req.url):
+        raise ServerErrors.invalid_url
+    ctx.sources.get_domain(req.url)
+
+    async def respond() -> AsyncGenerator[str, None]:
+        # It can take longer than a proxy waits for a silent response, and JSON may start with
+        # any amount of whitespace.
+        task = asyncio.create_task(asyncio.to_thread(draft_source, req.url))
+        while not (await asyncio.wait([task], timeout=10))[0]:
+            yield " "
+        yield task.result().model_dump_json()
+
+    return StreamingResponse(respond(), media_type="application/json")
 
 
 @router.get(
@@ -63,6 +103,38 @@ def get_source_code(domain: str) -> str:
     return ctx.github.get_source_code(domain)
 
 
+@router.post(
+    "/{domain}/check",
+    summary="List what is wrong with a source definition",
+)
+def check_source(
+    domain: str = Path(),
+    req: SourceContent = Body(...),
+) -> list[SourceProblem]:
+    return check_spec(domain, req.content)
+
+
+@router.put(
+    "/{domain}/local",
+    summary="Use this source on this server from now on (Admin only)",
+    dependencies=[Security(ensure_admin)],
+)
+def save_local_source(
+    domain: str = Path(),
+    req: SourceContent = Body(...),
+) -> SourceItem:
+    return ctx.sources.save_local(domain, req.content)
+
+
+@router.delete(
+    "/{domain}/local",
+    summary="Go back to the published source, if there is one (Admin only)",
+    dependencies=[Security(ensure_admin)],
+)
+def remove_local_source(domain: str = Path()) -> SourceItem | None:
+    return ctx.sources.remove_local(domain)
+
+
 @router.get(
     "/{domain}/pr",
     summary="Create a GitHub PR with an edited source crawler",
@@ -92,8 +164,7 @@ async def test_source(
     req: CrawlerTestRequest = Body(...),
     user: User = Security(ensure_user),
 ) -> StreamingResponse:
-    code = ctx.github.get_source_code(domain)
-    if code != req.content and not user.is_admin:
+    if not user.is_admin and ctx.github.get_source_code(domain) != req.content:
         return StreamingResponse(
             "<!> Modified source code can only be executed by administrators."
             " Revert your changes or contact an admin to proceed.",
