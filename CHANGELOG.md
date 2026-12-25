@@ -50,6 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Words are no longer joined where a page wraps its lines.** This applies to the Python crawlers, and to chapters downloaded from now on.
 - **Converting to other formats works for a novel without an author, and no longer hangs on long output.** Titles with `&` or `<` are fine too.
 - **The reader tries again after a failed download.** An old failure used to be shown for good.
+- **The reader no longer downloads the next chapter while Auto Download is off.** It did for VIP users. With the setting on, the next chapter is now fetched ahead for every tier.
 - **Sources stay available while they are updated.** Jobs that ran at that moment could fail with a missing source.
 - **A bracket in a title or address no longer breaks a job** through the log message about it.
 - **An emptied number in the settings is refused** instead of keeping the server from starting, and `lncrawl config set` understands `false`.

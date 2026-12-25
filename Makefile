@@ -5,7 +5,7 @@
 .PHONY: all \
 	version clean ensure-uv clone-sources setup sync install upgrade \
 	major minor patch \
-	lint lint-fix start dev watch \
+	lint lint-fix start dev watch app \
 	index-gen check-sources \
 	fetch-specs build-wheel build-exe build-installer build \
     docker-build docker-up docker-down docker-logs \
@@ -129,6 +129,9 @@ dev:
 	$(UV) run python -m lncrawl -ll server --watch
 
 watch: dev
+
+app:
+	$(UV) run python -m lncrawl -ll app
 
 index-gen:
 	$(UV) run python scripts/index_gen.py
