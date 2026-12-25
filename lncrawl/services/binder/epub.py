@@ -11,6 +11,7 @@ from ...assets.epub import epub_chapter_xhtml, epub_cover_xhtml, epub_style_css
 from ...context import ctx
 from ...dao import Artifact, Chapter, LanguageCode, Novel, Volume
 from ...exceptions import AbortedException
+from ...utils.text_tools import xml_text
 from .details import novel_details, translators
 
 logger = logging.getLogger(__name__)
@@ -45,15 +46,16 @@ def build_cover() -> epub.EpubHtml:
 
 
 def build_intro(novel: Novel) -> epub.EpubHtml:
-    synopsis = novel.synopsis or ""
+    synopsis = xml_text(novel.synopsis)
     if "<" not in synopsis:
         # Plain text has only its line breaks, which markup ignores.
         synopsis = "".join(f"<p>{line}</p>" for line in synopsis.splitlines() if line.strip())
-    title = html.escape(novel.title)
-    authors = html.escape(novel.authors or "")
+    title = html.escape(xml_text(novel.title))
+    authors = html.escape(xml_text(novel.authors))
     url = html.escape(novel.url)
     details = "".join(
-        f"<p><b>{label}:</b> {html.escape(value)}</p>" for label, value in novel_details(novel)
+        f"<p><b>{label}:</b> {html.escape(xml_text(value))}</p>"
+        for label, value in novel_details(novel)
     )
     content = RE_WHITESPACE.sub(
         " ",
@@ -88,17 +90,18 @@ def build_intro(novel: Novel) -> epub.EpubHtml:
 
 
 def build_volume(volume: Volume) -> epub.EpubHtml:
+    title = xml_text(volume.title)
     content = RE_WHITESPACE.sub(
         " ",
         f"""
     <div id="volume">
-        <h1>{html.escape(volume.title)}</h1>
+        <h1>{html.escape(title)}</h1>
     </div>
     """,
     )
     item = epub.EpubHtml(
         file_name=f"volume_{volume.serial:03}.xhtml",
-        title=volume.title,
+        title=title,
         content=content,
     )
     item.add_link(
@@ -119,20 +122,21 @@ def build_chapter(chapter: Chapter, language: LanguageCode | None) -> epub.EpubH
         text = ctx.files.load_text(chapter.content_file)
     if not text:
         text = "<p><em>No content available</em></p>"
+    title = xml_text(chapter.title)
 
     content = RE_WHITESPACE.sub(
         " ",
         f"""
     <div id="chapter">
         <h4 style="opacity: 0.75" aria-hidden="true">#{chapter.serial}</h4>
-        <h1>{html.escape(chapter.title)}</h1>
-        {text}
+        <h1>{html.escape(title)}</h1>
+        {xml_text(text)}
     </div>
     """,
     )
     item = epub.EpubHtml(
         file_name=f"chapter_{chapter.serial:05}.xhtml",
-        title=chapter.title,
+        title=title,
         content=content,
     )
     item.add_link(
@@ -156,11 +160,11 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
 
     # add novel metadata
     book.set_identifier(novel.id)
-    book.set_title(novel.title)
+    book.set_title(xml_text(novel.title))
     if novel.authors:
-        book.add_author(novel.authors)
+        book.add_author(xml_text(novel.authors))
     for index, name in enumerate(translators(novel)):
-        book.add_metadata("DC", "contributor", name, {"id": f"translator-{index}"})
+        book.add_metadata("DC", "contributor", xml_text(name), {"id": f"translator-{index}"})
         book.add_metadata(
             None,
             "meta",
@@ -174,16 +178,16 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     if novel.language:
         book.set_language(artifact.language or novel.language)
     if novel.synopsis:
-        book.add_metadata("DC", "description", novel.synopsis)
+        book.add_metadata("DC", "description", xml_text(novel.synopsis))
     if novel.rtl:
         book.set_direction("rtl")
     for tag in novel.tags:
-        book.add_metadata("DC", "subject", tag)
+        book.add_metadata("DC", "subject", xml_text(tag))
 
     # add series metadata
     group_position = max(1, (novel.updated_at - novel.created_at) // 1000)
     book.add_metadata(None, "meta", "series", {"property": "collection-type"})
-    book.add_metadata(None, "meta", novel.title, {"property": "belongs-to-collection"})
+    book.add_metadata(None, "meta", xml_text(novel.title), {"property": "belongs-to-collection"})
     book.add_metadata(None, "meta", str(group_position), {"property": "group-position"})
 
     # add template
@@ -251,7 +255,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
             book.add_item(chapter_item)
             spine.append(chapter_item)
 
-        volume_section = epub.Section(volume.title, href=volume_item.file_name)
+        volume_section = epub.Section(volume_item.title, href=volume_item.file_name)
         toc.append([volume_section, volume_contents])
 
     # provide table of contents
@@ -273,8 +277,8 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
         )
         book.add_item(image_item)
 
-    # save file
-    epub.write_epub(str(tmp_file), book, {})
+    # save file, where an error would otherwise only leave half a book behind
+    epub.write_epub(str(tmp_file), book, {"raise_exceptions": True})
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.unlink(True)
     shutil.move(str(tmp_file), str(out_file))

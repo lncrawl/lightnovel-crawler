@@ -50,6 +50,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Novels added together are fetched in the order they were given.**
 - **Text files keep a sentence on one line.** Every italic or bold word used to start a new one.
 - **Words are no longer joined where a page wraps its lines.** This applies to the Python crawlers, and to chapters downloaded from now on.
+- **An e-book is no longer cut short by a stray character in a title.** The file was saved half written and shown as finished. Any other error while writing it is now reported too.
+- **A crawl no longer fails while it shuts down** when one of its progress bars was still open.
 - **Converting to other formats works for a novel without an author, and no longer hangs on long output.** Titles with `&` or `<` are fine too.
 - **The reader tries again after a failed download.** An old failure used to be shown for good.
 - **The reader no longer downloads the next chapter while Auto Download is off.** It did for VIP users. With the setting on, the next chapter is now fetched ahead for every tier.

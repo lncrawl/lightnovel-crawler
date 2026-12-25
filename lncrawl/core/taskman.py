@@ -45,7 +45,8 @@ class TaskManager:
 
     def close(self) -> None:
         self.shutdown()
-        for bar in self._bars:
+        # Closing a bar takes it out of the set
+        for bar in list(self._bars):
             bar.close()
 
     def shutdown(self, wait=False):
