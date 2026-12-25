@@ -150,9 +150,15 @@ def list_config_sections() -> list[ConfigSection]:
 def update_config(section_key: str, property_key: str, value: Any, dry_run: bool = False) -> None:
     section = getattr(ctx.config, section_key)
     current_value = getattr(section, property_key)
-    new_value = _deserialize(value, type(current_value))
+    try:
+        new_value = _deserialize(value, type(current_value))
+    except (ValueError, TypeError) as e:
+        raise ServerErrors.invalid_input.with_extra(f"{property_key}: {e}") from e
     if current_value == new_value:
         return
+    if new_value is None:
+        # What an emptied number field sends. Saved, it would stop the next start.
+        raise ServerErrors.invalid_input.with_extra(f"{property_key} is required")
     if not dry_run:
         try:
             setattr(section, property_key, new_value)

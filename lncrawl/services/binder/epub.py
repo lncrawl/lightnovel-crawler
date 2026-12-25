@@ -19,12 +19,12 @@ STYLE_FILE_NAME = "style.css"
 COVER_IMAGE_NAME = "cover.jpg"
 PROJECT_URL = "https://github.com/lncrawl/lightnovel-crawler"
 
-RE_WHITESPACE = re.compile(r"^\s+|\n", re.MULTILINE)
+RE_WHITESPACE = re.compile(r"\s*\n\s*")
 
 
 def build_cover() -> epub.EpubHtml:
     content = RE_WHITESPACE.sub(
-        "",
+        " ",
         f"""
         <div id="cover">
             <img src="{COVER_IMAGE_NAME}" alt="cover" />
@@ -56,7 +56,7 @@ def build_intro(novel: Novel) -> epub.EpubHtml:
         f"<p><b>{label}:</b> {html.escape(value)}</p>" for label, value in novel_details(novel)
     )
     content = RE_WHITESPACE.sub(
-        "",
+        " ",
         f"""
     <div id="intro">
         <h1>{title}</h1>
@@ -89,10 +89,10 @@ def build_intro(novel: Novel) -> epub.EpubHtml:
 
 def build_volume(volume: Volume) -> epub.EpubHtml:
     content = RE_WHITESPACE.sub(
-        "",
+        " ",
         f"""
     <div id="volume">
-        <h1>{volume.title}</h1>
+        <h1>{html.escape(volume.title)}</h1>
     </div>
     """,
     )
@@ -121,11 +121,11 @@ def build_chapter(chapter: Chapter, language: LanguageCode | None) -> epub.EpubH
         text = "<p><em>No content available</em></p>"
 
     content = RE_WHITESPACE.sub(
-        "",
+        " ",
         f"""
     <div id="chapter">
         <h4 style="opacity: 0.75" aria-hidden="true">#{chapter.serial}</h4>
-        <h1>{chapter.title}</h1>
+        <h1>{html.escape(chapter.title)}</h1>
         {text}
     </div>
     """,

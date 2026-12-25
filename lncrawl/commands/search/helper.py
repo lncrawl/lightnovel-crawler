@@ -80,8 +80,10 @@ def perform_search(
         key = slugify(item.title)
         if len(key) <= 2:
             continue
-        combined.setdefault(key, [])
-        combined[key].append(item)
+        # Several addresses of one site give the same results.
+        same = combined.setdefault(key, [])
+        if all(item.url != other.url for other in same):
+            same.append(item)
 
     # Process combined search results
     results: list[CombinedSearchResult] = []

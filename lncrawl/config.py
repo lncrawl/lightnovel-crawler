@@ -67,9 +67,17 @@ def _serialize(obj: object) -> Any:
     return str(obj)  # fallback for unknown types
 
 
+_BOOLEANS = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
+
+
 def _deserialize(val: Any, typ: type[T]) -> T:
     if val is None:
         return cast(T, None)
+    if typ is bool and isinstance(val, str):
+        # From the command line. Any text at all would count as true.
+        if val.strip().lower() not in _BOOLEANS:
+            raise ValueError(f"{val!r} is neither true nor false")
+        return cast(T, _BOOLEANS[val.strip().lower()])
     if typ in (str, int, float, bool):
         return typ(val)  # type: ignore
     if typ == Decimal:
@@ -829,7 +837,7 @@ class CrawlerConfig(_Section):
 
     @runner_concurrency.setter
     def runner_concurrency(self, v: int) -> None:
-        self._set("runner_concurrency", v)
+        self._set("runner_concurrency", _at_least("runner_concurrency", v, 1))
 
     @property
     def runner_cooldown(self) -> int:

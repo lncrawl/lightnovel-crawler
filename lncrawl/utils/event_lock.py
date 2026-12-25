@@ -31,8 +31,8 @@ class EventLock(AbstractContextManager):
 
     @contextmanager
     def using(self, signal: Event | None = None):
+        self.acquire(signal or self._signal)
         try:
-            self.acquire(signal or self._signal)
             yield self
         finally:
             self.release()

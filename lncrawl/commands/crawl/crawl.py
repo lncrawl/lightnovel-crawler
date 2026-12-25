@@ -4,6 +4,7 @@ from itertools import chain
 import logging
 
 from rich import print
+from rich.markup import escape
 import typer
 
 from ...context import ctx
@@ -158,9 +159,9 @@ def crawl(
                 filter(
                     None,
                     [
-                        f"[cyan]{novel.url}[/cyan]",
-                        f"[yellow][b]{novel.title}[/b][/yellow]",
-                        f"[green]{novel.authors}[/green]" if novel.authors else None,
+                        f"[cyan]{escape(novel.url)}[/cyan]",
+                        f"[yellow][b]{escape(novel.title)}[/b][/yellow]",
+                        f"[green]{escape(novel.authors)}[/green]" if novel.authors else None,
                         f"[i]{novel.volume_count} volumes, {novel.chapter_count} chapters[/i]",
                     ],
                 )
@@ -199,7 +200,7 @@ def crawl(
     # select formats to bind
     if not formats:
         if non_interactive:
-            formats = list(OutputFormat)
+            formats = list(ctx.binder.available_formats)
         else:
             formats = prompt_format_selection()
 
@@ -263,19 +264,23 @@ def crawl(
 
     artifacts: dict[OutputFormat, Artifact] = {}
     for fmt in formats:
-        with console.status(f"Generating {fmt}..."):
-            artifact = ctx.binder.make_artifact(
-                novel.id,
-                novel.title,
-                format=fmt,
-                user_id=user.id,
-                epub=artifacts.get(OutputFormat.epub),
-            )
+        try:
+            with console.status(f"Generating {fmt}..."):
+                artifact = ctx.binder.make_artifact(
+                    novel.id,
+                    novel.title,
+                    format=fmt,
+                    user_id=user.id,
+                    epub=artifacts.get(OutputFormat.epub),
+                )
+        except ServerError as e:
+            console.print(f"Failed to generate {fmt}: {e.format()}", style="red", markup=False)
+            continue
         if artifact.is_available:
             artifacts[fmt] = artifact
             file = ctx.files.resolve(artifact.output_file)
             size = format_size(artifact.file_size or 0)
-            print(f"[b]{fmt}[/b] ({size}): [cyan]{file}[/cyan]")
+            print(f"[b]{fmt}[/b] ({size}): [cyan]{escape(str(file))}[/cyan]")
         else:
             print(f"[red]Failed to generate [b]{fmt.value}[/b][/red]")
 

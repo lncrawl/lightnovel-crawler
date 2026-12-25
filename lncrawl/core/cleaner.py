@@ -9,6 +9,8 @@ from scraper import PageSoup
 
 T = TypeVar("T")
 
+_RE_LINE_BREAK = re.compile(r"\s*[\t\n\v\f\r\x85\u2028\u2029]\s*")
+
 
 class TextCleaner:
     def __init__(self) -> None:
@@ -192,7 +194,8 @@ class TextCleaner:
         return div  # type:ignore
 
     def clean_text(self, text) -> str:
-        text = str(text).strip()
+        # A line break in the source of a page is only a space, and dropping it joins two words.
+        text = _RE_LINE_BREAK.sub(" ", str(text)).strip()
         text = text.translate(self.nonprintable_mapping)
         if not hasattr(self, "_subs_"):
             self._subs_ = re.compile(

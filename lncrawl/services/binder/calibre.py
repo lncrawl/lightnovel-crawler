@@ -4,6 +4,7 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+from tempfile import TemporaryFile
 from threading import Event
 
 from ...assets.images import default_cover_image
@@ -15,6 +16,9 @@ logger = logging.getLogger(__name__)
 
 __is_available = None
 __api_timeout = 600
+
+# How much of the end of a failed conversion's output goes into the error message.
+_ERROR_LOG_SIZE = 5000
 
 # Filesystem-path flags rejected by the ebook-convert-api service.
 _BLOCKED_FLAGS = {
@@ -77,7 +81,7 @@ def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
     ]
     options += [
         ("title", novel.title),
-        ("authors", novel.authors),
+        ("authors", novel.authors or "Unknown"),
         ("tags", ",".join(novel.tags)),
         ("series", novel.title),
         ("publisher", novel.url),
@@ -127,21 +131,21 @@ def __ebook_convert(
     cmd = [exe_path.as_posix(), epub_file, tmp_file] + cli_args
     cmd = list(map(str, cmd))
     logger.info(shlex.join(cmd))  # type: ignore
-    with subprocess.Popen(
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    ) as p:
+    # Into a file, because it stops and waits forever once a pipe that nobody reads is full.
+    with (
+        TemporaryFile() as output,
+        subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT) as p,
+    ):
         while p.poll() is None:
             if signal.is_set():
                 p.terminate()
                 p.kill()
                 raise AbortedException()
             signal.wait(0.1)
-        if p.poll() != 0:
-            stdout, stderr = p.communicate()
-            msg = stderr or stdout or f"exit code {p.poll()}"
+        if p.returncode != 0:
+            output.seek(0)
+            log = output.read().decode(errors="replace").strip()
+            msg = log[-_ERROR_LOG_SIZE:] or f"exit code {p.returncode}"
             raise ServerErrors.ebook_convert_error.with_extra(msg)
 
 

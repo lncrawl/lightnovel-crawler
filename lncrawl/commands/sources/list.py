@@ -118,9 +118,9 @@ def list_all(
             for item in sources
         ]
         if output_type in ["yaml", "yml"]:
-            print(yaml.safe_dump(data, indent=4, sort_keys=False))
+            typer.echo(yaml.safe_dump(data, indent=4, sort_keys=False))
         else:
-            print(json.dumps(data, indent=4, sort_keys=False))
+            typer.echo(json.dumps(data, indent=4, sort_keys=False))
     elif output_type == "csv":
         writer = csv.writer(sys.stdout)
         writer.writerow(["#", "URL", "Search", "Login", "Manga", "MTL"])
@@ -149,4 +149,4 @@ def list_all(
                 feature_list = f" [green]({feature_list})[/green]"
             print(f"{i:3}: {item.url:40}\t{feature_list}")
     else:
-        print("[red]Invalid output type: {output_type}[/red]")
+        print(f"[red]Invalid output type: {output_type}[/red]")

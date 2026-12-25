@@ -48,6 +48,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **An error a source explains is shown as it is**, such as a chapter that needs a membership, instead of as a fault in the app. The command line groups failed chapters by reason.
 - **Ukrainian novels keep their language**, and it can be picked for translation.
 - **Novels added together are fetched in the order they were given.**
+- **Text files keep a sentence on one line.** Every italic or bold word used to start a new one.
+- **Words are no longer joined where a page wraps its lines.** This applies to the Python crawlers, and to chapters downloaded from now on.
+- **Converting to other formats works for a novel without an author, and no longer hangs on long output.** Titles with `&` or `<` are fine too.
+- **The reader tries again after a failed download.** An old failure used to be shown for good.
+- **Sources stay available while they are updated.** Jobs that ran at that moment could fail with a missing source.
+- **A bracket in a title or address no longer breaks a job** through the log message about it.
+- **An emptied number in the settings is refused** instead of keeping the server from starting, and `lncrawl config set` understands `false`.
+- **`lncrawl sources list -o json` and `lncrawl config view -f json` print valid JSON**, and `lncrawl crawl --noin` makes the formats that are available.
 - **Saving a novel from two threads at once no longer drops parts of it.**
 - **A batch with a failed job is reported as failed** rather than successful.
 - **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.

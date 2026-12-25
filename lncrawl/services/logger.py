@@ -3,6 +3,22 @@ import os
 import sys
 
 
+def _create_handler(**kwargs) -> logging.Handler:
+    from rich.errors import MarkupError
+    from rich.logging import RichHandler
+
+    class Handler(RichHandler):
+        def render_message(self, record, message):
+            # A title or an address may hold brackets, and an error here would fail the caller.
+            try:
+                return super().render_message(record, message)
+            except MarkupError:
+                setattr(record, "markup", False)
+                return super().render_message(record, message)
+
+    return Handler(markup=True, **kwargs)
+
+
 class Logger:
     def __init__(self) -> None:
         self._level = logging.NOTSET
@@ -41,13 +57,10 @@ class Logger:
             self._level = getattr(logging, level, logging.NOTSET)
 
         if self._level > 0:
-            from rich.logging import RichHandler
-
-            handler = RichHandler(
+            handler = _create_handler(
                 level=self._level,
                 tracebacks_show_locals=False,
                 rich_tracebacks=True,
-                markup=True,
             )
             logging.basicConfig(
                 level=self._level,

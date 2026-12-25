@@ -2,7 +2,7 @@ import sqlmodel as sq
 
 from ..context import ctx
 from ..core.taskman import TaskManager
-from ..dao import ActivityType, Novel, UserActivity
+from ..dao import ActivityType, Novel, User, UserActivity
 from ..server.models.activity import (
     DailyActiveUsers,
     DailyTypeCount,
@@ -313,10 +313,17 @@ class UserActivityService:
             entry["total"] += int(count)
             entry["by_type"][ActivityType(int(atype))] = int(count)
         top = sorted(user_totals.items(), key=lambda x: -x[1]["total"])[:limit]
-        # batch-load user name/email for each top user
+        # batch-load user name/email for each top user, who may be deleted by now
+        with ctx.db.session() as sess:
+            users = {
+                user.id: user
+                for user in sess.exec(
+                    sq.select(User).where(sq.col(User.id).in_([user_id for user_id, _ in top]))
+                )
+            }
         result = []
         for user_id, data in top:
-            user = ctx.users.get(user_id)
+            user = users.get(user_id)
             if user:
                 result.append(
                     TopUserActivity(

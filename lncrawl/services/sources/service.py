@@ -1,4 +1,5 @@
 import asyncio
+from copy import copy
 import logging
 from pathlib import Path
 from threading import Event, Thread
@@ -227,32 +228,38 @@ class Sources:
                 if self._signal.is_set():
                     return
 
-                # set the index
-                self._index = index
-
-                # import legacy crawlers (TODO: to be discontinued)
-                self.info.clear()
-                self.crawlers.clear()
-                self.sources.clear()
-                self.disabled.clear()
-                self.load_crawlers(
-                    *ctx.config.crawler.local_sources.glob("**/*.py"),
-                    *ctx.config.crawler.user_sources.glob("**/*.py"),
-                )
-
-                # load the new specs tier
-                self.load_specs()
-
-                # what an administrator changed here comes before either
-                for crawler in load_local():
-                    self.add_local(crawler)
-
-                # last, because a site that anything above reads is not turned off here
-                self.load_disabled()
-
-                self.log_tier_tally()
+                # Loaded aside and taken over at the end, because it takes seconds and running
+                # jobs look up their source meanwhile.
+                loaded = copy(self)
+                loaded._index = index
+                loaded._store = FTSStore()
+                loaded.info, loaded.crawlers, loaded.sources, loaded.disabled = {}, {}, {}, {}
+                loaded._load_tiers()
+                if not self._signal.is_set():
+                    self.__dict__.update(
+                        (name, getattr(loaded, name))
+                        for name in ("_index", "_store", "info", "crawlers", "sources", "disabled")
+                    )
+                    self.log_tier_tally()
         except AbortedException:
             pass
+
+    def _load_tiers(self) -> None:
+        # import legacy crawlers (TODO: to be discontinued)
+        self.load_crawlers(
+            *ctx.config.crawler.local_sources.glob("**/*.py"),
+            *ctx.config.crawler.user_sources.glob("**/*.py"),
+        )
+
+        # load the new specs tier
+        self.load_specs()
+
+        # what an administrator changed here comes before either
+        for crawler in load_local():
+            self.add_local(crawler)
+
+        # last, because a site that anything above reads is not turned off here
+        self.load_disabled()
 
     def load_crawlers(self, *files: Path):
         for crawler in batch_import(*files):

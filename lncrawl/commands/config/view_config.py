@@ -16,11 +16,11 @@ def view_config(
     if format == "yaml":
         import yaml
 
-        print(yaml.dump(data, indent=2, sort_keys=True))
+        typer.echo(yaml.dump(data, indent=2, sort_keys=True))
     elif format == "json":
         import json
 
-        print(json.dumps(data, indent=2, sort_keys=True))
+        typer.echo(json.dumps(data, indent=2, sort_keys=True))
     else:
         import json
 

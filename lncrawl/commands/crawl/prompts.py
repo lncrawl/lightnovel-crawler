@@ -181,7 +181,7 @@ def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> list[st
                     if isinstance(chapter, Chapter)
                 ],
             ).ask(kbi_msg="")
-            for id in chapter_ids:
+            for id in chapter_ids or ():
                 selected.add(id)
             stack.pop()  # pop after processing this node
             continue

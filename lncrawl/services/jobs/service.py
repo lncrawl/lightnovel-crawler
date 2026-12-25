@@ -41,6 +41,9 @@ _DOMAIN_JOB_TYPES = frozenset(
     }
 )
 
+# How long after a job for one chapter ended the reader gets that job rather than a new one.
+_RETRY_AFTER = 5 * 60 * 1000
+
 
 class JobService:
     # -------------------------------------------------------------------------
@@ -141,6 +144,18 @@ class JobService:
             stmt = sq.select(Job).where(Job.parent_job_id == parent_job_id)
             return list(sess.exec(stmt).all())
 
+    @staticmethod
+    def _is_current():
+        """A job that is unfinished, or that finished moments ago.
+
+        The reader asks again until it has the text, so a job that just failed has to be found,
+        or every question would start another one. An old one must not stand in for a new try.
+        """
+        return sq.or_(
+            sq.col(Job.is_done).is_(False),
+            sq.col(Job.finished_at) > current_timestamp() - _RETRY_AFTER,
+        )
+
     def get_chapter_job(self, user_id: str, chapter_id: str) -> Job | None:
         with ctx.db.session() as sess:
             return sess.exec(
@@ -150,7 +165,9 @@ class JobService:
                     Job.type == JobType.CHAPTER,
                     sq.col(Job.parent_job_id).is_(None),
                     Job.extra["chapter_id"].as_string() == chapter_id,
+                    self._is_current(),
                 )
+                .order_by(sq.desc(Job.created_at))
                 .limit(1)
             ).first()
 
@@ -166,7 +183,9 @@ class JobService:
                     sq.col(Job.parent_job_id).is_(None),
                     Job.extra["chapter_id"].as_string() == chapter_id,
                     Job.extra["language"].as_string() == language,
+                    self._is_current(),
                 )
+                .order_by(sq.desc(Job.created_at))
                 .limit(1)
             ).first()
 
