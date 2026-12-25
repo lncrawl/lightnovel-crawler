@@ -4,16 +4,6 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Changed
-
-- **Read chapters take far less space**, as one row for each novel in place of one for each chapter. What users have read is carried over when the server starts, which took 10 seconds for 1.5 million chapters in a test and shrank them from 517 MB to 3 MB. The limit on read chapters for each tier is gone, and the server keeps the 2.5 million novels read last.
-
-### Fixed
-
-- **A site without an icon shows the default one on a new server**, where it was an error before.
-
 ## [4.15.0] - 2026-12-25
 
 ### Security
@@ -39,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again**, at Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
 - **A site that needs a click opens its browser window after 45 seconds at most, and the terminal says so.** It took up to two minutes before, without a word.
+- **Read chapters take far less space**, as one row for each novel in place of one for each chapter. What users have read is carried over when the server starts, which took 10 seconds for 1.5 million chapters in a test. Back up a PostgreSQL or MySQL database first, as the old table is removed there.
 
 ### Fixed
 
@@ -68,9 +59,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **An e-book is no longer cut short by a stray character in a title or a comment in a chapter.** The file was saved half written and shown as finished. Any other error while writing it is now reported too.
 - **A crawl no longer fails while it shuts down** when one of its progress bars was still open.
 - **The page is no longer blank on some Windows installs.** Where the registry lists `.js` files as plain text, the app repeated that and browsers refused to run it.
-- **Chapters no longer turn unread on their own.** Only the newest 500 read chapters of a basic account were kept, so a long novel lost its first marks and Continue Reading went back to the start. It is 15,000 now, 50,000 for premium and unlimited for VIP, with at most 5 million on the whole server.
+- **Chapters no longer turn unread on their own.** Only the newest 500 read chapters of a basic account were kept, so a long novel lost its first marks and Continue Reading went back to the start. There is no limit for a user any more, and the whole server keeps the 2.5 million novels read last.
 - **Tables in a chapter keep their rows and cells**, such as the status screens of Royal Road stories, and The Wandering Inn keeps its coloured text.
 - **Converting to other formats works for a novel without an author, and no longer hangs on long output.** Titles with `&` or `<` are fine too.
+- **A site without an icon shows the default one on a new server**, where it was an error before.
 - **The reader tries again after a failed download.** An old failure used to be shown for good.
 - **The reader no longer downloads the next chapter while Auto Download is off.** It did for VIP users. With the setting on, the next chapter is now fetched ahead for every tier.
 - **Sources stay available while they are updated.** Jobs that ran at that moment could fail with a missing source.
