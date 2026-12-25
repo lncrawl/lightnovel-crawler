@@ -50,11 +50,6 @@ class AccessManager:
         UserTier.PREMIUM: 500,
         UserTier.VIP: None,
     }
-    _MAX_READ_HISTORY = {
-        UserTier.BASIC: 15_000,
-        UserTier.PREMIUM: 50_000,
-        UserTier.VIP: None,
-    }
     _ENABLED_FORMATS = {
         UserTier.BASIC: frozenset(
             [
@@ -108,9 +103,6 @@ class AccessManager:
 
     def max_novels_per_library(self, user: User) -> int | None:
         return self._MAX_NOVELS_PER_LIBRARY[user.tier]
-
-    def max_read_history(self, user: User) -> int | None:
-        return self._MAX_READ_HISTORY[user.tier]
 
     def search_can_fetch_novel_metadata(self, user: User) -> bool:
         return True
