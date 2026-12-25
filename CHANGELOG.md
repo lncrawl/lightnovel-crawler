@@ -56,6 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Novels added together are fetched in the order they were given.**
 - **Text files keep a sentence on one line.** Every italic or bold word used to start a new one.
 - **Words are no longer joined where a page wraps its lines.** This applies to the Python crawlers, and to chapters downloaded from now on.
+- **PDF, MOBI, AZW3 and the other converted formats can be made with the converter of `server-compose.yml`.** Every upload to it failed, and the job was shown as done without the files.
 - **An e-book is no longer cut short by a stray character in a title or a comment in a chapter.** The file was saved half written and shown as finished. Any other error while writing it is now reported too.
 - **A crawl no longer fails while it shuts down** when one of its progress bars was still open.
 - **The page is no longer blank on some Windows installs.** Where the registry lists `.js` files as plain text, the app repeated that and browsers refused to run it.
