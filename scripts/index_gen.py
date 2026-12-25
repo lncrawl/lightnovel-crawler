@@ -67,7 +67,6 @@ WHEEL_RELEASE_URL = f"{REPO_URL}/releases/download/v%s/lightnovel_crawler-%s-py3
 # =========================================================================================== #
 
 session = httpx.Client(
-    http2=True,
     verify=False,
     follow_redirects=True,
 )
