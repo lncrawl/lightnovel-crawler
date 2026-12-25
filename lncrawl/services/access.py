@@ -51,9 +51,9 @@ class AccessManager:
         UserTier.VIP: None,
     }
     _MAX_READ_HISTORY = {
-        UserTier.BASIC: 500,
-        UserTier.PREMIUM: 5000,
-        UserTier.VIP: 10000,
+        UserTier.BASIC: 15_000,
+        UserTier.PREMIUM: 50_000,
+        UserTier.VIP: None,
     }
     _ENABLED_FORMATS = {
         UserTier.BASIC: frozenset(

@@ -35,6 +35,22 @@ def mark_as_read(
     return True
 
 
+@router.post("/add-until/{chapter_id}", summary="Mark a chapter and all before it as read")
+def mark_as_read_until(
+    user: User = Security(ensure_user),
+    chapter_id: str = Path(),
+) -> int:
+    return ctx.history.add_until(user.id, chapter_id)
+
+
+@router.delete("/from/{chapter_id}", summary="Mark a chapter and all after it as unread")
+def mark_as_unread_from(
+    user: User = Security(ensure_user),
+    chapter_id: str = Path(),
+) -> int:
+    return ctx.history.remove_from(user.id, chapter_id)
+
+
 @router.get("/by-novel", summary="Return history by novel id")
 def get_read_history_by_novels(
     user: User = Security(ensure_user),
