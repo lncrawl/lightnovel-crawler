@@ -1,5 +1,5 @@
 {
-  "v": 1798210948,
+  "v": 1798211696,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -417,6 +417,7 @@
     "https://tapread.com/": "A paid platform. Of three novels checked, 6 to 13 chapters were free out of 180 to 1,060. Checked 2026-12-25.",
     "https://tiknovel.com/": "No longer provides lightnovels. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://tipnovel.com/": "No response direct or through the tor pool.",
+    "https://tl.rulate.ru/": "2026-08-12: confirmed login-gated, and it is the chapters rather than the list. The book page lists its rows to anyone — 36 on the novel measured, with the paid ones marked — but the chapter page answers with 529 characters of page furniture and no prose.",
     "https://toc.qidianunderground.org/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://tocqidianunderground.blogspot.com/": "An old blog of link lists. The links lead to other sites, some through a paid link shortener, and it holds no chapters of its own. Checked 2026-12-25.",
     "https://toon69.com/": "Domain is parked on parklogic.",
@@ -496,54 +497,8 @@
     "https://zinmanga.com/": "Domain is parked on parklogic.",
     "https://zinnovel.com/": "Domain is parked on parklogic."
   },
-  "supported": {
-    "https://tl.rulate.ru/": "471d50a723cadec8b69b9829e09ba7d6",
-    "https://www.wuxiaworld.com/": "6ef17917ddbd5d2bbea8b18cb55d5876"
-  },
-  "crawlers": {
-    "471d50a723cadec8b69b9829e09ba7d6": {
-      "version": 1775063705,
-      "md5": "8db9b0a28b2a1e2d793496d02bf5e955",
-      "file_path": "sources/ru/rulate.py",
-      "language": "ru",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 11,
-      "contributors": [
-        "CryZFix",
-        "dipu-bd",
-        "needKVAS"
-      ],
-      "id": "471d50a723cadec8b69b9829e09ba7d6",
-      "base_urls": [
-        "https://tl.rulate.ru/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/ru/rulate.py"
-    },
-    "6ef17917ddbd5d2bbea8b18cb55d5876": {
-      "version": 1785434952,
-      "md5": "2799674e80aa5e27e5b9ac7fc23c287c",
-      "file_path": "sources/en/wuxiaworldcom.py",
-      "language": "en",
-      "has_manga": false,
-      "can_login": false,
-      "can_search": false,
-      "has_mtl": false,
-      "request_rate_limit": 3.0,
-      "total_commits": 6,
-      "contributors": [
-        "dipu-bd"
-      ],
-      "id": "6ef17917ddbd5d2bbea8b18cb55d5876",
-      "base_urls": [
-        "https://www.wuxiaworld.com/"
-      ],
-      "github_url": "https://github.com/lncrawl/lightnovel-crawler/blob/dev/sources/en/wuxiaworldcom.py"
-    }
-  },
+  "supported": {},
+  "crawlers": {},
   "contributors": {
     "Aeterno8": {
       "login": "Aeterno8",

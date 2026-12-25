@@ -35,7 +35,7 @@ The same package includes a web app that can run on your desktop or on a server 
 
 <!-- auto generated source count -->
 
-Currently **560 sources** across 12 languages, served by **2 crawlers** and **558 definitions**.
+Currently **559 sources** across 12 languages, served by **0 crawlers** and **559 definitions**.
 
 <!-- auto generated source count -->
 
