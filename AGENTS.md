@@ -126,9 +126,10 @@ page whose HTML is not its content is fetched with `self.scraper.render_soup(url
 — preferring an API the site's own front-end calls when one exists, but rendering rather than
 giving up when one does not. Shared site-engine templates (WordPress/Madara, NovelFull, …)
 live in [lncrawl/templates/](lncrawl/templates/) — subclassing one is usually a ~10-line
-source. New sources are not written here: they are definitions in `lncrawl/sources`. `sources/_rejected.json` records
-hosts that stopped serving relevant content — **a rebuilt site belongs in a parser fix, not in
-there**. Everything else: **`add-source` skill**.
+source. New sources are not written here: they are definitions in `lncrawl/sources`. Its `disabled/`
+folder also records the sites that are turned off and why, which `load_disabled` reads. A Python
+crawler here outranks that record, so turning a site off takes both: an entry there, and the
+crawler or its `base_url` removed here. **A rebuilt site needs a parser fix instead.** Everything else: **`add-source` skill**.
 
 Declarative specs from [lncrawl/sources](https://github.com/lncrawl/sources) are the second tier.
 `spec_sync.py` mirrors the published manifest into `APP_DIR/sources-v2` and `spec_tier.py` turns

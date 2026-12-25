@@ -21,7 +21,6 @@ chapter_body_url = "/?pasteid=%s"
 
 class QidianComCrawler(LegacyCrawler):
     base_url = [
-        "https://toc.qidianunderground.org/",
         "https://tocqidianunderground.blogspot.com/",
     ]
 

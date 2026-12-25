@@ -14,9 +14,6 @@ class sixnineshu(SoupTemplate):
     base_url = [
         "https://www.69shuba.com/",
         "https://www.69shu.com/",
-        "https://www.69xinshu.com/",
-        "https://www.69shu.pro/",
-        "https://www.69shuba.pro/",
     ]
     request_rate_limit = 20
 

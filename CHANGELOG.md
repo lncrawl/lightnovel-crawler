@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **139 Python crawlers are replaced by their definitions**, which cover 157 sites and are updated without a new release. Each was checked against the live site or a recording of it. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are deleted, and files you added yourself are kept.
+- **Another 175 Python crawlers are gone because their sites are.** Every one of them was already turned off. The list of closed sites and the reasons now come from the definitions, so it is kept up to date without a release.
 - **Python 3.10 or newer is required.** Python 3.9 no longer gets security fixes, and current versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again** — Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
@@ -26,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The compose files let a browser use tor-pool.** Without `SESSION_PORT_BASE` the browser step was skipped for every site reached through the pool.
 - **The server starts on a fresh install.** Newer FastAPI releases reject an argument it was passing, so `lncrawl app` crashed before opening.
 - **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
+- **An update of the app uses the crawlers it brings.** Copies downloaded by the previous version went on being used instead, so fixes in a release could stay hidden.
 - **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.
 - **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
 - **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
@@ -34,6 +36,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.
 - **The Docker image no longer collects dead browser processes.**
 - **Sites that redirect with JavaScript behind an error status** are followed instead of retried until they fail.
+- **`tunovelaligera.com` is back.** It was on the list of closed sites, and reads completely again.
+- **Administrators can add their own source for a site that is turned off**, instead of being refused.
 - **Twenty sites that closed are flagged as rejected**, among them `chrysanthemumgarden.com`, `comrademao.com`, `wuxiaworld.online` and the `bato.to` mirrors.
 
 ## [4.14.0] - 2026-08-03

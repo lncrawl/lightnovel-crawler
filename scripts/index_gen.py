@@ -5,6 +5,7 @@ Build lightnovel-crawler source index to use for update checking.
 
 from datetime import datetime, timezone
 import gzip
+from html import escape
 import json
 import logging
 import os
@@ -29,7 +30,7 @@ try:
     from lncrawl.core import TaskManager
     from lncrawl.server.models import CrawlerInfo
     from lncrawl.services.sources.helper import batch_import, create_crawler_info
-    from lncrawl.services.sources.spec_sync import PUBLISHED, unpack_specs
+    from lncrawl.services.sources.spec_sync import PUBLISHED, load_disabled, unpack_specs
     from lncrawl.services.sources.spec_tier import load_specs
 except ImportError:
     raise
@@ -238,11 +239,7 @@ def process_info(info: CrawlerInfo):
 
     INDEX_DATA["crawlers"][info.id] = info.model_dump()
     for url in info.base_urls:
-        reason = ctx.sources.is_rejected(url)
-        if reason:
-            INDEX_DATA["rejected"][url] = reason
-        else:
-            INDEX_DATA["supported"][url] = info.id
+        INDEX_DATA["supported"][url] = info.id
 
 
 logger.info("Loading crawlers")
@@ -259,6 +256,26 @@ for crawler in batch_import(*sorted(SOURCES_FOLDER.glob("**/*.py"))):
     futures.append(task)
 taskman.resolve_futures(futures, disable_bar=True)
 taskman.close()
+
+# =========================================================================================== #
+# Published definitions. The ones that work are listed below, and never written to the index.
+# =========================================================================================== #
+
+logger.info("Loading the published definitions")
+definitions: dict[str, CrawlerInfo] = {}
+taken = {extract_host(url) for url in INDEX_DATA["supported"]}
+with TemporaryDirectory() as folder:
+    archive = Path(folder) / "sources.zip"
+    archive.write_bytes(session.get(PUBLISHED + "sources.zip").raise_for_status().content)
+    unpack_specs(archive, Path(folder))
+    for host, spec in load_specs(Path(folder)).items():
+        if host not in taken:
+            definitions[f"https://{host}/"] = create_crawler_info(spec)
+    # Releases before 4.14.1 learn from the index which sites are turned off.
+    for host, reason in load_disabled(Path(folder)).items():
+        if host not in taken:
+            INDEX_DATA["rejected"][f"https://{host}/"] = reason
+logger.info(f"{len(definitions)} definitions.")
 
 INDEX_DATA["crawlers"] = dict(sorted(INDEX_DATA["crawlers"].items()))
 INDEX_DATA["rejected"] = dict(sorted(INDEX_DATA["rejected"].items()))
@@ -280,22 +297,6 @@ INDEX_ZIP_FILE.write_bytes(gzip.compress(minified_index_file_content))
 
 username_cache_content = json.dumps(username_cache, indent=2, ensure_ascii=False).encode()
 CONTRIB_CACHE_FILE.write_bytes(username_cache_content)
-
-# =========================================================================================== #
-# Published definitions. They are listed below, and never written to the index.
-# =========================================================================================== #
-
-logger.info("Loading the published definitions")
-definitions: dict[str, CrawlerInfo] = {}
-taken = {extract_host(url) for url in [*INDEX_DATA["supported"], *INDEX_DATA["rejected"]]}
-with TemporaryDirectory() as folder:
-    archive = Path(folder) / "sources.zip"
-    archive.write_bytes(session.get(PUBLISHED + "sources.zip").raise_for_status().content)
-    unpack_specs(archive, Path(folder))
-    for host, spec in load_specs(Path(folder)).items():
-        if host not in taken:
-            definitions[f"https://{host}/"] = create_crawler_info(spec)
-logger.info(f"{len(definitions)} definitions.")
 
 # =========================================================================================== #
 # Update SOURCES.md
@@ -415,7 +416,7 @@ rejected += "</tr>\n"
 for url, cause in sorted(INDEX_DATA["rejected"].items(), key=lambda x: x[0]):
     rejected += "<tr>"
     rejected += f'<td><a href="{url}" target="_blank">{url}</a></td>\n'
-    rejected += f"<td>{cause}</td>\n"
+    rejected += f"<td>{escape(cause, quote=False)}</td>\n"
     rejected += "</tr>\n"
 rejected += "</tbody>\n</table>\n\n"
 sources_text = REJECTED_SOURCE_LIST_QUE.join([before, rejected, after])

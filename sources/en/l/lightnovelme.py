@@ -14,8 +14,6 @@ chapter_list_url = "/api/chapters?id=%d&index=1&limit=15000"
 
 class LightNovelsLive(LegacyCrawler):
     base_url = [
-        "http://lightnovels.me/",
-        "https://lightnovels.me/",
         "http://lightnovels.live/",
         "https://lightnovels.live/",
     ]

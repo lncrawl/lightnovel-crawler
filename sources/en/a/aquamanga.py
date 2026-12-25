@@ -4,8 +4,6 @@ from lncrawl.templates.wordpress import WordpressMangaTemplate
 
 class AquaMangaCrawler(WordpressMangaTemplate):
     base_url = [
-        "https://aquamanga.com/",
-        "https://aquamanga.org/",
         "https://aquareader.net/",
         "https://aquareader.org/",
     ]

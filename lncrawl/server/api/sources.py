@@ -61,7 +61,6 @@ def get_spec_schema() -> dict[str, Any]:
 async def create_source_draft(req: SourceDraftRequest = Body(...)) -> StreamingResponse:
     if not validate_url(req.url):
         raise ServerErrors.invalid_url
-    ctx.sources.get_domain(req.url)
 
     async def respond() -> AsyncGenerator[str, None]:
         # It can take longer than a proxy waits for a silent response, and JSON may start with

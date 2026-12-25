@@ -9,7 +9,6 @@ search_url = "https://wuxiaworld.io/search.ajax?type=&query=%s"
 
 class WuxiaWorldIo(LegacyCrawler):
     base_url = [
-        "https://wuxiaworld.io/",
         "https://wuxiaworld.name/",
     ]
 

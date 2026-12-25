@@ -114,8 +114,8 @@ loop pages inside `select_chapter_tags` (see existing sources that do this).
 6. **Do not run `make index-gen`.** A GitHub workflow regenerates `sources/_index.json`/`.zip`
    and the README/SOURCES tables after the change lands; running it locally rewrites hundreds
    of unrelated README lines into the diff. Add or rename a source and stop — CI indexes it.
-   (`make check-sources` is a different thing: an HTTP reachability probe of base URLs feeding
-   `sources/_rejected.json`. It does not validate crawler code either.)
+   (`make check-sources` is a different thing: an HTTP reachability probe of base URLs.
+   It does not validate crawler code either.)
 
 ## Fixing a broken source
 
@@ -130,13 +130,13 @@ site still fails at all — several reproduce as *works*, and closing those is t
 | `LNException: Failed to parse chapter list`, wrong titles, empty bodies | the source — stale selectors |
 | `Exhausted: L<n> <name>` naming a real layer | the site is challenging; a source change will not help |
 | `Exhausted: no detection layer` | ours — the scraper could not attribute the failure to anything the site did |
-| `ServerError(502) … [Site is down]` | already in `_rejected.json`; the crawler never ran |
+| `ServerError(502) … [Site is down]` | turned off in `disabled/` of `lncrawl/sources`; nothing ran |
 
-**Never reject a domain that still serves the content.** `sources/_rejected.json` maps a base
-URL to a reason, and it means *this host stopped serving relevant content* — parked, dead DNS,
+**Never reject a domain that still serves the content.** A file in `disabled/` of
+`lncrawl/sources` carries the reason, and it means *this host stopped serving relevant content* — parked, dead DNS,
 turned into a shop. A site that was rebuilt and now needs different selectors is a parser fix,
 and a rendered page that turns out to hold real links was a picker failure, not a dead site.
-Rejecting a live host loses it silently, because nothing re-probes a rejected entry.
+Rejecting a live host loses it silently, because nothing re-probes a turned-off site.
 
 **Sibling domains are separate sites until proven otherwise.** `foo.com`, `foo.org` and
 `www.foo.net` routinely have separate crawlers, separate engines and separate fates — one

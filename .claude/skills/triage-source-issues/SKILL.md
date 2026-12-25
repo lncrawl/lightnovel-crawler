@@ -18,7 +18,7 @@ Every issue lands in one of these, and only the last needs a source written:
 | --- | --- | --- |
 | already supported | host is in the corpus | close, naming the source file |
 | duplicate | another open issue names the same host | close against the oldest |
-| dead host | probe says parked / DNS gone / refuses | add to `sources/_rejected.json`, close |
+| dead host | probe says parked / DNS gone / refuses | turn it off in `disabled/` of `lncrawl/sources`, delete its crawler here, close |
 | out of scope | not a novel site, or has no chapter list to read | close with the reason |
 | real work | host answers and is not supported | write the source |
 

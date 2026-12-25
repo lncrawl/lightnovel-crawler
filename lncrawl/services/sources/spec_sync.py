@@ -19,14 +19,20 @@ from threading import Event
 from typing import Any
 from zipfile import ZipFile
 
+from scraper import extract_host
+import yaml
+
 from ...context import ctx
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["sync_specs", "unpack_specs"]
+__all__ = ["load_disabled", "sync_specs", "unpack_specs"]
 
 PUBLISHED = "https://lncrawl.github.io/sources/"
 DOWNLOADS = 8
+
+#: Kept next to the files, because it is what says why a site is turned off.
+MANIFEST = "manifest.json"
 
 #: What is kept, and the only file type each folder may hold. Ordered so that a spec is written
 #: after the base and hooks it needs.
@@ -39,15 +45,16 @@ def sync_specs(target: Path, signal: Event) -> bool:
     All or nothing: a spec read against an older version of its base fails in ways that look like
     a broken site, so nothing is written until every download has arrived intact.
     """
-    wanted = _wanted(json.loads(ctx.http.get(PUBLISHED + "manifest.json", signal)))
+    manifest = ctx.http.get(PUBLISHED + MANIFEST, signal)
+    wanted = _wanted(json.loads(manifest))
     changed = [name for name, sha in wanted.items() if _digest(target / name) != sha]
     removed = [name for name in _present(target) if name not in wanted]
-    if not changed and not removed:
+    if not changed and not removed and _digest(target / MANIFEST) == _sha(manifest):
         return False
 
     def download(name: str) -> bytes:
         content = ctx.http.get(PUBLISHED + name, signal)
-        if hashlib.sha256(content).hexdigest() != wanted[name]:
+        if _sha(content) != wanted[name]:
             raise ValueError(f"{name} does not match its published digest")
         return content
 
@@ -60,6 +67,7 @@ def sync_specs(target: Path, signal: Event) -> bool:
         _write(target / name, contents[name])
     for name in removed:
         (target / name).unlink(missing_ok=True)
+    _write(target / MANIFEST, manifest)
     _forget_hooks(target)
     logger.info(f"Declarative sources: {len(changed)} updated, {len(removed)} removed")
     return True
@@ -68,11 +76,37 @@ def sync_specs(target: Path, signal: Event) -> bool:
 def unpack_specs(archive: Path, target: Path) -> None:
     """Fill an empty *target* from the copy this build carries. The next sync brings it up to date."""
     with ZipFile(archive) as bundle:
-        wanted = _wanted(json.loads(bundle.read("manifest.json")))
+        manifest = bundle.read(MANIFEST)
+        wanted = _wanted(json.loads(manifest))
         contents = {name: bundle.read(name) for name in wanted}
     for name in sorted(contents, key=_write_order):
         _write(target / name, contents[name])
+    _write(target / MANIFEST, manifest)
     logger.info(f"Declarative sources: {len(contents)} files unpacked from this build")
+
+
+def load_disabled(root: Path | None) -> dict[str, str]:
+    """Host -> why, for every site the definitions repository at *root* has turned off."""
+    if root is None:
+        return {}
+    try:
+        manifest = json.loads((root / MANIFEST).read_bytes())
+        return {host: entry["reason"] for host, entry in manifest["disabled"].items()}
+    except FileNotFoundError:
+        pass
+    except (ValueError, KeyError) as e:
+        logger.warning(f"Could not read why sites are turned off: {e!r}")
+        return {}
+
+    # A checkout has no manifest, only the files it is built from.
+    disabled: dict[str, str] = {}
+    for path in sorted((root / "disabled").glob("*.yaml")):
+        try:
+            document = yaml.safe_load(path.read_text(encoding="utf-8"))
+            disabled[extract_host(document["base_url"])] = str(document["disabled"])
+        except Exception as e:
+            logger.warning(f"\\[{path}] could not be read: {e!r}")
+    return disabled
 
 
 def _wanted(manifest: dict[str, Any]) -> dict[str, str]:
@@ -117,9 +151,13 @@ def _present(target: Path) -> list[str]:
 
 def _digest(path: Path) -> str | None:
     try:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
+        return _sha(path.read_bytes())
     except OSError:
         return None
+
+
+def _sha(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
 
 
 def _write(path: Path, content: bytes) -> None:

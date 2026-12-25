@@ -49,9 +49,6 @@ class CrawlerInfo(_CommonSourceInfo):
 class CrawlerIndex(BaseModel):
     v: int = Field(..., description="Version or build number")
     app: AppInfo = Field(..., description="Application information")
-    rejected: dict[str, str] = Field(
-        default_factory=dict, description="Dictionary of rejected sources"
-    )
     supported: dict[str, str] = Field(
         default_factory=dict, description="Dictionary of supported sources"
     )

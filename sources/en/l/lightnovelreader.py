@@ -12,12 +12,9 @@ chapter_load_url = "/novel/load-chapters"
 
 class LightnovelReader(LegacyCrawler):
     base_url = [
-        "https://lightnovelreader.me/",
-        "https://www.lightnovelreader.me/",
         "https://lnreader.org/",
         "https://www.lnreader.org/",
         "http://readlightnovel.online/",
-        "https://readlitenovel.com/",
     ]
 
     def initialize(self) -> None:

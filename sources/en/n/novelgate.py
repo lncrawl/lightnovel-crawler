@@ -10,7 +10,6 @@ logger = logging.getLogger(__name__)
 class NovelGate(SoupTemplate):
     can_search = True
     base_url = [
-        "https://novelgate.net/",
         "https://home.novel-gate.com/",
     ]
 

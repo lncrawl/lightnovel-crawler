@@ -2,7 +2,6 @@ from collections.abc import Generator
 import hashlib
 import importlib.util
 import inspect
-import json
 import logging
 from pathlib import Path
 import types
@@ -30,35 +29,29 @@ def save_source(file: Path, content: CrawlerIndex):
     file.write_text(json_str, encoding="utf-8")
 
 
-def remove_retired(index: CrawlerIndex) -> None:
-    """Delete the downloaded crawlers that *index* no longer lists.
+def remove_downloaded(keep: CrawlerIndex | None = None) -> None:
+    """Delete the downloaded crawlers, except the ones that *keep* lists.
 
-    They would go on serving their hosts ahead of the definitions that replace them. Only what the
-    last saved index lists was downloaded, so a file somebody added themselves is never touched.
+    A copy left behind goes on serving its hosts ahead of whatever replaced it. Only what the last
+    saved index lists was downloaded, so a file somebody added themselves is never touched.
     """
     saved = ctx.config.crawler.user_index_file
     if not saved.is_file():
         return
     root = ctx.config.crawler.user_sources.resolve()
-    listed = {info.file_path for info in index.crawlers.values()}
+    listed = {info.file_path for info in keep.crawlers.values()} if keep else set()
     for info in load_source(saved).crawlers.values():
         file = (root.parent / info.file_path).resolve()
         if info.file_path in listed or not file.is_relative_to(root) or not file.is_file():
             continue
         file.unlink()
-        logger.info(f"Removed a retired source: {info.file_path}")
+        logger.info(f"Removed a downloaded source: {info.file_path}")
 
 
 def load_offline_source(check_user=True) -> CrawlerIndex:
     # get local index
     local_file = ctx.config.crawler.local_index_file
     local_index = load_source(local_file)
-
-    # get local rejected
-    rejected_file = local_file.parent / "_rejected.json"
-    if rejected_file.is_file():
-        json_str = rejected_file.read_text(encoding="utf-8")
-        local_index.rejected = json.loads(json_str)
 
     if not check_user:
         return local_index
@@ -71,8 +64,9 @@ def load_offline_source(check_user=True) -> CrawlerIndex:
 
     # check latest index. use local index if it is latest
     if user_index.v < local_index.v:
+        # This build carries every crawler in its index, and newer than what was downloaded.
+        remove_downloaded()
         # Saved, so that the next sync knows what the files here are measured against.
-        remove_retired(local_index)
         save_source(user_file, local_index)
         return local_index
     return user_index
@@ -202,18 +196,13 @@ def create_crawler_info(crawler: type[Crawler]):
     )
 
 
-def create_source_item(url: str, info: CrawlerInfo, rejected: dict[str, str], tier: str = LEGACY):
-    domain = extract_host(url)
-    is_disabled = domain in rejected
-    disable_reason = rejected.get(domain) or "No reason provided"
+def create_source_item(url: str, info: CrawlerInfo, tier: str = LEGACY):
     return SourceItem(
         url=url,
-        domain=domain,
+        domain=extract_host(url),
         tier=tier,
         crawler_id=info.id,
         file_path=info.file_path,
-        is_disabled=is_disabled,
-        disable_reason=disable_reason if is_disabled else None,
         md5=info.md5,
         version=info.version,
         language=info.language,
@@ -224,4 +213,21 @@ def create_source_item(url: str, info: CrawlerInfo, rejected: dict[str, str], ti
         request_rate_limit=info.request_rate_limit,
         total_commits=info.total_commits,
         contributors=info.contributors,
+    )
+
+
+def create_disabled_item(host: str, reason: str) -> SourceItem:
+    """A site nothing here reads, listed so that a user can see why."""
+    return SourceItem(
+        url=f"https://{host}/",
+        domain=host,
+        tier=SPEC,
+        crawler_id="",
+        file_path=f"disabled/{host}.yaml",
+        is_disabled=True,
+        disable_reason=reason,
+        md5="",
+        version=0,
+        language="",
+        total_commits=0,
     )
