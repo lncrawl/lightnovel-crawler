@@ -35,7 +35,7 @@ The same package includes a web app that can run on your desktop or on a server 
 
 <!-- auto generated source count -->
 
-Currently **513 sources** across 11 languages, served by **130 crawlers** and **333 definitions**.
+Currently **473 sources** across 11 languages, served by **95 crawlers** and **344 definitions**.
 
 <!-- auto generated source count -->
 
@@ -179,12 +179,12 @@ Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
 │ --verbose             -l              Log levels: -l = warn, -ll = info,     │
 │                                       -lll = debug                           │
 │ --config              -c      <path>  Config file                            │
-│ --install-completion                  Install completion for the current     │
+│ --install-completion          <bool>  Install completion for the current     │
 │                                       shell.                                 │
-│ --show-completion                     Show completion for the current shell, │
+│ --show-completion             <bool>  Show completion for the current shell, │
 │                                       to copy it or customize the            │
 │                                       installation.                          │
-│ --help                -h              Show this message and exit.            │
+│ --help                -h      <bool>  Show this message and exit.            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Commands ───────────────────────────────────────────────────────────────────╮
 │ app      Launches the web application.                                       │
