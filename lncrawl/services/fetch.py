@@ -65,6 +65,7 @@ class FetchService:
             self.download(favicon_url, out_file, signal)
         except Exception:
             logger.info(f"Failed to download favicon: {url}")
+            out_file.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(favicon_icon(), out_file)
 
         return out_file
