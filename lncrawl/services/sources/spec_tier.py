@@ -14,7 +14,7 @@ core stops being a deletion.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 import hashlib
 import logging
 from pathlib import Path
@@ -83,14 +83,22 @@ def to_novel(source: Any, novel: Novel) -> None:
             url=c.url,
             title=c.title,
             volume=c.volume,
-            **(c.extras or {}),
+            **_other_fields(c.extras),
         )
         for c in source.chapters
     ]
 
 
+def _other_fields(extras: Mapping[str, Any] | None) -> dict[str, Any]:
+    """*extras* without the names passed beside them, which a definition is free to use too."""
+    taken = ("id", "url", "title", "volume", "info")
+    return {k: v for k, v in (extras or {}).items() if k not in taken}
+
+
 def _search_results(rows: Iterable[Any]) -> list[SearchResult]:
-    return [SearchResult(title=r.title, url=r.url, info=r.info, **(r.extras or {})) for r in rows]
+    return [
+        SearchResult(title=r.title, url=r.url, info=r.info, **_other_fields(r.extras)) for r in rows
+    ]
 
 
 def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]:
@@ -99,7 +107,10 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]
     Every instance builds its own interpreter, because the interpreter holds per-crawl state and
     a crawler class is shared by every crawl of its host.
     """
+    from sourcelib.spec.validate import capabilities  # type: ignore[import-not-found]
+
     Interpreter, ScraperFetcher = _engine()
+    can = capabilities(spec, set(spec.hooks) if isinstance(spec.hooks, dict) else set())
 
     class SpecCrawler(Crawler):
         base_url = [str(spec.base_url)]
@@ -117,8 +128,8 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]
         disable_reason = spec.disabled or ""
 
         # Derived rather than declared, so a flag cannot drift from what resolves.
-        can_search = spec.search is not None
-        can_login = "login" in (spec.hooks if isinstance(spec.hooks, dict) else {})
+        can_search = can["can_search"]
+        can_login = can["can_login"]
 
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             super().__init__(*args, **kwargs)

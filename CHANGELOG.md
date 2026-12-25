@@ -56,6 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A bracket in a title or address no longer breaks a job** through the log message about it.
 - **An emptied number in the settings is refused** instead of keeping the server from starting, and `lncrawl config set` understands `false`.
 - **`lncrawl sources list -o json` and `lncrawl config view -f json` print valid JSON**, and `lncrawl crawl --noin` makes the formats that are available.
+- **A definition that turns search off is no longer searched.** `woopread.com` and `wordrain69.com` were.
 - **Saving a novel from two threads at once no longer drops parts of it.**
 - **A batch with a failed job is reported as failed** rather than successful.
 - **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.
