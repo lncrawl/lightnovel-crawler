@@ -114,6 +114,7 @@ class DB:
         logger.info("Schema changed; reconciling SQLite database with models.")
         backup = self._backup_database()
         try:
+            self._convert_read_history()
             self._sync_sqlite_schema()
             self._normalize_enum_values()
         except Exception:
@@ -123,6 +124,21 @@ class DB:
         else:
             self._set_sqlite_user_version(fingerprint)
             self._discard_backup(backup)
+
+    def _convert_read_history(self) -> None:
+        """Carry over what was read, from before it was stored by novel.
+
+        The old table stays, as every other one that is not used any more.
+        """
+        from ..migrations.read_history import convert_read_history
+
+        with self.engine.begin() as conn:
+            tables = sa.inspect(conn).get_table_names()
+            if "read_history" not in tables or "read_progress" in tables:
+                return
+            SQLModel.metadata.tables["read_progress"].create(conn)
+            total = convert_read_history(conn)
+        logger.info(f"Converted the reading history of {total} novel(s).")
 
     def _normalize_enum_values(self) -> None:
         """Rewrite legacy enum rows that stored the member name as an integer.
@@ -279,6 +295,7 @@ class DB:
 
         backup = self._backup_database()
         try:
+            self._convert_read_history()
             # Snapshot every existing row at the driver level (no type coercion).
             reflected = MetaData()
             reflected.reflect(bind=self.engine)

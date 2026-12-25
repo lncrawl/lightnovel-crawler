@@ -178,6 +178,7 @@ class ChapterService:
             if not chapter:
                 return
             ctx.files.resolve(chapter.content_file).unlink(True)
+            ctx.history.renumber(sess, chapter.novel_id, {}, {chapter.serial})
             sess.delete(chapter)
             sess.commit()
 
@@ -469,6 +470,7 @@ class ChapterService:
                     )
                     for serial in wanted.keys() - matched.keys()
                 )
+                ctx.history.renumber(sess, novel_id, moves, to_delete)
 
                 if kept:
                     counts = Counter(chapter.volume for chapter in wanted.values())

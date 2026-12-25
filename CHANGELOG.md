@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Read chapters take far less space**, as one row for each novel in place of one for each chapter. What users have read is carried over when the server starts, which took 10 seconds for 1.5 million chapters in a test and shrank them from 517 MB to 3 MB. The limit on read chapters for each tier is gone, and the server keeps the 2.5 million novels read last.
+
+### Fixed
+
+- **A site without an icon shows the default one on a new server**, where it was an error before.
+
 ## [4.15.0] - 2026-12-25
 
 ### Security
