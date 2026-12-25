@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **154 Python crawlers are replaced by their definitions**, which cover 173 sites and are updated without a new release. Each was checked against the live site or a recording of it. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are deleted, and files you added yourself are kept.
 - **Another 201 Python crawlers are gone because their sites are.** Most of them were already turned off. The list of closed sites and the reasons now come from the definitions, so it is kept up to date without a release.
-- **Python 3.10 or newer is required.** Python 3.9 no longer gets security fixes, and current versions of several dependencies have dropped it.
+- **Python 3.11 or newer is required.** Python 3.10 no longer gets security fixes, and the fixed versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again**, at Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
 

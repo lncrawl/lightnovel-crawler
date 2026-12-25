@@ -1,6 +1,6 @@
 import builtins
 from collections.abc import Iterable
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 import logging
 import secrets
 from typing import Any
@@ -75,7 +75,7 @@ class UserService:
         algorithm = ctx.config.server.token_algo
         default_expiry = ctx.config.server.token_expiry
         minutes = expiry_minutes if expiry_minutes else default_expiry
-        payload["exp"] = datetime.now(timezone.utc) + timedelta(minutes=minutes)
+        payload["exp"] = datetime.now(UTC) + timedelta(minutes=minutes)
         return jwt.encode(payload, key, algorithm)
 
     def decode_token(self, token: str) -> dict[str, Any]:
@@ -98,7 +98,7 @@ class UserService:
         payload = {
             "sub": user.id,
             "scopes": list(token_scopes),
-            "auth_time": int(datetime.now(timezone.utc).timestamp()),
+            "auth_time": int(datetime.now(UTC).timestamp()),
         }
         return self.encode_token(payload, expiry_minutes)
 
@@ -113,7 +113,7 @@ class UserService:
         auth_time = payload.get("auth_time")
         max_lifetime = ctx.config.server.session_max_lifetime
         if auth_time and max_lifetime:
-            age_minutes = (datetime.now(timezone.utc).timestamp() - auth_time) / 60
+            age_minutes = (datetime.now(UTC).timestamp() - auth_time) / 60
             if age_minutes > max_lifetime:
                 return None
 

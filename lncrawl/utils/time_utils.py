@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from dateutil.parser import parse
@@ -6,7 +6,7 @@ import humanize
 
 
 def utc_now():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def current_timestamp():
@@ -19,11 +19,11 @@ def as_datetime(time: Any) -> datetime | None:
         if isinstance(time, datetime):
             return time
         if isinstance(time, float):
-            return datetime.fromtimestamp(time, timezone.utc)
+            return datetime.fromtimestamp(time, UTC)
         if isinstance(time, int):
             if time > 1e11:  # millisecond threshold
                 time /= 1000
-            return datetime.fromtimestamp(time, timezone.utc)
+            return datetime.fromtimestamp(time, UTC)
         if isinstance(time, str):
             return parse(time)
     except Exception:

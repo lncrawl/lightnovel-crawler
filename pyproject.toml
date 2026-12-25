@@ -18,7 +18,6 @@ classifiers = [
   "Framework :: FastAPI",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -70,7 +69,7 @@ keywords = ["lightnovel", "webnovel", "crawler", "scraper", "downloader", "novel
 license = "GPL-3.0-or-later"
 name = "lightnovel-crawler"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.optional-dependencies]
 build = [
@@ -149,7 +148,7 @@ extend-exclude = [
 ]
 indent-width = 4
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -171,6 +170,7 @@ select = [
   "SIM", # flake8-simplify
 ]
 ignore = [
+  "UP042", # StrEnum prints differently from (str, Enum)
   "E203",
   "E265",
   "E501",

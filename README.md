@@ -6,15 +6,12 @@
 
 Download web novels as e-books, or run your own server to read, translate and update them in the browser.
 
-[![PyPI](https://img.shields.io/pypi/v/lightnovel-crawler.svg?logo=pypi&logoColor=white)](https://pypi.org/project/lightnovel-crawler/)
-[![Python](https://img.shields.io/pypi/pyversions/lightnovel-crawler.svg?logo=python&logoColor=white)](https://pypi.org/project/lightnovel-crawler/)
-[![Downloads](https://static.pepy.tech/badge/lightnovel-crawler)](https://pepy.tech/project/lightnovel-crawler)
-[![Docker](https://img.shields.io/badge/ghcr.io-lightnovel--crawler-2496ed?logo=docker&logoColor=white)](https://github.com/lncrawl/lightnovel-crawler/pkgs/container/lightnovel-crawler)
-[![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://github.com/lncrawl/lightnovel-crawler/blob/dev/LICENSE)
-<br>
-[![Build and Publish](https://github.com/lncrawl/lightnovel-crawler/actions/workflows/release.yml/badge.svg)](https://github.com/lncrawl/lightnovel-crawler/actions/workflows/release.yml)
-[![Lint](https://github.com/lncrawl/lightnovel-crawler/actions/workflows/lint.yml/badge.svg)](https://github.com/lncrawl/lightnovel-crawler/actions/workflows/lint.yml)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lncrawl/lightnovel-crawler)
+[![PyPI](https://img.shields.io/pypi/v/lightnovel-crawler?logo=pypi&logoColor=white)](https://pypi.org/project/lightnovel-crawler/)
+[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Flncrawl%2Flightnovel-crawler%2Fdev%2Fpyproject.toml&label=python&logo=python&logoColor=white)](https://pypi.org/project/lightnovel-crawler/)
+[![Docker](https://img.shields.io/badge/docker-ghcr.io-2496ed?logo=docker&logoColor=white)](https://github.com/lncrawl/lightnovel-crawler/pkgs/container/lightnovel-crawler)
+[![Tests](https://img.shields.io/github/actions/workflow/status/lncrawl/lightnovel-crawler/lint.yml?branch=dev&label=tests&logo=github&logoColor=white)](https://github.com/lncrawl/lightnovel-crawler/actions/workflows/lint.yml?query=branch%3Adev)
+[![Downloads](https://img.shields.io/pepy/dt/lightnovel-crawler?label=downloads)](https://pepy.tech/project/lightnovel-crawler)
+[![License](https://img.shields.io/github/license/lncrawl/lightnovel-crawler)](https://github.com/lncrawl/lightnovel-crawler/blob/dev/LICENSE)
 
 [**Install**](https://github.com/lncrawl/lightnovel-crawler#install) ·
 [**Web app**](https://github.com/lncrawl/lightnovel-crawler#web-app) ·
@@ -81,7 +78,7 @@ Older versions are on the [releases page](https://github.com/lncrawl/lightnovel-
 
 ### pip
 
-This needs Python 3.10 or newer.
+This needs Python 3.11 or newer.
 
 ```bash
 pip install -U lightnovel-crawler

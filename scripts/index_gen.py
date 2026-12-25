@@ -3,7 +3,7 @@
 Build lightnovel-crawler source index to use for update checking.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 import gzip
 from html import escape
 import json
@@ -359,7 +359,7 @@ for ln_code, links in sorted(grouped_supported.items(), key=lambda x: x[0]):
             source_url = f"{REPO_URL}/blob/{REPO_BRANCH}/{info['file_path']}"
         last_update = (
             datetime.fromtimestamp(info["version"])
-            .astimezone(timezone.utc)
+            .astimezone(UTC)
             .strftime(
                 "%d %B %Y %I:%M:%S %p (UTC+0)",
             )
