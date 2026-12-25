@@ -112,7 +112,7 @@ extra-index-url = ["https://piwheels.org"]
 
 [project.urls]
 "Changelog" = "https://github.com/lncrawl/lightnovel-crawler/blob/master/CHANGELOG.md"
-"Documentation" = "https://github.com/lncrawl/lightnovel-crawler/blob/master/README.md"
+"Documentation" = "https://github.com/lncrawl/lightnovel-crawler/blob/dev/README.md"
 "Issue Tracker" = "https://github.com/lncrawl/lightnovel-crawler/issues"
 "Source Code" = "https://github.com/lncrawl/lightnovel-crawler"
 
