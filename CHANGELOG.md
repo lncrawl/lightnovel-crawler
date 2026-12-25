@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **The tor-pool dashboard in `server-compose.yml` is no longer open to the internet.** It was published on every interface with authentication off. Use an SSH tunnel to reach it from elsewhere.
+- **The compose files let a browser use tor-pool.** Without `SESSION_PORT_BASE` the browser step was skipped for every site reached through the pool.
 - **The server starts on a fresh install.** Newer FastAPI releases reject an argument it was passing, so `lncrawl app` crashed before opening.
 - **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
 - **Two sources were quietly returning part of a book**: `novelphoenix` stopped at 100 chapters and `lightnovelstranslations` at the first volume.

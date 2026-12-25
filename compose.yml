@@ -74,6 +74,10 @@ services:
       MIN_READY: "1"
       AUTH_DISABLED: "true"
       PIN_EXIT_RELAY: "true"
+      # One password-free port per instance, from this number up. A browser cannot send
+      # the proxy username that names a session, so without these it is never used.
+      # They stay inside the compose network.
+      SESSION_PORT_BASE: "19600"
 
 volumes:
   pgdata:
