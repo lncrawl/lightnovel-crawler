@@ -17,12 +17,13 @@ from pathlib import Path, PurePosixPath
 import sys
 from threading import Event
 from typing import Any
+from zipfile import ZipFile
 
 from ...context import ctx
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["sync_specs"]
+__all__ = ["sync_specs", "unpack_specs"]
 
 PUBLISHED = "https://lncrawl.github.io/sources/"
 DOWNLOADS = 8
@@ -62,6 +63,16 @@ def sync_specs(target: Path, signal: Event) -> bool:
     _forget_hooks(target)
     logger.info(f"Declarative sources: {len(changed)} updated, {len(removed)} removed")
     return True
+
+
+def unpack_specs(archive: Path, target: Path) -> None:
+    """Fill an empty *target* from the copy this build carries. The next sync brings it up to date."""
+    with ZipFile(archive) as bundle:
+        wanted = _wanted(json.loads(bundle.read("manifest.json")))
+        contents = {name: bundle.read(name) for name in wanted}
+    for name in sorted(contents, key=_write_order):
+        _write(target / name, contents[name])
+    logger.info(f"Declarative sources: {len(contents)} files unpacked from this build")
 
 
 def _wanted(manifest: dict[str, Any]) -> dict[str, str]:

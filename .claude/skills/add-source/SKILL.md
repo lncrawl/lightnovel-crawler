@@ -5,6 +5,12 @@ description: Create or fix a source crawler — base-class choice (SoupTemplate/
 
 # Source crawlers
 
+**A new site does not get a Python file.** It gets a definition in
+[lncrawl/sources](https://github.com/lncrawl/sources). `make setup` clones that repository to `../sources`.
+Work there, with its own `add-source` skill, and the app picks the result up from the checkout. A Python
+source that needs more than a small fix should move there as well; delete its file here once the definition
+is published. The rest of this page is for repairing the Python sources that remain.
+
 Sources live in `sources/` grouped by language dir (`en/` is sub-bucketed by first letter:
 `sources/en/<letter>/<file>.py`; other languages are flat). There is **no scaffold command** —
 copy a similar existing source. The loader (`services/sources/helper.py`) skips files starting

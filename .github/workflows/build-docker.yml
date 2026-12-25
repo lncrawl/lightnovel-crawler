@@ -38,6 +38,9 @@ jobs:
       - name: 📥 Checkout
         uses: actions/checkout@v7
 
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
       - name: 🐳 Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 

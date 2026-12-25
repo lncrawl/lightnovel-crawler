@@ -12,12 +12,14 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from threading import Event
 import time
 from typing import Any
 from urllib.parse import quote_plus, unquote_plus
 
 import httpx
+from scraper import extract_host
 
 try:
     path = os.path.realpath(os.path.abspath(__file__))
@@ -27,6 +29,8 @@ try:
     from lncrawl.core import TaskManager
     from lncrawl.server.models import CrawlerInfo
     from lncrawl.services.sources.helper import batch_import, create_crawler_info
+    from lncrawl.services.sources.spec_sync import PUBLISHED, unpack_specs
+    from lncrawl.services.sources.spec_tier import load_specs
 except ImportError:
     raise
 
@@ -54,6 +58,7 @@ REPO_OWNER = "lncrawl"
 REPO_NAME = "lightnovel-crawler"
 REPO_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}"
 FILE_DOWNLOAD_URL = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}"
+DEFINITIONS_URL = f"https://github.com/{REPO_OWNER}/sources/blob/main/specs"
 WHEEL_RELEASE_URL = f"{REPO_URL}/releases/download/v%s/lightnovel_crawler-%s-py3-none-any.whl"
 
 # =========================================================================================== #
@@ -277,6 +282,22 @@ username_cache_content = json.dumps(username_cache, indent=2, ensure_ascii=False
 CONTRIB_CACHE_FILE.write_bytes(username_cache_content)
 
 # =========================================================================================== #
+# Published definitions. They are listed below, and never written to the index.
+# =========================================================================================== #
+
+logger.info("Loading the published definitions")
+definitions: dict[str, CrawlerInfo] = {}
+taken = {extract_host(url) for url in [*INDEX_DATA["supported"], *INDEX_DATA["rejected"]]}
+with TemporaryDirectory() as folder:
+    archive = Path(folder) / "sources.zip"
+    archive.write_bytes(session.get(PUBLISHED + "sources.zip").raise_for_status().content)
+    unpack_specs(archive, Path(folder))
+    for host, spec in load_specs(Path(folder)).items():
+        if host not in taken:
+            definitions[f"https://{host}/"] = create_crawler_info(spec)
+logger.info(f"{len(definitions)} definitions.")
+
+# =========================================================================================== #
 # Update SOURCES.md
 # =========================================================================================== #
 
@@ -295,6 +316,12 @@ for link, crawler_id in INDEX_DATA["supported"].items():
     grouped_supported.setdefault(ln_code, {})
     grouped_supported[ln_code][link] = crawler_id
 
+for link, info in definitions.items():
+    ln_code = info.language if info.language in language_codes else ""
+    grouped_supported.setdefault(ln_code, {})[link] = info
+
+source_count = len(INDEX_DATA["supported"]) + len(definitions)
+
 logger.info("Rendering supported and rejected source list for SOURCES.md")
 
 with open(SOURCES_DOC_FILE, encoding="utf8") as fp:
@@ -303,7 +330,10 @@ with open(SOURCES_DOC_FILE, encoding="utf8") as fp:
 before, supported, after = sources_text.split(SUPPORTED_SOURCE_LIST_QUE)
 
 supported = "\n\n"
-supported += f"We are supporting {len(INDEX_DATA['supported'])} sources and {len(INDEX_DATA['crawlers'])} crawlers."
+supported += (
+    f"We are supporting {source_count} sources with {len(INDEX_DATA['crawlers'])} crawlers "
+    f"and {len(definitions)} [definitions](https://github.com/{REPO_OWNER}/sources)."
+)
 
 for ln_code, links in sorted(grouped_supported.items(), key=lambda x: x[0]):
     assert isinstance(links, dict)
@@ -320,8 +350,12 @@ for ln_code, links in sorted(grouped_supported.items(), key=lambda x: x[0]):
     supported += "<th>Contributors</th>\n"
     supported += "</tr>\n"
     for url, crawler_id in sorted(links.items(), key=lambda x: x[0]):
-        info = INDEX_DATA["crawlers"][crawler_id]
-        source_url = f"{REPO_URL}/blob/{REPO_BRANCH}/{info['file_path']}"
+        if url in definitions:
+            info = {**crawler_id.model_dump(), "total_commits": "definition"}
+            source_url = f"{DEFINITIONS_URL}/{Path(info['file_path']).name}"
+        else:
+            info = INDEX_DATA["crawlers"][crawler_id]
+            source_url = f"{REPO_URL}/blob/{REPO_BRANCH}/{info['file_path']}"
         last_update = (
             datetime.fromtimestamp(info["version"])
             .astimezone(timezone.utc)
@@ -401,8 +435,9 @@ language_count = len([code for code in grouped_supported if code])
 before, count_text, after = readme_text.split(SOURCE_COUNT_QUE)
 count_text = "\n\n"
 count_text += (
-    f"Currently **{len(INDEX_DATA['supported'])} sources** across {language_count} languages, "
-    f"served by **{len(INDEX_DATA['crawlers'])} crawlers**."
+    f"Currently **{source_count} sources** across {language_count} languages, "
+    f"served by **{len(INDEX_DATA['crawlers'])} crawlers** "
+    f"and **{len(definitions)} definitions**."
 )
 count_text += "\n\n"
 readme_text = SOURCE_COUNT_QUE.join([before, count_text, after])

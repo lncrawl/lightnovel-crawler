@@ -30,6 +30,25 @@ def save_source(file: Path, content: CrawlerIndex):
     file.write_text(json_str, encoding="utf-8")
 
 
+def remove_retired(index: CrawlerIndex) -> None:
+    """Delete the downloaded crawlers that *index* no longer lists.
+
+    They would go on serving their hosts ahead of the definitions that replace them. Only what the
+    last saved index lists was downloaded, so a file somebody added themselves is never touched.
+    """
+    saved = ctx.config.crawler.user_index_file
+    if not saved.is_file():
+        return
+    root = ctx.config.crawler.user_sources.resolve()
+    listed = {info.file_path for info in index.crawlers.values()}
+    for info in load_source(saved).crawlers.values():
+        file = (root.parent / info.file_path).resolve()
+        if info.file_path in listed or not file.is_relative_to(root) or not file.is_file():
+            continue
+        file.unlink()
+        logger.info(f"Removed a retired source: {info.file_path}")
+
+
 def load_offline_source(check_user=True) -> CrawlerIndex:
     # get local index
     local_file = ctx.config.crawler.local_index_file
@@ -52,6 +71,9 @@ def load_offline_source(check_user=True) -> CrawlerIndex:
 
     # check latest index. use local index if it is latest
     if user_index.v < local_index.v:
+        # Saved, so that the next sync knows what the files here are measured against.
+        remove_retired(local_index)
+        save_source(user_file, local_index)
         return local_index
     return user_index
 

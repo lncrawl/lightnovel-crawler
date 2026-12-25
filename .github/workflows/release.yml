@@ -76,6 +76,9 @@ jobs:
           python-version: "3.14"
           enable-cache: true
 
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
       - name: 🏗️ Build Executable (onedir)
         env:
           PYTHONIOENCODING: utf-8
@@ -128,6 +131,9 @@ jobs:
           python-version: "3.14"
           enable-cache: true
 
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
       - name: 🏗️ Build Executable
         env:
           PYTHONIOENCODING: utf-8
@@ -169,6 +175,9 @@ jobs:
         with:
           python-version: "3.14"
           enable-cache: true
+
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
 
       - name: 🏗️ Build Executable
         env:
@@ -215,6 +224,9 @@ jobs:
         with:
           python-version: "3.14"
           enable-cache: true
+
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
 
       - name: 🏗️ Build Executable
         env:

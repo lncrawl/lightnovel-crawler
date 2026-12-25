@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Request a new site
+    url: https://github.com/lncrawl/sources/issues/new?template=new-source.yml
+    about: Sources live in lncrawl/sources. Send a link to one novel and it is tried right away.
   - name: Ask a question / General discussion
     url: https://github.com/lncrawl/lightnovel-crawler/discussions
     about: Not a bug? Use Discussions for questions, ideas, and general chat.

@@ -8,12 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **Sites without a Python crawler can now come from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. Existing crawlers are unaffected. A setting, off by default, prefers the definition where both exist.
+- **Sites without a Python crawler can now come from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. The remaining Python crawlers are unaffected. A setting, off by default, prefers the definition where both exist.
 
 - **Administrators can add and edit sources on their own server.** A site is added from the link of one of its novels where a known template reads it, and a change is used right away, before it is published. Pull requests for declarative definitions go to `lncrawl/sources`, which the server's GitHub token needs write access to.
 
 ### Changed
 
+- **139 Python crawlers are replaced by their definitions**, which cover 157 sites and are updated without a new release. Each was checked against the live site or a recording of it. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are deleted, and files you added yourself are kept.
 - **Python 3.10 or newer is required.** Python 3.9 no longer gets security fixes, and current versions of several dependencies have dropped it.
 - **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
 - **Browser fingerprints are current again** — Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.

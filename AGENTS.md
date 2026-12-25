@@ -126,7 +126,7 @@ page whose HTML is not its content is fetched with `self.scraper.render_soup(url
 — preferring an API the site's own front-end calls when one exists, but rendering rather than
 giving up when one does not. Shared site-engine templates (WordPress/Madara, NovelFull, …)
 live in [lncrawl/templates/](lncrawl/templates/) — subclassing one is usually a ~10-line
-source. There is no scaffold command; copy a similar source. `sources/_rejected.json` records
+source. New sources are not written here: they are definitions in `lncrawl/sources`. `sources/_rejected.json` records
 hosts that stopped serving relevant content — **a rebuilt site belongs in a parser fix, not in
 there**. Everything else: **`add-source` skill**.
 
@@ -134,7 +134,9 @@ Declarative specs from [lncrawl/sources](https://github.com/lncrawl/sources) are
 `spec_sync.py` mirrors the published manifest into `APP_DIR/sources-v2` and `spec_tier.py` turns
 each file into a `Crawler`. A spec serves a host only when no Python crawler claims it, unless
 `use_spec_sources` is on. The sync is all or nothing, never raises, and leaves a sibling checkout
-or `LNCRAWL_SPECS_PATH` alone. Specs are never written to the source index.
+(`make setup` clones one) or `LNCRAWL_SPECS_PATH` alone. Release builds carry the published archive as
+`lncrawl/specs.zip` (`make fetch-specs`, git-ignored), which is unpacked once where nothing has been
+downloaded yet, so a new install works offline. Specs are never written to the source index.
 
 What an administrator adds or edits on a server is kept in `APP_DIR/sources-local` by `local.py` and
 serves its hosts ahead of both tiers, without a reload. No sync touches that folder, and a file in it is

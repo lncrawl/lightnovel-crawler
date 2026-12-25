@@ -3,11 +3,11 @@
 # =============================================================================
 
 .PHONY: all \
-	version clean ensure-uv setup sync install upgrade \
+	version clean ensure-uv clone-sources setup sync install upgrade \
 	major minor patch \
 	lint lint-fix start dev watch \
 	index-gen check-sources \
-	build-wheel build-exe build-installer build \
+	fetch-specs build-wheel build-exe build-installer build \
     docker-build docker-up docker-down docker-logs \
 	remove-tag push-tag push-tag-force \
 	add-dep add-dev rm-dep rm-dev
@@ -89,14 +89,23 @@ minor: ensure-uv
 patch: ensure-uv
 	@$(UV) run python ./scripts/bump.py patch
 
-setup: ensure-uv
+# The source definitions live in a repository of their own. The app uses a checkout next to this
+# one when there is one, and then leaves updating it to you.
+clone-sources:
+ifeq ($(OS),Windows_NT)
+	@if exist ..\sources (echo ../sources is already there) else (git clone https://github.com/lncrawl/sources.git ../sources)
+else
+	@test -e ../sources && echo "../sources is already there" || git clone https://github.com/lncrawl/sources.git ../sources
+endif
+
+setup: ensure-uv clone-sources
 
 sync:
 	$(UV) sync $(UV_SYNC_FLAGS)
 
-install: setup sync
+install: ensure-uv sync
 
-upgrade: setup
+upgrade: ensure-uv
 	$(UV) lock --upgrade
 
 # =============================================================================
@@ -131,6 +140,10 @@ check-sources:
 # Build — wheel, PyInstaller
 # =============================================================================
 
+# Carried by the build, so that a new install has its sources before it has been online.
+fetch-specs:
+	curl -fsSL -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
 build-wheel:
 	$(UV) run python -m build -w
 
@@ -144,7 +157,7 @@ else
 	@echo "Skipping installer build (Windows only)"
 endif
 
-build: version install build-wheel build-exe build-installer
+build: version install fetch-specs build-wheel build-exe build-installer
 
 # =============================================================================
 # Docker
@@ -166,22 +179,22 @@ docker-logs:
 # Dependencies — usage: make add-dep <package>
 # =============================================================================
 
-add-dep: setup
+add-dep: ensure-uv
 	@test -n "$(PKG)" || (echo >&2 "Usage: make add-dep <package>"; exit 1)
 	$(UV) add $(PKG)
 	$(UV) sync $(UV_SYNC_FLAGS)
 
-add-dev: setup
+add-dev: ensure-uv
 	@test -n "$(PKG)" || (echo >&2 "Usage: make add-dev <package>"; exit 1)
 	$(UV) add --optional dev $(PKG)
 	$(UV) sync $(UV_SYNC_FLAGS)
 
-rm-dep: setup
+rm-dep: ensure-uv
 	@test -n "$(PKG)" || (echo >&2 "Usage: make rm-dep <package>"; exit 1)
 	$(UV) remove $(PKG)
 	$(UV) sync $(UV_SYNC_FLAGS)
 
-rm-dev: setup
+rm-dev: ensure-uv
 	@test -n "$(PKG)" || (echo >&2 "Usage: make rm-dev <package>"; exit 1)
 	$(UV) remove --optional dev $(PKG)
 	$(UV) sync $(UV_SYNC_FLAGS)

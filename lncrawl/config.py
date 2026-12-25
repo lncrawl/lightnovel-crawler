@@ -579,6 +579,11 @@ class CrawlerConfig(_Section):
         return APP_DIR / "sources-v2"
 
     @cached_property
+    def bundled_specs(self) -> Path:
+        """The published declarative specs as they were when this build was made."""
+        return ROOT_DIR / "specs.zip"
+
+    @cached_property
     def local_edits(self) -> Path:
         """Where the sources added or edited on this server are kept. No sync touches it."""
         return APP_DIR / "sources-local"

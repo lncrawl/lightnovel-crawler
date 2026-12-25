@@ -22,10 +22,11 @@ from .helper import (
     create_crawler_info,
     create_source_item,
     load_offline_source,
+    remove_retired,
     save_source,
 )
 from .local import load_local, remove_local, save_local
-from .spec_sync import sync_specs
+from .spec_sync import sync_specs, unpack_specs
 from .spec_tier import available, load_specs
 from .tester import run_crawler_test
 
@@ -97,6 +98,7 @@ class Sources:
 
         def loader():
             # load offline sources first
+            self._unpack_specs()
             self.load_index(load_offline_source(sync_remote))
 
             # check online sources update
@@ -125,6 +127,16 @@ class Sources:
                 logger.info("Source synced.")
             elif specs_changed and hasattr(self, "_index"):
                 self.load_index(self._index)
+
+    def _unpack_specs(self) -> None:
+        """Use the specs this build carries until the first download. A source checkout has none."""
+        archive = ctx.config.crawler.bundled_specs
+        if ctx.config.crawler.spec_sources is not None or not archive.is_file():
+            return
+        try:
+            unpack_specs(archive, ctx.config.crawler.synced_specs)
+        except Exception as e:
+            logger.warning(f"Could not unpack the declarative sources: {e}")
 
     def _update_specs(self, ignore_cache: bool) -> bool:
         """Download the published specs. True if there is something new to load.
@@ -198,6 +210,7 @@ class Sources:
                         update={"v": self._index.v, "crawlers": crawlers}
                     )
 
+                remove_retired(online_index)
                 save_source(ctx.config.crawler.user_index_file, online_index)
                 return online_index
         except AbortedException:
