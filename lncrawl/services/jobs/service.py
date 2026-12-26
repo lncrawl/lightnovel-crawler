@@ -751,12 +751,13 @@ class JobService:
 
     def cancel(self, job_id: str, who: str = "admin") -> None:
         with ctx.db.session() as sess:
-            self._cancel_down(sess, job_id, True)
+            # Counts what is left as failed up the chain, and closes everything under the job
             self._fail(
                 sess,
                 job_id,
                 reason=f"Canceled as the parent job was canceled by {who}",
             )
+            self._cancel_down(sess, job_id, True)
             self._update(
                 sess,
                 job_id,
@@ -1014,7 +1015,17 @@ class JobService:
             )
         )
 
+    def _is_over(self, sess: Session, job_id: str) -> bool:
+        """Whether the job is settled already, and with it its share of every ancestor's count.
+
+        A job that was canceled or closed by a failed parent can still be in a worker's hands.
+        What it reports when it ends has been counted, so it must not be counted again.
+        """
+        return bool(sess.exec(sq.select(Job.is_done).where(Job.id == job_id)).first())
+
     def _increment_up(self, sess: Session, job_id: str, step: int = 1) -> None:
+        if self._is_over(sess, job_id):
+            return
         self._update_up(
             sess,
             job_id=job_id,
@@ -1036,6 +1047,8 @@ class JobService:
         reason: str,
         extra: dict | None = None,
     ) -> None:
+        if self._is_over(sess, job_id):
+            return
         pending = self._count_pending(sess, job_id)
         self._update_up(
             sess,
@@ -1044,6 +1057,9 @@ class JobService:
             done=Job.done + pending,
             failed=Job.failed + pending,
         )
+        # Everything still open under it was just counted as failed, so none of it may run:
+        # each would be counted once more on the ancestors when it ended.
+        self._cancel_down(sess, job_id)
         self._update(
             sess,
             job_id,
