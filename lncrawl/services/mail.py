@@ -6,6 +6,7 @@ from functools import cached_property
 import logging
 from smtplib import SMTP, SMTPServerDisconnected
 from threading import Event, Thread
+import time
 
 from imap_tools import AND, MailBox, MailBoxUnencrypted, MailMessage, MailMessageFlags
 import lxml.etree
@@ -24,6 +25,7 @@ logger = logging.getLogger(__name__)
 _IMAP_BACKOFF_BASE = 5
 _IMAP_BACKOFF_MAX = 300
 _IMAP_MAX_RETRIES = 10
+_IMAP_SCAN_INTERVAL = 30
 
 
 def _reply_subject(received: str | None, default: str) -> str:
@@ -299,7 +301,7 @@ class MailService:
     # ------------------------------------------------------------------
 
     def _run_imap(self, signal: Event):
-        """Outer reconnect loop — exponential backoff, gives up after a few failures."""
+        """Outer reconnect loop: exponential backoff, gives up after a few failures."""
         imap_server = ctx.config.mail.imap_server
         imap_port = ctx.config.mail.imap_port
         imap_user = ctx.config.mail.imap_username
@@ -329,24 +331,36 @@ class MailService:
                 delay = min(delay * 2, max_delay)
 
     def _idle_loop(self, mb: MailBox | MailBoxUnencrypted, signal: Event):
-        """Inner per-connection loop — polls IDLE until signal or connection drops."""
+        """Inner per-connection loop: polls IDLE until signal or connection drops."""
+        next_scan = 0.0
+        failed: set[str | None] = set()
         while not signal.is_set():
-            responses = mb.idle.wait(timeout=3)
-            if not responses:
+            if mb.idle.wait(timeout=3):
+                failed.clear()
+            elif time.monotonic() < next_scan:
                 continue
             for msg in mb.fetch(AND(seen=False), mark_seen=False):
-                self._handle_incoming(mb, msg)
+                if msg.uid not in failed and not self._handle_incoming(mb, msg):
+                    failed.add(msg.uid)
+            next_scan = time.monotonic() + _IMAP_SCAN_INTERVAL
 
-    def _handle_incoming(self, mb: MailBox | MailBoxUnencrypted, msg: MailMessage):
+    def _handle_incoming(self, mb: MailBox | MailBoxUnencrypted, msg: MailMessage) -> bool:
+        """Answer *msg* and mark it as read. False when it is left unread."""
         sender = msg.from_
         if not sender or not msg.uid:
             logger.warning(f"Something went wrong! Received null sender or uid ({msg!r})")
-            return
+            return False
         if _is_automatic(msg):
             # An out-of-office note or a bounce. An answer would get another.
             logger.debug(f"Automatic email from {sender}, not answered")
             mb.flag([msg.uid], [MailMessageFlags.SEEN], True)
-            return
+            return True
+        if not ctx.config.mail.smtp_enabled:
+            logger.debug(f"SMTP disabled, not answering {sender}")
+            return False
+        if MailMessageFlags.ANSWERED in msg.flags:
+            logger.debug(f"Email from {sender} already had its answer")
+            return False
         try:
             message_id = (msg.obj.get("Message-ID") or "").strip() or None
             references = (msg.obj.get("References") or "").strip() or None
@@ -368,8 +382,10 @@ class MailService:
                 )
                 logger.info(f"Sent {sender} a new invitation")
             mb.flag([msg.uid], [MailMessageFlags.SEEN, MailMessageFlags.ANSWERED], True)
+            return True
         except Exception as e:
             logger.error(
                 f"Failed to answer {sender}. {e!r}",
                 exc_info=ctx.logger.is_debug,
             )
+            return False
