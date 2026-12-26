@@ -18,7 +18,7 @@ The link next to each source opens the definition that reads it.
 ## Sources
 <!-- auto generated supported sources list -->
 
-We are supporting 586 sources, each with a [definition](https://github.com/lncrawl/sources) of its own.
+We are supporting 588 sources, each with a [definition](https://github.com/lncrawl/sources) of its own.
 
 ### `ar` Arabic
 
@@ -509,6 +509,10 @@ We are supporting 586 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/ebanglalibrary.com.yaml">ebanglalibrary.com.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://empirenovel.com/" target="_blank">https://empirenovel.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/empirenovel.com.yaml">empirenovel.com.yaml</a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://en.skyworldtl.com/" target="_blank">https://en.skyworldtl.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/en.skyworldtl.com.yaml">en.skyworldtl.com.yaml</a></td>
 </tr>
@@ -615,6 +619,10 @@ We are supporting 586 sources, each with a [definition](https://github.com/lncra
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://freewebnovel.com/" target="_blank">https://freewebnovel.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/freewebnovel.com.yaml">freewebnovel.com.yaml</a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://freewebnovel.net/" target="_blank">https://freewebnovel.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/freewebnovel.net.yaml">freewebnovel.net.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://fringecapybara.com/" target="_blank">https://fringecapybara.com/</a></td>
@@ -2517,7 +2525,7 @@ an empty book.
 
 <!-- auto generated rejected sources list -->
 
-We have rejected 500 sources due to the following reasons.
+We have rejected 507 sources due to the following reasons.
 
 <table>
 <tbody>
@@ -2761,6 +2769,9 @@ We have rejected 500 sources due to the following reasons.
 <tr><td><a href="https://chickengege.org/" target="_blank">https://chickengege.org/</a></td>
 <td>Every chapter is a WordPress password-protected post. Measured 2026-08-11 on a 117-chapter novel: chapters 1, 2, 60 and 117 all carry `post-password-required` and answer with a password form, and what is left in the entry is the Prev/TOC/Next line — 31 to 54 characters. The list below reads correctly, so this needs a password rather than a parser.</td>
 </tr>
+<tr><td><a href="https://chikari.moe/" target="_blank">https://chikari.moe/</a></td>
+<td>The site's Cloudflare protection blocks the crawler with a 403 error, in a browser as well. Checked from two networks on 2026-12-26.</td>
+</tr>
 <tr><td><a href="https://chrysanthemumgarden.com/" target="_blank">https://chrysanthemumgarden.com/</a></td>
 <td>The site has shut down after a cease and desist notice from RIDI, and serves only that announcement. Checked 2026-12-24.</td>
 </tr>
@@ -2775,6 +2786,18 @@ We have rejected 500 sources due to the following reasons.
 </tr>
 <tr><td><a href="https://comiko.net/" target="_blank">https://comiko.net/</a></td>
 <td>The connection is closed on every path: direct, the tor pool and a browser.</td>
+</tr>
+<tr><td><a href="https://comix.li/" target="_blank">https://comix.li/</a></td>
+<td>The site protects its chapters: the full chapter list and the pages of a chapter are given only to requests signed by the site's own scripts. Checked 2026-12-26.</td>
+</tr>
+<tr><td><a href="https://comix.st/" target="_blank">https://comix.st/</a></td>
+<td>The site protects its chapters: the full chapter list and the pages of a chapter are given only to requests signed by the site's own scripts. Checked 2026-12-26.</td>
+</tr>
+<tr><td><a href="https://comix.to/" target="_blank">https://comix.to/</a></td>
+<td>The site protects its chapters: the full chapter list and the pages of a chapter are given only to requests signed by the site's own scripts. It is also moving to comix.li, which is protected the same way. Checked 2026-12-26.</td>
+</tr>
+<tr><td><a href="https://comix.ws/" target="_blank">https://comix.ws/</a></td>
+<td>The site protects its chapters: the full chapter list and the pages of a chapter are given only to requests signed by the site's own scripts. Checked 2026-12-26.</td>
 </tr>
 <tr><td><a href="https://comrademao.com/" target="_blank">https://comrademao.com/</a></td>
 <td>Domain is for sale. Recorded by lightnovel-crawler before 2026-12-25.</td>
@@ -2934,6 +2957,9 @@ We have rejected 500 sources due to the following reasons.
 </tr>
 <tr><td><a href="https://hotnovelfull.com/" target="_blank">https://hotnovelfull.com/</a></td>
 <td>No response direct, through the tor pool, or in a browser.</td>
+</tr>
+<tr><td><a href="https://housesaikai.net/" target="_blank">https://housesaikai.net/</a></td>
+<td>The site's Cloudflare protection blocks the crawler with a 403 error, in a browser as well. Checked from two networks on 2026-12-26.</td>
 </tr>
 <tr><td><a href="https://hs2ppe.co.uk/" target="_blank">https://hs2ppe.co.uk/</a></td>
 <td>No longer provides lightnovels. Recorded by lightnovel-crawler before 2026-12-25.</td>
@@ -3185,7 +3211,7 @@ We have rejected 500 sources due to the following reasons.
 <td>The site closed on 2025-03-31 and merged into Kakuyomu, where its stories continue as a genre. Read them at kakuyomu.jp. Checked 2026-12-26.</td>
 </tr>
 <tr><td><a href="https://manga-tr.com/" target="_blank">https://manga-tr.com/</a></td>
-<td>2026-08-12: its only novel-shaped link is a relative '../manga-list-sayfala.html' that does not resolve.</td>
+<td>The site protects its chapters: the pages of a manga open only in its own reader, and a chapter list stops at the newest 20 unless the request is signed by the site's own scripts. Checked 2026-12-26.</td>
 </tr>
 <tr><td><a href="https://manga-tx.com/" target="_blank">https://manga-tx.com/</a></td>
 <td>Domain is parked on parklogic.</td>
@@ -3576,6 +3602,9 @@ We have rejected 500 sources due to the following reasons.
 </tr>
 <tr><td><a href="https://novlove.com/" target="_blank">https://novlove.com/</a></td>
 <td>The site says it moved elsewhere.</td>
+</tr>
+<tr><td><a href="https://novtales.com/" target="_blank">https://novtales.com/</a></td>
+<td>The site keeps its later chapters for members, and says automated tools may not collect its novels. Checked 2026-12-26.</td>
 </tr>
 <tr><td><a href="https://omgnovels.com/" target="_blank">https://omgnovels.com/</a></td>
 <td>No response direct or through the tor pool.</td>
