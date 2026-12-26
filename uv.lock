@@ -943,15 +943,6 @@ wheels = [
 ]
 
 [[package]]
-name = "langdetect"
-version = "1.0.9"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/0e/72/a3add0e4eec4eb9e2569554f7c70f4a3c27712f40e3284d483e88094cc0e/langdetect-1.0.9.tar.gz", hash = "sha256:cbc1fef89f8d062739774bd51eda3da3274006b3661d199c2655f6b3f6d605a0", size = 981474, upload-time = "2021-05-07T07:54:13.562Z" }
-
-[[package]]
 name = "lazy-importer"
 version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1127,19 +1118,18 @@ fetch = [
 
 [[package]]
 name = "lncrawl-translator"
-version = "0.2.2"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "fastapi" },
     { name = "httpx" },
-    { name = "langdetect" },
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/f2/440f5afe89eaa4307ece94067d12074a6965b816830586929c48516e9b67/lncrawl_translator-0.2.2.tar.gz", hash = "sha256:f5298a6b311baa00bd49029a5eb803731445f34f40aa70b7d55174a91b89684b", size = 157882, upload-time = "2026-07-31T18:31:28.72Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/39/9b/30924073d60b6dc248768be60c11df82d52b1d20ed95d99992111dfb64f5/lncrawl_translator-0.3.0.tar.gz", hash = "sha256:7908f1e285f633d0c96473c6eaf2327ad836e81988013bbeb419d3c8eb54ed46", size = 938741, upload-time = "2026-12-26T06:18:45.783Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/c4/d2594fc7bf99e4eb05b444fffc4a9cf680cac36be43b20f3be6f6d04f33b/lncrawl_translator-0.2.2-py3-none-any.whl", hash = "sha256:bc69c31a29485a0d6d7beca144da50136bffa73218935cb9b40c3b6fb65d9897", size = 190575, upload-time = "2026-07-31T18:31:27.291Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/36/13681d94bcb158b6d71a41a2ae8d701080f90c261afab64be19df9a09b92/lncrawl_translator-0.3.0-py3-none-any.whl", hash = "sha256:f37f6bd177f5dd9f35a6c75dad33ab5863c44d63870afc6d6386b0c63576b56f", size = 970932, upload-time = "2026-12-26T06:18:44.363Z" },
 ]
 
 [[package]]
@@ -2375,15 +2365,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/58/15/8b3609fd3830ef7b27b655beb4b4e9c62313a4e8da8c676e142cc210d58e/shellingham-1.5.4.tar.gz", hash = "sha256:8dbca0739d487e5bd35ab3ca4b36e11c4078f3a234bfce294b0a0291363404de", size = 10310, upload-time = "2023-10-24T04:13:40.426Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl", hash = "sha256:7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686", size = 9755, upload-time = "2023-10-24T04:13:38.866Z" },
-]
-
-[[package]]
-name = "six"
-version = "1.17.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
 ]
 
 [[package]]
