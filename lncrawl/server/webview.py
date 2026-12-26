@@ -296,11 +296,24 @@ def _launch_app_window(url: str, manage_console: bool) -> None:
     proc = subprocess.Popen(args)
     logger.info(f"Started app (pid={proc.pid})")
 
+    # The window is the browser's. On Windows the taskbar is told that it is this app's.
+    closed = Event()
+    if sys.platform == "win32":
+        from ..utils.taskbar import adopt_windows
+
+        Thread(
+            daemon=True,
+            name="taskbar",
+            target=adopt_windows,
+            args=(proc.pid, APP_NAME, closed),
+        ).start()
+
     # If the browser exits during the grace window, the window never opened.
     grace_deadline = time.monotonic() + LAUNCH_GRACE
     while time.monotonic() < grace_deadline:
         code = proc.poll()
         if code is not None:
+            closed.set()
             raise FallbackException(f"Browser exited early (code={code})")
         time.sleep(0.1)
 
@@ -315,6 +328,7 @@ def _launch_app_window(url: str, manage_console: bool) -> None:
     try:
         proc.wait()
     finally:
+        closed.set()
         if proc.poll() is None:
             proc.terminate()
             try:

@@ -12,6 +12,9 @@
 #define MyAppExeName   "lncrawl.exe"
 ; Opens the app without a console. `lncrawl.exe` is for the command line and always has one.
 #define MyAppGuiName   "lncrawlw.exe"
+; The taskbar identity, which the app gives its window too (lncrawl/utils/taskbar.py). With the
+; same one on the shortcuts, a pinned shortcut and the open window are one button.
+#define MyAppModelID   "LNCrawl.LightnovelCrawler"
 ; Stable AppId — never change this GUID, it identifies the app for upgrades/uninstalls
 #define MyAppID        "{{4A2E8B3D-7F1C-4E6A-9D5B-2C0F8A3E7B1D}"
 
@@ -57,9 +60,9 @@ Type: filesandordirs; Name: "{app}\_internal"
 Source: "..\dist\lncrawl\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#MyAppName}";                          Filename: "{app}\{#MyAppGuiName}"
+Name: "{group}\{#MyAppName}";                          Filename: "{app}\{#MyAppGuiName}"; AppUserModelID: "{#MyAppModelID}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}";    Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}";                    Filename: "{app}\{#MyAppGuiName}"; Tasks: desktopicon
+Name: "{autodesktop}\{#MyAppName}";                    Filename: "{app}\{#MyAppGuiName}"; AppUserModelID: "{#MyAppModelID}"; Tasks: desktopicon
 
 [Registry]
 ; Add install dir to current-user PATH when "addtopath" task is selected
