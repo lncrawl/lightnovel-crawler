@@ -229,6 +229,24 @@ class JobService:
             type=JobType.FULL_NOVEL if full else JobType.NOVEL,
         )
 
+    def refuse_novel(
+        self,
+        user: User,
+        url: str,
+        error: str,
+        *,
+        full: bool = False,
+        parent_id: str,
+    ) -> Job:
+        """Record a novel of a batch that `fetch_novel` does not take, as a job that failed."""
+        return self._create(
+            user=user,
+            data={"url": url},
+            parent_id=parent_id,
+            type=JobType.FULL_NOVEL if full else JobType.NOVEL,
+            error=error,
+        )
+
     def fetch_many_novels(
         self,
         user: User,
@@ -837,6 +855,7 @@ class JobService:
         data: dict,
         parent_id: str | None = None,
         depends_on: str | None = None,
+        error: str | None = None,
     ) -> Job:
         with ctx.db.session() as sess:
             if parent_id is None:
@@ -858,6 +877,10 @@ class JobService:
                 job.id,
                 total=Job.total + 1,
             )
+
+            if error is not None:
+                # In the same commit, or a worker could run what was just refused.
+                self._fail(sess, job.id, error)
 
             sess.commit()
             sess.refresh(job)

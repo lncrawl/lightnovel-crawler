@@ -8,6 +8,11 @@ class FetchNovelsRequest(BaseModel):
     full: bool = Field(default=False, description="To fetch all contents")
 
 
+class FetchLibraryRequest(BaseModel):
+    library_id: str = Field(description="The library id")
+    full: bool = Field(default=False, description="To fetch all contents")
+
+
 class FetchVolumesRequest(BaseModel):
     volumes: list[str] = Field(description="List of volume ids to fetch")
 

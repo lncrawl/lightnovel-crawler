@@ -23,6 +23,7 @@ if TYPE_CHECKING:
         FetchChaptersRequest,
         FetchImagesRequest,
         FetchLatestRequest,
+        FetchLibraryRequest,
         FetchMissingChaptersRequest,
         FetchNovelsRequest,
         FetchVolumesRequest,
@@ -95,6 +96,7 @@ __all__ = [
     "SiteLogin",
     # job
     "FetchNovelsRequest",
+    "FetchLibraryRequest",
     "FetchVolumesRequest",
     "FetchChaptersRequest",
     "FetchImagesRequest",
@@ -156,6 +158,7 @@ _LAZY: dict[str, str] = {
     "FetchChaptersRequest": ".job",
     "FetchImagesRequest": ".job",
     "FetchLatestRequest": ".job",
+    "FetchLibraryRequest": ".job",
     "FetchMissingChaptersRequest": ".job",
     "FetchNovelsRequest": ".job",
     "FetchVolumesRequest": ".job",

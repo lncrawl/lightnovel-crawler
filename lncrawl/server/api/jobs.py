@@ -7,6 +7,7 @@ from ..models import (
     FetchChaptersRequest,
     FetchImagesRequest,
     FetchLatestRequest,
+    FetchLibraryRequest,
     FetchMissingChaptersRequest,
     FetchNovelsRequest,
     FetchVolumesRequest,
@@ -50,6 +51,16 @@ def _ensure_replay_allowed(user: User, job: Job) -> None:
             raise ServerErrors.tier_not_allowed
     elif job.type == JobType.FULL_NOVEL_BATCH and not ctx.tier.full_novel_batch_allowed(user):
         raise ServerErrors.full_novel_not_allowed
+
+
+def _fetch_novel_urls(user: User, urls: list[str], full: bool) -> Job:
+    if not urls:
+        raise ServerErrors.no_novels_to_download
+    if len(urls) == 1:
+        return ctx.jobs.fetch_novel(user, urls[0], full=full)
+    if full and not ctx.tier.full_novel_batch_allowed(user):
+        raise ServerErrors.full_novel_not_allowed
+    return ctx.jobs.fetch_many_novels(user, *urls, full=full)
 
 
 @router.get(
@@ -132,14 +143,19 @@ def fetch_novels(
     user: User = Security(ensure_user),
     body: FetchNovelsRequest = Body(),
 ) -> Job:
-    urls = [str(url) for url in body.urls]
-    if not urls:
-        raise ServerErrors.no_novels_to_download
-    if len(urls) == 1:
-        return ctx.jobs.fetch_novel(user, urls[0], full=body.full)
-    if body.full and not ctx.tier.full_novel_batch_allowed(user):
-        raise ServerErrors.full_novel_not_allowed
-    return ctx.jobs.fetch_many_novels(user, *urls, full=body.full)
+    return _fetch_novel_urls(user, [str(url) for url in body.urls], body.full)
+
+
+@router.post("/create/fetch-library", summary="Create a job to fetch every novel of a library")
+def fetch_library(
+    user: User = Security(ensure_user),
+    body: FetchLibraryRequest = Body(),
+) -> Job:
+    return _fetch_novel_urls(
+        user,
+        ctx.libraries.list_novel_urls(body.library_id, user),
+        body.full,
+    )
 
 
 @router.post(

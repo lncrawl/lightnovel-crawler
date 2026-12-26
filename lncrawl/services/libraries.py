@@ -323,6 +323,22 @@ class LibraryService:
                 items=list(items),
             )
 
+    def list_novel_urls(self, library_id: str, user: User) -> list[str]:
+        """The address of every novel in the library.
+
+        Read at once, because a refresh changes the order of the pages while they are read.
+        """
+        with ctx.db.session() as sess:
+            library = self._get_library(sess, library_id)
+            self._ensure_visible(library, user)
+            stmt = (
+                sq.select(Novel.url)
+                .join(LibraryNovel, sq.col(LibraryNovel.novel_id) == sq.col(Novel.id))
+                .where(LibraryNovel.library_id == library_id)
+                .order_by(sq.desc(Novel.updated_at))
+            )
+            return list(sess.exec(stmt).all())
+
     def add_novel(self, library_id: str, user: User, novel_id: str) -> bool:
         with ctx.db.session() as sess:
             library = self._get_library(sess, library_id)

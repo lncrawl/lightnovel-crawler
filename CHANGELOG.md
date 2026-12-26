@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **Refresh All on a library refreshes every novel in it**, not only the ones on the page that is shown.
+- **One novel of a site that is turned off no longer stops a whole batch.** It is listed as failed with the reason, and the others are fetched.
 - **Guess Unsupported Sites works on the web too.** A link to an unknown site was refused there, whatever the setting. An address inside the network of the server still is.
 - **An e-book of one volume has only the pictures of that volume**, not every picture of the novel.
 - **Each volume is a book of its own in reading apps.** Its e-book has the name of the volume in the title and its own id, where all of them used to look like the full novel.
