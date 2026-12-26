@@ -9,6 +9,7 @@ from ...dao import Artifact, LanguageCode
 from ...exceptions import AbortedException
 from ...utils.html_tools import extract_text
 from .details import novel_details
+from .scope import book_title, single_volume
 
 logger = logging.getLogger(__name__)
 
@@ -19,13 +20,11 @@ def make_text(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
 
     language = LanguageCode(artifact.language) if artifact.language else None
     novel = ctx.novels.get(artifact.novel_id, language)
+    only = single_volume(artifact, language)
     with zipfile.ZipFile(tmp_file, "w", zipfile.ZIP_DEFLATED) as zipf:
         if signal.is_set():
             raise AbortedException()
-        if artifact.volume is not None:
-            volumes = [ctx.volumes.find_translated(artifact.novel_id, artifact.volume, language)]
-        else:
-            volumes = ctx.volumes.list(artifact.novel_id, language=language)
+        volumes = [only] if only else ctx.volumes.list(artifact.novel_id, language=language)
         for volume in volumes:
             if signal.is_set():
                 raise AbortedException()
@@ -45,7 +44,10 @@ def make_text(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
 
         if signal.is_set():
             raise AbortedException()
-        for image in ctx.images.list(novel_id=artifact.novel_id):
+        for image in ctx.images.list(
+            novel_id=artifact.novel_id,
+            volume_id=only.id if only else None,
+        ):
             if image.is_available:
                 img_data = ctx.files.load(image.image_file)
                 zipf.writestr(f"images/{image.id}.jpg", img_data)
@@ -64,7 +66,7 @@ def make_text(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
                 "",
                 "-" * 40,
                 "",
-                novel.title,
+                book_title(novel, only),
                 f"by, {novel.authors}",
                 "",
                 "-" * 40,

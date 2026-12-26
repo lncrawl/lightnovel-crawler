@@ -13,6 +13,7 @@ from ...dao import Artifact, Chapter, LanguageCode, Novel, Volume
 from ...exceptions import AbortedException
 from ...utils.text_tools import xml_markup, xml_text
 from .details import novel_details, translators
+from .scope import book_id, book_title, single_volume
 
 logger = logging.getLogger(__name__)
 
@@ -45,12 +46,12 @@ def build_cover() -> epub.EpubHtml:
     return item
 
 
-def build_intro(novel: Novel) -> epub.EpubHtml:
+def build_intro(novel: Novel, title: str) -> epub.EpubHtml:
     synopsis = xml_markup(novel.synopsis)
     if "<" not in synopsis:
         # Plain text has only its line breaks, which markup ignores.
         synopsis = "".join(f"<p>{line}</p>" for line in synopsis.splitlines() if line.strip())
-    title = html.escape(xml_text(novel.title))
+    title = html.escape(xml_text(title))
     authors = html.escape(xml_text(novel.authors))
     url = html.escape(novel.url)
     details = "".join(
@@ -157,10 +158,12 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
 
     language = LanguageCode(artifact.language) if artifact.language else None
     novel = ctx.novels.get(artifact.novel_id, language)
+    only = single_volume(artifact, language)
+    title = book_title(novel, only)
 
     # add novel metadata
-    book.set_identifier(novel.id)
-    book.set_title(xml_text(novel.title))
+    book.set_identifier(book_id(novel, only))
+    book.set_title(xml_text(title))
     if novel.authors:
         book.add_author(xml_text(novel.authors))
     for index, name in enumerate(translators(novel)):
@@ -185,7 +188,10 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
         book.add_metadata("DC", "subject", xml_text(tag))
 
     # add series metadata
-    group_position = max(1, (novel.updated_at - novel.created_at) // 1000)
+    if only:
+        group_position = only.serial
+    else:
+        group_position = max(1, (novel.updated_at - novel.created_at) // 1000)
     book.add_metadata(None, "meta", "series", {"property": "collection-type"})
     book.add_metadata(None, "meta", xml_text(novel.title), {"property": "belongs-to-collection"})
     book.add_metadata(None, "meta", str(group_position), {"property": "group-position"})
@@ -219,7 +225,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
         toc.append(cover_item)
 
     # add intro page
-    intro_item = build_intro(novel)
+    intro_item = build_intro(novel, title)
     book.add_item(intro_item)
     spine.append(intro_item)
     toc.append(intro_item)
@@ -230,10 +236,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     # add volumes and chapters pages
     if signal.is_set():
         raise AbortedException()
-    if artifact.volume is not None:
-        volumes = [ctx.volumes.find_translated(artifact.novel_id, artifact.volume, language)]
-    else:
-        volumes = ctx.volumes.list(artifact.novel_id, language)
+    volumes = [only] if only else ctx.volumes.list(artifact.novel_id, language)
     for volume in volumes:
         if signal.is_set():
             raise AbortedException()
@@ -267,7 +270,10 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     # add images
     if signal.is_set():
         raise AbortedException()
-    for image in ctx.images.list(novel_id=artifact.novel_id):
+    for image in ctx.images.list(
+        novel_id=artifact.novel_id,
+        volume_id=only.id if only else None,
+    ):
         if not image.is_available:
             continue
         image_item = epub.EpubImage(

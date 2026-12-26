@@ -9,9 +9,10 @@ from threading import Event
 
 from ...assets.images import default_cover_image
 from ...context import ctx
-from ...dao import Artifact, LanguageCode, Novel, OutputFormat
+from ...dao import Artifact, LanguageCode, Novel, OutputFormat, Volume
 from ...exceptions import AbortedException, ServerErrors
 from ...utils.platforms import NO_WINDOW
+from .scope import book_title, single_volume
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +72,7 @@ def __parse_option_string(value: str) -> list[Option]:
     return options
 
 
-def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
+def __build_options(artifact: Artifact, novel: Novel, volume: Volume | None) -> list[Option]:
     """Build the ordered conversion options shared by both backends."""
     options: list[Option] = []
     options += [
@@ -81,13 +82,15 @@ def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
         ("disable-renumber-headings", None),
     ]
     options += [
-        ("title", novel.title),
+        ("title", book_title(novel, volume)),
         ("authors", novel.authors or "Unknown"),
         ("tags", ",".join(novel.tags)),
         ("series", novel.title),
         ("publisher", novel.url),
         ("book-producer", "Lightnovel Crawler"),
     ]
+    if volume:
+        options += [("series-index", str(volume.serial))]
     language = artifact.language or novel.language
     if language:
         options += [("language", language)]
@@ -217,7 +220,7 @@ def convert_epub(
     tmp_file.parent.mkdir(parents=True, exist_ok=True)
     logger.info(f'Converting "{epub_file.name}" to "{out_file.name}"')
 
-    options = __build_options(artifact, novel)
+    options = __build_options(artifact, novel, single_volume(artifact, language))
     if novel.cover_available:
         cover_file = ctx.files.resolve(novel.cover_file)
     else:

@@ -14,6 +14,7 @@ class ChapterImageService:
     def list(
         self,
         novel_id: str | None = None,
+        volume_id: str | None = None,
         chapter_id: str | None = None,
         is_crawled: bool | None = None,
     ) -> list[ChapterImage]:
@@ -21,6 +22,9 @@ class ChapterImageService:
             stmt = sq.select(ChapterImage)
             if novel_id:
                 stmt = stmt.where(ChapterImage.novel_id == novel_id)
+            if volume_id:
+                chapters = sq.select(Chapter.id).where(Chapter.volume_id == volume_id)
+                stmt = stmt.where(sq.col(ChapterImage.chapter_id).in_(chapters))
             if chapter_id:
                 stmt = stmt.where(ChapterImage.chapter_id == chapter_id)
             if is_crawled:

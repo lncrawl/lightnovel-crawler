@@ -9,6 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **A search by title no longer adds everything it finds to the Novels page.** One search could add hundreds of novels nobody asked for. A result is added when somebody fetches it. To get the old behavior back, turn on **Fetch Novels Found By Search** in the crawler settings.
+- **The left and right arrow keys change the chapter** when the reader scrolls. The other keys still move through the text, and with pages the arrows still turn them.
+
+### Fixed
+
+- **An e-book of one volume has only the pictures of that volume**, not every picture of the novel.
+- **Each volume is a book of its own in reading apps.** Its e-book has the name of the volume in the title and its own id, where all of them used to look like the full novel.
 
 ## [4.15.1] - 2026-12-26
 
