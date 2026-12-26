@@ -621,8 +621,11 @@ class CrawlerConfig(_Section):
     def generic_fallback(self) -> bool:
         """Guess Unsupported Sites.
 
-        When a link belongs to a site with no crawler, try to read it anyway by guessing the
-        page structure. Off by default.
+        When a link belongs to a site with no crawler, try to read it anyway. Off by default.
+
+        First it looks for a known site that works the same way, such as the original of a mirror,
+        and reads the new one like that. This takes up to a minute for the first novel of a site.
+        If there is none, it guesses the page structure.
 
         A guess is not a source. It reads the chapter text reliably, but the chapter *list* is
         inferred, and a site that hides part of its list behind a button or spreads it over

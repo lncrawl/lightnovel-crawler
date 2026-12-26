@@ -23,6 +23,7 @@ from ...dao import (
 from ...exceptions import ServerErrors
 from ...server.models import Paginated
 from ...utils.time_utils import current_timestamp
+from ...utils.url_tools import is_public
 from .utils import select_ancestors, select_descendants
 
 T = TypeVar("T")
@@ -212,7 +213,10 @@ class JobService:
         **data: Any,
     ) -> Job:
         domain = ctx.sources.get_domain(url)
-        ctx.sources.get_source(domain)  # validate
+        # A known source vouches for its host. Without one, any user could have the server read a
+        # page that only the server can reach.
+        if ctx.sources.find_source(domain) is None and not is_public(url):
+            raise ServerErrors.invalid_url.with_extra(f"{domain} is not a public address")
         data.update({"url": url})
         novel = ctx.novels.find_by_url(url)
         if novel:

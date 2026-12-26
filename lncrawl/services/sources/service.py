@@ -35,6 +35,7 @@ from .helper import (
     remove_downloaded,
 )
 from .local import load_local, remove_local, save_local
+from .matching import match_base
 from .spec_sync import load_disabled, sync_specs, unpack_specs
 from .spec_tier import available, load_specs
 from .tester import run_crawler_test
@@ -56,6 +57,8 @@ class Sources:
         self.info: dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
         self.sources: dict[str, SourceItem] = {}  # Map of host -> source item
         self.disabled: dict[str, SourceItem] = {}  # Same, for the hosts nothing here serves
+        # Map of host without a source -> crawler that reads it anyway, or None if no base does
+        self._matches: dict[str, type[Crawler] | None] = {}
         self._last_spec_sync = float("-inf")
 
     @property
@@ -173,11 +176,20 @@ class Sources:
                 loaded._index = index
                 loaded._store = FTSStore()
                 loaded.info, loaded.crawlers, loaded.sources, loaded.disabled = {}, {}, {}, {}
+                loaded._matches = {}  # a base may read now what it did not before
                 loaded._load_tiers()
                 if not self._signal.is_set():
                     self.__dict__.update(
                         (name, getattr(loaded, name))
-                        for name in ("_index", "_store", "info", "crawlers", "sources", "disabled")
+                        for name in (
+                            "_index",
+                            "_store",
+                            "info",
+                            "crawlers",
+                            "sources",
+                            "disabled",
+                            "_matches",
+                        )
                     )
                     self.log_tier_tally()
         except AbortedException:
@@ -395,6 +407,15 @@ class Sources:
             raise ServerErrors.no_crawler.with_extra(source)
         return source
 
+    def find_source(self, domain: str) -> SourceItem | None:
+        """The source of *domain*, or None for an unknown site that may be read without one."""
+        try:
+            return self.get_source(domain)
+        except ServerError:
+            if ctx.config.crawler.generic_fallback:
+                return None
+            raise
+
     def get_info(self, domain: str) -> CrawlerInfo:
         return self.info[self._served(domain).crawler_id]
 
@@ -461,12 +482,9 @@ class Sources:
         probe: bool = False,
     ) -> Crawler:
         domain = self.get_domain(url)
-        try:
-            source = self.get_source(domain)
-        except ServerError:
-            if not ctx.config.crawler.generic_fallback:
-                raise
-            return self._init_generic(url, domain, parser, timeout, probe)
+        source = self.find_source(domain)
+        if source is None:
+            return self._init_unknown(url, domain, parser, timeout, probe)
 
         cid = source.crawler_id
         constructor = self.crawlers[cid]
@@ -493,7 +511,20 @@ class Sources:
         crawler.initialize()
         return crawler
 
-    def _init_generic(
+    def _match(self, url: str, domain: str) -> type[Crawler] | None:
+        """The crawler of a base that reads *domain*. Looked for once, as it tries all of them."""
+        matches = self._matches  # a reload meanwhile starts another, for the new definitions
+        if domain not in matches:
+            ctx.logger.warn(f"No crawler for {domain}, looking for a known site that works like it")
+            try:
+                matches[domain] = match_base(url)
+            except Exception as e:
+                # Not remembered: a site that did not answer says nothing about what it runs on.
+                logger.info(f"Could not try the bases on {domain}: {e!r}")
+                return None
+        return matches[domain]
+
+    def _init_unknown(
         self,
         url: str,
         domain: str,
@@ -501,23 +532,28 @@ class Sources:
         timeout: float | None,
         probe: bool,
     ) -> Crawler:
-        """Read a site nobody has written a crawler for, by guessing its structure.
+        """Read a site nobody has written a crawler for.
 
-        Deliberately not registered as a source: it has no `base_url`, answers for any
-        host, and must never be mistaken for one that has been verified against the site.
+        With a base that is known to read it, or else by guessing its structure. Neither is
+        registered as a source, and must never be mistaken for one that has been verified
+        against the site.
         """
         from ...core.generic import GenericCrawler
 
         origin = f"{urlsplit(url).scheme or 'https'}://{urlsplit(url).netloc}/"
-        ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
+        # A probe asks a single question, and trying the bases takes dozens.
+        constructor = None if probe else self._match(url, domain)
+        if constructor is None:
+            ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
+            constructor = GenericCrawler
         open_session = ctx.scraper.probe if probe else ctx.scraper.open
-        crawler = GenericCrawler(
+        crawler = constructor(
             origin=origin,
             parser=parser,
             scraper=open_session(
                 origin,
                 parser=parser,
-                rate_limit=GenericCrawler.request_rate_limit,
+                rate_limit=constructor.request_rate_limit,
                 timeout=timeout,
             ),
         )

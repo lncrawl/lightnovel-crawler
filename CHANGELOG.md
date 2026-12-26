@@ -8,11 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- **Guess Unsupported Sites first looks for a known site that works the same way**, such as the original of a mirror, and reads the new one like that, with its full chapter list. It guesses the page structure only when there is none. The first novel of a site takes up to a minute longer.
 - **A search by title no longer adds everything it finds to the Novels page.** One search could add hundreds of novels nobody asked for. A result is added when somebody fetches it. To get the old behavior back, turn on **Fetch Novels Found By Search** in the crawler settings.
 - **The left and right arrow keys change the chapter** when the reader scrolls. The other keys still move through the text, and with pages the arrows still turn them.
 
 ### Fixed
 
+- **Guess Unsupported Sites works on the web too.** A link to an unknown site was refused there, whatever the setting. An address inside the network of the server still is.
 - **An e-book of one volume has only the pictures of that volume**, not every picture of the novel.
 - **Each volume is a book of its own in reading apps.** Its e-book has the name of the volume in the title and its own id, where all of them used to look like the full novel.
 

@@ -121,8 +121,9 @@ kept only for those users).
 **A source never drives a browser**: the scraper escalates to one on its own evidence, and a
 page whose HTML is not its content is fetched with `self.scraper.render_soup(url, wait_for=…)`
 — preferring an API the site's own front-end calls when one exists, but rendering rather than
-giving up when one does not. [core/generic.py](lncrawl/core/generic.py) guesses at a site
-nobody has described, when `generic_fallback` is on.
+giving up when one does not. A site nobody has described is refused unless `generic_fallback` is on.
+Then `matching.py` tries every base on it, and [core/generic.py](lncrawl/core/generic.py) guesses at
+its structure when none reads it. Neither is ever registered as a source.
 
 **New sources are not written here.** They are definitions in `lncrawl/sources`, and the skills for
 adding and fixing them are in that repository (`make setup` clones it to `../sources`). Its `disabled/`
