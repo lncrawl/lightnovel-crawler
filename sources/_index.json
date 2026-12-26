@@ -1,11 +1,11 @@
 {
-  "v": 1798217715,
+  "v": 1798255339,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
-    "version": "4.14.0",
+    "version": "4.15.0",
     "home": null,
-    "pypi": "https://pypi.org/project/lightnovel-crawler/4.14.0/"
+    "pypi": "https://pypi.org/project/lightnovel-crawler/4.15.0/"
   },
   "rejected": {
     "https://18.foxaholic.com/": "Not confirmed yet. A bot check stands in front of every page, and it has not been passed so far. Checked 2026-12-25.",

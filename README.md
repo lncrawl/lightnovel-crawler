@@ -211,6 +211,8 @@ Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
 │ sources  Manage sources.                                                     │
 │ crawl    Crawl from novel page URL.                                          │
 │ search   Search for novels by query string.                                  │
+│ import   Bring in novels that version 3 saved in a folder, without           │
+│          downloading them again.                                             │
 │ server   Run web server.                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ```
