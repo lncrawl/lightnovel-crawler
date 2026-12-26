@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from .activity import UserActivityStats
     from .announcement import AnnouncementCreateRequest, AnnouncementUpdateRequest
     from .config import ConfigProperty, ConfigSection, ConfigUpdateRequest
-    from .crawler import LoginData, ProxyItem
+    from .crawler import LoginData, ProxyItem, SiteLogin
     from .feedback import (
         Feedback,
         FeedbackCreateRequest,
@@ -90,6 +90,7 @@ __all__ = [
     # crawler
     "LoginData",
     "ProxyItem",
+    "SiteLogin",
     # job
     "FetchNovelsRequest",
     "FetchVolumesRequest",
@@ -143,6 +144,7 @@ _LAZY: dict[str, str] = {
     "ConfigUpdateRequest": ".config",
     "LoginData": ".crawler",
     "ProxyItem": ".crawler",
+    "SiteLogin": ".crawler",
     "Feedback": ".feedback",
     "FeedbackCreateRequest": ".feedback",
     "FeedbackRespondRequest": ".feedback",

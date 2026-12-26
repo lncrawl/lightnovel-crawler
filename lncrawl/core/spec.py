@@ -22,7 +22,10 @@ from .crawler import Crawler
 from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import SPEC
 
-__all__ = ["SpecCrawler", "to_novel"]
+__all__ = ["CREDENTIALS", "SpecCrawler", "to_novel"]
+
+#: The key in a hook's `ctx.state` under which a login is given: `username` and `password`.
+CREDENTIALS = "credentials"
 
 
 class SpecCrawler(Crawler):
@@ -55,6 +58,17 @@ class SpecCrawler(Crawler):
                 self.spec, ScraperFetcher(session=self.scraper), root=self.root
             )
         return self._interpreter
+
+    def login(self, username_or_email: str, password_or_token: str) -> None:
+        """Leave the login where the `login` hook of the definition finds it.
+
+        The interpreter runs that hook once, before the first request, and leaves it to the
+        application how a login reaches it. Here it is `ctx.state[CREDENTIALS]`.
+        """
+        self.interpreter.crawl.ctx.state[CREDENTIALS] = {
+            "username": username_or_email,
+            "password": password_or_token,
+        }
 
     def search(self, query: str) -> Iterable[SearchResult]:
         return _search_results(self.interpreter.search(query))

@@ -6,6 +6,14 @@ class LoginData(BaseModel):
     password: str = Field(..., description="Password or token")
 
 
+class SiteLogin(BaseModel):
+    """The login a server keeps for a site. The password never leaves the server."""
+
+    host: str = Field(..., description="The site it is for, such as `example.com`")
+    username: str = Field(..., description="Username or email")
+    saved_at: int = Field(..., description="When it was saved (UNIX ms)")
+
+
 class ProxyItem(BaseModel):
     """One configured proxy, and what it is doing right now.
 

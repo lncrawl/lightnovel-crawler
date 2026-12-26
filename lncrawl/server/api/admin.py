@@ -1,13 +1,15 @@
 from typing import Literal
 
-from fastapi import APIRouter, Body, Query
+from fastapi import APIRouter, Body, Path, Query
 
 from ...context import ctx
 from ...utils.proxy_tools import ProxyExit
 from ..models import (
     ConfigSection,
     ConfigUpdateRequest,
+    LoginData,
     ProxyItem,
+    SiteLogin,
 )
 from ..models.activity import (
     DailyActiveUsers,
@@ -46,6 +48,25 @@ def list_proxies() -> list[ProxyItem]:
 @router.put("/proxies", summary="Replace the configured proxies")
 def set_proxies(body: list[ProxyExit] = Body()) -> list[ProxyItem]:
     return [ProxyItem(**item) for item in ctx.scraper.set_proxies(body)]
+
+
+@router.get("/site-logins", summary="List the sites that have a login saved")
+def list_site_logins() -> list[SiteLogin]:
+    return ctx.secrets.list_site_logins()
+
+
+@router.put("/site-login/{host}", summary="Save the login of a site, in place of any other")
+def set_site_login(
+    host: str = Path(description="The site, such as `example.com`"),
+    body: LoginData = Body(),
+) -> SiteLogin:
+    return ctx.secrets.set_site_login(host, body)
+
+
+@router.delete("/site-login/{host}", summary="Forget the login of a site")
+def delete_site_login(host: str = Path()) -> bool:
+    ctx.secrets.delete_site_login(host)
+    return True
 
 
 @router.post("/runner/start", summary="Start the runner")
