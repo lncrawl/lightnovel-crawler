@@ -45,5 +45,31 @@
     ">
         This invitation link will expire in <strong>7 days</strong>.
     </div>
+    {% if token %}
+    <div style="
+        border-top: 1px solid #eee;
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        color: #666;
+        font-size: 0.825rem;
+    ">
+        If the button does not work, open
+        {% if signup_url %}<a href="{{ signup_url }}" target="_blank" style="color: #1d6a3c;">{{ signup_url }}</a>{% else %}the signup page{% endif %}
+        and enter this referrer token:
+    </div>
+    <div style="
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        background: #f5f5f5;
+        color: #222;
+        font-family: Consolas, Menlo, monospace;
+        font-size: 0.8rem;
+        text-align: left;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        user-select: all;
+    ">{{ token }}</div>
+    {% endif %}
 </div>
 {% endblock %}

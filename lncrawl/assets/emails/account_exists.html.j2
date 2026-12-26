@@ -1,0 +1,62 @@
+{% extends "layout.html.j2" %}
+
+{% block content %}
+<div style="
+    max-width: 425px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    text-align: center;
+    letter-spacing: 0.02rem;
+">
+    <div class="title" style="
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 1.5rem;
+    ">
+        You already have an account
+    </div>
+    <div class="subtitle" style="color: #666; margin-bottom: 0.5rem;">
+        An account for <strong>{{ email }}</strong> exists on Lightnovel Crawler, so you do not need an invitation.
+    </div>
+    <div style="color: #666; margin-bottom: 1.5rem;">
+        Log in with your email address and password.
+    </div>
+    <a href="{{ login_url }}" target="_blank" style="
+        display: block;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        background: #1d6a3c;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+    ">
+        Log In
+    </a>
+    <div style="
+        border-top: 1px solid #eee;
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        color: #666;
+        font-size: 0.825rem;
+    ">
+        Forgot your password?
+        <a href="{{ reset_url }}" target="_blank" style="color: #1d6a3c;">Reset it here</a>
+        and a link to choose a new one is sent to this address.
+    </div>
+    <div style="
+        color: #888;
+        font-size: 0.825rem;
+        margin-top: 0.75rem;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+    ">
+        If the links do not work, open {{ login_url }} to log in, or {{ reset_url }} to reset your password.
+    </div>
+</div>
+{% endblock %}

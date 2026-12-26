@@ -377,6 +377,8 @@ class UserService:
             recipient_email,
             inviter_name,
             link,
+            token=token,
+            signup_url=f"{base_url}/signup",
             reply_subject=reply_subject,
             in_reply_to=in_reply_to,
             references=references,

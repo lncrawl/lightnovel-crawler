@@ -10,6 +10,7 @@ from threading import Event, Thread
 from imap_tools import AND, MailBox, MailBoxUnencrypted, MailMessage, MailMessageFlags
 import lxml.etree
 import lxml.html
+from markupsafe import Markup
 
 from ..assets import emails
 from ..context import ctx
@@ -19,6 +20,27 @@ from ..utils.event_lock import EventLock
 from ..utils.file_tools import format_size
 
 logger = logging.getLogger(__name__)
+
+_IMAP_BACKOFF_BASE = 5
+_IMAP_BACKOFF_MAX = 300
+_IMAP_MAX_RETRIES = 10
+
+
+def _reply_subject(received: str | None, default: str) -> str:
+    """The subject of an answer to a mail with subject *received*, or *default* when it is ours."""
+    subject = (received or "").strip()
+    if not subject:
+        return default
+    return subject if subject.lower().startswith("re:") else f"Re: {subject}"
+
+
+def _is_automatic(msg: MailMessage) -> bool:
+    """Whether a program sent the mail, such as an out-of-office note or a bounce."""
+    auto = (msg.obj.get("Auto-Submitted") or "").strip().lower()
+    if auto and auto != "no":
+        return True
+    precedence = (msg.obj.get("Precedence") or "").strip().lower()
+    return precedence in ("bulk", "junk", "list", "auto_reply")
 
 
 def _header_safe(value: str, *, max_length: int = 998) -> str:
@@ -31,11 +53,6 @@ def _header_safe(value: str, *, max_length: int = 998) -> str:
     """
     cleaned = "".join(c for c in value if c == "\t" or (c >= " " and c != "\x7f"))
     return cleaned.strip()[:max_length]
-
-
-_IMAP_BACKOFF_BASE = 5
-_IMAP_BACKOFF_MAX = 300
-_IMAP_MAX_RETRIES = 10
 
 
 class MailService:
@@ -160,17 +177,42 @@ class MailService:
         inviter_name: str,
         link: str,
         *,
+        token: str = "",
+        signup_url: str = "",
         reply_subject: str | None = None,
         in_reply_to: str | None = None,
         references: str | None = None,
     ):
-        if reply_subject:
-            subject = reply_subject.strip()
-            if not subject.lower().startswith("re:"):
-                subject = f"Re: {subject}"
-        else:
-            subject = "Lightnovel Crawler Invitation"
-        body = emails.invite_template().render(inviter_name=inviter_name, link=link)
+        subject = _reply_subject(reply_subject, "Lightnovel Crawler Invitation")
+        body = emails.invite_template().render(
+            inviter_name=inviter_name,
+            link=link,
+            token=token,
+            signup_url=signup_url,
+        )
+        self.send(
+            email,
+            subject,
+            body,
+            in_reply_to=in_reply_to,
+            references=references,
+        )
+
+    def send_account_exists(
+        self,
+        email: str,
+        *,
+        reply_subject: str | None = None,
+        in_reply_to: str | None = None,
+        references: str | None = None,
+    ):
+        base_url = ctx.config.server.base_url
+        subject = _reply_subject(reply_subject, "Your Lightnovel Crawler account")
+        body = emails.account_exists_template().render(
+            email=email,
+            login_url=f"{base_url}/login",
+            reset_url=f"{base_url}/forgot-password",
+        )
         self.send(
             email,
             subject,
@@ -203,7 +245,8 @@ class MailService:
         novel_authors = novel.authors or "Unknown"
         chapter_count = novel.chapter_count or "?"
         volume_count = novel.volume_count or "?"
-        novel_synopsis = novel.synopsis or ""
+        # A synopsis is markup. Only its text goes into the mail, cut after the tags are gone.
+        novel_synopsis = Markup(novel.synopsis or "").striptags()
 
         token = ctx.users.generate_token(user, 30 * 24 * 60)
         artifacts = [
@@ -299,24 +342,34 @@ class MailService:
         if not sender or not msg.uid:
             logger.warning(f"Something went wrong! Received null sender or uid ({msg!r})")
             return
-        if ctx.users.get_user_exists(sender):
-            logger.debug(f"Email from known user {sender}, skipping invite")
+        if _is_automatic(msg):
+            # An out-of-office note or a bounce. An answer would get another.
+            logger.debug(f"Automatic email from {sender}, not answered")
+            mb.flag([msg.uid], [MailMessageFlags.SEEN], True)
             return
         try:
-            admin = ctx.users.get_admin()
             message_id = (msg.obj.get("Message-ID") or "").strip() or None
             references = (msg.obj.get("References") or "").strip() or None
-            ctx.users.send_invite_email(
-                admin,
-                sender,
-                reply_subject=msg.subject or None,
-                in_reply_to=message_id,
-                references=references,
-            )
+            if ctx.users.get_user_exists(sender):
+                self.send_account_exists(
+                    sender,
+                    reply_subject=msg.subject or None,
+                    in_reply_to=message_id,
+                    references=references,
+                )
+                logger.info(f"Told {sender} that the account exists")
+            else:
+                ctx.users.send_invite_email(
+                    ctx.users.get_admin(),
+                    sender,
+                    reply_subject=msg.subject or None,
+                    in_reply_to=message_id,
+                    references=references,
+                )
+                logger.info(f"Sent {sender} a new invitation")
             mb.flag([msg.uid], [MailMessageFlags.SEEN, MailMessageFlags.ANSWERED], True)
-            logger.info(f"Sent invite to {sender}")
         except Exception as e:
             logger.error(
-                f"Failed to send invite to {sender}. {e!r}",
+                f"Failed to answer {sender}. {e!r}",
                 exc_info=ctx.logger.is_debug,
             )
