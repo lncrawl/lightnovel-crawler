@@ -197,12 +197,15 @@ class TextCleaner:
         # A line break in the source of a page is only a space, and dropping it joins two words.
         text = _RE_LINE_BREAK.sub(" ", str(text)).strip()
         text = text.translate(self.nonprintable_mapping)
+        if not self.substitutions:
+            return text
         if not hasattr(self, "_subs_"):
+            self._subs_map_ = {k.lower(): v for k, v in self.substitutions.items()}
             self._subs_ = re.compile(
-                "|".join([f"({x})" for x in self.substitutions]),
+                "|".join(re.escape(x) for x in self.substitutions),
                 flags=re.IGNORECASE,
             )
-        text = self._subs_.sub(lambda m: self.substitutions[str(m.group(0)).lower()], text)
+        text = self._subs_.sub(lambda m: self._subs_map_[m.group(0).lower()], text)
         return text
 
     def extract_on_duplicate_sibling(self, tag: Tag):
