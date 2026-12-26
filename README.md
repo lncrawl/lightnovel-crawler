@@ -221,6 +221,30 @@ Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
 
 </details>
 
+## Import a version 3 library
+
+Version 3 saved each novel in a folder of its own, inside a folder for the site. `lncrawl import` adds those novels to
+the app with their chapters, pictures and covers, and downloads nothing. It needs version 4.15.1 or newer.
+
+```bash
+lncrawl import "path/to/Lightnovels"
+```
+
+With Docker, copy the old folder into the container first. Replace `lncrawl-server` with the name of your container.
+
+```bash
+docker cp "path/to/Lightnovels" lncrawl-server:/tmp/Lightnovels
+docker exec -it lncrawl-server /app/.venv/bin/python -m lncrawl import /tmp/Lightnovels
+docker exec lncrawl-server rm -rf /tmp/Lightnovels
+```
+
+The novels are then on the **Novels** page.
+
+- The folder of a novel needs its `meta.json` file and its `json` folder, because the text is read from there.
+- EPUB and other book files are not copied. You can make them again from the page of the novel.
+- You can run the command again. A novel that is already there only gets the text it is missing.
+- If a novel is skipped, the command prints the reason.
+
 ## Output formats
 
 | Format       | Calibre | Best for                        |
