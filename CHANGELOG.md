@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.15.2] - 2026-12-26
 
 ### Changed
 
@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Guess Unsupported Sites works on the web too.** A link to an unknown site was refused there, whatever the setting. An address inside the network of the server still is.
 - **An e-book of one volume has only the pictures of that volume**, not every picture of the novel.
 - **Each volume is a book of its own in reading apps.** Its e-book has the name of the volume in the title and its own id, where all of them used to look like the full novel.
+- **Volumes and chapters are fetched and translated in the order they were asked for.** Fetch All Volumes could start with a later one.
+- **The page of a request no longer breaks when the server sends an answer it cannot read**, such as while it restarts.
 
 ## [4.15.1] - 2026-12-26
 
