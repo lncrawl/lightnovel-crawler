@@ -10,11 +10,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **An administrator can save a login for a site**, under Settings. It is stored encrypted and used whenever that site is crawled.
 - **`lncrawl import <folder>` brings in the novels that version 3 saved on disk**, with their chapters, pictures and covers. It needs no network, and a novel that is already there only gets the text it is missing.
+- **Administrators can edit the bases that many sites share**, from the crawler list. A change that would break a site that reads now is refused.
+- **macOS has a disk image**, for Apple Silicon. Drag the app to Applications. It is not signed with an Apple developer account, so allow it the first time under **System Settings > Privacy & Security**.
+
+### Changed
+
+- **On Windows the app opens without a console**, and has its own button on the taskbar, which can be pinned. After an install with `pip`, the new `lncrawlw` program opens it the same way.
+- **An invitation email also shows the token and the signup link.** Someone who writes in but already has an account is told how to log in or reset the password, and automatic mail is no longer answered.
 
 ### Fixed
 
 - **A request is completed again when only some of its chapters or pictures failed.** In 4.15.0 one failure marked the whole request as failed, and sent the failure email. The count of failures is still shown.
 - **A batch that fails or is canceled part way stops what is left under it**, and no longer makes the request above it look finished early.
+- **The chapter picker in the terminal shows the right last chapter of a group**, on a long novel.
+- **Crawlers you added yourself no longer fail** on a text replacement with a capital letter or a special character, or on extra data with numbers as keys.
 
 ## [4.15.0] - 2026-12-26
 
