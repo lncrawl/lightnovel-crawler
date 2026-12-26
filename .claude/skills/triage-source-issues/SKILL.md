@@ -95,6 +95,12 @@ answered, which questions are closed, and why a host is blocked. Read it before 
 **never re-probe a host that already has a fresh row**. Batch by template rather than by host:
 once one WordPress-category site is understood, the rest are minutes each.
 
+**One host per agent, and only a host that answered the probe.** An agent given three hosts writes them
+one after another, so the batch takes the sum of the three. Given one each, it takes as long as the
+slowest. Probe every host first and hand out only those that answer: a host that refuses costs an agent
+minutes to report and a spec nothing. Give each agent its own `SCRAPER_DATA_DIR`, since two processes
+writing one memory file overwrite each other, and tell it to write the spec on a short novel.
+
 **Touch the tracker once, at the very end.** Closing issues as you go interleaves slow network
 work with irreversible public writes, and a batch that gets interrupted halfway has then done
 the irreversible half.

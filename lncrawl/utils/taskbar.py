@@ -99,14 +99,14 @@ def set_window_identity(hwnd: int, name: str) -> bool:
         ctypes.cast(store, ctypes.POINTER(ctypes.c_void_p))[0],
         ctypes.POINTER(ctypes.c_void_p),
     )
-    release = ctypes.WINFUNCTYPE(ctypes.c_ulong, ctypes.c_void_p)(table[2])
-    set_value = ctypes.WINFUNCTYPE(
+    release = ctypes.WINFUNCTYPE(ctypes.c_ulong, ctypes.c_void_p)(table[2])  # type: ignore[attr-defined]
+    set_value = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
         ctypes.c_long,
         ctypes.c_void_p,
         ctypes.POINTER(_PropertyKey),
         ctypes.POINTER(_PropVariant),
     )(table[6])
-    commit = ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p)(table[7])
+    commit = ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p)(table[7])  # type: ignore[attr-defined]
 
     command, icon = relaunch_command()
     fmtid = _guid("{9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3}")
@@ -140,7 +140,7 @@ def _windows_of(pid: int) -> list[int]:
     user32.GetWindow.argtypes = [ctypes.c_void_p, ctypes.c_uint]
     found: list[int] = []
 
-    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)  # type: ignore[attr-defined]
     def each(hwnd, _):
         owner_pid = wintypes.DWORD()
         user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner_pid))
