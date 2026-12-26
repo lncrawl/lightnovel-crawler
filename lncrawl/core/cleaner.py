@@ -200,12 +200,17 @@ class TextCleaner:
         if not self.substitutions:
             return text
         if not hasattr(self, "_subs_"):
-            self._subs_map_ = {k.lower(): v for k, v in self.substitutions.items()}
+            # Where two keys differ only in case, the lowercase one wins.
+            self._subs_map_ = {
+                **{k.lower(): v for k, v in self.substitutions.items()},
+                **self.substitutions,
+            }
             self._subs_ = re.compile(
                 "|".join(re.escape(x) for x in self.substitutions),
                 flags=re.IGNORECASE,
             )
-        text = self._subs_.sub(lambda m: self._subs_map_[m.group(0).lower()], text)
+        # The pattern also matches letters that lower() leaves as they are, such as the dotless i.
+        text = self._subs_.sub(lambda m: self._subs_map_.get(m.group(0).lower(), m.group(0)), text)
         return text
 
     def extract_on_duplicate_sibling(self, tag: Tag):
