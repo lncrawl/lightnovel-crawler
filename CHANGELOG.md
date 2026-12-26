@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.15.0] - 2026-12-25
+## [4.15.0] - 2026-12-26
 
 ### Security
 
@@ -14,71 +14,45 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - **Sites are now read from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. They replace the Python crawlers this app used to carry.
-
-- **Administrators can add and edit sources on their own server.** A site is added from the link of one of its novels where a known template reads it, and a change is used right away, before it is published. Pull requests for declarative definitions go to `lncrawl/sources`, which the server's GitHub token needs write access to.
-
-- **Novels show whether they are ongoing or completed, their other titles and their translators**, where the definition of the site reads them. E-books carry them too.
-
-- **Mark chapters read up to any chapter**, or unread from it on, in the chapter list.
+- **Administrators can add and edit sources on their own server**, and a change is used right away. Pull requests go to `lncrawl/sources`, which the server's GitHub token needs write access to.
+- **Novels show their status, other titles and translators**, where the site gives them. E-books carry them too.
+- **Mark chapters read up to any chapter**, or unread from it on.
 
 ### Changed
 
-- **180 Python crawlers are replaced by their definitions**, which cover 201 sites and are updated without a new release. Each was checked against the live site or a recording of it, except FictionPress and RanobeLib, which could not be read in full during the test. Builds carry a copy, so a new install works offline. Older downloaded copies of the removed crawlers are no longer used, and a crawler you added yourself still serves any site that has no definition. This is the last version that loads Python crawlers.
-- **The other 266 Python crawlers are gone because their sites closed or cannot be read**, being paid, locked or without any chapters. Most of them were already turned off. The list and the reasons now come from the definitions, so it is kept up to date without a release.
-- **Python 3.11 or newer is required.** Python 3.10 no longer gets security fixes, and the fixed versions of several dependencies have dropped it.
-- **Login tokens are handled by PyJWT** in place of `python-jose`, whose known vulnerabilities have no fixed release. Other vulnerable dependencies are upgraded too.
-- **Browser fingerprints are current again**, at Firefox 160 and Chrome 154. The previous release could present a browser well over a year old, which is itself a reason to be blocked.
-- **A site that needs a click opens its browser window after 45 seconds at most, and the terminal says so.** It took up to two minutes before, without a word.
-- **Read chapters take far less space**, as one row for each novel in place of one for each chapter. What users have read is carried over when the server starts, which took 10 seconds for 1.5 million chapters in a test. Back up a PostgreSQL or MySQL database first, as the old table is removed there.
+- **180 Python crawlers are replaced by definitions**, which cover 201 sites and are updated without a release. Builds carry a copy, so a new install works offline. A crawler you added yourself still serves a site that has no definition, but this is the last version that loads Python crawlers.
+- **The other 266 Python crawlers are gone because their sites closed or cannot be read.** Most were already turned off.
+- **Python 3.11 or newer is required.**
+- **Login tokens are handled by PyJWT** in place of `python-jose`, and other vulnerable dependencies are upgraded.
+- **Browser fingerprints are current again**, at Firefox 160 and Chrome 154.
+- **A site that needs a click opens its browser window after 45 seconds at most**, instead of two minutes, and the terminal says so.
+- **Read chapters are stored as one row for each novel**, and carried over when the server starts. Back up a PostgreSQL or MySQL database first, as the old table is removed there.
 
 ### Fixed
 
-- **A site behind a browser check no longer refuses every request after the check was passed.** Once two such sites had been visited, one was sent the pass of the other, until the attempts ran out.
-- **Firefox no longer opens on its Troubleshoot Mode box or says it is already running.** It was killed after every browser check instead of closed, and after a few times it asked what to do.
-- **Being refused by GitHub no longer breaks the check for newer sources.** The app keeps the sources it has and tries again later.
-- **The server starts again with `server-compose.yml`.** It used the newest PostgreSQL, which now refuses to open an existing database, so it is pinned to version 17. If `pgdata/PG_VERSION` says otherwise, set `POSTGRES_VERSION` to that number in `.env`.
-- **The compose files let a browser use tor-pool.** Without `SESSION_PORT_BASE` the browser step was skipped for every site reached through the pool.
-- **The server starts on a fresh install.** Newer FastAPI releases reject an argument it was passing, so `lncrawl app` crashed before opening.
-- **Chapters no longer arrive shuffled, and a missing page is an error.** Sites that spread the chapter list over several pages had those pages read in whichever order they finished, and one that failed was skipped without a word. Affects `ranobes`, `freewebnovel` and every site on the `novelmtl` and `novelpub` templates.
-- **An update of the app uses the crawlers it brings.** Copies downloaded by the previous version went on being used instead, so fixes in a release could stay hidden.
-- **The Windows installer clears out the previous version.** Crawlers that a release removed stayed behind and went on being used.
-- **Three sources were quietly returning part of a book**: `novelphoenix` and `tl.rulate.ru` stopped at 100 chapters, and `lightnovelstranslations` at the first volume.
-- **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, and `indowebnovel` at its new `.com` address.
-- **Paid sites no longer fill a book with previews.** On `wuxiaworld.com`, `hyacinthbloom.com`, `revengernovel.com`, `dobytranslations.com`, `duskblossoms.com`, `babelnovel.com` and `webfic.com` only the free chapters are listed. On `noveltoon.mobi` and `litnet.com` a locked chapter is reported as failed.
-- **Rewritten for new site designs**: `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
-- **Downloaded text stays with its chapter when a site adds or removes one in the middle.** Everything after that point kept the text of its neighbour. Translations and reading history follow too.
-- **Refreshing a novel keeps what is already downloaded.** Chapters the site no longer lists stay in place, and the authors, cover, synopsis and tags are kept when a site stops giving them.
-- **Jobs that a restart interrupted are finished.** They were marked as done instead, sometimes with nothing downloaded, or stayed unfinished for good.
-- **The desktop app no longer empties a PostgreSQL or MySQL database it fails to upgrade.** It shows the error and leaves the data alone.
-- **Comics download several times faster.** Pictures waited as long between two requests as pages do. An episode with 220 pictures now takes about a minute and a half instead of five.
-- **An error a source explains is shown as it is**, such as a chapter that needs a membership, instead of as a fault in the app. The command line groups failed chapters by reason.
-- **Ukrainian novels keep their language**, and it can be picked for translation.
-- **Novels added together are fetched in the order they were given.**
-- **Text files keep a sentence on one line.** Every italic or bold word used to start a new one.
-- **Words are no longer joined where a page wraps its lines.** This applies to the Python crawlers, and to chapters downloaded from now on.
-- **PDF, MOBI, AZW3 and the other converted formats can be made with the converter of `server-compose.yml`.** Every upload to it failed, and the job was shown as done without the files.
-- **An e-book is no longer cut short by a stray character in a title or a comment in a chapter.** The file was saved half written and shown as finished. Any other error while writing it is now reported too.
-- **A crawl no longer fails while it shuts down** when one of its progress bars was still open.
-- **The page is no longer blank on some Windows installs.** Where the registry lists `.js` files as plain text, the app repeated that and browsers refused to run it.
-- **Chapters no longer turn unread on their own.** Only the newest 500 read chapters of a basic account were kept, so a long novel lost its first marks and Continue Reading went back to the start. There is no limit for a user any more, and the whole server keeps the 2.5 million novels read last.
-- **Tables in a chapter keep their rows and cells**, such as the status screens of Royal Road stories, and The Wandering Inn keeps its coloured text.
-- **Converting to other formats works for a novel without an author, and no longer hangs on long output.** Titles with `&` or `<` are fine too.
-- **A site without an icon shows the default one on a new server**, where it was an error before.
-- **The reader tries again after a failed download.** An old failure used to be shown for good.
-- **The reader no longer downloads the next chapter while Auto Download is off.** It did for VIP users. With the setting on, the next chapter is now fetched ahead for every tier.
-- **Sources stay available while they are updated.** Jobs that ran at that moment could fail with a missing source.
-- **A bracket in a title or address no longer breaks a job** through the log message about it.
-- **An emptied number in the settings is refused** instead of keeping the server from starting, and `lncrawl config set` understands `false`.
-- **`lncrawl sources list -o json` and `lncrawl config view -f json` print valid JSON**, and `lncrawl crawl --noin` makes the formats that are available.
-- **A definition that turns search off is no longer searched.** `woopread.com` and `wordrain69.com` were.
-- **Saving a novel from two threads at once no longer drops parts of it.**
-- **A batch with a failed job is reported as failed** rather than successful.
-- **Contractions keep their lower case** in formatted titles, so `Don't` no longer becomes `Don'T`.
-- **The Docker image no longer collects dead browser processes.**
-- **Sites that redirect with JavaScript behind an error status** are followed instead of retried until they fail.
-- **`tunovelaligera.com` is back.** It was on the list of closed sites, and reads completely again.
-- **Administrators can add their own source for a site that is turned off**, instead of being refused.
-- **Twenty sites that closed are flagged as rejected**, among them `chrysanthemumgarden.com`, `comrademao.com`, `wuxiaworld.online` and the `bato.to` mirrors.
+- **A site behind a browser check no longer refuses every request after the check was passed**, and Firefox no longer opens on its Troubleshoot Mode box.
+- **Being refused by GitHub no longer breaks the check for newer sources**, and sources stay available while they are updated.
+- **The server starts again with `server-compose.yml`.** PostgreSQL is pinned to version 17. If `pgdata/PG_VERSION` says otherwise, set `POSTGRES_VERSION` to that number in `.env`. A browser can use tor-pool there too.
+- **The server starts on a fresh install** with newer FastAPI releases.
+- **Chapters no longer arrive shuffled, and a missing page is an error**, on sites that spread the chapter list over several pages.
+- **An update of the app uses the crawlers it brings**, and the Windows installer clears out the previous version.
+- **Three sources returned only part of a book**: `novelphoenix`, `tl.rulate.ru` and `lightnovelstranslations`.
+- **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, `indowebnovel`, `tunovelaligera.com`, `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
+- **Paid sites no longer fill a book with previews.** Only the free chapters are listed, or a locked chapter is reported as failed.
+- **Refreshing a novel keeps what is already downloaded**, and text stays with its chapter when a site adds or removes one in the middle. Translations and reading history follow too.
+- **Jobs that a restart interrupted are finished**, and a batch with a failed job is reported as failed.
+- **The desktop app no longer empties a PostgreSQL or MySQL database it fails to upgrade.**
+- **Comics download several times faster.**
+- **An error a source explains is shown as it is**, such as a chapter that needs a membership.
+- **PDF, MOBI, AZW3 and the other converted formats work with the converter of `server-compose.yml`**, and for a novel without an author.
+- **An e-book is no longer cut short by a stray character in a title or a comment in a chapter.**
+- **Text files keep a sentence on one line**, and words are no longer joined where a page wraps its lines.
+- **Tables in a chapter keep their rows and cells**, and contractions keep their lower case in titles.
+- **The page is no longer blank on some Windows installs**, where the registry lists `.js` files as plain text.
+- **Chapters no longer turn unread on their own.** There is no limit for a user any more, and the whole server keeps the 2.5 million novels read last.
+- **The reader tries again after a failed download**, and respects Auto Download for every tier.
+- **Settings and commands**: an emptied number in the settings is refused, `lncrawl config set` understands `false`, `lncrawl sources list -o json` and `lncrawl config view -f json` print valid JSON, and `lncrawl crawl --noin` makes the formats that are available.
+- **Smaller fixes**: Ukrainian novels keep their language, novels added together keep their order, a site without an icon shows the default one, a definition that turns search off is respected, a bracket in a title no longer breaks a job, a crawl no longer fails while it shuts down, the Docker image no longer collects dead browser processes, and administrators can add a source for a site that is turned off.
 
 ## [4.14.0] - 2026-08-03
 
