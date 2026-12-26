@@ -72,7 +72,9 @@ This does not need Python. Download the file for your system and run it. No logi
 | ------- | ----------------------------------------------------- |
 | Windows | [lncrawl.exe](https://go.bitanon.dev/lncrawl-windows) |
 | Linux   | [lncrawl](https://go.bitanon.dev/lncrawl-linux)       |
-| macOS   | [lncrawl](https://go.bitanon.dev/lncrawl-mac)         |
+| macOS   | [lncrawl.dmg](https://go.bitanon.dev/lncrawl-mac)     |
+
+On macOS, open the disk image and drag the app to Applications. It is for Apple Silicon and is not signed with an Apple developer account, so the first time you have to open it with a right click and **Open**, or allow it under **System Settings → Privacy & Security**.
 
 Older versions are on the [releases page](https://github.com/lncrawl/lightnovel-crawler/releases).
 

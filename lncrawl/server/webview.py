@@ -2,7 +2,7 @@ from contextlib import suppress
 import logging
 import subprocess
 import sys
-from threading import Thread
+from threading import Event, Thread
 import time
 from urllib.request import urlopen
 
@@ -113,6 +113,37 @@ def _restore_console() -> None:
         ctypes.windll.user32.ShowWindow(hwnd, 5)  # SW_SHOW  # type: ignore[attr-defined]
         ctypes.windll.user32.SetForegroundWindow(hwnd)  # type: ignore[attr-defined]
     _console_hidden = False
+
+
+# ---------------------------------------------------------------------------
+# macOS app bundle, which has no console
+# ---------------------------------------------------------------------------
+
+
+def _no_console() -> bool:
+    """True where nothing can be printed or typed, as in an app opened from the Finder."""
+    if sys.platform != "darwin":
+        return False
+    with suppress(Exception):
+        return not sys.stdin.isatty()
+    return True
+
+
+def _dialog(message: str, button: str) -> bool:
+    """Show a message and wait for its button. False if it could not be shown."""
+    script = (
+        "display dialog (item 1 of argv) with title (item 2 of argv)"
+        " buttons {item 3 of argv} default button 1"
+    )
+    with suppress(Exception):
+        result = subprocess.run(
+            ["osascript", "-e", "on run argv", "-e", script, "-e", "end run"]
+            + [message, APP_NAME, button],
+            capture_output=True,
+            check=False,
+        )
+        return result.returncode == 0
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -254,6 +285,14 @@ def _run_in_system_browser(url: str) -> None:
 
         webbrowser.open(url)
 
+    if _no_console():
+        # `input` would end at once here and take the server with it.
+        message = f"{APP_NAME} is open in your web browser.\n\nIt runs until you stop it here."
+        if not _dialog(message, "Stop"):
+            with suppress(KeyboardInterrupt):
+                Event().wait()
+        return
+
     _status("The server is running. Keep this window open to keep it running.")
     with suppress(EOFError, KeyboardInterrupt):
         input("  Press Enter to stop the server... ")
@@ -269,6 +308,9 @@ def _fatal(message: str, error: BaseException) -> None:
     _line("  " + "-" * 48)
     _line()
     _status("The application could not start. Review the messages above.")
+    if _no_console():
+        _dialog(f"{message}\n\n{error}", "Close")
+        return
     with suppress(EOFError, KeyboardInterrupt):
         input("  Press Enter to close... ")
 
