@@ -10,6 +10,7 @@ from ..dao import User
 from ..exceptions import ServerErrors
 from ..server.models import PRCreateRequest, PRResponse
 from ..utils.github import GithubClient
+from .sources.bases import base_file, check_base
 from .sources.local import check_spec, spec_file
 from .sources.spec_tier import is_spec
 
@@ -31,12 +32,22 @@ class GitHubService:
         ctx.sources.ensure_load()
         source = ctx.sources.sources.get(domain)
         in_specs = source is None or source.tier == SPEC
-        branch = f"fix/{domain}"
         with GithubClient.for_specs() if in_specs else GithubClient() as gh:
-            pr = gh.find_open_pr(branch)
-            if not pr:
-                raise ServerErrors.not_found.with_extra("No PR found for the domain")
-            return _as_response(pr)
+            return _open_pr(gh, f"fix/{domain}")
+
+    def fetch_base_pr(self, name: str) -> PRResponse:
+        with GithubClient.for_specs() as gh:
+            return _open_pr(gh, _base_branch(name))
+
+    def create_base_pr(self, user: User, name: str, req: PRCreateRequest) -> PRResponse:
+        """Propose *req* as the base called *name*."""
+        file_path = base_file(name)
+        problems = check_base(name, req.content)
+        if problems:
+            raise ServerErrors.invalid_input.with_extra(problems[0].describe())
+        return self._submit(
+            GithubClient.for_specs(), user, file_path, _base_branch(name), file_path, req
+        )
 
     def create_source_pr(
         self,
@@ -63,9 +74,20 @@ class GitHubService:
             file_path = source.file_path
             client = GithubClient()
 
+        return self._submit(client, user, domain, f"fix/{domain}", file_path, req)
+
+    def _submit(
+        self,
+        client: GithubClient,
+        user: User,
+        subject: str,
+        branch: str,
+        file_path: str,
+        req: PRCreateRequest,
+    ) -> PRResponse:
         with client as gh:
             try:
-                return self._propose(gh, user, domain, file_path, req)
+                return self._propose(gh, user, subject, branch, file_path, req)
             except httpx.HTTPStatusError as err:
                 if err.response.status_code in (401, 403, 404):
                     raise ServerErrors.server_error.with_extra(
@@ -77,12 +99,12 @@ class GitHubService:
         self,
         gh: GithubClient,
         user: User,
-        domain: str,
+        subject: str,
+        branch: str,
         file_path: str,
         req: PRCreateRequest,
     ) -> PRResponse:
-        branch = f"fix/{domain}"
-        title = req.title.strip().capitalize() or f"Update {domain}"
+        title = req.title.strip().capitalize() or f"Update {subject}"
         body = req.body
 
         user_hash = hashlib.shake_256(user.email.encode()).hexdigest(6)
@@ -103,7 +125,7 @@ class GitHubService:
         if file_path.startswith("specs/"):
             # A site there is either served or turned off, never both.
             gh.delete_file(
-                message=f"Turn {domain} back on",
+                message=f"Turn {subject} back on",
                 branch=branch,
                 file_path=file_path.replace("specs/", "disabled/", 1),
             )
@@ -119,6 +141,17 @@ class GitHubService:
 
         gh.add_labels(pr["number"], labels)
         return _as_response(pr)
+
+
+def _base_branch(name: str) -> str:
+    return f"fix/base-{Path(base_file(name)).stem}"
+
+
+def _open_pr(gh: GithubClient, branch: str) -> PRResponse:
+    pr = gh.find_open_pr(branch)
+    if not pr:
+        raise ServerErrors.not_found.with_extra("No PR found")
+    return _as_response(pr)
 
 
 def _as_response(pr: dict) -> PRResponse:

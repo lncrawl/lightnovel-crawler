@@ -14,11 +14,18 @@ from ...context import ctx
 from ...core import Crawler
 from ...core.tiers import LEGACY, SPEC, TIERS, describe, outranks
 from ...exceptions import AbortedException, ServerError, ServerErrors
-from ...server.models import CrawlerIndex, CrawlerInfo, SourceDiagnosis, SourceItem
+from ...server.models import (
+    CrawlerIndex,
+    CrawlerInfo,
+    SourceBase,
+    SourceDiagnosis,
+    SourceItem,
+)
 from ...utils.event_lock import EventLock
 from ...utils.fts_store import FTSStore
 from ...utils.text_tools import normalize
 from ...utils.url_tools import normalize_url
+from .bases import get_base, prune_bases, remove_base, save_base
 from .helper import (
     batch_import,
     create_crawler_info,
@@ -180,7 +187,8 @@ class Sources:
         # import legacy crawlers (TODO: to be discontinued)
         self.load_crawlers(*ctx.config.crawler.local_sources.glob("**/*.py"))
 
-        # load the new specs tier
+        # load the new specs tier, with the bases this server keeps instead of the published
+        prune_bases()
         self.load_specs()
 
         self.load_user_crawlers(*ctx.config.crawler.user_sources.glob("**/*.py"))
@@ -303,6 +311,24 @@ class Sources:
             raise ServerErrors.not_found.with_extra(f"{host} has no local source")
         self.load_index(self._index)
         return self.sources.get(host)
+
+    def save_base(self, name: str, content: str) -> SourceBase:
+        """Read every site that extends the base called *name* with *content* from now on."""
+        self.ensure_load()
+        save_base(name, content)
+        self.load_index(self._index)
+        return get_base(name)
+
+    def remove_base(self, name: str) -> SourceBase | None:
+        """Go back to the published base called *name*. None if nothing is published."""
+        self.ensure_load()
+        if not remove_base(name):
+            raise ServerErrors.not_found.with_extra(f"{name} has no local copy")
+        self.load_index(self._index)
+        try:
+            return get_base(name)
+        except ServerError:
+            return None
 
     def add_source(self, url: str, info: CrawlerInfo, tier: str = LEGACY):
         item = create_source_item(url, info, tier)
@@ -498,7 +524,7 @@ class Sources:
         crawler.initialize()
         return crawler
 
-    async def test_source(self, url: str, content: str):
+    async def test_source(self, url: str, content: str, base: str | None = None):
         # WARNING: This function executes arbitrary Python source code directly in the
         # running process. It is intended solely for trusted developer use. Never pass
         # unverified or user-supplied content — doing so is a critical security risk
@@ -512,7 +538,7 @@ class Sources:
 
         def run():
             try:
-                run_crawler_test(url, content, emit)
+                run_crawler_test(url, content, emit, base)
                 emit("\nTEST PASSED!")
             except Exception as e:
                 emit(f"<!> {repr(e)}\n{traceback.format_exc()}")

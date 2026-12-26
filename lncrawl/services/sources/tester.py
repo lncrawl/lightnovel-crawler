@@ -7,6 +7,7 @@ from scraper import extract_base, extract_host
 
 from lncrawl.context import ctx
 from lncrawl.core import Chapter, Crawler, Novel, PageSoup
+from lncrawl.services.sources.bases import crawler_with_base
 from lncrawl.services.sources.helper import extract_crawlers
 from lncrawl.services.sources.spec_tier import is_spec, parse_spec
 from lncrawl.utils.log_sink import LogSink
@@ -30,7 +31,9 @@ def run_crawler_test(
     url: str,
     content: str,
     emit: Callable[[str], Any],
+    base: str | None = None,
 ) -> None:
+    """Read the novel at *url* with *content*, which is a source, or the base called *base*."""
     _W = 50
 
     def step(msg: str) -> None:
@@ -84,7 +87,10 @@ def run_crawler_test(
 
     step("Parsing content")
     origin = extract_base(url)
-    constructor = parse_content(origin, content)
+    if base:
+        constructor = crawler_with_base(base, url, content)
+    else:
+        constructor = parse_content(origin, content)
     show_crawler_cls(constructor)
 
     # Pipe the crawler's internal log sink to our stdout emitter. A definition has no module of

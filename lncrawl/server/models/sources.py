@@ -81,6 +81,26 @@ class SourceItem(_CommonSourceInfo):
         return hash(self.domain)
 
 
+class SourceBase(BaseModel):
+    """A definition that others extend. It serves no site itself."""
+
+    name: str = Field(..., description="Name of the base, which is its file name without .yaml")
+    file_path: str = Field(..., description="Where it lives in the definitions repository")
+    extends: str | None = Field(default=None, description="The document it extends, if any")
+    version: int = Field(default=0, description="When it was last written, in UNIX seconds")
+    hosts: list[str] = Field(default=[], description="Sites whose definition extends it")
+    is_local: bool = Field(
+        default=False,
+        description="True if an administrator added or edited this base on this server",
+    )
+    is_published: bool = Field(default=True, description="True if the repository has this base")
+
+    @computed_field  # type: ignore[misc]
+    @property
+    def github_url(self) -> str:
+        return GithubClient.get_spec_view_link(self.file_path) if self.is_published else ""
+
+
 class CrawlerTestRequest(BaseModel):
     url: str = Field(..., description="Novel URL to fetch with the crawler")
     content: str = Field(..., description="Crawler source code to test")

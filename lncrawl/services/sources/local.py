@@ -14,14 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from scraper import extract_base, extract_host
-import yaml
 
 from ...context import ctx
 from ...core import Crawler
 from ...exceptions import ServerErrors
 from ...server.models import SourceDraft, SourceItem, SourceProblem
+from .bases import base_code, list_bases, open_repository, refuse_early, spec_root
 from .helper import import_crawlers
-from .spec_tier import available, is_spec, parse_spec
+from .spec_tier import is_spec, parse_spec
 
 logger = logging.getLogger(__name__)
 
@@ -35,9 +35,6 @@ __all__ = [
     "spec_schema",
 ]
 
-#: Every definition published so far is under a tenth of this.
-MAX_SPEC_CHARS = 100_000
-
 
 def spec_file(host: str) -> str:
     """Where the definition of *host* lives, relative to any copy of the definitions."""
@@ -50,15 +47,6 @@ def spec_file(host: str) -> str:
     return f"specs/{name}.yaml"
 
 
-def _root() -> Path:
-    root = ctx.config.crawler.spec_sources
-    if root is None or not available():
-        raise ServerErrors.source_not_loaded.with_extra(
-            "The declarative sources have not been downloaded yet"
-        )
-    return root
-
-
 # ------------------------------------------------------------------ #
 # Editing
 # ------------------------------------------------------------------ #
@@ -66,29 +54,14 @@ def _root() -> Path:
 
 def check_spec(host: str, content: str) -> list[SourceProblem]:
     """Everything wrong with a definition being edited, in the order of its lines."""
-    from sourcelib.repository import Repository  # type: ignore[import-not-found]
+    early = refuse_early(content)
+    if early:
+        return early
 
-    if len(content) > MAX_SPEC_CHARS:
-        return [SourceProblem(message="This is too long to be a definition")]
-    alias = _first_alias(content)
-    if alias is not None:
-        return [SourceProblem(line=alias, message="YAML aliases are not supported here")]
-
-    root = _root()
-    found = Repository(root).problems(root / spec_file(host), content)
+    root = spec_root()
+    found = open_repository(root).problems(root / spec_file(host), content)
     problems = [SourceProblem(line=p.line, field=p.field, message=p.message) for p in found]
     return sorted(problems, key=lambda p: p.line or 0)
-
-
-def _first_alias(content: str) -> int | None:
-    """The line of the first alias. A few nested ones unfold into more than memory holds."""
-    try:
-        for token in yaml.scan(content):
-            if isinstance(token, yaml.AliasToken):
-                return token.start_mark.line + 1
-    except yaml.YAMLError:
-        pass  # reported with the other problems
-    return None
 
 
 def spec_schema() -> dict[str, Any]:
@@ -105,20 +78,16 @@ def spec_schema() -> dict[str, Any]:
 
 def _bases() -> dict[str, dict[str, list[str]]]:
     """Every base, with the names of the pipes and vars a definition gets by extending it."""
-    from sourcelib.repository import Repository  # type: ignore[import-not-found]
-
-    root = _root()
-    repository = Repository(root)
+    root = spec_root()
+    repository = open_repository(root)
     found: dict[str, dict[str, list[str]]] = {}
-    for path in sorted((root / "base").glob("*.yaml")):
+    for item in list_bases():
         try:
-            document = repository.raw(path)
+            document = repository.raw(root / item.file_path, base_code(item.name))
         except Exception as e:
-            logger.warning("Failed to read %s: %r", path.name, e)
+            logger.warning("Failed to read %s: %r", item.file_path, e)
             continue
-        found[f"base/{path.name}"] = {
-            key: list(document.get(key) or {}) for key in ("pipes", "vars")
-        }
+        found[item.file_path] = {key: list(document.get(key) or {}) for key in ("pipes", "vars")}
     return found
 
 
@@ -131,7 +100,7 @@ def draft_source(url: str) -> SourceDraft:
     from sourcelib.tools.draft import blank, draft  # type: ignore[import-not-found]
 
     ctx.sources.ensure_load()
-    root = _root()
+    root = spec_root()
     host = Path(spec_file(extract_host(url))).stem
     if host in ctx.sources.sources:
         return SourceDraft(host=host, url=url, known=True)

@@ -87,18 +87,20 @@ def parse_spec(
 ) -> type[Crawler]:
     """A Crawler for a definition that is not among the published ones, such as one being edited.
 
-    The bases and hooks it names are still read from *root*. *file* is where the content is kept,
-    if it is.
+    The hooks it names are still read from *root*, and so are its bases unless this server keeps
+    its own. *file* is where the content is kept, if it is.
     """
     if root is None:
         raise RuntimeError("The declarative sources have not been downloaded yet")
     if not available():
         raise RuntimeError(_requirement_hint())
 
-    from sourcelib.repository import Repository, normalise_host  # type: ignore
+    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
+
+    from .bases import open_repository
 
     host = normalise_host(host)
-    repository = Repository(root)
+    repository = open_repository(root)
     path = repository.spec_path(host)
     problems = repository.problems(path, content)
     if problems:
@@ -127,7 +129,9 @@ def load_specs(root: Path | None) -> dict[str, type[Crawler]]:
 
     from sourcelib import Registry  # type: ignore[import-not-found]
 
-    registry = Registry.load(Path(root))
+    from .bases import open_repository
+
+    registry = Registry.load(open_repository(Path(root)))
     for path, reason in registry.problems:
         logger.warning(f"\\[{path}] spec could not be read: {reason}")
 

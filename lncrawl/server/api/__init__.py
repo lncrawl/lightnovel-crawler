@@ -14,6 +14,7 @@ from .lsp import router as lsp
 from .meta import router as metadata
 from .novels import router as novel
 from .settings import router as settings
+from .source_bases import router as source_bases
 from .sources import router as sources
 from .users import router as user
 from .volumes import router as volume
@@ -110,6 +111,13 @@ router.include_router(
     announcement,
     prefix="/announcement",
     tags=["Announcements"],
+    dependencies=[Security(ensure_user)],
+)
+
+router.include_router(
+    source_bases,
+    prefix="/source-base",
+    tags=["Sources"],
     dependencies=[Security(ensure_user)],
 )
 
