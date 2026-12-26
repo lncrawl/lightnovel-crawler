@@ -105,4 +105,4 @@ class AccessManager:
         return self._MAX_NOVELS_PER_LIBRARY[user.tier]
 
     def search_can_fetch_novel_metadata(self, user: User) -> bool:
-        return True
+        return ctx.config.crawler.fetch_search_results

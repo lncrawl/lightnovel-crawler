@@ -637,6 +637,23 @@ class CrawlerConfig(_Section):
         self._set("generic_fallback", v)
 
     @property
+    def fetch_search_results(self) -> bool:
+        """Fetch Novels Found By Search.
+
+        After a search by title, also fetch the details and the chapter list of every novel it
+        found. Off by default.
+
+        Each of them is added to the Novels page for everyone, and one search can find hundreds.
+        With this off, a search only lists what it found, and a novel is added once somebody
+        chooses to fetch it.
+        """
+        return self._get("fetch_search_results", False)
+
+    @fetch_search_results.setter
+    def fetch_search_results(self, v: bool) -> None:
+        self._set("fetch_search_results", v)
+
+    @property
     def browser_mode(self) -> str:
         """Challenge Solver Window.
 
