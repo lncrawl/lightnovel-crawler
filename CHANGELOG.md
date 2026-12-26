@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.15.1] - 2026-12-26
+
+### Added
+
+- **An administrator can save a login for a site**, under Settings. It is stored encrypted and used whenever that site is crawled.
+- **`lncrawl import <folder>` brings in the novels that version 3 saved on disk**, with their chapters, pictures and covers. It needs no network, and a novel that is already there only gets the text it is missing.
+
+### Fixed
+
+- **A request is completed again when only some of its chapters or pictures failed.** In 4.15.0 one failure marked the whole request as failed, and sent the failure email. The count of failures is still shown.
+- **A batch that fails or is canceled part way stops what is left under it**, and no longer makes the request above it look finished early.
+
 ## [4.15.0] - 2026-12-26
 
 ### Security
