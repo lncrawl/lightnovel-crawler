@@ -8,6 +8,7 @@ import typer
 from .commands.config import app as config
 from .commands.crawl import app as crawl
 from .commands.dev import app as dev
+from .commands.importer import app as importer
 from .commands.search import app as search
 from .commands.server import app as server
 from .commands.sources import app as sources
@@ -34,6 +35,7 @@ app.add_typer(config, name="config")
 app.add_typer(sources, name="sources")
 app.add_typer(crawl)
 app.add_typer(search)
+app.add_typer(importer)
 app.add_typer(server)
 
 
