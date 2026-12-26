@@ -11,7 +11,7 @@ EXE_TITLE="Lightnovel Crawler v$VERSION (Windows)"
 LINUX_LINK="https://github.com/lncrawl/lightnovel-crawler/releases/download/v$VERSION/lncrawl-linux"
 LINUX_TITLE="Lightnovel Crawler v$VERSION (Linux)"
 
-MAC_LINK="https://github.com/lncrawl/lightnovel-crawler/releases/download/v$VERSION/lncrawl-mac"
+MAC_LINK="https://github.com/lncrawl/lightnovel-crawler/releases/download/v$VERSION/lncrawl.dmg"
 MAC_TITLE="Lightnovel Crawler v$VERSION (Mac)"
 
 set -ex

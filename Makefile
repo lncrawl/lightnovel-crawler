@@ -157,7 +157,11 @@ build-installer:
 ifeq ($(OS),Windows_NT)
 	$(PS) "& 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' 'installer\installer.iss' '/DMyAppVersion=$(VERSION)'"
 else
-	@echo "Skipping installer build (Windows only)"
+	@if [ "$$(uname)" = "Darwin" ]; then \
+		$(UV) run python setup_pyi.py --dmg; \
+	else \
+		echo "Skipping installer build (Windows and macOS only)"; \
+	fi
 endif
 
 build: version install fetch-specs build-wheel build-exe build-installer

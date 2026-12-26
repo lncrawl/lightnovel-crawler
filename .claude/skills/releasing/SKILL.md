@@ -25,8 +25,8 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
 4. **create-release** — slices the matching version section out of `CHANGELOG.md` and creates
    a **draft** GitHub release.
 5. **build-windows / build-mac / build-linux** — wheel + PyInstaller exe per OS (Windows also
-   runs Inno Setup for the installer; Linux also uploads the wheel); artifacts attach to the
-   draft release.
+   runs Inno Setup for the installer; macOS also builds the app bundle and `lncrawl.dmg` with
+   `setup_pyi.py --dmg`; Linux also uploads the wheel); artifacts attach to the draft release.
 6. **publish-package** — publishes the wheel to PyPI, updates short links, and flips the
    release from draft to published.
 
@@ -56,6 +56,11 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
 
 - PyInstaller via `setup_pyi.py`: `--onedir` on Windows, `--onefile` elsewhere. It bundles the
   `sources/` index as data — a new top-level data dependency may need adding there.
+- macOS disk image (`build_dmg` in `setup_pyi.py`): a second, windowed PyInstaller run into
+  `dist/app/`, because only a windowed build becomes an `.app`. The bundle is signed again after
+  `Info.plist` gets its name and version — Apple Silicon will not start one with a broken
+  signature. It is not notarized, so Gatekeeper asks on the first open. The app has no console:
+  anything it must tell or ask the user goes through `_dialog` in `server/webview.py`.
 - Inno Setup (`installer/installer.iss`): the **AppId GUID must never change** — it identifies
   the app for upgrades/uninstalls. Install is per-user (`PrivilegesRequired=lowest`). The
   doubled `{{` in the AppId is Inno's escape for a literal brace — don't "fix" it.
