@@ -1,8 +1,9 @@
+from collections.abc import Mapping, Sequence
 from functools import cached_property
 import logging
 from pathlib import Path
 import time
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any
 
 from sqlalchemy.engine import make_url
 import sqlmodel as sa
@@ -43,8 +44,8 @@ class DB:
     def exec(
         self,
         raw_sql: str,
-        parameters: Optional[Sequence] = None,
-        execution_options: Optional[Mapping] = None,
+        parameters: Sequence | None = None,
+        execution_options: Mapping | None = None,
     ):
         r"""Executes a string SQL statement on the DBAPI cursor directly,
         without any SQL compilation steps.
@@ -75,7 +76,7 @@ class DB:
     #                          Prepare Database                          #
     # ------------------------------------------------------------------ #
 
-    def bootstrap(self, reset_on_failure: bool = False):
+    def bootstrap(self):
         # Schema evolution is split by dialect. SQLite (single-user CLI/desktop)
         # never executes migration scripts at runtime: a fresh DB is built
         # straight from the models and an existing DB is reconciled additively.
@@ -89,7 +90,7 @@ class DB:
         elif self.engine.dialect.name == "sqlite":
             self._bootstrap_sqlite()
         else:
-            self._bootstrap_server(reset_on_failure)
+            self._bootstrap_server()
 
     def _bootstrap_fresh(self):
         """Build the current schema directly from models, skipping history."""
@@ -113,6 +114,7 @@ class DB:
         logger.info("Schema changed; reconciling SQLite database with models.")
         backup = self._backup_database()
         try:
+            self._convert_read_history()
             self._sync_sqlite_schema()
             self._normalize_enum_values()
         except Exception:
@@ -122,6 +124,21 @@ class DB:
         else:
             self._set_sqlite_user_version(fingerprint)
             self._discard_backup(backup)
+
+    def _convert_read_history(self) -> None:
+        """Carry over what was read, from before it was stored by novel.
+
+        The old table stays, as every other one that is not used any more.
+        """
+        from ..migrations.read_history import convert_read_history
+
+        with self.engine.begin() as conn:
+            tables = sa.inspect(conn).get_table_names()
+            if "read_history" not in tables or "read_progress" in tables:
+                return
+            SQLModel.metadata.tables["read_progress"].create(conn)
+            total = convert_read_history(conn)
+        logger.info(f"Converted the reading history of {total} novel(s).")
 
     def _normalize_enum_values(self) -> None:
         """Rewrite legacy enum rows that stored the member name as an integer.
@@ -149,7 +166,7 @@ class DB:
                         (int(member.value), member.name),
                     )
 
-    def _bootstrap_server(self, reset_on_failure: bool = False):
+    def _bootstrap_server(self):
         """Run real Alembic migrations for Postgres/MySQL deployments."""
         from alembic import command
 
@@ -165,10 +182,7 @@ class DB:
             logger.info("Database migrations applied.")
         except Exception:
             logger.exception("Database migration failed.")
-            if not reset_on_failure:
-                raise
-            self._reset_database()
-            self.bootstrap()
+            raise
 
     def _stamp_head(self):
         from alembic import command
@@ -195,7 +209,7 @@ class DB:
         digest = hashlib.sha256("|".join(parts).encode()).digest()
         return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
-    def _sqlite_user_version(self) -> Optional[int]:
+    def _sqlite_user_version(self) -> int | None:
         with self.engine.connect() as conn:
             return conn.exec_driver_sql("PRAGMA user_version").scalar()
 
@@ -281,6 +295,7 @@ class DB:
 
         backup = self._backup_database()
         try:
+            self._convert_read_history()
             # Snapshot every existing row at the driver level (no type coercion).
             reflected = MetaData()
             reflected.reflect(bind=self.engine)
@@ -288,7 +303,13 @@ class DB:
             with self.engine.connect() as conn:
                 for name in reflected.tables:
                     cur = conn.exec_driver_sql(f'SELECT * FROM "{name}"')
-                    snapshot[name] = ([str(k) for k in cur.keys()], list(cur.fetchall()))
+                    # Iterating the cursor itself would read its rows instead of its columns.
+                    snapshot[name] = (list(cur.keys()), list(cur.fetchall()))
+                    total = conn.exec_driver_sql(f'SELECT COUNT(*) FROM "{name}"').scalar()
+                    if len(snapshot[name][1]) != total:
+                        raise RuntimeError(
+                            f"Read {len(snapshot[name][1])} of {total} rows of {name}"
+                        )
 
             # Rebuild the schema from the models.
             reflected.drop_all(self.engine)
@@ -386,7 +407,7 @@ class DB:
 
         return engine
 
-    def _sqlite_path(self) -> Optional[Path]:
+    def _sqlite_path(self) -> Path | None:
         url = make_url(ctx.config.db.url)
         if "sqlite" not in url.drivername:
             return None
@@ -394,7 +415,7 @@ class DB:
             return None
         return Path(url.database)
 
-    def _backup_database(self) -> Optional[Path]:
+    def _backup_database(self) -> Path | None:
         db_path = self._sqlite_path()
         if not db_path or not db_path.exists():
             return None
@@ -406,7 +427,7 @@ class DB:
         logger.info(f"Database backed up to '{backup_path}'.")
         return backup_path
 
-    def _restore_database(self, backup_path: Optional[Path]) -> bool:
+    def _restore_database(self, backup_path: Path | None) -> bool:
         db_path = self._sqlite_path()
         if not db_path or not backup_path or not backup_path.exists():
             return False
@@ -420,22 +441,13 @@ class DB:
         )
         return True
 
-    def _discard_backup(self, backup_path: Optional[Path]) -> None:
+    def _discard_backup(self, backup_path: Path | None) -> None:
         if not backup_path or not backup_path.exists():
             return
         try:
             backup_path.unlink()
         except OSError:
             logger.debug(f"Could not remove backup '{backup_path}'.")
-
-    def _reset_database(self):
-        logger.debug("Resetting database...")
-        with self.engine.begin() as conn:
-            metadata = sa.MetaData()
-            metadata.reflect(bind=conn)
-            metadata.drop_all(bind=conn)
-        self.close()
-        logger.info("Database reset.")
 
     def _ensure_database(self, max_retries=10) -> None:
         """Create the database if it doesn't exist (MySQL and PostgreSQL only)."""
@@ -509,7 +521,6 @@ class DB:
                 conn,
                 opts={
                     "compare_type": _compare_type,
-                    # "compare_server_default": True,
                 },
             )
 

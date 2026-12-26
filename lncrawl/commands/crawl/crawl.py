@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from itertools import chain
 import logging
-from typing import Dict, List, Optional
 
 from rich import print
+from rich.markup import escape
 import typer
 
 from ...context import ctx
@@ -13,6 +14,32 @@ from .app import app
 logger = logging.getLogger(__name__)
 
 
+def _failures_by_reason(failed: dict[str, str]) -> list[tuple[str, list[int]]]:
+    """Chapter numbers sharing the first line of an error, the most common one first."""
+    ids = list(failed)
+    groups: dict[str, list[int]] = {}
+    # In batches, because SQLite limits how many ids one query may name.
+    for chapter in chain.from_iterable(
+        ctx.chapters.get_many(ids[i : i + 500]) for i in range(0, len(ids), 500)
+    ):
+        # Most messages name the address, which would put every chapter in a group of its own.
+        reason = failed[chapter.id].replace(chapter.url, "").strip().partition("\n")[0].rstrip(" :")
+        groups.setdefault(reason, []).append(chapter.serial)
+    return sorted(groups.items(), key=lambda item: (-len(item[1]), min(item[1])))
+
+
+def _as_ranges(numbers: list[int], limit: int = 5) -> str:
+    """`1-3, 7` for 1, 2, 3 and 7, cut short after *limit* ranges."""
+    ranges: list[list[int]] = []
+    for number in sorted(numbers):
+        if ranges and number == ranges[-1][1] + 1:
+            ranges[-1][1] = number
+        else:
+            ranges.append([number, number])
+    text = ", ".join(f"{a}" if a == b else f"{a}-{b}" for a, b in ranges[:limit])
+    return f"{text} and more" if len(ranges) > limit else text
+
+
 @app.command(help="Crawl from novel page URL.")
 def crawl(
     non_interactive: bool = typer.Option(
@@ -20,13 +47,13 @@ def crawl(
         "--noin",
         help="Disable interactive mode",
     ),
-    range_all: Optional[bool] = typer.Option(
+    range_all: bool | None = typer.Option(
         None, "--all", is_flag=True, help="Download all chapters"
     ),
-    range_first: Optional[int] = typer.Option(
+    range_first: int | None = typer.Option(
         None, "--first", min=1, metavar="N", help="Download first few chapters"
     ),
-    range_last: Optional[int] = typer.Option(
+    range_last: int | None = typer.Option(
         None,
         "--last",
         min=1,
@@ -44,26 +71,26 @@ def crawl(
         "--refresh",
         help="Re-download selected chapters even if they are already available",
     ),
-    rate_limit: Optional[float] = typer.Option(
+    rate_limit: float | None = typer.Option(
         None,
         "--rate-limit",
         min=0.01,
         metavar="N",
         help="Limit crawler tasks to N requests per second for this run",
     ),
-    formats: List[OutputFormat] = typer.Option(
+    formats: list[OutputFormat] = typer.Option(
         [],
         "-f",
         "--format",
         show_choices=True,
         help="Output formats",
     ),
-    username: Optional[str] = typer.Option(
+    username: str | None = typer.Option(
         None,
         "--user",
         help="Username/Email",
     ),
-    password: Optional[str] = typer.Option(
+    password: str | None = typer.Option(
         None,
         "--pass",
         help="Password/Token",
@@ -109,8 +136,7 @@ def crawl(
     try:
         crawler = ctx.sources.init_crawler(url)
         if rate_limit:
-            # Pacing is enforced by the scraper's throttle clock, not the taskman.
-            crawler.scraper.config.min_request_interval_fast = 1.0 / rate_limit
+            ctx.scraper.set_rate_limit(url, rate_limit)
         can_login = getattr(crawler, "can_login", False)
     except ServerError as e:
         print(f"[red]{e.format(True)}[/red]")
@@ -118,9 +144,8 @@ def crawl(
 
     # get login details
     if can_login:
-        if not (username and password):
-            if not non_interactive:
-                username, password = prompt_login_details()
+        if not (username and password) and not non_interactive:
+            username, password = prompt_login_details()
         if username and password:
             crawler.login(username, password)
 
@@ -134,9 +159,9 @@ def crawl(
                 filter(
                     None,
                     [
-                        f"[cyan]{novel.url}[/cyan]",
-                        f"[yellow][b]{novel.title}[/b][/yellow]",
-                        f"[green]{novel.authors}[/green]" if novel.authors else None,
+                        f"[cyan]{escape(novel.url)}[/cyan]",
+                        f"[yellow][b]{escape(novel.title)}[/b][/yellow]",
+                        f"[green]{escape(novel.authors)}[/green]" if novel.authors else None,
                         f"[i]{novel.volume_count} volumes, {novel.chapter_count} chapters[/i]",
                     ],
                 )
@@ -149,7 +174,7 @@ def crawl(
         return
 
     # select chapters to download
-    chapters: List[str] = []
+    chapters: list[str] = []
     if not non_interactive and all(
         [
             range_all is None,
@@ -175,7 +200,7 @@ def crawl(
     # select formats to bind
     if not formats:
         if non_interactive:
-            formats = list(OutputFormat)
+            formats = list(ctx.binder.available_formats)
         else:
             formats = prompt_format_selection()
 
@@ -199,15 +224,15 @@ def crawl(
             continue
         chapter_image_ids += ctx.images.list_ids(chapter_id=chapter.id)
 
-    failed_chapters = [
-        chapter_id for future, chapter_id in chapter_futures.items() if has_failed(future)
-    ]
+    failed_chapters = {
+        chapter_id: str(future.exception()) or type(future.exception()).__name__
+        for future, chapter_id in chapter_futures.items()
+        if has_failed(future)
+    }
     if failed_chapters:
         print(f"[red]{len(failed_chapters)} chapter(s) failed to download[/red]")
-        for chapter in ctx.chapters.get_many(failed_chapters[:10]):
-            print(f"[red]- Chapter {chapter.serial}: {chapter.title}[/red]")
-        if len(failed_chapters) > 10:
-            print(f"[red]... and {len(failed_chapters) - 10} more[/red]")
+        for reason, serials in _failures_by_reason(failed_chapters)[:10]:
+            console.print(f"- Chapter {_as_ranges(serials)}: {reason}", style="red", markup=False)
 
     # download chapter images
     image_futures = {
@@ -232,26 +257,30 @@ def crawl(
     # create artifacts
     format_set = set(formats)
     if OutputFormat.epub in format_set or (format_set & ctx.binder.depends_on_epub):
-        format_set -= set([OutputFormat.epub])
+        format_set -= {OutputFormat.epub}
         formats = [OutputFormat.epub] + list(format_set)
     else:
         formats = list(format_set)
 
-    artifacts: Dict[OutputFormat, Artifact] = {}
+    artifacts: dict[OutputFormat, Artifact] = {}
     for fmt in formats:
-        with console.status(f"Generating {fmt}..."):
-            artifact = ctx.binder.make_artifact(
-                novel.id,
-                novel.title,
-                format=fmt,
-                user_id=user.id,
-                epub=artifacts.get(OutputFormat.epub),
-            )
+        try:
+            with console.status(f"Generating {fmt}..."):
+                artifact = ctx.binder.make_artifact(
+                    novel.id,
+                    novel.title,
+                    format=fmt,
+                    user_id=user.id,
+                    epub=artifacts.get(OutputFormat.epub),
+                )
+        except ServerError as e:
+            console.print(f"Failed to generate {fmt}: {e.format()}", style="red", markup=False)
+            continue
         if artifact.is_available:
             artifacts[fmt] = artifact
             file = ctx.files.resolve(artifact.output_file)
             size = format_size(artifact.file_size or 0)
-            print(f"[b]{fmt}[/b] ({size}): [cyan]{file}[/cyan]")
+            print(f"[b]{fmt}[/b] ({size}): [cyan]{escape(str(file))}[/cyan]")
         else:
             print(f"[red]Failed to generate [b]{fmt.value}[/b][/red]")
 

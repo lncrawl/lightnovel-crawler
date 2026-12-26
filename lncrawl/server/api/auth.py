@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 from fastapi import APIRouter, Body, Form, Query, Response, Security
 from fastapi.security import HTTPAuthorizationCredentials
 
@@ -59,7 +57,7 @@ def signup(
 def me(
     response: Response,
     user: User = Security(ensure_user),
-    bearer: Optional[HTTPAuthorizationCredentials] = Security(bearer_auth),
+    bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
 ) -> User:
     ctx.activity.record(user.id, ActivityType.ACCOUNT, user.id)
     if bearer:
@@ -156,7 +154,7 @@ def verify_user_token(token: str = Query(description="User token")) -> bool:
 @router.post("/me/tokens", summary="List all of my tokens")
 def list_my_tokens(
     user: User = Security(ensure_user),
-) -> List[UserToken]:
+) -> list[UserToken]:
     return ctx.users.list_user_tokens(user.id)
 
 

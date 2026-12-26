@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 import sqlmodel as sq
 
 from ..context import ctx
@@ -27,7 +25,7 @@ class LibraryService:
             raise ServerErrors.no_such_library
         return library
 
-    def _get_library_cover(self, sess: sq.Session, library_id: str) -> Optional[str]:
+    def _get_library_cover(self, sess: sq.Session, library_id: str) -> str | None:
         novels = sess.exec(
             sq.select(Novel)
             .join(LibraryNovel, sq.col(LibraryNovel.novel_id) == sq.col(Novel.id))
@@ -45,7 +43,7 @@ class LibraryService:
         *,
         query: str = "",
         public_only: bool = False,
-        user_id: Optional[str] = None,
+        user_id: str | None = None,
     ) -> Paginated[Library]:
         with ctx.db.session() as sess:
             stmt = sq.select(Library)
@@ -122,7 +120,7 @@ class LibraryService:
                 items=list(items),
             )
 
-    def list_favorite_ids(self, user_id: str) -> List[str]:
+    def list_favorite_ids(self, user_id: str) -> list[str]:
         """Return the ids of all libraries the user has favorited."""
         with ctx.db.session() as sess:
             rows = sess.exec(
@@ -132,8 +130,8 @@ class LibraryService:
 
     def list_all(
         self,
-        user_id: Optional[str] = None,
-    ) -> List[LibraryItem]:
+        user_id: str | None = None,
+    ) -> list[LibraryItem]:
         with ctx.db.session() as sess:
             stmt = sq.select(Library)
             if user_id:
@@ -156,7 +154,7 @@ class LibraryService:
         self,
         user: User,
         name: str,
-        description: Optional[str] = None,
+        description: str | None = None,
         is_public: bool = False,
     ) -> Library:
         with ctx.db.session() as sess:
@@ -189,9 +187,9 @@ class LibraryService:
         library_id: str,
         user: User,
         *,
-        name: Optional[str] = None,
-        description: Optional[str] = None,
-        is_public: Optional[bool] = None,
+        name: str | None = None,
+        description: str | None = None,
+        is_public: bool | None = None,
     ) -> Library:
         with ctx.db.session() as sess:
             library = self._get_library(sess, library_id)

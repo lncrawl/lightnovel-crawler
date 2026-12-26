@@ -15,7 +15,7 @@ class SearchAllSourcesHandler(BatchHandler):
 
         added_domains = set()
         if self.job.is_running:
-            added_domains = set([job.extra.get("domain") for job in self.children])
+            added_domains = {job.extra.get("domain") for job in self.children}
         else:
             self._set_running()
 

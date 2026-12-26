@@ -1,5 +1,3 @@
-from typing import Optional
-
 from rich import print
 import typer
 
@@ -9,7 +7,7 @@ from .app import app
 
 @app.command("view", help="View configuration sections.")
 def view_config(
-    format: Optional[str] = typer.Option(
+    format: str | None = typer.Option(
         None, "--format", "-f", help="Format to view the configuration"
     ),
 ):
@@ -18,11 +16,11 @@ def view_config(
     if format == "yaml":
         import yaml
 
-        print(yaml.dump(data, indent=2, sort_keys=True))
+        typer.echo(yaml.dump(data, indent=2, sort_keys=True))
     elif format == "json":
         import json
 
-        print(json.dumps(data, indent=2, sort_keys=True))
+        typer.echo(json.dumps(data, indent=2, sort_keys=True))
     else:
         import json
 

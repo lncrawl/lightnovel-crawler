@@ -1,14 +1,14 @@
 import logging
-from typing import Any, List, Optional
+from typing import Any
 
 from cryptography.fernet import Fernet
+from scraper import extract_host
 from sqlmodel import and_, col, func, select
 
 from ..context import ctx
 from ..dao import Secret
 from ..exceptions import ServerErrors
 from ..server.models import LoginData, Paginated
-from ..utils.url_tools import extract_host
 
 SECRET_KEY_ID = "--server-secret-key--"
 logger = logging.getLogger(__name__)
@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 class SecretService:
     def __init__(self) -> None:
-        self._secret_key: Optional[bytes] = None
+        self._secret_key: bytes | None = None
 
     def setup_secret(self) -> None:
         admin = ctx.users.get_admin()
@@ -60,7 +60,7 @@ class SecretService:
             cnt = select(func.count()).select_from(Secret)
 
             # Apply filter
-            conditions: List[Any] = []
+            conditions: list[Any] = []
             conditions.append(Secret.user_id == user_id)
             conditions.append(Secret.name != SECRET_KEY_ID)
             if search:
@@ -124,7 +124,7 @@ class SecretService:
             sess.delete(secret)
             sess.commit()
 
-    def get_value(self, user_id: str, name: str) -> Optional[str]:
+    def get_value(self, user_id: str, name: str) -> str | None:
         try:
             secret = self.get(user_id, name)
             return self.decrypt(secret.value).decode()
@@ -137,7 +137,7 @@ class SecretService:
             raise ServerErrors.invalid_url
         self.add(user_id, host, login.model_dump_json())
 
-    def get_login(self, user_id: str, url: str) -> Optional[LoginData]:
+    def get_login(self, user_id: str, url: str) -> LoginData | None:
         host = extract_host(url)
         value = self.get_value(user_id, host)
         if not value:

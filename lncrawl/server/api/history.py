@@ -1,5 +1,3 @@
-from typing import Dict
-
 from fastapi import APIRouter, Path, Query, Security
 
 from ...context import ctx
@@ -37,11 +35,27 @@ def mark_as_read(
     return True
 
 
+@router.post("/add-until/{chapter_id}", summary="Mark a chapter and all before it as read")
+def mark_as_read_until(
+    user: User = Security(ensure_user),
+    chapter_id: str = Path(),
+) -> int:
+    return ctx.history.add_until(user.id, chapter_id)
+
+
+@router.delete("/from/{chapter_id}", summary="Mark a chapter and all after it as unread")
+def mark_as_unread_from(
+    user: User = Security(ensure_user),
+    chapter_id: str = Path(),
+) -> int:
+    return ctx.history.remove_from(user.id, chapter_id)
+
+
 @router.get("/by-novel", summary="Return history by novel id")
 def get_read_history_by_novels(
     user: User = Security(ensure_user),
     novel_id: str = Query(description="Novel id (can be comma separated)"),
-) -> Dict[str, bool]:
+) -> dict[str, bool]:
     return ctx.history.list(user.id, novel_id=novel_id)
 
 
@@ -49,7 +63,7 @@ def get_read_history_by_novels(
 def get_read_history_by_volumes(
     user: User = Security(ensure_user),
     volume_id: str = Query(description="Volume id (can be comma separated)"),
-) -> Dict[str, bool]:
+) -> dict[str, bool]:
     return ctx.history.list(user.id, volume_id=volume_id)
 
 
@@ -57,5 +71,5 @@ def get_read_history_by_volumes(
 def get_read_history_by_chapters(
     user: User = Security(ensure_user),
     chapter_id: str = Query(description="Chapter id (can be comma separated)"),
-) -> Dict[str, bool]:
+) -> dict[str, bool]:
     return ctx.history.list(user.id, chapter_id=chapter_id)

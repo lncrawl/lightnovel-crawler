@@ -1,5 +1,3 @@
-from typing import List
-
 from ...context import ctx
 from ...server.models import ConfigUpdateRequest
 from .config import list_config_sections, update_config
@@ -16,12 +14,18 @@ class AdminService:
     def config_sections(self):
         return list_config_sections()
 
-    def update_config(self, body: List[ConfigUpdateRequest]):
+    def update_config(self, body: list[ConfigUpdateRequest]):
         for change in body:
             update_config(change.section, change.key, change.value, dry_run=True)
         for change in body:
             update_config(change.section, change.key, change.value)
         list_config_sections.cache_clear()
+
+        # The exits, the solver and the patience settings are read once, when the shared
+        # scraper state is built, so without this a crawler setting applies only after a
+        # restart while the settings page reports it as live.
+        if any(change.section == "crawler" for change in body):
+            ctx.scraper.invalidate()
 
     def update_sources(self) -> int:
         ctx.sources.load(False)

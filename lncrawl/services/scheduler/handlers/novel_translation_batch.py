@@ -22,7 +22,7 @@ class NovelTranslationBatchHandler(BatchHandler):
 
         added_novel_ids = set()
         if self.job.is_running:
-            added_novel_ids = set([job.extra.get("novel_id") for job in self.children])
+            added_novel_ids = {job.extra.get("novel_id") for job in self.children}
         else:
             self._set_running()
 

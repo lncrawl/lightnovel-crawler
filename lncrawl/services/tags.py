@@ -1,4 +1,5 @@
-from typing import Any, List, Optional
+import builtins
+from typing import Any
 
 from sqlmodel import and_, asc, col, delete, func, insert as sa_insert, select
 
@@ -23,7 +24,7 @@ class TagService:
             cnt = select(func.count()).select_from(Tag)
 
             # Apply filters
-            conditions: List[Any] = []
+            conditions: list[Any] = []
 
             if search:
                 conditions.append(col(Tag.name).ilike(f"%{search}%"))
@@ -56,7 +57,7 @@ class TagService:
                 raise ServerErrors.no_such_tag
             return tag
 
-    def update(self, name: str, description: Optional[str] = None) -> Tag:
+    def update(self, name: str, description: str | None = None) -> Tag:
         with ctx.db.session() as sess:
             tag = sess.get(Tag, name)
             if not tag:
@@ -75,7 +76,7 @@ class TagService:
             sess.commit()
             return True
 
-    def insert(self, names: List[str]) -> None:
+    def insert(self, names: builtins.list[str]) -> None:
         with ctx.db.session() as sess:
             existing = sess.exec(select(Tag.name).where(col(Tag.name).in_(names))).all()
             missing = set(names) - set(existing)
@@ -83,7 +84,7 @@ class TagService:
                 sess.exec(sa_insert(Tag), params=[Tag(name=name).model_dump() for name in missing])
                 sess.commit()
 
-    def set_novel_tags(self, novel_id: str, tags: List[str]) -> None:
+    def set_novel_tags(self, novel_id: str, tags: builtins.list[str]) -> None:
         """Update the tag vocabulary and replace a novel's tag associations."""
         cleaned = sorted({t.strip() for t in tags if t and t.strip()})
         self.insert(cleaned)

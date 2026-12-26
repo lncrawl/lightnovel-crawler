@@ -1,5 +1,6 @@
+import builtins
 import shutil
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import sqlmodel as sq
 
@@ -26,10 +27,10 @@ class NovelService:
         offset: int = 0,
         limit: int = 20,
         domain: str = "",
-        language: Optional[str] = None,
-        tags: Optional[List[str]] = None,
-        manga: Optional[bool] = None,
-        mtl: Optional[bool] = None,
+        language: str | None = None,
+        tags: list[str] | None = None,
+        manga: bool | None = None,
+        mtl: bool | None = None,
         min_chapters: int = 0,
         sort: NovelSort = NovelSort.updated,
     ) -> Paginated[Novel]:
@@ -38,7 +39,7 @@ class NovelService:
             cnt = sq.select(sq.func.count()).select_from(Novel)
 
             # Apply filters
-            conditions: List[Any] = []
+            conditions: list[Any] = []
 
             if domain:
                 conditions.append(sq.col(Novel.url).ilike(f"%{domain}%"))
@@ -109,7 +110,7 @@ class NovelService:
                 items=list(items),
             )
 
-    def list_tags(self) -> Dict[str, int]:
+    def list_tags(self) -> dict[str, int]:
         with ctx.db.session() as sess:
             rows = sess.exec(
                 sq.select(NovelTag.tag_name, sq.func.count())
@@ -119,9 +120,9 @@ class NovelService:
                     sq.asc(NovelTag.tag_name),
                 )
             ).all()
-        return {name: count for name, count in rows}
+        return dict(rows)
 
-    def list_domains(self) -> Dict[str, int]:
+    def list_domains(self) -> dict[str, int]:
         with ctx.db.session() as sess:
             domains = sess.exec(
                 sq.select(
@@ -129,9 +130,9 @@ class NovelService:
                     sq.func.count(sq.col(Novel.id)).label("total_novels"),
                 ).group_by(Novel.domain)
             ).all()
-        return {domain: total_novels for domain, total_novels in domains}
+        return dict(domains)
 
-    def get(self, novel_id: str, language: Optional[LanguageCode] = None) -> Novel:
+    def get(self, novel_id: str, language: LanguageCode | None = None) -> Novel:
         with ctx.db.session() as sess:
             novel = sess.get(Novel, novel_id)
             if not novel:
@@ -145,7 +146,7 @@ class NovelService:
             novel.synopsis = translation.synopsis
         return novel
 
-    def list_translation_languages(self, novel_id: str) -> List[LanguageCode]:
+    def list_translation_languages(self, novel_id: str) -> builtins.list[LanguageCode]:
         with ctx.db.session() as sess:
             translations = sess.exec(
                 sq.select(NovelTranslation.language).where(
@@ -168,8 +169,8 @@ class NovelService:
     def list_glossaries(
         self,
         novel_id: str,
-        language: Optional[LanguageCode] = None,
-    ) -> Dict[str, Dict[str, str]]:
+        language: LanguageCode | None = None,
+    ) -> dict[str, dict[str, str]]:
         """Map of glossary terms for a novel, keyed by language."""
         with ctx.db.session() as sess:
             stmt = sq.select(NovelGlossary).where(sq.col(NovelGlossary.novel_id) == novel_id)
@@ -182,8 +183,8 @@ class NovelService:
         self,
         novel_id: str,
         language: LanguageCode,
-        terms: Dict[str, str],
-    ) -> Dict[str, str]:
+        terms: dict[str, str],
+    ) -> dict[str, str]:
         """Replace the glossary terms of a novel for one target language."""
         cleaned = {
             key.strip(): value.strip()
@@ -215,7 +216,7 @@ class NovelService:
             sess.commit()
         return cleaned
 
-    def delete(self, novel_id: str, language: Optional[LanguageCode] = None) -> bool:
+    def delete(self, novel_id: str, language: LanguageCode | None = None) -> bool:
         if language:
             return self.delete_translation(novel_id, language)
         novel_dir = ctx.files.resolve(f"novels/{novel_id}")
@@ -269,6 +270,6 @@ class NovelService:
             sess.commit()
         return True
 
-    def find_by_url(self, novel_url: str) -> Optional[Novel]:
+    def find_by_url(self, novel_url: str) -> Novel | None:
         with ctx.db.session() as sess:
             return sess.exec(sq.select(Novel).where(Novel.url == novel_url)).first()

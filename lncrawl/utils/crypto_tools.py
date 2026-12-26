@@ -1,7 +1,8 @@
-import os
+import secrets
 
-import base58
+# Without 0, O, I and l, which are easily misread.
+_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
 def generate_token() -> str:
-    return base58.b58encode(os.urandom(7)).decode("ascii")
+    return "".join(secrets.choice(_ALPHABET) for _ in range(10))

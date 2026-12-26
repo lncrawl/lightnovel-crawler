@@ -1,5 +1,3 @@
-from typing import Optional
-
 from pydantic import computed_field
 import sqlmodel as sa
 
@@ -22,13 +20,13 @@ class Job(BaseTable, table=True):
     )
 
     user_id: str = sa.Field(foreign_key="users.id", ondelete="CASCADE")
-    parent_job_id: Optional[str] = sa.Field(
+    parent_job_id: str | None = sa.Field(
         default=None,
         foreign_key="jobs.id",
         ondelete="CASCADE",
         nullable=True,
     )
-    depends_on: Optional[str] = sa.Field(
+    depends_on: str | None = sa.Field(
         default=None,
         foreign_key="jobs.id",
         ondelete="CASCADE",
@@ -39,7 +37,7 @@ class Job(BaseTable, table=True):
         sa_column=sa.Column(IntEnumType(JobType), nullable=False),
         description="The job type",
     )
-    domain: Optional[str] = sa.Field(
+    domain: str | None = sa.Field(
         default=None,
         nullable=True,
         description="Source domain for single-source crawl jobs; NULL = not throttled",
@@ -57,11 +55,11 @@ class Job(BaseTable, table=True):
     is_done: bool = sa.Field(
         default=False, sa_type=sa.Boolean, description="Whether the job has completed"
     )
-    error: Optional[str] = sa.Field(default=None, description="Error state in case of failure")
-    started_at: Optional[int] = sa.Field(
+    error: str | None = sa.Field(default=None, description="Error state in case of failure")
+    started_at: int | None = sa.Field(
         default=None, sa_type=sa.BigInteger, description="Job start time (UNIX ms)"
     )
-    finished_at: Optional[int] = sa.Field(
+    finished_at: int | None = sa.Field(
         default=None, sa_type=sa.BigInteger, description="Job finish time (UNIX ms)"
     )
 

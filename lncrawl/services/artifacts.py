@@ -1,4 +1,4 @@
-from typing import List, Optional
+import builtins
 
 import sqlmodel as sq
 
@@ -16,12 +16,12 @@ class ArtifactService:
         self,
         offset: int = 0,
         limit: int = 20,
-        job_id: Optional[str] = None,
-        user_id: Optional[str] = None,
-        novel_id: Optional[str] = None,
-        format: Optional[OutputFormat] = None,
-        language: Optional[LanguageCode] = None,
-        volume: Optional[int] = None,
+        job_id: str | None = None,
+        user_id: str | None = None,
+        novel_id: str | None = None,
+        format: OutputFormat | None = None,
+        language: LanguageCode | None = None,
+        volume: int | None = None,
     ) -> Paginated[Artifact]:
         with ctx.db.session() as sess:
             stmt = sq.select(Artifact)
@@ -99,9 +99,9 @@ class ArtifactService:
     def list_latest(
         self,
         novel_id: str,
-        language: Optional[LanguageCode] = None,
-        volume: Optional[int] = None,
-    ) -> List[Artifact]:
+        language: LanguageCode | None = None,
+        volume: int | None = None,
+    ) -> builtins.list[Artifact]:
         with ctx.db.session() as sess:
             subq = (
                 sq.select(Artifact.format, sq.func.max(Artifact.updated_at).label("max_updated_at"))
@@ -137,8 +137,8 @@ class ArtifactService:
         self,
         novel_id: str,
         format: OutputFormat,
-        volume: Optional[int] = None,
-    ) -> Optional[Artifact]:
+        volume: int | None = None,
+    ) -> Artifact | None:
         with ctx.db.session() as sess:
             artifact = sess.exec(
                 sq.select(Artifact)
@@ -151,7 +151,7 @@ class ArtifactService:
             return artifact
 
     @staticmethod
-    def _volume_filter(volume: Optional[int]):
+    def _volume_filter(volume: int | None):
         """Match a specific volume when given, else whole-novel artifacts only."""
         if volume is not None:
             return Artifact.volume == volume

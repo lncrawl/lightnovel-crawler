@@ -1,46 +1,40 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from functools import cached_property, lru_cache
 import inspect
 import re
-import sys
+from types import UnionType
 from typing import (
     Annotated,
     Any,
-    Iterable,
-    List,
-    Optional,
-    Tuple,
     Union,
     get_args,
     get_origin,
     get_type_hints,
 )
 
-from ...config import Sensitive, _deserialize, _Section, _serialize
+from ...config import Hidden, Sensitive, _deserialize, _Section, _serialize
 from ...context import ctx
+from ...exceptions import ServerErrors
 from ...server.models import ConfigProperty, ConfigSection
 
 
 def _unwrap_return_type(annotation: Any) -> Any:
     origin = get_origin(annotation)
-    is_union = origin is Union
-    if sys.version_info >= (3, 10):
-        from types import UnionType
-
-        is_union = is_union or origin is UnionType
-    if is_union:
+    if origin is Union or origin is UnionType:
         args = [a for a in get_args(annotation) if a is not type(None)]
         return args[0] if len(args) == 1 else annotation
     return annotation
 
 
-def _strip_annotated_sensitive(annotation: Any) -> Tuple[Any, bool]:
-    """Remove all ``Annotated`` wrappers and detect :class:`Sensitive` markers."""
+def _strip_annotated_sensitive(annotation: Any) -> tuple[Any, bool, bool]:
+    """Remove all ``Annotated`` wrappers and detect the marker classes."""
     sensitive = False
+    hidden = False
 
     def peel(a: Any) -> Any:
-        nonlocal sensitive
+        nonlocal sensitive, hidden
         while a is not None and get_origin(a) is Annotated:
             args = get_args(a)
             if not args:
@@ -48,13 +42,15 @@ def _strip_annotated_sensitive(annotation: Any) -> Tuple[Any, bool]:
             for meta in args[1:]:
                 if meta is Sensitive:
                     sensitive = True
+                elif meta is Hidden:
+                    hidden = True
             a = args[0]
         return a
 
     ann = peel(annotation)
     ann = _unwrap_return_type(ann)
     ann = peel(ann)
-    return ann, sensitive
+    return ann, sensitive, hidden
 
 
 def _value_kind_for_annotation(annotation: Any) -> str:
@@ -74,7 +70,7 @@ def _humanize_key(name: str) -> str:
     return re.sub(r"_+", " ", name).strip().title()
 
 
-def _parse_property_doc(doc: Optional[str], attr_name: str) -> Tuple[str, str]:
+def _parse_property_doc(doc: str | None, attr_name: str) -> tuple[str, str]:
     if not doc or not doc.strip():
         return _humanize_key(attr_name), ""
     text = inspect.cleandoc(doc)
@@ -84,14 +80,14 @@ def _parse_property_doc(doc: Optional[str], attr_name: str) -> Tuple[str, str]:
     return display or _humanize_key(attr_name), description
 
 
-def _get_value_kind(attr: property) -> Tuple[str, bool]:
+def _get_value_kind(attr: property) -> tuple[str, bool, bool]:
     anns = get_type_hints(attr.fget, include_extras=True)
     return_type = anns.get("return")
     if return_type is None:
-        return "any", False
-    bare_return, is_sensitive = _strip_annotated_sensitive(return_type)
+        return "any", False, False
+    bare_return, is_sensitive, is_hidden = _strip_annotated_sensitive(return_type)
     value_kind = _value_kind_for_annotation(bare_return)
-    return value_kind, is_sensitive
+    return value_kind, is_sensitive, is_hidden
 
 
 def _get_masked_value(value: Any) -> Any:
@@ -111,8 +107,10 @@ def _get_properties(section: _Section) -> Iterable[ConfigProperty]:
             continue
         attr = getattr(type(section), name, None)
         if isinstance(attr, property) and attr.fset:
+            value_kind, is_sensitive, is_hidden = _get_value_kind(attr)
+            if is_hidden:
+                continue
             value = _serialize(getattr(section, name))
-            value_kind, is_sensitive = _get_value_kind(attr)
             display, description = _parse_property_doc(attr.fget.__doc__, name)
             if is_sensitive:
                 value = _get_masked_value(value)
@@ -145,15 +143,27 @@ def _get_sections() -> Iterable[ConfigSection]:
 
 
 @lru_cache(maxsize=1)
-def list_config_sections() -> List[ConfigSection]:
+def list_config_sections() -> list[ConfigSection]:
     return list(_get_sections())
 
 
 def update_config(section_key: str, property_key: str, value: Any, dry_run: bool = False) -> None:
     section = getattr(ctx.config, section_key)
     current_value = getattr(section, property_key)
-    new_value = _deserialize(value, type(current_value))
+    try:
+        new_value = _deserialize(value, type(current_value))
+    except (ValueError, TypeError) as e:
+        raise ServerErrors.invalid_input.with_extra(f"{property_key}: {e}") from e
     if current_value == new_value:
         return
+    if new_value is None:
+        # What an emptied number field sends. Saved, it would stop the next start.
+        raise ServerErrors.invalid_input.with_extra(f"{property_key} is required")
     if not dry_run:
-        setattr(section, property_key, new_value)
+        try:
+            setattr(section, property_key, new_value)
+        except ValueError as e:
+            # A setter that validates its range is the only thing standing between the
+            # settings page and a value that breaks every crawler at once, so the
+            # rejection has to read as a rejection rather than as a server fault.
+            raise ServerErrors.invalid_input.with_extra(str(e)) from e

@@ -1,4 +1,4 @@
-from typing import List, Literal
+from typing import Literal
 
 from fastapi import APIRouter, Body, Path, Query, Security
 
@@ -11,7 +11,7 @@ router = APIRouter()
 
 
 @router.get("/active", summary="Get active announcements")
-def list_active() -> List[Announcement]:
+def list_active() -> list[Announcement]:
     return ctx.announcements.list_active()
 
 
@@ -23,7 +23,7 @@ def list_active() -> List[Announcement]:
 def list_all(
     offset: int = Query(default=0),
     limit: int = Query(default=50, le=100),
-) -> List[Announcement]:
+) -> list[Announcement]:
     return ctx.announcements.list_all(offset=offset, limit=limit)
 
 

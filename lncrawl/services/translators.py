@@ -8,11 +8,12 @@ merges the `new_terms` the engine returns back into storage so names stay
 consistent across chapters.
 """
 
+from collections.abc import Callable
 from functools import cached_property
 from hashlib import sha256
 import logging
 from threading import Event, Lock
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import sqlmodel as sq
 
@@ -46,7 +47,7 @@ _PREV_TAIL_CHARS = 500
 # Serializes read-modify-write of a glossary row per (novel_id, language). Concurrent
 # chapter/volume translation jobs of the same novel+language would otherwise both insert
 # the first row (IntegrityError on the UniqueConstraint) or clobber each other's terms.
-_glossary_locks: Dict[str, Lock] = {}
+_glossary_locks: dict[str, Lock] = {}
 _glossary_locks_guard = Lock()
 
 
@@ -65,7 +66,7 @@ def _code(lang: Any) -> str:
     return lang.value if isinstance(lang, LanguageCode) else str(lang)
 
 
-def _source_code(novel: Novel) -> Optional[str]:
+def _source_code(novel: Novel) -> str | None:
     """A known source language for `novel`, or None to let the service auto-detect."""
     lang = getattr(novel, "language", None)
     if not lang:
@@ -94,7 +95,7 @@ class TranslationService:
     # Engine plumbing
     # ---------------------------------------------------------------------------------------------
 
-    def detect_language(self, text: str) -> Optional[str]:
+    def detect_language(self, text: str) -> str | None:
         """Locally detected ISO 639-1 code for `text`, or None when unknown.
         No engine quota and no event loop involved."""
         from translator import detect_code
@@ -126,15 +127,15 @@ class TranslationService:
 
     def _translate_texts(
         self,
-        texts: List[str],
+        texts: list[str],
         target: Any,
         *,
-        source: Optional[str] = None,
-        glossary: Optional[Dict[str, str]] = None,
-        context: Optional[str] = None,
-        signal: Optional[Event] = None,
+        source: str | None = None,
+        glossary: dict[str, str] | None = None,
+        context: str | None = None,
+        signal: Event | None = None,
     ) -> "TranslateTextResponse":
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "texts": texts,
             "target_lang": _code(target),
             "glossary": glossary or {},
@@ -156,13 +157,13 @@ class TranslationService:
         html: str,
         target: Any,
         *,
-        source: Optional[str] = None,
-        glossary: Optional[Dict[str, str]] = None,
-        context: Optional[Dict[str, str]] = None,
+        source: str | None = None,
+        glossary: dict[str, str] | None = None,
+        context: dict[str, str] | None = None,
         extract_terms: bool = True,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> "TranslateHtmlResponse":
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "html": html,
             "target_lang": _code(target),
             "glossary": glossary or {},
@@ -184,7 +185,7 @@ class TranslationService:
     # Glossary storage
     # ---------------------------------------------------------------------------------------------
 
-    def _load_glossary(self, novel_id: str, target: Any) -> Dict[str, str]:
+    def _load_glossary(self, novel_id: str, target: Any) -> dict[str, str]:
         with ctx.db.session() as sess:
             row = sess.exec(
                 sq.select(NovelGlossary).where(
@@ -194,7 +195,7 @@ class TranslationService:
             ).first()
             return dict(row.terms) if row else {}
 
-    def _merge_glossary(self, novel_id: str, target: Any, new_terms: Dict[str, str]) -> None:
+    def _merge_glossary(self, novel_id: str, target: Any, new_terms: dict[str, str]) -> None:
         if not new_terms:
             return
         language = _code(target)
@@ -220,7 +221,7 @@ class TranslationService:
                 )
             sess.commit()
 
-    def _previous_chapter_tail(self, chapter: Chapter, target: Any) -> Optional[str]:
+    def _previous_chapter_tail(self, chapter: Chapter, target: Any) -> str | None:
         if chapter.serial <= 1:
             return None
         with ctx.db.session() as sess:
@@ -247,7 +248,7 @@ class TranslationService:
         self,
         novel: Novel,
         target: LanguageCode,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
         if ctx.novels.get_novel_translation(novel, target):
             return
@@ -301,7 +302,7 @@ class TranslationService:
         self,
         volume: Volume,
         target: LanguageCode,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
         if ctx.volumes.get_volume_translation(volume, target):
             return
@@ -336,7 +337,7 @@ class TranslationService:
         self,
         chapter: Chapter,
         target: LanguageCode,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
         translation = ctx.chapters.get_chapter_translation(chapter, target)
 
@@ -349,7 +350,7 @@ class TranslationService:
         source = _source_code(novel)
         glossary = self._load_glossary(chapter.novel_id, target)
 
-        context: Dict[str, str] = {"chapter_title": chapter.title}
+        context: dict[str, str] = {"chapter_title": chapter.title}
         if novel.title:
             context["novel_title"] = novel.title
         if novel.synopsis:
@@ -383,31 +384,36 @@ class TranslationService:
         title_terms = title_result.new_terms
         title = title_result.translations[0] if title_result.translations else chapter.title
 
-        with ctx.db.session() as sess:
-            if not translation:
-                translation = ChapterTranslation(
-                    novel_id=chapter.novel_id,
-                    chapter_serial=chapter.serial,
-                    language=_code(target),
-                    chapter_title=title,
-                    content_hash=content_hash,
-                    extra={"engine": engine} if engine else {},
-                )
-                sess.add(translation)
-            else:
-                extra = dict(**translation.extra)
-                if engine:
-                    extra["engine"] = engine
-                sess.exec(
-                    sq.update(ChapterTranslation)
-                    .where(sq.col(ChapterTranslation.id) == translation.id)
-                    .values(
+        # A translation takes minutes, and a refresh of the novel may have given the chapter
+        # another number meanwhile.
+        with ctx.chapters.holding(chapter.novel_id):
+            chapter = ctx.chapters.get(chapter.id)
+            translation = ctx.chapters.get_chapter_translation(chapter, target)
+            with ctx.db.session() as sess:
+                if not translation:
+                    translation = ChapterTranslation(
+                        novel_id=chapter.novel_id,
+                        chapter_serial=chapter.serial,
+                        language=_code(target),
                         chapter_title=title,
                         content_hash=content_hash,
-                        extra=extra,
+                        extra={"engine": engine} if engine else {},
                     )
-                )
-            sess.commit()
+                    sess.add(translation)
+                else:
+                    extra = dict(**translation.extra)
+                    if engine:
+                        extra["engine"] = engine
+                    sess.exec(
+                        sq.update(ChapterTranslation)
+                        .where(sq.col(ChapterTranslation.id) == translation.id)
+                        .values(
+                            chapter_title=title,
+                            content_hash=content_hash,
+                            extra=extra,
+                        )
+                    )
+                sess.commit()
 
-        ctx.files.save_text(translation.content_file, translated)
+            ctx.files.save_text(translation.content_file, translated)
         self._merge_glossary(chapter.novel_id, target, {**terms, **title_terms})

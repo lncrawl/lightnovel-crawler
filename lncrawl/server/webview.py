@@ -4,12 +4,12 @@ import subprocess
 import sys
 from threading import Thread
 import time
-from typing import Optional
 from urllib.request import urlopen
+
+from scraper import pick_chromium
 
 from ..context import ctx
 from ..enums import UserRole
-from ..utils.browser_detect import pick_executable
 from ..utils.platforms import Screen
 from ..utils.sockets import free_port
 
@@ -123,10 +123,7 @@ def _restore_console() -> None:
 def _start_server(host: str, port: int) -> None:
     from ..commands.server import server
 
-    ctx.setup(
-        log_level=0,
-        reset_db_on_failure=True,
-    )
+    ctx.setup(log_level=0)
     server(host=host, port=port)
 
 
@@ -142,7 +139,7 @@ def _wait_for_ready(
     it doubles as the readiness signal and removes the token-generation race."""
     url = f"http://{host}:{port}/health"
     deadline = time.monotonic() + READY_TIMEOUT
-    last_error: Optional[BaseException] = None
+    last_error: BaseException | None = None
     frame = 0
 
     print("  Starting the server  ", end="", flush=True)
@@ -195,7 +192,7 @@ def _build_url(host: str, port: int) -> str:
 
 
 def _launch_app_window(url: str, manage_console: bool) -> None:
-    binary = pick_executable()
+    binary = pick_chromium()
     if not binary:
         raise FallbackException("No Chromium-based browser found")
 

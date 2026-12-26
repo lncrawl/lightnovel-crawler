@@ -1,8 +1,22 @@
-import inspect
 import logging
 import os
 import sys
-from typing import Union
+
+
+def _create_handler(**kwargs) -> logging.Handler:
+    from rich.errors import MarkupError
+    from rich.logging import RichHandler
+
+    class Handler(RichHandler):
+        def render_message(self, record, message):
+            # A title or an address may hold brackets, and an error here would fail the caller.
+            try:
+                return super().render_message(record, message)
+            except MarkupError:
+                setattr(record, "markup", False)
+                return super().render_message(record, message)
+
+    return Handler(markup=True, **kwargs)
 
 
 class Logger:
@@ -33,7 +47,7 @@ class Logger:
         except Exception:
             return False
 
-    def setup(self, level: Union[int, str, None] = None) -> None:
+    def setup(self, level: int | str | None = None) -> None:
         if level is None:
             level = int(os.getenv("LNCRAWL_LOG_LEVEL", "0"))
         if isinstance(level, int):
@@ -43,13 +57,10 @@ class Logger:
             self._level = getattr(logging, level, logging.NOTSET)
 
         if self._level > 0:
-            from rich.logging import RichHandler
-
-            handler = RichHandler(
+            handler = _create_handler(
                 level=self._level,
                 tracebacks_show_locals=False,
                 rich_tracebacks=True,
-                markup=True,
             )
             logging.basicConfig(
                 level=self._level,
@@ -61,11 +72,15 @@ class Logger:
         self.progress_bar = not self.is_info
 
     def log(self, level: int, *args, **kwargs) -> None:
+        if level < self._level:
+            return
         stacklevel = kwargs.pop("stacklevel", 0) + 2
-        frame = inspect.stack()[stacklevel]
         kwargs["stacklevel"] = stacklevel
-        logger = logging.getLogger(frame.filename)
-        logger.log(level, *args, **kwargs)
+        try:
+            name = sys._getframe(stacklevel).f_code.co_filename
+        except ValueError:
+            name = __name__
+        logging.getLogger(name).log(level, *args, **kwargs)
 
     def error(self, *args, **kwargs) -> None:
         self.log(logging.ERROR, *args, **kwargs, stacklevel=1)

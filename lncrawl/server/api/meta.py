@@ -1,5 +1,3 @@
-from typing import List
-
 from fastapi import APIRouter, Query, Security
 from fastapi.responses import JSONResponse
 from pydantic import HttpUrl
@@ -17,14 +15,14 @@ router = APIRouter()
     "/supported-sources",
     summary="Returns a list of supported sources",
     dependencies=[Security(ensure_user)],
-    response_model=List[SourceItem],
+    response_model=list[SourceItem],
 )
 def list_supported_sources():
     result = ctx.sources.list(include_rejected=True)
     return JSONResponse(
         content=[item.model_dump() for item in result],
         headers={
-            "ETag": str(ctx.sources.version),
+            "ETag": ctx.sources.etag,
             "Cache-Control": "public, max-age=14400",
         },
     )

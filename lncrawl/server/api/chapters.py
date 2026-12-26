@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 from fastapi import APIRouter, Path, Query, Security
 
 from ...context import ctx
@@ -15,7 +13,7 @@ router = APIRouter()
 @router.get("/{chapter_id}", summary="Returns a chapter details")
 def get_chapter(
     chapter_id: str = Path(),
-    language: Optional[LanguageCode] = Query(
+    language: LanguageCode | None = Query(
         default=None,
         description="Target language code, e.g. 'fr', 'zh-CN'",
     ),
@@ -27,7 +25,7 @@ def get_chapter(
 async def get_chapter_images(
     chapter_id: str = Path(),
     available_only: bool = Query(default=False, description="List only available images"),
-) -> List[ChapterImage]:
+) -> list[ChapterImage]:
     return ctx.images.list(
         chapter_id=chapter_id,
         is_crawled=available_only,
@@ -38,11 +36,11 @@ async def get_chapter_images(
 def read_chapter(
     chapter_id: str = Path(),
     user: User = Security(ensure_user),
-    language: Optional[LanguageCode] = Query(
+    language: LanguageCode | None = Query(
         default=None,
         description="Target language code, e.g. 'fr', 'zh-CN'",
     ),
-    auto_fetch: Optional[bool] = Query(
+    auto_fetch: bool | None = Query(
         default=None,
         description="Fetch content automatically if not available",
     ),

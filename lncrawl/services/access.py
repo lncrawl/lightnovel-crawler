@@ -1,5 +1,3 @@
-from typing import FrozenSet, Optional
-
 from ..context import ctx
 from ..dao import User
 from ..enums import JobPriority, OutputFormat, UserTier
@@ -52,11 +50,6 @@ class AccessManager:
         UserTier.PREMIUM: 500,
         UserTier.VIP: None,
     }
-    _MAX_READ_HISTORY = {
-        UserTier.BASIC: 500,
-        UserTier.PREMIUM: 5000,
-        UserTier.VIP: 10000,
-    }
     _ENABLED_FORMATS = {
         UserTier.BASIC: frozenset(
             [
@@ -84,7 +77,7 @@ class AccessManager:
     def job_priority(self, user: User) -> JobPriority:
         return self._JOB_PRIORITY[user.tier]
 
-    def enabled_formats(self, user: User) -> FrozenSet[OutputFormat]:
+    def enabled_formats(self, user: User) -> frozenset[OutputFormat]:
         return self._ENABLED_FORMATS[user.tier]
 
     def full_novel_batch_allowed(self, user: User) -> bool:
@@ -99,20 +92,17 @@ class AccessManager:
     def batch_translation_enabled(self, user: User) -> bool:
         return self.translation_enabled(user) and self._BATCH_TRANSLATION_ENABLED[user.tier]
 
-    def max_active_jobs(self, user: User) -> Optional[int]:
+    def max_active_jobs(self, user: User) -> int | None:
         return self._MAX_ACTIVE_JOBS[user.tier]
 
-    def max_active_search_jobs(self, user: User) -> Optional[int]:
+    def max_active_search_jobs(self, user: User) -> int | None:
         return self._MAX_ACTIVE_SEARCH_JOBS[user.tier]
 
-    def max_libraries(self, user: User) -> Optional[int]:
+    def max_libraries(self, user: User) -> int | None:
         return self._MAX_LIBRARIES[user.tier]
 
-    def max_novels_per_library(self, user: User) -> Optional[int]:
+    def max_novels_per_library(self, user: User) -> int | None:
         return self._MAX_NOVELS_PER_LIBRARY[user.tier]
-
-    def max_read_history(self, user: User) -> Optional[int]:
-        return self._MAX_READ_HISTORY[user.tier]
 
     def search_can_fetch_novel_metadata(self, user: User) -> bool:
         return True

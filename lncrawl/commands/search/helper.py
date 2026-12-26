@@ -1,7 +1,8 @@
+from concurrent.futures import TimeoutError as FutureTimeout
 from difflib import SequenceMatcher
 import logging
 from threading import Event
-from typing import TYPE_CHECKING, Dict, List
+from typing import TYPE_CHECKING
 
 import questionary
 from slugify import slugify
@@ -27,11 +28,11 @@ def prompt_query() -> str:
 
 def perform_search(
     query: str,
-    sources: List["SourceItem"],
+    sources: list["SourceItem"],
     limit: int,
     concurrency: int,
     timeout: float,
-) -> List["CombinedSearchResult"]:
+) -> list["CombinedSearchResult"]:
     """Perform the actual search across sources."""
     from ...core import CombinedSearchResult, TaskManager
 
@@ -39,10 +40,13 @@ def perform_search(
     taskman = TaskManager(concurrency, signal=signal)
 
     logger.info(f'Searching {len(sources)} sources for "{query}"')
-    futures = [taskman.submit_task(search_job, source, query, signal) for source in sources]
+    futures = [
+        taskman.submit_task(search_job, source, query, signal, timeout) for source in sources
+    ]
 
     # Wait for all tasks to finish with progress
-    records: List[SearchResult] = []
+    answered = 0
+    records: list[SearchResult] = []
     try:
         for result in taskman.resolve(
             futures,
@@ -51,9 +55,15 @@ def perform_search(
             signal=signal,
             timeout=timeout,
         ):
+            answered += 1
             records += result or []
     except KeyboardInterrupt:
         signal.set()
+    except FutureTimeout:
+        logger.warning(
+            f"{len(sources) - answered} of {len(sources)} sources did not answer "
+            f"within {timeout:.0f}s; raise --timeout to wait longer"
+        )
     except Exception:
         logger.error("Failed to perform search!", exc_info=ctx.logger.is_info)
     finally:
@@ -61,7 +71,7 @@ def perform_search(
         taskman.shutdown()
 
     # Combine the search results
-    combined: Dict[str, List[SearchResult]] = {}
+    combined: dict[str, list[SearchResult]] = {}
     for item in records:
         if not (item and isinstance(item.title, str)):
             continue
@@ -70,11 +80,13 @@ def perform_search(
         key = slugify(item.title)
         if len(key) <= 2:
             continue
-        combined.setdefault(key, [])
-        combined[key].append(item)
+        # Several addresses of one site give the same results.
+        same = combined.setdefault(key, [])
+        if all(item.url != other.url for other in same):
+            same.append(item)
 
     # Process combined search results
-    results: List[CombinedSearchResult] = []
+    results: list[CombinedSearchResult] = []
     for key, value in combined.items():
         value.sort(key=lambda x: x.url)
         combined = CombinedSearchResult(
@@ -95,15 +107,18 @@ def perform_search(
     return results[:limit]
 
 
-def search_job(source: "SourceItem", query: str, signal: Event):
+def search_job(source: "SourceItem", query: str, signal: Event, timeout: float):
     from ...core import SearchResult
 
     url = source.url
-    crawler = ctx.sources.init_crawler(url)
+    crawler = ctx.sources.init_crawler(url, timeout=timeout, probe=True)
+    original_signal = crawler.scraper.signal
     crawler.scraper.signal = signal
-    results = crawler.search(query)
-    results = [SearchResult(**item) for item in results]
-    crawler.close()
+    try:
+        results = [SearchResult(**item) for item in crawler.search(query)]
+    finally:
+        crawler.scraper.signal = original_signal
+        crawler.close()
 
     logger.info(f"[green]{url}[/green] Found {len(results)} results")
     return results

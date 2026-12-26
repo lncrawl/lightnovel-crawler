@@ -6,7 +6,7 @@ from ...context import ctx
 def prompt_section() -> str:
     return questionary.select(
         "Select a section:",
-        choices=sorted([k for k in ctx.config._data.keys() if k != "__deprecated__"]),
+        choices=sorted([k for k in ctx.config._data if k != "__deprecated__"]),
     ).unsafe_ask()
 
 

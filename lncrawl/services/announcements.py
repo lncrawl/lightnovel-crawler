@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 import sqlmodel as sa
 
 from ..context import ctx
@@ -8,7 +6,7 @@ from ..exceptions import ServerErrors
 
 
 class AnnouncementService:
-    def list_active(self) -> List[Announcement]:
+    def list_active(self) -> list[Announcement]:
         with ctx.db.session() as sess:
             result = sess.exec(
                 sa.select(Announcement)
@@ -21,7 +19,7 @@ class AnnouncementService:
         self,
         offset: int = 0,
         limit: int = 50,
-    ) -> List[Announcement]:
+    ) -> list[Announcement]:
         with ctx.db.session() as sess:
             result = sess.exec(
                 sa.select(Announcement)
@@ -44,7 +42,7 @@ class AnnouncementService:
         *,
         title: str,
         type: str = "info",
-        message: Optional[str] = None,
+        message: str | None = None,
         is_active: bool = False,
     ) -> Announcement:
         with ctx.db.session() as sess:
@@ -65,10 +63,10 @@ class AnnouncementService:
         self,
         announcement_id: str,
         *,
-        title: Optional[str] = None,
-        message: Optional[str] = None,
-        type: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        title: str | None = None,
+        message: str | None = None,
+        type: str | None = None,
+        is_active: bool | None = None,
         bump_version: bool = False,
     ) -> Announcement:
         with ctx.db.session() as sess:

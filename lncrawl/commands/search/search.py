@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from typing import Optional
-
 from rich import print
+from rich.markup import escape
 import typer
 
 from ...context import ctx
@@ -11,7 +10,7 @@ from .app import app
 
 @app.command(help="Search for novels by query string.")
 def search(
-    source_query: Optional[str] = typer.Option(
+    source_query: str | None = typer.Option(
         None,
         "-s",
         "--source",
@@ -23,7 +22,7 @@ def search(
         "--concurrency",
         min=1,
         max=25,
-        help="Maximum number of concurrent searches (default: 25)",
+        help="Maximum number of concurrent searches",
     ),
     limit: int = typer.Option(
         10,
@@ -38,9 +37,9 @@ def search(
         "-t",
         "--timeout",
         min=1,
-        help="Maximum timeout for each search (default: 30 seconds)",
+        help="Seconds to wait for the search",
     ),
-    query: Optional[str] = typer.Argument(
+    query: str | None = typer.Argument(
         None,
         help="Search query string",
     ),
@@ -94,11 +93,11 @@ def search(
     # Print results
     for result in results:
         print(
-            f":book: [green bold]{result.title}[/green bold]",
+            f":book: [green bold]{escape(result.title)}[/green bold]",
             f" ({len(result.novels)} results)",
         )
         for novel in result.novels:
-            print(f"  :right_arrow: [cyan]{novel.url}[/cyan]")
+            print(f"  :right_arrow: [cyan]{escape(novel.url)}[/cyan]")
             if novel.info:
-                print(f"    [dim]{novel.info}[/dim]")
+                print(f"    [dim]{escape(novel.info)}[/dim]")
         print()

@@ -1,5 +1,3 @@
-from typing import Optional
-
 from fastapi import Security
 from fastapi.security import (
     HTTPAuthorizationCredentials,
@@ -19,8 +17,8 @@ bearer_auth = HTTPBearer(auto_error=False)
 
 
 def authenticate(
-    basic: Optional[HTTPBasicCredentials],
-    bearer: Optional[HTTPAuthorizationCredentials],
+    basic: HTTPBasicCredentials | None,
+    bearer: HTTPAuthorizationCredentials | None,
     scopes: list[str],
 ) -> User:
     """Resolve a user from parsed Basic/Bearer credentials. Raises ServerErrors
@@ -42,8 +40,8 @@ def authenticate(
 
 def ensure_user(
     security_scopes: SecurityScopes,
-    basic: Optional[HTTPBasicCredentials] = Security(basic_auth),
-    bearer: Optional[HTTPAuthorizationCredentials] = Security(bearer_auth),
+    basic: HTTPBasicCredentials | None = Security(basic_auth),
+    bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
 ) -> User:
     return authenticate(basic, bearer, security_scopes.scopes)
 

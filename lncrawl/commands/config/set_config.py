@@ -1,5 +1,3 @@
-from typing import Optional
-
 from rich import print
 import typer
 
@@ -9,15 +7,15 @@ from .app import app
 
 @app.command("set", help="Set a configuration value.")
 def set_config(
-    section: Optional[str] = typer.Argument(
+    section: str | None = typer.Argument(
         None,
         help="Section to set the value in",
     ),
-    key: Optional[str] = typer.Argument(
+    key: str | None = typer.Argument(
         None,
         help="Key to set the value for",
     ),
-    value: Optional[str] = typer.Argument(
+    value: str | None = typer.Argument(
         None,
         help="Value to set",
     ),
@@ -50,5 +48,9 @@ def set_config(
         value = prompt_value(section, key)
 
     if value is not None:
-        ctx.config.set(section, key, value)
+        try:
+            ctx.config.set(section, key, value)
+        except ValueError as e:
+            print(f"[red]{section}.{key}: {e}[/red]")
+            raise typer.Exit(1) from e
         print(f"[green]✓[/green] Set [green]{section}.{key}[/green] =", value)

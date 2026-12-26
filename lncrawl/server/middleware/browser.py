@@ -1,17 +1,17 @@
 from __future__ import annotations
 
-import base64
+import json
 import logging
-import pickle
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 
-from requests.structures import CaseInsensitiveDict
-from scraper import ScraperEngine, default_config
-from scraper.exceptions import CloudflareException
+from scraper import Scraper
+from scraper.exceptions import Blocked
+from starlette.datastructures import MutableHeaders
 from starlette.requests import Request
 from starlette.responses import RedirectResponse, Response
 
 from ...assets.scripts import browser_intercept_script
+from ...context import ctx
 from ...utils import browse_helper as helper
 
 logger = logging.getLogger(__name__)
@@ -28,6 +28,15 @@ _HOP_BY_HOP = frozenset(
         "content-security-policy-report-only",
     ]
 )
+
+
+def _load_cookies(value: str) -> dict[str, str] | None:
+    """Read back the cookies kept for a site. The visitor can send any value here."""
+    try:
+        data = json.loads(unquote(value))
+    except ValueError:
+        return None
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else None
 
 
 class BrowserNavigation:
@@ -56,8 +65,19 @@ class BrowserNavigation:
         await response(scope, receive, send)
 
     async def generate(self, path: str, request: Request) -> Response:
-        engine = ScraperEngine(default_config())
+        # `raise_for_status=False`: this middleware proxies whatever the origin says,
+        # including a 4xx, and turning that into an exception would hide the status the
+        # browser needs to see.
+        scraper = ctx.scraper.open(raise_for_status=False)
+        try:
+            return await self._proxy(scraper, path, request)
+        finally:
+            # One scraper per proxied request, so it has to be closed: it owns a curl
+            # session and, with a pool configured, a leased exit that the pool holds
+            # until it is told otherwise.
+            scraper.close()
 
+    async def _proxy(self, scraper: Scraper, path: str, request: Request) -> Response:
         parsed = urlparse(path)
         apex_domain = parsed.hostname or ""
         target_origin = f"{parsed.scheme}://{parsed.netloc}"
@@ -66,7 +86,7 @@ class BrowserNavigation:
 
         body = await request.body()
 
-        headers = CaseInsensitiveDict(request.headers)
+        headers = MutableHeaders(headers=dict(request.headers))
         if headers.get("host"):
             headers["host"] = apex_domain
         if headers.get("origin"):
@@ -77,20 +97,19 @@ class BrowserNavigation:
         cookies = None
         domain_cookie = request.cookies.get(apex_domain)
         if domain_cookie:
-            cookies = pickle.loads(base64.decodebytes(domain_cookie.encode()))
+            cookies = _load_cookies(domain_cookie)
 
         try:
-            resp = engine.request(
-                method=request.method,
-                url=path,
-                data=body or None,
-            )
-        except CloudflareException as e:
+            resp = scraper.fetch(request.method, path, data=body or None)
+        except Blocked as e:
+            # The escalating path is out of options. Re-send once with the visitor's
+            # own headers and cookies and no redirect following — their session may
+            # carry a clearance this process has no way to earn.
             logger.warning(f"{path}: {e!r}")
-            resp = engine.perform_request(
-                method=request.method,
-                url=path,
-                headers=headers,
+            resp = scraper.transport.send(
+                request.method,
+                path,
+                headers=dict(headers),
                 data=body or None,
                 cookies=cookies,
                 allow_redirects=False,
@@ -99,17 +118,15 @@ class BrowserNavigation:
         if resp.status_code >= 400:
             return RedirectResponse(path)
 
-        content_type = resp.raw.headers.get("content-type", "")
+        content_type = resp.headers.get("content-type", "")
         response = Response(
             media_type=content_type,
             status_code=resp.status_code,
-            headers=dict(
-                (k, v) for k, v in resp.raw.headers.items() if k.lower() not in _HOP_BY_HOP
-            ),
+            headers={k: v for k, v in resp.headers.items() if k.lower() not in _HOP_BY_HOP},
         )
         response.set_cookie(
             key=apex_domain,
-            value=base64.encodebytes(pickle.dumps(resp.cookies)).decode(),
+            value=quote(json.dumps(resp.cookies.get_dict())),
         )
 
         if resp.is_redirect:

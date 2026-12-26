@@ -19,9 +19,13 @@ class VolumeTranslationHandler(BatchHandler):
 
         added_chapters = set()
         if self.job.is_running:
-            added_chapters = set([job.extra.get("chapter_id") for job in self.children])
+            added_chapters = {job.extra.get("chapter_id") for job in self.children}
         else:
             self._set_running()
+
+        # Before the chapters, so that a failure here does not leave them without a parent
+        volume = ctx.volumes.get(volume_id)
+        ctx.translator.translate_volume(volume, language, self.signal)
 
         chapter_ids = ctx.chapters.list_ids(volume_id=volume_id)
         for chapter_id in chapter_ids:
@@ -38,6 +42,3 @@ class VolumeTranslationHandler(BatchHandler):
                 parent_id=self.job.id,
                 novel_title=self.job.extra.get("novel_title"),
             )
-
-        volume = ctx.volumes.get(volume_id)
-        ctx.translator.translate_volume(volume, language, self.signal)

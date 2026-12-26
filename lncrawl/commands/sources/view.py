@@ -59,10 +59,13 @@ def view_one(
             print(f" {features[0]}")
 
     # Display version
-    print(
-        "[green]:right_arrow: Last Update:[/green]",
-        datetime.fromtimestamp(item.version).strftime(r"%Y %b %d %I:%M:%S %p"),
-    )
+    if item.is_disabled:
+        print("[green]:right_arrow: Turned off:[/green]", Text(str(item.disable_reason)))
+    else:
+        print(
+            "[green]:right_arrow: Last Update:[/green]",
+            datetime.fromtimestamp(item.version).strftime(r"%Y %b %d %I:%M:%S %p"),
+        )
 
     # Display commit count and contributors
     contribs = ", ".join(item.contributors)

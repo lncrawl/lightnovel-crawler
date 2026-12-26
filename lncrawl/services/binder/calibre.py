@@ -4,8 +4,8 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+from tempfile import TemporaryFile
 from threading import Event
-from typing import List, Optional, Tuple
 
 from ...assets.images import default_cover_image
 from ...context import ctx
@@ -17,6 +17,9 @@ logger = logging.getLogger(__name__)
 __is_available = None
 __api_timeout = 600
 
+# How much of the end of a failed conversion's output goes into the error message.
+_ERROR_LOG_SIZE = 5000
+
 # Filesystem-path flags rejected by the ebook-convert-api service.
 _BLOCKED_FLAGS = {
     "cover",
@@ -26,11 +29,11 @@ _BLOCKED_FLAGS = {
 }
 
 # An ordered conversion option: (flag, value). A `None` value means a boolean flag.
-Option = Tuple[str, Optional[str]]
+Option = tuple[str, str | None]
 
 
 @cache
-def __calibre_exe_path() -> Optional[Path]:
+def __calibre_exe_path() -> Path | None:
     command = ctx.config.calibre.command
     exe_path = shutil.which(command)
     if not exe_path:
@@ -48,10 +51,10 @@ def is_calibre_available() -> bool:
     return __calibre_exe_path() is not None
 
 
-def __parse_option_string(value: str) -> List[Option]:
+def __parse_option_string(value: str) -> list[Option]:
     """Parse a command-line option string into ordered (flag, value) pairs."""
     tokens = shlex.split(value)
-    options: List[Option] = []
+    options: list[Option] = []
     index = 0
     while index < len(tokens):
         token = tokens[index]
@@ -67,9 +70,9 @@ def __parse_option_string(value: str) -> List[Option]:
     return options
 
 
-def __build_options(artifact: Artifact, novel: Novel) -> List[Option]:
+def __build_options(artifact: Artifact, novel: Novel) -> list[Option]:
     """Build the ordered conversion options shared by both backends."""
-    options: List[Option] = []
+    options: list[Option] = []
     options += [
         ("enable-heuristics", None),
         ("no-chapters-in-toc", None),
@@ -78,7 +81,7 @@ def __build_options(artifact: Artifact, novel: Novel) -> List[Option]:
     ]
     options += [
         ("title", novel.title),
-        ("authors", novel.authors),
+        ("authors", novel.authors or "Unknown"),
         ("tags", ",".join(novel.tags)),
         ("series", novel.title),
         ("publisher", novel.url),
@@ -101,9 +104,9 @@ def __build_options(artifact: Artifact, novel: Novel) -> List[Option]:
     return options
 
 
-def __to_cli_args(options: List[Option]) -> List[str]:
+def __to_cli_args(options: list[Option]) -> list[str]:
     """Render options as `ebook-convert` command-line arguments."""
-    args: List[str] = []
+    args: list[str] = []
     for flag, value in options:
         args.append(f"--{flag}")
         if value is not None:
@@ -128,25 +131,25 @@ def __ebook_convert(
     cmd = [exe_path.as_posix(), epub_file, tmp_file] + cli_args
     cmd = list(map(str, cmd))
     logger.info(shlex.join(cmd))  # type: ignore
-    with subprocess.Popen(
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    ) as p:
+    # Into a file, because it stops and waits forever once a pipe that nobody reads is full.
+    with (
+        TemporaryFile() as output,
+        subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT) as p,
+    ):
         while p.poll() is None:
             if signal.is_set():
                 p.terminate()
                 p.kill()
                 raise AbortedException()
             signal.wait(0.1)
-        if p.poll() != 0:
-            stdout, stderr = p.communicate()
-            msg = stderr or stdout or f"exit code {p.poll()}"
+        if p.returncode != 0:
+            output.seek(0)
+            log = output.read().decode(errors="replace").strip()
+            msg = log[-_ERROR_LOG_SIZE:] or f"exit code {p.returncode}"
             raise ServerErrors.ebook_convert_error.with_extra(msg)
 
 
-def __to_form_fields(options: List[Option]) -> dict:
+def __to_form_fields(options: list[Option]) -> dict:
     """Render options as ebook-convert-api form fields."""
     data: dict = {}
     for flag, value in options:
@@ -170,12 +173,12 @@ def __convert_via_api(
     """Convert the EPUB using the remote ebook-convert-api service."""
     url = f"{ctx.config.calibre.api_url}/convert"
     with (
-        ctx.http.session(signal) as sess,
         open(epub_file, "rb") as fp,
         open(cover_file, "rb") as cp,
     ):
-        resp = sess.post(
+        resp = ctx.http.post(
             url,
+            signal=signal,
             data=fields,
             files={
                 "file": (epub_file.name, fp),
@@ -195,7 +198,7 @@ def convert_epub(
     working_dir: Path,
     artifact: Artifact,
     signal=Event(),
-    epub: Optional[Artifact] = None,
+    epub: Artifact | None = None,
 ) -> None:
     out_file = ctx.files.resolve(artifact.output_file)
     tmp_file = working_dir / out_file.name

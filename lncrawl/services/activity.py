@@ -1,10 +1,8 @@
-from typing import List, Optional
-
 import sqlmodel as sq
 
 from ..context import ctx
 from ..core.taskman import TaskManager
-from ..dao import ActivityType, Novel, UserActivity
+from ..dao import ActivityType, Novel, User, UserActivity
 from ..server.models.activity import (
     DailyActiveUsers,
     DailyTypeCount,
@@ -64,7 +62,7 @@ class UserActivityService:
             )
             return sess.exec(stmt).one_or_none() or 0
 
-    def get_user_last_activity(self, user_id: str) -> Optional[int]:
+    def get_user_last_activity(self, user_id: str) -> int | None:
         with ctx.db.session() as sess:
             stmt = sq.select(
                 sq.func.max(UserActivity.updated_at),
@@ -165,7 +163,7 @@ class UserActivityService:
             new_users=int(new_users),
         )
 
-    def get_admin_dau(self, days: int) -> List[DailyActiveUsers]:
+    def get_admin_dau(self, days: int) -> list[DailyActiveUsers]:
         """Distinct active users per calendar day."""
         cutoff = self._cutoff(days)
         day = self._day_label(UserActivity.updated_at).label("day")
@@ -178,7 +176,7 @@ class UserActivityService:
             ).all()
         return [DailyActiveUsers(date=r[0], users=int(r[1])) for r in rows]
 
-    def get_admin_type_trend(self, days: int) -> List[DailyTypeCount]:
+    def get_admin_type_trend(self, days: int) -> list[DailyTypeCount]:
         """Row count per (day, activity_type) for the multi-series line chart."""
         cutoff = self._cutoff(days)
         day = self._day_label(UserActivity.updated_at).label("day")
@@ -196,7 +194,7 @@ class UserActivityService:
 
     def get_admin_hourly_heatmap(
         self, days: int, tz_offset_minutes: int = 0
-    ) -> List[HourlyActivityCell]:
+    ) -> list[HourlyActivityCell]:
         """Activity volume bucketed by day-of-week x hour-of-day.
 
         Buckets are derived from each record's ``updated_at`` (the last-touched
@@ -234,7 +232,7 @@ class UserActivityService:
             for r in rows
         ]
 
-    def get_admin_top_novels(self, days: int, limit: int = 20) -> List[TopNovelActivity]:
+    def get_admin_top_novels(self, days: int, limit: int = 20) -> list[TopNovelActivity]:
         """Most-visited novels (original + translated reads), ranked by visits."""
         cutoff = self._cutoff(days)
         with ctx.db.session() as sess:
@@ -270,7 +268,7 @@ class UserActivityService:
             for r in rows
         ]
 
-    def get_admin_engagement(self, days: int) -> List[EngagementBucket]:
+    def get_admin_engagement(self, days: int) -> list[EngagementBucket]:
         """Distribution of active users by how many events they generated."""
         cutoff = self._cutoff(days)
         with ctx.db.session() as sess:
@@ -280,7 +278,7 @@ class UserActivityService:
                 .group_by(UserActivity.user_id)
             ).all()
         labels = ["1", "2-5", "6-20", "21-50", "50+"]
-        counts = {label: 0 for label in labels}
+        counts = dict.fromkeys(labels, 0)
         for row in rows:
             events = int(row if not isinstance(row, tuple) else row[0])
             if events <= 1:
@@ -295,7 +293,7 @@ class UserActivityService:
                 counts["50+"] += 1
         return [EngagementBucket(bucket=label, users=counts[label]) for label in labels]
 
-    def get_admin_top_users(self, days: int, limit: int = 20) -> List[TopUserActivity]:
+    def get_admin_top_users(self, days: int, limit: int = 20) -> list[TopUserActivity]:
         """Users ranked by total visit_count; enriched with name/email."""
         cutoff = self._cutoff(days)
         with ctx.db.session() as sess:
@@ -315,10 +313,17 @@ class UserActivityService:
             entry["total"] += int(count)
             entry["by_type"][ActivityType(int(atype))] = int(count)
         top = sorted(user_totals.items(), key=lambda x: -x[1]["total"])[:limit]
-        # batch-load user name/email for each top user
+        # batch-load user name/email for each top user, who may be deleted by now
+        with ctx.db.session() as sess:
+            users = {
+                user.id: user
+                for user in sess.exec(
+                    sq.select(User).where(sq.col(User.id).in_([user_id for user_id, _ in top]))
+                )
+            }
         result = []
         for user_id, data in top:
-            user = ctx.users.get(user_id)
+            user = users.get(user_id)
             if user:
                 result.append(
                     TopUserActivity(

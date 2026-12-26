@@ -1,14 +1,10 @@
-from contextlib import contextmanager
-from io import BytesIO
-import json
+from collections.abc import Iterable
 import logging
-from typing import Iterable, MutableMapping, Optional
 
-from requests.utils import CaseInsensitiveDict
 from scraper import PageSoup
 
 from ..context import ctx
-from ..exceptions import LNException, ScraperErrorGroup
+from ..exceptions import LNException
 from .crawler import Crawler
 from .models import Chapter, Novel, SearchResult, Volume
 
@@ -22,141 +18,7 @@ class CrawlerTemplate(Crawler):
 # ----------------------------------------------------------------------------- #
 
 
-class BrowserTemplate(CrawlerTemplate):
-    """Attempts to crawl using scraper first, on failure use the browser."""
-
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-        self._override_scraper_get_soup()
-        self._override_scraper_get_image()
-        self._override_scraper_get_json()
-
-    # ------------------------------------------------------------------------- #
-    # Method overrides to fallback to browser if scraper fails
-    # ------------------------------------------------------------------------- #
-
-    def _override_scraper_get_soup(self) -> None:
-        from .browser import By
-
-        origin_method = self.scraper.get_soup
-
-        def get_soup(url, *args, **kwargs):
-            try:
-                return origin_method(url, *args, **kwargs)
-            except ScraperErrorGroup:
-                with self.create_browser() as browser:
-                    browser.visit(url)
-                    browser.wait("body", By.TAG_NAME, timeout=60)
-                    return browser.soup
-
-        setattr(self.scraper, "get_soup", get_soup)
-
-    def _override_scraper_get_image(self) -> None:
-        from PIL import Image
-
-        from .browser import By
-
-        origin_method = self.scraper.get_image
-
-        def get_image(url, *args, **kwargs):
-            try:
-                return origin_method(url, *args, **kwargs)
-            except ScraperErrorGroup:
-                with self.create_browser() as browser:
-                    browser.visit(url)
-                    browser.wait("img", By.TAG_NAME, timeout=60)
-                    img = browser.find("img", By.TAG_NAME)
-                    if img:
-                        png = img.screenshot_as_png
-                        return Image.open(BytesIO(png))
-
-        setattr(self.scraper, "get_image", get_image)
-
-    def _override_scraper_get_json(self) -> None:
-        origin_method = self.scraper.get_json
-
-        def get_json(url: str, headers: MutableMapping = {}, **kwargs):
-            try:
-                return origin_method(url, headers, **kwargs)
-            except ScraperErrorGroup:
-                headers = CaseInsensitiveDict(headers or {})
-                url_js = json.dumps(url)
-                headers_js = json.dumps(dict(headers))
-
-                script = f"""
-                    (async () => {{
-                        const url = {url_js};
-                        const headers = {headers_js};
-                        try {{
-                            const r = await fetch(url, {{credentials: 'include', headers}});
-                            return await r.text();
-                        }} catch(e) {{
-                            return JSON.stringify({{__error__: String(e)}});
-                        }}
-                    }})()
-                """
-                with self.create_browser() as browser:
-                    text = browser.execute_js(script, is_async=True)
-                    if not text:
-                        raise LNException(f"Empty response from {url}")
-
-                try:
-                    data = json.loads(text)
-                except Exception as e:
-                    raise LNException(f"Invalid JSON from {url}") from e
-
-                if isinstance(data, dict) and data.get("__error__"):
-                    raise LNException(f"Browser fetch error for {url}: {data['__error__']}")
-                return data
-
-        setattr(self.scraper, "get_json", get_json)
-
-    # ------------------------------------------------------------------------- #
-    # Browser interface
-    # ------------------------------------------------------------------------- #
-
-    @contextmanager
-    def create_browser(self):
-        from .browser import Browser
-
-        browser: Optional[Browser] = None
-        try:
-            if not ctx.config.crawler.can_use_browser:
-                if ctx.logger.has_exception:
-                    raise
-                raise RuntimeError("Browser is disabled in the configuration")
-
-            ctx.logger.info(
-                f"Initializing browser. Headless={ctx.config.crawler.use_headless_mode}"
-            )
-            browser = Browser(
-                headless=ctx.config.crawler.use_headless_mode,
-            )
-
-            _close = browser.close
-            _visit = browser.visit
-
-            def override_close() -> None:
-                _close()
-
-            def override_visit(url: str) -> None:
-                _visit(url)
-                if browser.current_url:
-                    self.scraper.last_soup_url = browser.current_url
-
-            setattr(browser, "close", override_close)
-            setattr(browser, "visit", override_visit)
-
-            yield browser
-        finally:
-            if browser:
-                browser.close()
-
-
-# ----------------------------------------------------------------------------- #
-
-
-class SoupTemplate(BrowserTemplate):
+class SoupTemplate(CrawlerTemplate):
     """General template for all soup-based crawlers"""
 
     search_item_list_selector = ""
@@ -315,10 +177,15 @@ class SoupTemplate(BrowserTemplate):
 
     def parse_tags(self, soup: PageSoup, novel: Novel) -> None:
         """Parse and set the novel categories/genres/tags"""
-        novel.tags = [tag.text for tag in soup.select(self.novel_tags_selector)]
+        novel.tags = [
+            t for t in (tag.text.strip() for tag in soup.select(self.novel_tags_selector)) if t
+        ]
         if not novel.tags:
             meta_tag = soup.select_one(SoupTemplate.novel_tags_selector)
-            novel.tags = [t.strip() for t in meta_tag.get("content").split(",")]
+            # An empty `keywords` meta is common, and splitting it yields one blank tag —
+            # which reads as a novel that is tagged with nothing at all rather than untagged.
+            content = str(meta_tag.get("content") or "") if meta_tag else ""
+            novel.tags = [t.strip() for t in content.split(",") if t.strip()]
 
     def parse_summary(self, soup: PageSoup, novel: Novel) -> None:
         """Parse and set the novel summary or synopsis"""
@@ -326,8 +193,9 @@ class SoupTemplate(BrowserTemplate):
         novel.synopsis = self.cleaner.extract_contents(tag)
         if not novel.synopsis:
             meta_tag = soup.select_one(SoupTemplate.novel_synopsis_selector)
-            content = PageSoup.create(meta_tag.get("content"))
-            novel.synopsis = self.cleaner.extract_contents(content)
+            content = str(meta_tag.get("content") or "") if meta_tag else ""
+            holder = PageSoup.create(f"<p>{content}</p>").select_one("p")
+            novel.synopsis = self.cleaner.extract_contents(holder)
 
     # ------------------------------------------------------------------------- #
     # Parser methods for Volume list
@@ -370,9 +238,7 @@ class SoupTemplate(BrowserTemplate):
     # Parser methods for Chapter list
     # ------------------------------------------------------------------------- #
 
-    def parse_chapter_list(
-        self, tag: PageSoup, novel: Novel, volume: Optional[Volume] = None
-    ) -> None:
+    def parse_chapter_list(self, tag: PageSoup, novel: Novel, volume: Volume | None = None) -> None:
         """Parse and set the chapters for the novel (optionally scoped to a volume)."""
         if volume is None:
             chapter_tags = self.select_chapter_tags(tag, novel)
@@ -387,7 +253,7 @@ class SoupTemplate(BrowserTemplate):
             novel.chapters.append(chapter)
 
     def select_chapter_tags(
-        self, tag: PageSoup, novel: Novel, volume: Optional[Volume] = None
+        self, tag: PageSoup, novel: Novel, volume: Volume | None = None
     ) -> Iterable[PageSoup]:
         """Select chapter tags from the novel page (optionally scoped to a volume)."""
         chapter_tags = tag.select(self.chapter_list_selector)

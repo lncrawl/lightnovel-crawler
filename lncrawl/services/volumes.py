@@ -1,4 +1,4 @@
-from typing import List, Optional
+import builtins
 
 import sqlmodel as sq
 
@@ -18,7 +18,7 @@ class VolumeService:
             stmt = stmt.where(Volume.novel_id == novel_id)
             return sess.exec(stmt).one()
 
-    def list(self, novel_id: str, language: Optional[LanguageCode] = None) -> List[Volume]:
+    def list(self, novel_id: str, language: LanguageCode | None = None) -> list[Volume]:
         with ctx.db.session() as sess:
             stmt = sq.select(Volume)
             stmt = stmt.where(Volume.novel_id == novel_id)
@@ -29,8 +29,8 @@ class VolumeService:
 
     def _put_translations(
         self,
-        items: List[Volume],
-        language: Optional[LanguageCode],
+        items: builtins.list[Volume],
+        language: LanguageCode | None,
     ):
         if language and items:
             novel_id = items[0].novel_id
@@ -52,7 +52,7 @@ class VolumeService:
                 raise ServerErrors.no_such_volume
             return volume
 
-    def get_many(self, volume_ids: List[str]) -> List[Volume]:
+    def get_many(self, volume_ids: builtins.list[str]) -> builtins.list[Volume]:
         with ctx.db.session() as sess:
             stmt = sq.select(Volume).where(sq.col(Volume.id).in_(volume_ids))
             items = sess.exec(stmt).all()
@@ -84,7 +84,7 @@ class VolumeService:
         self,
         novel_id: str,
         serial: int,
-        language: Optional[LanguageCode] = None,
+        language: LanguageCode | None = None,
     ) -> Volume:
         volume = self.find(novel_id, serial)
         self._put_translations([volume], language)
@@ -105,7 +105,7 @@ class VolumeService:
     def get_translated(
         self,
         volume_id: str,
-        language: Optional[LanguageCode] = None,
+        language: LanguageCode | None = None,
     ) -> Volume:
         volume = self.get(volume_id)
         if language:
@@ -115,7 +115,7 @@ class VolumeService:
             volume.title = translation.volume_title
         return volume
 
-    def sync(self, novel_id: str, volumes: List[CrawlerVolume]):
+    def sync(self, novel_id: str, volumes: builtins.list[CrawlerVolume]):
         with ctx.db.session() as sess:
             wanted = {v.id: v for v in volumes}
             existing = {
@@ -155,7 +155,7 @@ class VolumeService:
                             title=wanted[s].title,
                             extra=wanted[s].get_extras(),
                             chapter_count=wanted[s].chapters,
-                        ).model_dump()
+                        ).model_dump(exclude={"created_at"})
                         for s in to_update
                     ],
                 )

@@ -1,11 +1,13 @@
 [build-system]
 build-backend = "setuptools.build_meta"
-requires = ["setuptools>=75.3.0", "wheel>=0.40.0"]
+requires = [
+  # only for build
+  "setuptools>=75.3.0",
+  "wheel>=0.40.0",
+]
 
 [project]
-authors = [
-  {name = "Lightnovel Crawler Team", email = "lncrawl@pm.me"},
-]
+authors = [{ name = "Lightnovel Crawler Team", email = "lncrawl@pm.me" }]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Natural Language :: English",
@@ -18,8 +20,6 @@ classifiers = [
   "Framework :: FastAPI",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -27,58 +27,61 @@ classifiers = [
 ]
 dependencies = [
   "alembic>=1.14.0",
-  "base58~=2.1.1",
   "beautifulsoup4>=4.0.0,<5.0.0",
   "brotli>=1.2.0",
-  "colorama>=0.4.0,<0.5.0",
+  "cryptography>=44.0",
+  "curl_cffi>=0.17.1",
   "ebooklib>=0.18.0,<1.0.0",
-  "fastapi[standard]>=0.115.0",
-  "html5lib~=1.1",
-  "httpx[brotli,http2]>=0.27.0",
-  "humanize>=4.0.0",
+  "email-validator>=2.0.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.27.0",
   "imap-tools>=1.10.0",
-  "lncrawl-scraper[all]>=0.2.5",
-  "lncrawl-translator>=0.2.0",
+  "jinja2>=3.1.0",
+  "lncrawl-scraper[all]>=1.10.3,<2",
+  "lncrawl-sourcelib[fetch]>=0.5.6,<0.6",
+  "lncrawl-translator>=0.2.1",
   "lxml>=5.4.0,<7.0.0",
-  "nodriver>=0.50",
   "passlib[argon2]>=1.7.0",
   "pillow>=10.0.0",
   "psycopg[binary]>=3.2.0",
-  "pycryptodome>=3.0.0,<4.0.0",
-  "pyease-grpc>=1.8.0",
-  "pyparsing>=3.0.0,<4.0.0",
+  "pycryptodome>=3.0.0,<5.0.0",
+  "pyjwt>=2.10.0,<3.0.0",
   "python-box>=7.0.0,<8.0.0",
-  "python-dateutil>=2.9.0,<3.0.0",
   "python-dotenv>=1.0.0,<2.0.0",
-  "python-jose[cryptography]>=3.4.0",
-  "python-slugify>=8.0.0,<9.0.0",
+  "python-multipart>=0.0.18",
+  "python-slugify>=8.0.0,<10.0.0",
   "pyyaml>=6.0.3",
   "questionary>=2.0.0,<3.0.0",
-  "exejs>=0.0.7",
-  "readability-lxml>=0.8.0,<1.0.0",
-  "regex>=2024.0.0",
-  "requests-toolbelt>=1.0.0",
-  "requests[socks]>=2.32.0",
   "sqlmodel>=0.0.22",
   "tqdm>=4.66.0,<5.0.0",
   "typer>=0.12.0",
-  "uvicorn>=0.32.0",
+  "uvicorn[standard]>=0.32.0",
   "zstd>=1.5.7.0",
 ]
 description = "Download lightnovels from 300+ sources and export to EPUB, MOBI, PDF, DOCX, and more — with a CLI, REST API, and web UI."
 dynamic = ["version"]
-keywords = ["lightnovel", "webnovel", "crawler", "scraper", "downloader", "novel", "ebook", "epub", "mobi", "pdf"]
+keywords = [
+  "lightnovel",
+  "webnovel",
+  "crawler",
+  "scraper",
+  "downloader",
+  "novel",
+  "ebook",
+  "epub",
+  "mobi",
+  "pdf",
+]
 license = "GPL-3.0-or-later"
 name = "lightnovel-crawler"
-readme = "README.rst"
-requires-python = ">=3.9.0"
+readme = "README.md"
+requires-python = ">=3.11"
 
 [project.optional-dependencies]
 build = [
   "build>=1.2.0",
   "pyinstaller>=6.0.0",
   "setuptools>=75.3.0",
-  "tk-tools>=0.16.0",
   "wheel>=0.40.0",
 ]
 lsp = [
@@ -91,15 +94,9 @@ lsp = [
 
 [dependency-groups]
 dev = [
-  "grpcio-tools<=1.78.0",
   "lxml-stubs>=0.5.0",
-  "openai>=1.0.0",
-  "pre-commit>=4.3.0",
   "ruff>=0.9.0",
-  "types-colorama>=0.4.0",
   "types-passlib>=1.7.0",
-  "types-python-dateutil>=2.8.0",
-  "types-python-jose>=3.3.0",
   "types-pyyaml>=6.0.12.20250915",
   "types-setuptools>=65.0.0",
   "types-tqdm>=4.65.0",
@@ -109,12 +106,13 @@ dev = [
 [tool.uv.pip]
 extra-index-url = ["https://piwheels.org"]
 
-#[tool.uv.sources]
-#lncrawl-scraper = { git = "https://github.com/lncrawl/scraper", branch = "main" }
+# [tool.uv.sources]
+# lncrawl-scraper = { path = "../scraper" }
+# lncrawl-scraper = { git = "https://github.com/lncrawl/scraper", branch = "main" }
 
 [project.urls]
 "Changelog" = "https://github.com/lncrawl/lightnovel-crawler/blob/master/CHANGELOG.md"
-"Documentation" = "https://github.com/lncrawl/lightnovel-crawler/blob/master/README.md"
+"Documentation" = "https://github.com/lncrawl/lightnovel-crawler/blob/dev/README.md"
 "Issue Tracker" = "https://github.com/lncrawl/lightnovel-crawler/issues"
 "Source Code" = "https://github.com/lncrawl/lightnovel-crawler"
 
@@ -127,7 +125,7 @@ lncrawl = "lncrawl:main"
 include-package-data = true
 
 [tool.setuptools.dynamic]
-version = {file = "lncrawl/VERSION"}
+version = { file = "lncrawl/VERSION" }
 
 [tool.setuptools.packages.find]
 exclude = ["tests*", "docs*", "build*", "dist*"]
@@ -141,20 +139,11 @@ sources = ["**/*", "!**/*.py", "!**/__pycache__/*"]
 [tool.setuptools.exclude-package-data]
 "*" = ["__pycache__/*", "**/__pycache__/*"]
 
-[tool.uv]
-constraint-dependencies = ["urllib3<2.0.0"]
-
 [tool.ruff]
-extend-exclude = [
-  ".github",
-  "res",
-  "logs",
-  "Lightnovels",
-  "lncrawl-web",
-]
+extend-exclude = [".github", "res", "logs", "Lightnovels", "lncrawl-web"]
 indent-width = 4
 line-length = 100
-target-version = "py39"
+target-version = "py311"
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -166,18 +155,30 @@ quote-style = "double"
 [tool.ruff.lint]
 # https://docs.astral.sh/ruff/rules
 select = [
-  "I", # isort
-  "E", # pycodestyle
-  "W", # pycodestyle
-  "F", # Pyflakes
+  "I",   # isort
+  "E",   # pycodestyle
+  "W",   # pycodestyle
+  "F",   # Pyflakes
+  "UP",  # pyupgrade
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "SIM", # flake8-simplify
 ]
-#"N",     # pep8-naming
-#"UP",    # pyupgrade
-#"B",     # flake8-bugbear
-#"S",     # flake8-bandit
-#"SIM",   # flake8-simplify
-#"ANN",   # flake8-annotations
-ignore = ["E203", "E265", "E501"]
+ignore = [
+  "UP042",  # StrEnum prints differently from (str, Enum)
+  "E203",
+  "E265",
+  "E501",
+  "B008",   # FastAPI and Typer declare parameters by calling in a default
+  "B009",   # getattr and setattr with a constant are how the type checker is
+  "B010",   # told that an attribute is added at runtime
+  "SIM108", # a ternary is not always the clearer form
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/check_sources.py" = ["SIM117"]
+# A migration that has run is history
+"lncrawl/migrations/versions/**" = ["UP", "B", "C4", "SIM"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
@@ -186,6 +187,4 @@ known-first-party = ["lncrawl"]
 
 [tool.pyright]
 # Completely suppress all errors from these paths
-ignore = [
-  "scripts/**",
-]
+ignore = ["scripts/**"]

@@ -7,16 +7,33 @@ import uuid
 import zstd
 
 _RE_SPACES = re.compile(r"\s+")
+# What no XML document may hold, not even escaped
+_RE_NOT_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+_RE_COMMENT = re.compile(r"<!--.*?-->|<!doctype[^>]*>|<\?xml[^>]*>", re.DOTALL | re.IGNORECASE)
+# str.title() capitalises after an apostrophe, which suits O'Brien but not Don'T
+_RE_CONTRACTION = re.compile(r"(?<=[^\W\d_])(['’](?:S|T|D|M|Re|Ve|Ll))\b")
 
 
 def normalize(text: str) -> str:
     return unicodedata.normalize("NFKD", text).casefold()
 
 
+def xml_text(text: str | None) -> str:
+    """The text without the characters that an EPUB cannot hold."""
+    return _RE_NOT_XML.sub("", text or "")
+
+
+def xml_markup(markup: str | None) -> str:
+    """The markup without the comments and declarations that stop an EPUB from being written."""
+    return re.sub(r"<(?=[!?])", "&lt;", _RE_COMMENT.sub("", xml_text(markup)))
+
+
 def format_title(text: str) -> str:
     name = html.unescape(str(text or ""))
     name = unicodedata.normalize("NFKC", name)
-    return _RE_SPACES.sub(" ", name).strip().title()
+    # Some control characters count as spaces, so those are turned into one first
+    name = " ".join(xml_text(_RE_SPACES.sub(" ", name)).split()).title()
+    return _RE_CONTRACTION.sub(lambda m: m.group(1).lower(), name)
 
 
 def is_compressed(data: bytes) -> bool:

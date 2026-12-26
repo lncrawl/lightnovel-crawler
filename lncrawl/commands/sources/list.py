@@ -1,7 +1,6 @@
 import csv
 import json
 import sys
-from typing import Optional
 
 from rich import print
 import typer
@@ -13,31 +12,31 @@ from .app import app
 
 @app.command("list", help="List available sources.")
 def list_all(
-    query: Optional[str] = typer.Option(
+    query: str | None = typer.Option(
         None,
         "-q",
         "--query",
         help="Filter sources by keyword in the URL.",
     ),
-    can_search: Optional[bool] = typer.Option(
+    can_search: bool | None = typer.Option(
         None,
         "-s",
         "--can-search",
         help="Show only sources that support novel search.",
     ),
-    can_login: Optional[bool] = typer.Option(
+    can_login: bool | None = typer.Option(
         None,
         "-l",
         "--can-login",
         help="Show only sources that support login.",
     ),
-    has_mtl: Optional[bool] = typer.Option(
+    has_mtl: bool | None = typer.Option(
         None,
         "-b",
         "--mtl",
         help="Show only machine-translated sources.",
     ),
-    has_manga: Optional[bool] = typer.Option(
+    has_manga: bool | None = typer.Option(
         None,
         "-m",
         "--manga",
@@ -48,7 +47,7 @@ def list_all(
         "--with-rejected",
         help="Include rejected or disabled sources in the list.",
     ),
-    output_type: Optional[str] = typer.Option(
+    output_type: str | None = typer.Option(
         "table",
         "-o",
         "--output-type",
@@ -119,9 +118,9 @@ def list_all(
             for item in sources
         ]
         if output_type in ["yaml", "yml"]:
-            print(yaml.safe_dump(data, indent=4, sort_keys=False))
+            typer.echo(yaml.safe_dump(data, indent=4, sort_keys=False))
         else:
-            print(json.dumps(data, indent=4, sort_keys=False))
+            typer.echo(json.dumps(data, indent=4, sort_keys=False))
     elif output_type == "csv":
         writer = csv.writer(sys.stdout)
         writer.writerow(["#", "URL", "Search", "Login", "Manga", "MTL"])
@@ -150,4 +149,4 @@ def list_all(
                 feature_list = f" [green]({feature_list})[/green]"
             print(f"{i:3}: {item.url:40}\t{feature_list}")
     else:
-        print("[red]Invalid output type: {output_type}[/red]")
+        print(f"[red]Invalid output type: {output_type}[/red]")

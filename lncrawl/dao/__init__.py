@@ -1,5 +1,3 @@
-from typing import List, Type
-
 from sqlalchemy import Table
 from sqlmodel import SQLModel
 
@@ -12,13 +10,13 @@ from .chapter_image import ChapterImage
 from .job import Job
 from .library import Library, LibraryFavorite, LibraryNovel
 from .novel import Novel, NovelGlossary, NovelTranslation
-from .read_history import ReadHistory
+from .read_progress import ReadProgress
 from .secrets import Secret
 from .tag import NovelTag, Tag
 from .user import User, UserToken
 from .volume import Volume, VolumeTranslation
 
-models: List[Type[SQLModel]] = [
+models: list[type[SQLModel]] = [
     UserActivity,
     User,
     UserToken,
@@ -35,13 +33,13 @@ models: List[Type[SQLModel]] = [
     Chapter,
     ChapterTranslation,
     ChapterImage,
-    ReadHistory,
+    ReadProgress,
     Artifact,
     Job,
     Secret,
     Announcement,
 ]
 
-tables: List[Table] = [
+tables: list[Table] = [
     getattr(model, "__table__") for model in models if hasattr(model, "__table__")
 ]

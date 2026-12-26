@@ -1,3 +1,4 @@
+import contextlib
 import importlib.util
 import logging
 import os
@@ -5,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 from threading import Event, Lock, Thread
-from typing import IO, List, Optional
+from typing import IO
 
 from ..context import ctx
 from ..exceptions import WebSocketErros
@@ -24,7 +25,7 @@ class PyLSP_Session:
 
     def __init__(self, host: str, port: int, env: dict) -> None:
         self._signal = Event()
-        self._process: Optional[subprocess.Popen[str]] = None
+        self._process: subprocess.Popen[str] | None = None
         self.host = host
         self.port = port
         self._env = env
@@ -74,7 +75,7 @@ class PyLSP_Session:
         self._process = None
         logger.info("LSP session stopped")
 
-    def _build_cmd(self) -> List[str]:
+    def _build_cmd(self) -> list[str]:
         if Platform.frozen:
             exe = [sys.executable]
         else:
@@ -88,7 +89,7 @@ class PyLSP_Session:
             str(self.port),
         ]
 
-    def _start_pipe_reader(self, pipe: Optional[IO[str]], level: int) -> None:
+    def _start_pipe_reader(self, pipe: IO[str] | None, level: int) -> None:
         if pipe is None:
             return
 
@@ -106,7 +107,7 @@ class PyLSP_Session:
 class PythonLanguageServer:
     def __init__(self) -> None:
         self._lock = Lock()
-        self._sessions: List[PyLSP_Session] = []
+        self._sessions: list[PyLSP_Session] = []
         self.host = ctx.config.lsp.host
 
     @staticmethod
@@ -139,14 +140,12 @@ class PythonLanguageServer:
         with self._lock:
             sessions, self._sessions = self._sessions, []
         for s in sessions:
-            try:
+            with contextlib.suppress(Exception):
                 s.stop()
-            except Exception:
-                pass
 
     def _build_env(self) -> dict:
         env = os.environ.copy()
-        extra: List[str] = []
+        extra: list[str] = []
 
         if Platform.frozen:
             env["LNCRAWL_PYLSP"] = "1"

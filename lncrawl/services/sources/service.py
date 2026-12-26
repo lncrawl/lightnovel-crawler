@@ -1,32 +1,41 @@
 import asyncio
+from copy import copy
 import logging
 from pathlib import Path
-import threading
 from threading import Event, Thread
+import time
 import traceback
-from typing import TYPE_CHECKING, Dict, List, Optional, Type
+from urllib.parse import urlsplit
+from zlib import crc32
 
-if TYPE_CHECKING:
-    from scraper import SharedLimiter
+from scraper import LAYERS, extract_host
 
 from ...context import ctx
 from ...core import Crawler
-from ...exceptions import AbortedException, ServerErrors
-from ...server.models import CrawlerIndex, CrawlerInfo, SourceItem
+from ...core.tiers import LEGACY, SPEC, TIERS, describe, outranks
+from ...exceptions import AbortedException, ServerError, ServerErrors
+from ...server.models import CrawlerIndex, CrawlerInfo, SourceDiagnosis, SourceItem
 from ...utils.event_lock import EventLock
 from ...utils.fts_store import FTSStore
 from ...utils.text_tools import normalize
-from ...utils.url_tools import extract_host, normalize_url
+from ...utils.url_tools import normalize_url
 from .helper import (
     batch_import,
     create_crawler_info,
+    create_disabled_item,
     create_source_item,
-    load_offline_source,
-    save_source,
+    load_source,
+    remove_downloaded,
 )
+from .local import load_local, remove_local, save_local
+from .spec_sync import load_disabled, sync_specs, unpack_specs
+from .spec_tier import available, load_specs
 from .tester import run_crawler_test
 
 logger = logging.getLogger(__name__)
+
+# Seconds before the published declarative sources are checked again.
+SPEC_SYNC_INTERVAL = 60
 
 
 class Sources:
@@ -36,22 +45,33 @@ class Sources:
         self._store: FTSStore
         self._index: CrawlerIndex
         self._sync_lock: EventLock
-        self.rejected: Dict[str, str] = {}  # Map of host -> rejection reason
-        self.crawlers: Dict[str, Type[Crawler]] = {}  # Map of cid -> crawler
-        self.info: Dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
-        self.sources: Dict[str, SourceItem] = {}  # Map of host -> source item
-        self._limiters: Dict[str, "SharedLimiter"] = {}
-        self._limiter_lock = threading.Lock()
+        self.crawlers: dict[str, type[Crawler]] = {}  # Map of cid -> crawler
+        self.info: dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
+        self.sources: dict[str, SourceItem] = {}  # Map of host -> source item
+        self.disabled: dict[str, SourceItem] = {}  # Same, for the hosts nothing here serves
+        self._last_spec_sync = float("-inf")
 
     @property
     def version(self) -> int:
+        """When the newest of the sources was written, in UNIX seconds."""
         if not hasattr(self, "_index"):
             raise ServerErrors.source_not_loaded
-        return self._index.v
+        return max([self._index.v, *(item.version for item in list(self.sources.values()))])
 
-    def is_rejected(self, url: str) -> Optional[str]:
-        host = extract_host(url)
-        return self.rejected.get(host)
+    @property
+    def etag(self) -> str:
+        """Changes whenever the list of sources does, whichever tier the change came from."""
+        items = list(self.sources.values())
+        specs = max((i.version for i in items if i.tier == SPEC), default=0)
+        local = sum(i.version for i in items if i.is_local)
+        disabled = crc32(
+            "".join(f"{i.domain}{i.disable_reason}" for i in self.disabled.values()).encode()
+        )
+        return f"{self.version}-{len(items)}-{specs}-{local}-{disabled:x}"
+
+    def is_rejected(self, url: str) -> str | None:
+        item = self.disabled.get(extract_host(url))
+        return item.disable_reason if item else None
 
     def close(self):
         if hasattr(self, "_signal"):
@@ -60,10 +80,8 @@ class Sources:
             self._store.close()
         if hasattr(self, "_index"):
             del self._index
-        self.rejected.clear()
         self.sources.clear()
-        with self._limiter_lock:
-            self._limiters.clear()
+        self.disabled.clear()
         self._sync_lock.abort()
 
     def ensure_load(self):
@@ -83,54 +101,58 @@ class Sources:
 
         def loader():
             # load offline sources first
-            self.load_index(load_offline_source(sync_remote))
+            self._unpack_specs()
+            if sync_remote:
+                remove_downloaded()
+            self.load_index(load_source(ctx.config.crawler.local_index_file))
 
             # check online sources update
             if sync_remote:
-                self.update()
+                self.try_update()
 
         self._loader = Thread(target=loader, daemon=True)
         self._loader.start()
 
+    def try_update(self) -> None:
+        """Update if possible. The sources already loaded are good enough when it is not."""
+        try:
+            self.update()
+        except Exception as e:
+            logger.warning(f"Could not check for newer sources, using the current ones: {e}")
+
     def update(self, ignore_cache=False) -> None:
+        if self._update_specs(ignore_cache) and hasattr(self, "_index"):
+            self.load_index(self._index)
+            logger.info("Source synced.")
+
+    def _unpack_specs(self) -> None:
+        """Use the specs this build carries until the first download. A source checkout has none."""
+        archive = ctx.config.crawler.bundled_specs
+        if ctx.config.crawler.spec_sources is not None or not archive.is_file():
+            return
+        try:
+            unpack_specs(archive, ctx.config.crawler.synced_specs)
+        except Exception as e:
+            logger.warning(f"Could not unpack the declarative sources: {e}")
+
+    def _update_specs(self, ignore_cache: bool) -> bool:
+        """Download the published specs. True if there is something new to load."""
+        target = ctx.config.crawler.synced_specs
+        if ctx.config.crawler.spec_sources not in (None, target) or (target / ".git").exists():
+            # A checkout is in use, and it is the contributor's to update.
+            return False
+        if not available():
+            return False
+        if not ignore_cache and time.monotonic() - self._last_spec_sync < SPEC_SYNC_INTERVAL:
+            return False
         try:
             with self._sync_lock:
                 if self._signal.is_set():
-                    return
-
-                logger.info(f"Sync online sources (current={self.version})")
-                online_index = ctx.github.fetch_online_source(ignore_cache)
-                if not hasattr(self, "_index"):
-                    return
-                if online_index.v <= self._index.v:
-                    logger.info("Sources are up to date")
-                    return
-
-                # save the latest index
-                user_file = ctx.config.crawler.user_index_file
-                save_source(user_file, online_index)
-
-                # download latest source files
-                for id, source in online_index.crawlers.items():
-                    if self._signal.is_set():
-                        return
-                    current = self._index.crawlers.get(id)
-                    if current and current.version >= source.version:
-                        continue
-                    try:
-                        ctx.github.download_online_source(source.file_path)
-                        logger.debug(f"Downloaded source: {source.file_path}")
-                    except Exception:
-                        logger.warning(
-                            f"Failed to download source: {source.file_path}",
-                            exc_info=ctx.logger.is_info,
-                        )
-
-            # load the online index
-            self.load_index(online_index)
-            logger.info("Source synced.")
+                    return False
+                self._last_spec_sync = time.monotonic()
+                return sync_specs(target, self._signal)
         except AbortedException:
-            pass
+            return False
 
     def load_index(self, index: CrawlerIndex) -> None:
         try:
@@ -138,25 +160,37 @@ class Sources:
                 if self._signal.is_set():
                     return
 
-                # set the index
-                self._index = index
-
-                # update rejected list
-                self.rejected.clear()
-                for url, reason in index.rejected.items():
-                    host = extract_host(url)
-                    self.rejected[host] = reason
-
-                # dynamically import all crawlers
-                self.info.clear()
-                self.crawlers.clear()
-                self.sources.clear()
-                self.load_crawlers(
-                    *ctx.config.crawler.local_sources.glob("**/*.py"),
-                    *ctx.config.crawler.user_sources.glob("**/*.py"),
-                )
+                # Loaded aside and taken over at the end, because it takes seconds and running
+                # jobs look up their source meanwhile.
+                loaded = copy(self)
+                loaded._index = index
+                loaded._store = FTSStore()
+                loaded.info, loaded.crawlers, loaded.sources, loaded.disabled = {}, {}, {}, {}
+                loaded._load_tiers()
+                if not self._signal.is_set():
+                    self.__dict__.update(
+                        (name, getattr(loaded, name))
+                        for name in ("_index", "_store", "info", "crawlers", "sources", "disabled")
+                    )
+                    self.log_tier_tally()
         except AbortedException:
             pass
+
+    def _load_tiers(self) -> None:
+        # import legacy crawlers (TODO: to be discontinued)
+        self.load_crawlers(*ctx.config.crawler.local_sources.glob("**/*.py"))
+
+        # load the new specs tier
+        self.load_specs()
+
+        self.load_user_crawlers(*ctx.config.crawler.user_sources.glob("**/*.py"))
+
+        # what an administrator changed here comes before either
+        for crawler in load_local():
+            self.add_local(crawler)
+
+        # last, because a site that anything above reads is not turned off here
+        self.load_disabled()
 
     def load_crawlers(self, *files: Path):
         for crawler in batch_import(*files):
@@ -164,19 +198,72 @@ class Sources:
                 return
             self.add_crawler(crawler)
 
-    def add_crawler(self, crawler: Type[Crawler]):
-        # add to index if not available
-        name = crawler.__name__
-        cid = getattr(crawler, "__id__")  # crawler id
-        if cid in self._index.crawlers:
-            info = self._index.crawlers[cid]
-        else:
-            logger.info(f"Found non-indexed crawler: {name}")
-            info = create_crawler_info(crawler)
-            self._index.crawlers[cid] = info
+    def load_user_crawlers(self, *files: Path) -> None:
+        """Load the Python files in the user's folder, for the hosts left over.
 
-        # skip this crawler if it is not the latest
-        if cid in self.info and info.version < self.info[cid].version:
+        They are crawlers somebody added, or ones that a version before 4.15 downloaded and never
+        deleted. Nothing tells the two apart, so neither may take a host from the definitions, be it
+        served or turned off there.
+        """
+        known = {*self.sources, *load_disabled(ctx.config.crawler.spec_sources)}
+        for crawler in batch_import(*files):
+            if self._signal.is_set():
+                return
+            crawler.base_url = [url for url in crawler.base_url if extract_host(url) not in known]
+            if crawler.base_url:
+                self.add_crawler(crawler)
+
+    def load_specs(self):
+        """Register the spec tier, if there is one.
+
+        A Python crawler put into the `sources` folder of the app keeps its host. Silent when the
+        definitions directory or the interpreter is absent.
+        """
+        for host, crawler in load_specs(ctx.config.crawler.spec_sources).items():
+            if self._signal.is_set():
+                return
+            if host not in self.sources:
+                self.add_crawler(crawler)
+
+    def load_disabled(self) -> None:
+        """Remember why the sites that nothing here serves are turned off.
+
+        A turned-off definition says nothing about a Python crawler for the same host, so it only
+        refuses a site that would otherwise have no source at all.
+        """
+        for host, reason in load_disabled(ctx.config.crawler.spec_sources).items():
+            if self._signal.is_set():
+                return
+            if host not in self.sources:
+                self.disabled[host] = create_disabled_item(host, reason)
+                self._store.insert(normalize_url(self.disabled[host].url), host)
+
+    def log_tier_tally(self):
+        """How many hosts each tier ended up serving.
+
+        A spec tier that failed to load is otherwise indistinguishable from one that was never
+        configured: both simply leave the legacy crawlers in place.
+        """
+        tally: dict[str, int] = dict.fromkeys(TIERS, 0)
+        for item in self.sources.values():
+            tally[item.tier] = tally.get(item.tier, 0) + 1
+        logger.info(
+            "Sources by tier: %s",
+            ", ".join(f"{count} {tier}" for tier, count in tally.items()),
+        )
+
+    def add_crawler(self, crawler: type[Crawler]):
+        cid = getattr(crawler, "__id__")  # crawler id
+        tier = getattr(crawler, "tier", LEGACY)
+        info = create_crawler_info(crawler)
+        if tier == LEGACY:
+            logger.info(f"Found a Python crawler: {crawler.__name__}")
+
+        # skip this crawler if something already registered outranks it
+        current = self.crawlers.get(cid)
+        if current is not None and not outranks(
+            tier, info.version, getattr(current, "tier", LEGACY), self.info[cid].version
+        ):
             return
         self.info[cid] = info
         self.crawlers[cid] = crawler
@@ -185,12 +272,48 @@ class Sources:
         for url in crawler.base_url:
             if self._signal.is_set():
                 return
-            self.add_source(url, info)
+            self.add_source(url, info, tier)
 
-    def add_source(self, url: str, info: CrawlerInfo):
-        item = create_source_item(url, info, self.rejected)
-        # skip this item if it is not the latest
-        if item.domain in self.sources and item.version < self.sources[item.domain].version:
+    def add_local(self, crawler: type[Crawler]) -> None:
+        """Serve the hosts of *crawler* with it, whatever else claims them."""
+        info = create_crawler_info(crawler)
+        self.info[info.id] = info
+        self.crawlers[info.id] = crawler
+        for url in crawler.base_url:
+            item = create_source_item(url, info, getattr(crawler, "tier", LEGACY))
+            item.is_local = True
+            self.sources[item.domain] = item
+            self.disabled.pop(item.domain, None)
+            self._store.insert(normalize_url(url), item.domain)
+
+    def save_local(self, domain: str, content: str) -> SourceItem:
+        """Serve *domain* on this server with *content* from now on."""
+        self.ensure_load()
+        # Not `get_domain`: a turned-off site may be given a source here that works.
+        host = extract_host(f"https://{domain}/")
+        for crawler in save_local(host, content, self.sources.get(host)):
+            self.add_local(crawler)
+        return self.get_source(host)
+
+    def remove_local(self, domain: str) -> SourceItem | None:
+        """Go back to the published source for *domain*. None if nothing is published."""
+        self.ensure_load()
+        host = extract_host(f"https://{domain}/")
+        if not remove_local(host, self.sources.get(host)):
+            raise ServerErrors.not_found.with_extra(f"{host} has no local source")
+        self.load_index(self._index)
+        return self.sources.get(host)
+
+    def add_source(self, url: str, info: CrawlerInfo, tier: str = LEGACY):
+        item = create_source_item(url, info, tier)
+
+        # Tier first, version only within a tier. Comparing versions alone would let a legacy
+        # crawler re-downloaded by the sync outrank the spec meant to replace it, because its
+        # version is a timestamp and the download refreshes it.
+        existing = self.sources.get(item.domain)
+        if existing is not None and not outranks(
+            item.tier, item.version, existing.tier, existing.version
+        ):
             return
         self.sources[item.domain] = item
 
@@ -199,21 +322,24 @@ class Sources:
 
     def list(
         self,
-        query: Optional[str] = None,
+        query: str | None = None,
         *,
         include_rejected: bool = False,
-        can_search: Optional[bool] = None,
-        can_login: Optional[bool] = None,
-        has_mtl: Optional[bool] = None,
-        has_manga: Optional[bool] = None,
-    ) -> List[SourceItem]:
+        can_search: bool | None = None,
+        can_login: bool | None = None,
+        has_mtl: bool | None = None,
+        has_manga: bool | None = None,
+    ) -> list[SourceItem]:
         self.ensure_load()
         domains = self._store.search(normalize(query)) if query else None
         if domains is not None and len(domains) == 0:
             return []
         return [
             item
-            for item in self.sources.values()
+            for item in [
+                *self.sources.values(),
+                *(self.disabled.values() if include_rejected else ()),
+            ]
             if all(
                 [
                     domains is None or item.domain in domains,
@@ -221,7 +347,6 @@ class Sources:
                     has_manga is None or item.has_manga is has_manga,
                     can_login is None or item.can_login is can_login,
                     can_search is None or item.can_search is can_search,
-                    include_rejected or not item.is_disabled,
                 ]
             )
         ]
@@ -230,66 +355,146 @@ class Sources:
         host = extract_host(url)
         if not host:
             raise ServerErrors.invalid_url
-        if host in self.rejected:
-            raise ServerErrors.host_rejected.with_extra(self.rejected[host])
+        self.ensure_load()
+        if host in self.disabled:
+            raise ServerErrors.host_rejected.with_extra(self.disabled[host].disable_reason)
         return host
 
     def get_source(self, domain: str) -> SourceItem:
         self.ensure_load()
         if domain.startswith("www."):
             domain = domain[4:]
-        source = self.sources.get(domain)
+        source = self.sources.get(domain) or self.disabled.get(domain)
         if not source:
             raise ServerErrors.no_crawler.with_extra(source)
         return source
 
     def get_info(self, domain: str) -> CrawlerInfo:
-        source = self.get_source(domain)
-        return self.info[source.crawler_id]
+        return self.info[self._served(domain).crawler_id]
 
-    def get_crawler(self, domain: str) -> Type[Crawler]:
-        source = self.get_source(domain)
-        return self.crawlers[source.crawler_id]
+    def diagnose(self, domain: str) -> SourceDiagnosis:
+        """Why *domain* is or is not working.
 
-    def find_crawler(self, url: str) -> Type[Crawler]:
+        Reports a turned-off site rather than refusing it, unlike every crawl path, because its
+        diagnosis is the one most worth reading.
+        """
+        source = self.get_source(domain)
+        domain, url = source.domain, source.url
+        health = ctx.health.reasons(domain)
+        result = SourceDiagnosis(
+            domain=domain,
+            url=url,
+            rejected=source.disable_reason,
+            is_disabled=source.is_disabled,
+            disable_reason=source.disable_reason,
+            health=health,
+            samples={reason: ctx.health.samples(domain, reason) for reason in health},
+            explain=ctx.scraper.explain(url),
+        )
+
+        profile = ctx.scraper.knows(url)
+        if profile is None:
+            return result
+
+        result.known = True
+        result.tier = profile.tier
+        result.interval = profile.interval
+        result.successes = profile.successes
+        result.failures = profile.failures
+        result.consecutive_failures = profile.consecutive_failures
+        result.has_clearance = profile.clearance_for(url) is not None
+
+        layer = profile.binding
+        if layer is not None:
+            facts = LAYERS[layer]
+            result.binding_layer = int(layer)
+            result.binding_layer_name = str(layer)
+            result.reads = facts.trait.value
+            result.stance = facts.stance.value
+            result.summary = facts.summary
+        return result
+
+    def get_crawler(self, domain: str) -> type[Crawler]:
+        return self.crawlers[self._served(domain).crawler_id]
+
+    def _served(self, domain: str) -> SourceItem:
+        source = self.get_source(domain)
+        if source.is_disabled:
+            raise ServerErrors.no_crawler.with_extra(source.disable_reason)
+        return source
+
+    def find_crawler(self, url: str) -> type[Crawler]:
         self.ensure_load()
         return self.get_crawler(self.get_domain(url))
-
-    def _domain_limiter(self, domain: str, constructor: Type[Crawler]) -> "SharedLimiter":
-        from scraper import SharedLimiter
-
-        with self._limiter_lock:
-            limiter = self._limiters.get(domain)
-            if limiter is None:
-                limiter = SharedLimiter.create(constructor.max_concurrency())
-                self._limiters[domain] = limiter
-            return limiter
 
     def init_crawler(
         self,
         url: str,
-        parser: Optional[str] = None,
+        parser: str | None = None,
+        timeout: float | None = None,
+        probe: bool = False,
     ) -> Crawler:
         domain = self.get_domain(url)
-        source = self.get_source(domain)
+        try:
+            source = self.get_source(domain)
+        except ServerError:
+            if not ctx.config.crawler.generic_fallback:
+                raise
+            return self._init_generic(url, domain, parser, timeout, probe)
+
         cid = source.crawler_id
         constructor = self.crawlers[cid]
 
         # create instance
-        ctx.logger.debug(f"Creating crawler instance for {url}")
+        ctx.logger.debug(
+            f"Creating crawler instance for {url}: {describe(source.tier, source.file_path)}"
+        )
+        open_session = ctx.scraper.probe if probe else ctx.scraper.open
         crawler = constructor(
             origin=source.url,
             parser=parser,
+            scraper=open_session(
+                source.url,
+                parser=parser,
+                rate_limit=constructor.request_rate_limit,
+                timeout=timeout,
+            ),
         )
 
         if not crawler.language:
             crawler.language = source.language
 
-        # The instance keeps its own cookies and abort signal, but shares the
-        # domain's limiter (throttle clock + slots) so request_rate_limit
-        # holds across every concurrent job hitting this source.
-        crawler.scraper.adopt_limiter(self._domain_limiter(domain, constructor))
+        crawler.initialize()
+        return crawler
 
+    def _init_generic(
+        self,
+        url: str,
+        domain: str,
+        parser: str | None,
+        timeout: float | None,
+        probe: bool,
+    ) -> Crawler:
+        """Read a site nobody has written a crawler for, by guessing its structure.
+
+        Deliberately not registered as a source: it has no `base_url`, answers for any
+        host, and must never be mistaken for one that has been verified against the site.
+        """
+        from ...core.generic import GenericCrawler
+
+        origin = f"{urlsplit(url).scheme or 'https'}://{urlsplit(url).netloc}/"
+        ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
+        open_session = ctx.scraper.probe if probe else ctx.scraper.open
+        crawler = GenericCrawler(
+            origin=origin,
+            parser=parser,
+            scraper=open_session(
+                origin,
+                parser=parser,
+                rate_limit=GenericCrawler.request_rate_limit,
+                timeout=timeout,
+            ),
+        )
         crawler.initialize()
         return crawler
 
@@ -316,7 +521,7 @@ class Sources:
                 event.set()
                 emit("END")
 
-        threading.Thread(target=run, daemon=True).start()
+        Thread(target=run, daemon=True).start()
 
         while True:
             item = await queue.get()

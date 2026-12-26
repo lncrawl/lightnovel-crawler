@@ -1,5 +1,3 @@
-from typing import Optional
-
 from pydantic import computed_field
 import sqlmodel as sa
 
@@ -20,7 +18,7 @@ class Chapter(BaseTable, table=True):
     serial: int = sa.Field(
         description="Serial number of the chapter",
     )
-    volume_id: Optional[str] = sa.Field(
+    volume_id: str | None = sa.Field(
         default=None,
         foreign_key="volumes.id",
         ondelete="SET NULL",
@@ -31,11 +29,16 @@ class Chapter(BaseTable, table=True):
     title: str = sa.Field(description="Title of the chapter")
     is_done: bool = sa.Field(default=False, description="Whether the content has been crawled")
 
+    @staticmethod
+    def content_path(novel_id: str, serial: int) -> str:
+        """Content file path, addressable without loading the row."""
+        return f"novels/{novel_id}/chapters/{serial:06}.zst"
+
     @computed_field  # type: ignore[misc]
     @property
     def content_file(self) -> str:
         """Content file path"""
-        return f"novels/{self.novel_id}/chapters/{self.serial:06}.zst"
+        return Chapter.content_path(self.novel_id, self.serial)
 
     @computed_field  # type: ignore[misc]
     @property

@@ -1,5 +1,3 @@
-from typing import Dict, List, Optional
-
 from fastapi import APIRouter, Body, Path, Query, Security
 
 from ...context import ctx
@@ -26,16 +24,16 @@ router = APIRouter()
     summary="Returns a list of novels",
 )
 def list_novels(
-    search: str = Query(default="", help="Search query"),
-    offset: int = Query(default=0, help="Offset"),
-    limit: int = Query(default=20, le=100, help="Limit"),
-    domain: str = Query(default="", help="Domain name"),
-    language: Optional[LanguageCode] = Query(default=None, help="Language code"),
-    tags: List[str] = Query(default=[], help="Match novels having all of these tags"),
-    manga: Optional[bool] = Query(default=None, help="Filter manga/comic entries"),
-    mtl: Optional[bool] = Query(default=None, help="Filter machine-translated entries"),
-    min_chapters: int = Query(default=0, ge=0, help="Minimum chapter count"),
-    sort: NovelSort = Query(default=NovelSort.updated, help="Sort order"),
+    search: str = Query(default="", description="Search query"),
+    offset: int = Query(default=0, description="Offset"),
+    limit: int = Query(default=20, le=100, description="Limit"),
+    domain: str = Query(default="", description="Domain name"),
+    language: LanguageCode | None = Query(default=None, description="Language code"),
+    tags: list[str] = Query(default=[], description="Match novels having all of these tags"),
+    manga: bool | None = Query(default=None, description="Filter manga/comic entries"),
+    mtl: bool | None = Query(default=None, description="Filter machine-translated entries"),
+    min_chapters: int = Query(default=0, ge=0, description="Minimum chapter count"),
+    sort: NovelSort = Query(default=NovelSort.updated, description="Sort order"),
 ) -> Paginated[Novel]:
     return ctx.novels.list(
         limit=limit,
@@ -55,7 +53,7 @@ def list_novels(
     "/domains",
     summary="Returns a list of sources that are used in available novels",
 )
-def list_sources() -> Dict[str, int]:
+def list_sources() -> dict[str, int]:
     return ctx.novels.list_domains()
 
 
@@ -63,14 +61,14 @@ def list_sources() -> Dict[str, int]:
     "/tags",
     summary="Returns tags used across available novels with their counts",
 )
-def list_tags() -> Dict[str, int]:
+def list_tags() -> dict[str, int]:
     return ctx.novels.list_tags()
 
 
 @router.get("/{novel_id}", summary="Returns a novel")
 def get_novel(
     novel_id: str = Path(),
-    language: Optional[LanguageCode] = Query(default=None),
+    language: LanguageCode | None = Query(default=None),
     user: User = Security(ensure_user),
 ) -> Novel:
     ctx.activity.record(user.id, ActivityType.NOVEL, novel_id)
@@ -82,15 +80,15 @@ def get_novel(
 @router.get("/{novel_id}/languages", summary="Gets available translation languages")
 def get_novel_languages(
     novel_id: str = Path(),
-) -> List[LanguageCode]:
+) -> list[LanguageCode]:
     return ctx.novels.list_translation_languages(novel_id)
 
 
 @router.get("/{novel_id}/volumes", summary="Gets volumes")
 async def get_novel_volumes(
     novel_id: str = Path(),
-    language: Optional[LanguageCode] = Query(default=None),
-) -> List[Volume]:
+    language: LanguageCode | None = Query(default=None),
+) -> list[Volume]:
     return ctx.volumes.list(novel_id, language)
 
 
@@ -99,7 +97,7 @@ async def get_novel_chapters(
     novel_id: str = Path(),
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),
-    language: Optional[LanguageCode] = Query(default=None),
+    language: LanguageCode | None = Query(default=None),
 ) -> Paginated[Chapter]:
     return ctx.chapters.list_page(
         limit=limit,
@@ -112,17 +110,17 @@ async def get_novel_chapters(
 @router.get("/{novel_id}/artifacts", summary="Gets latest artifacts")
 async def get_novel_artifacts(
     novel_id: str = Path(),
-    language: Optional[LanguageCode] = Query(default=None),
-    volume: Optional[int] = Query(default=None),
-) -> List[Artifact]:
+    language: LanguageCode | None = Query(default=None),
+    volume: int | None = Query(default=None),
+) -> list[Artifact]:
     return ctx.artifacts.list_latest(novel_id, language, volume)
 
 
 @router.get("/{novel_id}/glossaries", summary="Gets translation glossaries by language")
 def get_novel_glossaries(
     novel_id: str = Path(),
-    language: Optional[LanguageCode] = Query(default=None),
-) -> Dict[str, Dict[str, str]]:
+    language: LanguageCode | None = Query(default=None),
+) -> dict[str, dict[str, str]]:
     return ctx.novels.list_glossaries(novel_id, language)
 
 
@@ -130,9 +128,9 @@ def get_novel_glossaries(
 def update_novel_glossary(
     novel_id: str = Path(),
     language: LanguageCode = Query(),
-    terms: Dict[str, str] = Body(),
+    terms: dict[str, str] = Body(),
     user: User = Security(ensure_user),
-) -> Dict[str, str]:
+) -> dict[str, str]:
     # Glossary terms are injected into translations, so editing is gated the
     # same way as requesting a translation.
     if not ctx.tier.translation_enabled(user):
@@ -144,7 +142,7 @@ def update_novel_glossary(
 def get_novel_recommended(
     novel_id: str = Path(),
     limit: int = Query(default=8, ge=4, le=20),
-) -> List[Novel]:
+) -> list[Novel]:
     return ctx.recommendations.get(novel_id, limit)
 
 
@@ -155,7 +153,7 @@ def get_novel_recommended(
 )
 def delete_novel(
     novel_id: str = Path(),
-    language: Optional[LanguageCode] = Query(default=None),
+    language: LanguageCode | None = Query(default=None),
 ) -> bool:
     ctx.novels.delete(novel_id, language)
     return True

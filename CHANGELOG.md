@@ -2,10 +2,93 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.15.0] - 2026-12-26
+
+### Security
+
+- **The language server of the source editor is only for administrators**, as the page already was.
+- **Replaying a job is held to the limits of the user who replays it.**
+
+### Added
+
+- **Sites are now read from [declarative definitions](https://github.com/lncrawl/sources)**, downloaded and kept up to date automatically. They replace the Python crawlers this app used to carry.
+- **Administrators can add and edit sources on their own server**, and a change is used right away. Pull requests go to `lncrawl/sources`, which the server's GitHub token needs write access to.
+- **Novels show their status, other titles and translators**, where the site gives them. E-books carry them too.
+- **Mark chapters read up to any chapter**, or unread from it on.
+
+### Changed
+
+- **180 Python crawlers are replaced by definitions**, which cover 201 sites and are updated without a release. Builds carry a copy, so a new install works offline. A crawler you added yourself still serves a site that has no definition, but this is the last version that loads Python crawlers.
+- **The other 266 Python crawlers are gone because their sites closed or cannot be read.** Most were already turned off.
+- **Python 3.11 or newer is required.**
+- **Login tokens are handled by PyJWT** in place of `python-jose`, and other vulnerable dependencies are upgraded.
+- **Browser fingerprints are current again**, at Firefox 160 and Chrome 154.
+- **A site that needs a click opens its browser window after 45 seconds at most**, instead of two minutes, and the terminal says so.
+- **Read chapters are stored as one row for each novel**, and carried over when the server starts. Back up a PostgreSQL or MySQL database first, as the old table is removed there.
+
+### Fixed
+
+- **A site behind a browser check no longer refuses every request after the check was passed**, and Firefox no longer opens on its Troubleshoot Mode box.
+- **Being refused by GitHub no longer breaks the check for newer sources**, and sources stay available while they are updated.
+- **The server starts again with `server-compose.yml`.** PostgreSQL is pinned to version 17. If `pgdata/PG_VERSION` says otherwise, set `POSTGRES_VERSION` to that number in `.env`. A browser can use tor-pool there too.
+- **The server starts on a fresh install** with newer FastAPI releases.
+- **Chapters no longer arrive shuffled, and a missing page is an error**, on sites that spread the chapter list over several pages.
+- **An update of the app uses the crawlers it brings**, and the Windows installer clears out the previous version.
+- **Three sources returned only part of a book**: `novelphoenix`, `tl.rulate.ru` and `lightnovelstranslations`.
+- **Working again**: `novelfull.com`, `novelfull.net`, `wuxia.click`, `wtr-lab.com`, `novelbuddy.me`, `indowebnovel`, `tunovelaligera.com`, `kolnovel.com`, `wuxiaworld.site`, `novelrare.com`, `ifreedom.su`, `whatsawhizzerwebnovels.com`, `novgo.net` and `allnovelfull.com`.
+- **Paid sites no longer fill a book with previews.** Only the free chapters are listed, or a locked chapter is reported as failed.
+- **Refreshing a novel keeps what is already downloaded**, and text stays with its chapter when a site adds or removes one in the middle. Translations and reading history follow too.
+- **Jobs that a restart interrupted are finished**, and a batch with a failed job is reported as failed.
+- **The desktop app no longer empties a PostgreSQL or MySQL database it fails to upgrade.**
+- **Comics download several times faster.**
+- **An error a source explains is shown as it is**, such as a chapter that needs a membership.
+- **PDF, MOBI, AZW3 and the other converted formats work with the converter of `server-compose.yml`**, and for a novel without an author.
+- **An e-book is no longer cut short by a stray character in a title or a comment in a chapter.**
+- **Text files keep a sentence on one line**, and words are no longer joined where a page wraps its lines.
+- **Tables in a chapter keep their rows and cells**, and contractions keep their lower case in titles.
+- **The page is no longer blank on some Windows installs**, where the registry lists `.js` files as plain text.
+- **Chapters no longer turn unread on their own.** There is no limit for a user any more, and the whole server keeps the 2.5 million novels read last.
+- **The reader tries again after a failed download**, and respects Auto Download for every tier.
+- **Settings and commands**: an emptied number in the settings is refused, `lncrawl config set` understands `false`, `lncrawl sources list -o json` and `lncrawl config view -f json` print valid JSON, and `lncrawl crawl --noin` makes the formats that are available.
+- **Smaller fixes**: Ukrainian novels keep their language, novels added together keep their order, a site without an icon shows the default one, a definition that turns search off is respected, a bracket in a title no longer breaks a job, a crawl no longer fails while it shuts down, the Docker image no longer collects dead browser processes, and administrators can add a source for a site that is turned off.
+
+## [4.14.0] - 2026-08-03
+
+### Added
+
+- **51 new sources**, across English, Spanish, Chinese, Russian and Turkish. Most cost almost nothing to add: two new templates read any site built on WordPress categories or Blogger labels, which is what a large share of translation blogs are.
+- **A link from an unsupported site can now be read by guessing the page structure** — off by default, via **Guess Unsupported Sites**. Chapter text comes out reliably; the chapter *list* is inferred, so every result says how much of the list it could account for. Read that before trusting the download: a site that hides part of its list behind a button produces a book quietly missing chapters.
+- **A Proxies screen, and proxies can now say what kind of address they are.** Only ISP, residential and mobile addresses get past a site that blocks on reputation, and every proxy used to be read as datacenter — so a residential proxy bought for exactly that was never used for it. Existing configuration imports automatically.
+- **Six crawler settings you could not reach before**, including how many requests a site gets at once, and whether pages may be read from the Web Archive. Archive reading can recover a novel from a site that is gone for good; it is off by default because it sends the first visit to *every* site to a snapshot.
+
+### Changed
+
+- **A rewritten HTTP layer, built around how sites detect crawlers.** Across 150 real source hosts it retrieves more of them, and a challenge is answered by a real browser whose clearance is then reused.
+  - **Firefox solves by default, Chrome as the fallback**, with a **Challenge Solver Browser** setting to name one. Whichever browser solves decides what every later request has to look like, and Firefox reaches the most sites.
+  - **The browser stays hidden, and shows itself only when hiding fails.** A hidden browser gets past every site a visible one does, so the window is worth opening only for the challenge nothing can answer alone — and once it is open it waits five minutes instead of ninety seconds, because somebody is there to finish it. A new **Challenge Solver Window** setting pins it to always hidden or always visible; on a server it stays hidden whatever you pick, since nobody could see it. Replaces the old headless switch.
+  - **The Docker image ships Firefox on `arm64` as well**, so an `arm64` image can solve for the first time. **Set `TZ`** to the timezone your address looks like it is in: with the container clock left wrong it cleared one challenged site of six, and with it right, all six.
+  - New `impersonate` setting; `selenium_grid` is gone.
+- **50 source domains are flagged as rejected** — parked, redirecting into an ad network, or resold. None reported an error: a page full of adverts answers `200`, so the crawl succeeded and produced an empty book.
+- **`wordexcerpt` and `webnovelonline` rebuilt** against the APIs their sites now use, after both became single-page apps their old selectors read as empty. `webnovelonline` now walks its whole listing — 1305 chapters where the page shows 50.
+- **Forty sources were fetching fewer chapters at once than they could.** Ten go from one worker to three, thirty from two.
+- **The README is rewritten and the site list moved to `SOURCES.md`**, so the front page is about installing and using the app rather than 600 lines of table.
+
+### Fixed
+
+- **An empty chapter is no longer saved and marked finished** — the most common way a source breaks, with no signal for it anywhere. It is retried now, and chapters already stored empty are reopened on their own. A challenge page served as `200` is no longer parsed as chapter content either.
+- **A failed job says why, instead of showing a stack trace** — which defence is blocking, and whether any setting could help.
+- **`allow_fallback_on_proxy_miss` said the opposite of what it does.** The direct address joins the proxy list ranked ahead of Tor and datacenter ones, so with a tor-pool configured at the default, requests were leaving from the machine's own address.
+- **`lncrawl search` now ends when it says it will.** A 10 second timeout measured 74; the same search finishes in 16 and returns *more*.
+- **The server no longer leaks memory on every failed request** — 66 MB per 800 requests, now flat over 6,400.
+- Smaller: a page that never finished rendering is a diagnosis rather than a crash; a source's chosen HTML parser is finally used; a source's main address no longer varies between runs; what a crawl learned survives the command exiting; `chireads` search results have titles again.
+
+## [4.13.1] - 2026-07-25
+
+### Fixed
+
+- **Translator Dashboard** — Fixes dependency import in PyInstaller build
 
 ## [4.13.0] - 2026-07-25
 
@@ -781,8 +864,7 @@ Major changes in this release:
 ## [2.24.3] - 2021-02-12
 
 - Adds new source
-- Fixes bug
-  #733
+- Fixes bug #733
 
 ## [2.24.1] - 2020-12-14
 

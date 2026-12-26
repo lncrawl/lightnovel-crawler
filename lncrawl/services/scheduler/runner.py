@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 import logging
 from threading import Event
-from typing import Dict, Optional, Tuple
 
 from ...context import ctx
 from ...dao import Job
@@ -16,12 +15,12 @@ logger = logging.getLogger(__name__)
 class _Claim:
     signal: Event
     user_id: str
-    domain: Optional[str]
+    domain: str | None
     started_at: int
 
 
 _lock = EventLock()
-_queue: Dict[str, _Claim] = {}
+_queue: dict[str, _Claim] = {}
 
 
 def _release(job_id: str) -> None:
@@ -56,7 +55,7 @@ class JobRunner:
             signal.wait(ctx.config.crawler.runner_cooldown)
 
     @staticmethod
-    def _claim_next(signal: Event, artifact: bool) -> Optional[Tuple[Job, Event]]:
+    def _claim_next(signal: Event, artifact: bool) -> tuple[Job, Event] | None:
         with _lock.using(signal):
             while not signal.is_set():
                 saturated_domains = JobRunner._saturated_domains()
@@ -95,16 +94,16 @@ class JobRunner:
 
     @staticmethod
     def _saturated_domains() -> set:
-        """Domains that already run as many jobs as their source allows
-        concurrent requests. Caller must hold _lock."""
-        counts: Dict[str, int] = {}
+        """Domains already running as many jobs as their source allows.
+        Caller must hold _lock."""
+        counts: dict[str, int] = {}
         for claim in _queue.values():
             if claim.domain:
                 counts[claim.domain] = counts.get(claim.domain, 0) + 1
         saturated = set()
         for domain, count in counts.items():
             try:
-                limit = ctx.sources.get_crawler(domain).max_concurrency()
+                limit = ctx.sources.get_crawler(domain).max_jobs()
             except Exception:
                 limit = 1
             if count >= max(1, limit):

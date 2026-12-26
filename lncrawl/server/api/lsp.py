@@ -2,7 +2,6 @@ import asyncio
 import json
 import logging
 import time
-from typing import Dict
 
 from fastapi import APIRouter, Query, WebSocket, status
 
@@ -40,7 +39,7 @@ _PYLSP_SETTINGS = {
             "select": ["I", "E", "W", "F"],
             "ignore": ["E203", "E265", "E501"],
             "lineLength": 100,
-            "targetVersion": "py39",
+            "targetVersion": "py310",
         },
         "pyflakes": {
             "enabled": False,
@@ -140,7 +139,7 @@ async def _relay_tcp(client: WebSocket, host: str, port: int) -> None:
         nonlocal last_activity
         try:
             while True:
-                headers: Dict[str, str] = {}
+                headers: dict[str, str] = {}
                 while True:
                     line = (await reader.readline()).decode("ascii").strip()
                     if not line:
@@ -181,7 +180,8 @@ async def lsp_proxy(ws: WebSocket, token: str = Query()):
     """Proxy WebSocket connections to a dedicated pylsp subprocess."""
     try:
         user = ctx.users.verify_token(token)
-        if not user.is_active and not user.is_admin:
+        # Its settings can name a program to run, so it is not for every user.
+        if not user.is_active or not user.is_admin:
             await ws.close(code=status.WS_1008_POLICY_VIOLATION)
             return
     except Exception:

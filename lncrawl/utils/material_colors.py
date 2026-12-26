@@ -1,6 +1,6 @@
+from collections.abc import Generator, Iterable
 from enum import Enum
 import random
-from typing import Generator, Tuple
 
 from ..assets.colors import material_colors
 
@@ -54,15 +54,15 @@ class ColorWeight(str, Enum):
 
 
 def random_color(
-    names=set(ColorName),
-    weights=set(ColorWeight),
-) -> Tuple[int, int, int]:
+    names: Iterable[ColorName] | None = None,
+    weights: Iterable[ColorWeight] | None = None,
+) -> tuple[int, int, int]:
     available_names = set(material_colors.keys())
-    selected_names = available_names.intersection(names)
+    selected_names = available_names.intersection(names or ())
     name = random.choice(list(selected_names or available_names))
 
     available_weights = set(material_colors[name].keys())
-    selected_weights = available_names.intersection(weights)
+    selected_weights = available_weights.intersection(weights or ())
     weight = random.choice(list(selected_weights or available_weights))
 
     r, g, b = material_colors[name][weight]
@@ -70,8 +70,8 @@ def random_color(
 
 
 def generate_colors(
-    names=set(ColorName),
-    weights=set(ColorWeight),
-) -> Generator[Tuple[int, int, int], None, None]:
+    names: Iterable[ColorName] | None = None,
+    weights: Iterable[ColorWeight] | None = None,
+) -> Generator[tuple[int, int, int], None, None]:
     while True:
         yield random_color(names, weights)

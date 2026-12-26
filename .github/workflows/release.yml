@@ -76,6 +76,9 @@ jobs:
           python-version: "3.14"
           enable-cache: true
 
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
       - name: 🏗️ Build Executable (onedir)
         env:
           PYTHONIOENCODING: utf-8
@@ -128,6 +131,9 @@ jobs:
           python-version: "3.14"
           enable-cache: true
 
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
       - name: 🏗️ Build Executable
         env:
           PYTHONIOENCODING: utf-8
@@ -170,6 +176,9 @@ jobs:
           python-version: "3.14"
           enable-cache: true
 
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
+
       - name: 🏗️ Build Executable
         env:
           PYTHONIOENCODING: utf-8
@@ -201,6 +210,7 @@ jobs:
   publish-package:
     name: PyPI Publish
     needs: [build-docker, build-windows, build-mac, build-linux]
+    if: github.repository == 'lncrawl/lightnovel-crawler'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -214,6 +224,9 @@ jobs:
         with:
           python-version: "3.14"
           enable-cache: true
+
+      - name: 🧩 Fetch the published sources
+        run: curl -fsSL --retry 3 -o lncrawl/specs.zip https://lncrawl.github.io/sources/sources.zip
 
       - name: 🏗️ Build Executable
         env:

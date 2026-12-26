@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 from email.mime.text import MIMEText
 from functools import cached_property
 import logging
@@ -93,10 +94,8 @@ class MailService:
     def _drop_connection(self) -> None:
         server = self.__dict__.pop("server", None)
         if server is not None:
-            try:
+            with contextlib.suppress(Exception):
                 server.close()
-            except Exception:
-                pass
 
     def _ensure_connection(self) -> SMTP:
         # SMTP servers drop idle connections; probe the cached one and
@@ -235,7 +234,7 @@ class MailService:
     def send_job_report(self, user: User, job: Job):
         base_url = ctx.config.server.base_url
         job_url = f"{base_url}/job/{job.id}"
-        error = (job.error or "").strip().split("\n")[-1]
+        error = (job.error or "").strip()
         job_type = job.type.name.lower().replace("_", " ").title()
         job_status = job.status.name.lower().replace("_", " ").title()
         subject = f"{job_status}: {job_type}"

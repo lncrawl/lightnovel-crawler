@@ -17,13 +17,13 @@ def put_notification_settings(
     user: User = Security(ensure_user), body: PutNotificationRequest = Body()
 ) -> bool:
     request = UpdateRequest(
-        extra=dict(
-            email_alerts={
+        extra={
+            "email_alerts": {
                 NotificationItem(int(k)): 1 if v else 0
                 for k, v in body.email_alerts.items()
                 if v and int(k) in list(NotificationItem)
             }
-        )
+        }
     )
     ctx.users.update(user.id, request)
     return True

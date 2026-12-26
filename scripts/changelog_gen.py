@@ -19,7 +19,6 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from typing import Dict, List, Optional, Tuple
 
 REPO = "lncrawl/lightnovel-crawler"
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 VERSION_HEADING = re.compile(r"^## \[(?P<ver>[^\]]+)\](?:\s*-\s*(?P<date>.+))?\s*$")
 
 
-def run_gh(args: List[str]) -> str:
+def run_gh(args: list[str]) -> str:
     """Run a gh command and return stdout, exiting on failure."""
     result = subprocess.run(
         ["gh", *args],
@@ -49,7 +48,7 @@ def run_gh(args: List[str]) -> str:
     return result.stdout
 
 
-def fetch_releases() -> List[dict]:
+def fetch_releases() -> list[dict]:
     """Fetch all published releases (paginated) sorted newest first."""
     raw = run_gh(
         [
@@ -65,7 +64,7 @@ def fetch_releases() -> List[dict]:
     return [r for r in releases if not r.get("draft")]
 
 
-def version_key(ver: str) -> Tuple[int, ...]:
+def version_key(ver: str) -> tuple[int, ...]:
     """Sort key from a version string like '4.10.0' -> (4, 10, 0)."""
     parts = re.findall(r"\d+", ver)
     return tuple(int(p) for p in parts) if parts else (0,)
@@ -89,7 +88,7 @@ def clean_body(body: str) -> str:
     text = re.split(r"^\*\*Full Changelog\*\*", text, maxsplit=1, flags=re.M)[0]
 
     src = text.split("\n")
-    lines: List[str] = []
+    lines: list[str] = []
     i = 0
     while i < len(src):
         line = src[i]
@@ -120,9 +119,9 @@ def clean_body(body: str) -> str:
     return "\n".join(lines).strip()
 
 
-def parse_existing(content: str) -> Tuple[str, "Dict[str, str]"]:
+def parse_existing(content: str) -> tuple[str, dict[str, str]]:
     """Split CHANGELOG into (header, {version: full_block_text})."""
-    blocks: Dict[str, str] = {}
+    blocks: dict[str, str] = {}
     matches = list(VERSION_HEADING.finditer(content))
     if not matches:
         return content.rstrip() + "\n", blocks
@@ -138,7 +137,7 @@ def parse_existing(content: str) -> Tuple[str, "Dict[str, str]"]:
     return header, blocks
 
 
-def make_block(ver: str, date: Optional[str], body: str, url: str) -> Optional[str]:
+def make_block(ver: str, date: str | None, body: str, url: str) -> str | None:
     """Render a single version block, or None if the release has no notes."""
     content = clean_body(body)
     if not content:
@@ -157,7 +156,7 @@ def build_changelog() -> str:
     )
 
     # Keep curated entries verbatim, but drop stale "no release notes" placeholders.
-    blocks: Dict[str, str] = {v: b for v, b in existing.items() if "_No release notes" not in b}
+    blocks: dict[str, str] = {v: b for v, b in existing.items() if "_No release notes" not in b}
     for rel in releases:
         ver = rel["tag"].strip().lstrip("vV")
         if ver in blocks:
@@ -172,9 +171,9 @@ def build_changelog() -> str:
     return f"{HEADER}\n{body}\n\n{links}\n"
 
 
-def build_links(ordered: List[str]) -> str:
+def build_links(ordered: list[str]) -> str:
     """Build reference-link definitions: each version compares to its predecessor."""
-    lines: List[str] = []
+    lines: list[str] = []
     for i, ver in enumerate(ordered):
         if i + 1 < len(ordered):
             prev = ordered[i + 1]

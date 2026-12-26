@@ -8,6 +8,7 @@ from ...context import ctx
 from ...dao import Artifact, LanguageCode
 from ...exceptions import AbortedException
 from ...utils.html_tools import extract_text
+from .details import novel_details
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +73,8 @@ def make_text(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
                 "",
                 "-" * 40,
                 "",
-                f"Tags: {', '.join(map(lambda s: s.title(), novel.tags))}",
+                *(f"{label}: {value}" for label, value in novel_details(novel)),
+                f"Tags: {', '.join(s.title() for s in novel.tags)}",
                 f"Volumes: {novel.volume_count}",
                 f"Chapters: {novel.chapter_count}",
             ]

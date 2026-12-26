@@ -2,15 +2,15 @@
 
 Thanks for contributing! The most common contributions are:
 
-- **Source crawlers** — adding or fixing support for a novel site
-- **Bug fixes** — fixing crashes, wrong output, or server issues
-- **Features** — new capabilities in the CLI or web server
+- **Sources**: adding or fixing support for a novel site, in [lncrawl/sources](https://github.com/lncrawl/sources)
+- **Bug fixes**: fixing crashes, wrong output, or server issues
+- **Features**: new capabilities in the CLI or web server
 
 ---
 
 ## Dev setup
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.9+.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
 
 ```bash
 git clone https://github.com/lncrawl/lightnovel-crawler.git
@@ -37,85 +37,53 @@ uv run python -m lncrawl crawl "https://example.com/novel/url" --first 3 -f epub
 The project uses **ruff** (formatting + linting) and **pyright** (type checking).
 
 ```bash
-make lint       # check — runs pyright, ruff format --check, ruff check
+make lint       # runs pyright, ruff format --check, ruff check
 make lint-fix   # auto-fix ruff issues and reformat
 ```
 
 Rules to keep in mind:
 
-- Line length: 100, double quotes, target Python 3.9
-- `lncrawl/cloudscraper/` is a vendored fork — patch rather than refactor
+- Line length: 100, double quotes, target Python 3.11. `pyproject.toml` is the source of truth
+- HTTP goes through the external [`lncrawl-scraper`](https://github.com/lncrawl/scraper) package. It owns the headers and the User-Agent, and it decides on its own evidence when a page needs a browser. Never set those from a source or drive a browser yourself
 
 Run `make lint` before opening a PR and fix any errors it reports.
 
 ---
 
-## Adding a source crawler
+## Adding a source
 
-This is the most common contribution. Each source is a single Python file.
+Sources are not in this repository. Each one is a YAML file in
+[lncrawl/sources](https://github.com/lncrawl/sources), and you do not need this repository to write or fix one.
 
-### 1. Find the right directory
+The quickest way is to
+[request the site](https://github.com/lncrawl/sources/issues/new?template=new-source.yml) with a link to one
+of its novels. A workflow tries the known site templates on it and drafts the file if one of them works.
 
-Sources are organized by language and first letter of the domain:
-
-```text
-sources/
-  en/a/   ← English sites starting with "a"
-  zh/     ← Chinese
-  multi/  ← multilingual
-  ...
-```
-
-Create your file at `sources/<lang>/<letter>/sitename.py`.
-
-### 2. Pick a base class
-
-Check `lncrawl/templates/` first — if the site uses a common CMS (WordPress/Madara, NovelFull, etc.) there may already be a template that gives you the crawling logic for free:
-
-```python
-from lncrawl.templates.madara import MadaraTemplate
-
-class MySiteCrawler(MadaraTemplate):
-    base_url = ["https://mysite.com/"]
-```
-
-For sites without a matching template, subclass `Crawler` directly:
-
-```python
-from lncrawl.core.crawler import Crawler
-
-class MySiteCrawler(Crawler):
-    base_url = ["https://mysite.com/"]
-    language = "en"
-    has_mtl = False
-    has_manga = False
-    can_search = False
-
-    def read_novel_info(self) -> None:
-        ...
-
-    def read_chapters(self) -> None:
-        ...
-
-    def read_chapter_content(self, chapter) -> None:
-        ...
-```
-
-### 3. Validate
+To write it yourself, in a clone of `lncrawl/sources`:
 
 ```bash
-make check-sources   # validates all source files including yours
+uv sync
+uv run poe new https://example.com/novel/some-book
 ```
 
-Fix any errors reported, then do a quick manual crawl:
+The [README](https://github.com/lncrawl/sources#add-or-fix-a-source) there lists the other ways, and
+[its guide](https://github.com/lncrawl/sources/blob/main/docs/adding-a-source.md) covers the sites that no
+template can read.
+
+### Trying it in the app
+
+`make setup` clones `lncrawl/sources` next to this repository. The app uses that checkout when it is there, so
+you can crawl with your change before it is merged:
 
 ```bash
-uv run python -m lncrawl crawl "https://mysite.com/some-novel" --first 3 -f epub
+make setup install
+uv run python -m lncrawl crawl "https://example.com/novel/some-book" --first 3 -f epub
 ```
 
-### 4. Open a PR
+The app never updates the checkout. Run `git pull` in it when you want the latest sources. Set
+`LNCRAWL_SPECS_PATH` if your checkout is somewhere else.
 
-One source per PR. Include the site URL in the PR title, e.g. `Add mysite.com`.
+Do not commit `sources/_index.json`, `sources/_index.zip` or `SOURCES.md`. CI regenerates them.
 
 ---
 

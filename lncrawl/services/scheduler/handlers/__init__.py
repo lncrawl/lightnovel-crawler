@@ -1,5 +1,4 @@
 from threading import Event
-from typing import List, Type
 
 from ....dao import Job
 from ._base import BaseHandler, FallbackHandler
@@ -25,7 +24,7 @@ from .volume_translation import VolumeTranslationHandler
 from .volume_translation_batch import VolumeTranslationBatchHandler
 
 # To add a new handler: create the module, import its class here, and add it below.
-_HANDLER_REGISTRY: List[Type[BaseHandler]] = [
+_HANDLER_REGISTRY: list[type[BaseHandler]] = [
     NovelHandler,
     NovelBatchHandler,
     NovelTranslationHandler,

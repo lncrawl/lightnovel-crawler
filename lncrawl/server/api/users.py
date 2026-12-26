@@ -1,5 +1,3 @@
-from typing import Optional
-
 from fastapi import APIRouter, Body, Path, Query, Security
 
 from ...context import ctx
@@ -17,9 +15,9 @@ def list_users(
     search: str = Query(default=""),
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),
-    referrer: Optional[str] = Query(None),
-    is_verified: Optional[bool] = Query(None),
-    is_active: Optional[bool] = Query(None),
+    referrer: str | None = Query(None),
+    is_verified: bool | None = Query(None),
+    is_active: bool | None = Query(None),
 ) -> Paginated[User]:
     return ctx.users.list(
         offset,

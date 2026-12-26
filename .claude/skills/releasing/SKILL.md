@@ -32,14 +32,15 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
 
 ## Supporting workflows
 
-- **`lint.yml`** — CI on push/PR touching `lncrawl/**`, `sources/**`, or dependency files:
+- **`lint.yml`** — CI on push/PR touching `lncrawl/**` or dependency files:
   lint (pyright + ruff), wheel build + install smoke test, `sources list`, and
   `dev migrate verify` (schema-drift gate). A live crawl test is opt-in via input/dispatch.
 - **`web.yml`** ("Sync Web") — on `repository_dispatch: web-build-updated` from the
   lncrawl-web repo (or manual/`workflow_call`): checks out lncrawl-web's `artifacts` branch
   into `lncrawl/server/web/` and auto-commits to `dev`. That directory is committed build
   output — **never hand-edit it**.
-- **`index-gen.yml`** — on `dev` pushes touching `sources/**` or the index scripts: runs
+- **`index-gen.yml`** — on `dev` pushes touching the index script or `VERSION`. Start it by hand after a
+  release of `lncrawl/sources`, which is where the lists come from: runs
   `scripts/index_gen.py` and auto-commits the regenerated `sources/_index.json`/`.zip` and
   README source tables.
 
@@ -54,8 +55,7 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
 ## Packaging notes
 
 - PyInstaller via `setup_pyi.py`: `--onedir` on Windows, `--onefile` elsewhere. It bundles the
-  whole `sources/` tree as data **and** force-imports every source module so dynamically
-  loaded crawlers survive freezing — a new top-level data dependency may need adding there.
+  `sources/` index as data — a new top-level data dependency may need adding there.
 - Inno Setup (`installer/installer.iss`): the **AppId GUID must never change** — it identifies
   the app for upgrades/uninstalls. Install is per-user (`PrivilegesRequired=lowest`). The
   doubled `{{` in the AppId is Inno's escape for a literal brace — don't "fix" it.

@@ -1,11 +1,11 @@
-from contextlib import contextmanager
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
 import logging
 import os
 from pathlib import Path
 import shlex
 import subprocess
 import tempfile
-from typing import Iterator, Union
 
 from slugify import slugify
 
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 @contextmanager
-def atomic_write(path: Union[str, Path], mode: str = "wb") -> Iterator:
+def atomic_write(path: str | Path, mode: str = "wb") -> Iterator:
     """Atomically write to `path` via a sibling temp file in the same directory.
 
     On context exit the temp file is renamed onto the target with `os.replace`,
@@ -34,10 +34,8 @@ def atomic_write(path: Union[str, Path], mode: str = "wb") -> Iterator:
             yield f
         os.replace(tmp_name, path)
     except BaseException:
-        try:
+        with suppress(OSError):
             os.unlink(tmp_name)
-        except OSError:
-            pass
         raise
 
 
@@ -57,7 +55,7 @@ def format_size(num_bytes: int, decimals: int = 1, suffix: str = "B") -> str:
     return f"{size:.{decimals}f} Y{suffix}"
 
 
-def folder_size(folder: Union[str, Path]) -> int:
+def folder_size(folder: str | Path) -> int:
     """
     Return the total size of a folder in bytes.
 
@@ -121,7 +119,7 @@ def safe_filename(name: str) -> str:
     return name or "untitled"
 
 
-def open_folder(folder_path: Union[str, Path]) -> None:
+def open_folder(folder_path: str | Path) -> None:
     if Platform.windows:
         os.system(f'explorer.exe "{folder_path}"')
     elif Platform.wsl:

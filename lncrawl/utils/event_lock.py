@@ -1,6 +1,5 @@
 from contextlib import AbstractContextManager, contextmanager
 from threading import Event, Semaphore
-from typing import Optional
 
 from ..exceptions import AbortedException
 
@@ -31,9 +30,9 @@ class EventLock(AbstractContextManager):
         return False
 
     @contextmanager
-    def using(self, signal: Optional[Event] = None):
+    def using(self, signal: Event | None = None):
+        self.acquire(signal or self._signal)
         try:
-            self.acquire(signal or self._signal)
             yield self
         finally:
             self.release()

@@ -1,18 +1,35 @@
-x-torproxy: &torproxy
-  image: sdipu/tor-proxy:latest
-  restart: unless-stopped
-  environment:
-    SOCKS_HOST: 0.0.0.0
-    CONTROL_HOST: 0.0.0.0
-    CONTROL_PASSWORD: "secret"
-    SOCKS_POLICY: accept *
-  deploy:
-    resources:
-      limits:
-        cpus: "0.25"
-        memory: "128M"
-
 services:
+  autoheal:
+    image: willfarrell/autoheal:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: autoheal
+      AUTOHEAL_INTERVAL: 30
+      AUTOHEAL_START_PERIOD: 90
+    deploy:
+      resources:
+        limits:
+          memory: "64M"
+
+  postgres:
+    image: postgres:${POSTGRES_VERSION:-17}-alpine
+    restart: unless-stopped
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: lncrawl
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: "1G"
+
   server:
     image: ghcr.io/lncrawl/lightnovel-crawler:latest
     init: true
@@ -23,9 +40,13 @@ services:
     environment:
       - LNCRAWL_DATA_PATH=/data
       - DATABASE_URL=postgresql+psycopg://pguser:pgpass@postgres:5432/lncrawl
-      - PROXY_URLS=tor;torproxy-1;9150;9151;secret,tor;torproxy-2;9150;9151;secret,tor;torproxy-3;9150;9151;secret
+      - PROXY_URLS=torpool;http://tor-pool:8080;socks5h://tor-pool:9250;tp_auth_disabled
+      - TZ=${TZ:-UTC}
+      - MALLOC_ARENA_MAX=2
     volumes:
       - ./appdata:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     labels:
       - autoheal=true
     healthcheck:
@@ -41,11 +62,13 @@ services:
       timeout: 10s
       retries: 3
       start_period: 90s
+    cap_add:
+      - SYS_PTRACE
     deploy:
       resources:
         limits:
           cpus: "3.50"
-          memory: "4G"
+          memory: "5G"
 
   calibre-api:
     image: ghcr.io/lncrawl/ebook-convert-api:v0.2.0
@@ -54,11 +77,13 @@ services:
       MAX_UPLOAD_MB: "100"
       MAX_CONCURRENT_JOBS: "3"
       CONVERSION_TIMEOUT_SECONDS: "600"
+    ports:
+      - "0.0.0.0:23459:8000"
     deploy:
       resources:
         limits:
-          cpus: "3"
-          memory: 2g
+          cpus: "2.0"
+          memory: 1g
     labels:
       - autoheal=true
     healthcheck:
@@ -75,41 +100,35 @@ services:
           r = urllib.request.urlopen('http://localhost:8000/health', timeout=10);
           sys.exit(0 if r.status==200 else 1)
 
-  postgres:
-    image: postgres:alpine
+  tor-pool:
+    image: ghcr.io/lncrawl/tor-pool:latest
     restart: unless-stopped
-    shm_size: 128mb
     environment:
-      POSTGRES_DB: lncrawl
-      POSTGRES_USER: pguser
-      POSTGRES_PASSWORD: pgpass
+      POOL_SIZE: "10"
+      MIN_READY: "1"
+      AUTH_DISABLED: "true"
+      PIN_EXIT_RELAY: "true"
+      # One password-free port per instance, from this number up. A browser cannot send
+      # the proxy username that names a session, so without these it is never used.
+      # They stay inside the compose network.
+      SESSION_PORT_BASE: "19600"
+    ports:
+      - "0.0.0.0:23458:8080"
     volumes:
-      - ./pgdata:/var/lib/postgresql/data
+      - tordata:/var/lib/tor
+    labels:
+      - autoheal=true
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
     deploy:
       resources:
         limits:
-          cpus: "2.00"
-          memory: "512M"
+          cpus: "1.00"
+          memory: "768M"
 
-  autoheal:
-    image: willfarrell/autoheal:latest
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      AUTOHEAL_CONTAINER_LABEL: autoheal
-      AUTOHEAL_INTERVAL: 30
-      AUTOHEAL_START_PERIOD: 90
-    deploy:
-      resources:
-        limits:
-          memory: "64M"
-
-  torproxy-1:
-    <<: *torproxy
-
-  torproxy-2:
-    <<: *torproxy
-
-  torproxy-3:
-    <<: *torproxy
+volumes:
+  tordata:

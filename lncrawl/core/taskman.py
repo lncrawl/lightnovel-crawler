@@ -1,13 +1,13 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Generator, Iterable
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from threading import Event, Semaphore, Thread
-from typing import Callable, Generator, Iterable, List, Optional, Set, TypeVar
+from typing import Any, TypeVar
 
 from tqdm import tqdm
 
 from ..context import ctx
-from ..utils.ratelimit import RateLimiter
 
 T = TypeVar("T")
 
@@ -17,28 +17,26 @@ _resolver = Semaphore(1)
 class TaskManager:
     def __init__(
         self,
-        workers: Optional[int] = None,
-        ratelimit: Optional[float] = None,
-        signal: Optional[Event] = None,
+        workers: int | None = None,
+        signal: Event | None = None,
     ) -> None:
         """A helper class for task queueing and parallel task execution.
         It is being used as a superclass of the Crawler.
 
         Args:
         - workers (int, optional): Number of concurrent workers to expect. Default: 5.
-        - ratelimit (float, optional): Number of requests per second.
         """
         self.signal = signal or Event()
-        self._bars: Set[tqdm] = set()
-        self._futures: Set[Future] = set()
-        self.init_executor(workers, ratelimit)
+        self._bars: set[tqdm] = set()
+        self._futures: set[Future] = set()
+        self.init_executor(workers)
 
     @property
     def executor(self) -> ThreadPoolExecutor:
         return self._executor
 
     @property
-    def futures(self) -> List[Future]:
+    def futures(self) -> list[Future]:
         return list(self._futures)
 
     @property
@@ -47,7 +45,8 @@ class TaskManager:
 
     def close(self) -> None:
         self.shutdown()
-        for bar in self._bars:
+        # Closing a bar takes it out of the set
+        for bar in list(self._bars):
             bar.close()
 
     def shutdown(self, wait=False):
@@ -56,14 +55,8 @@ class TaskManager:
         if hasattr(self, "_executor"):
             self._submit = None
             self._executor.shutdown(wait)
-        if hasattr(self, "_limiter"):
-            self._limiter.shutdown()
 
-    def init_executor(
-        self,
-        workers: Optional[int] = None,
-        ratelimit: Optional[float] = None,
-    ):
+    def init_executor(self, workers: int | None = None, *args: Any, **kwargs: Any):
         """Initializes a new executor.
 
         If the number of workers are not the same as the current executor,
@@ -71,18 +64,15 @@ class TaskManager:
 
         Args:
         - workers (int, optional): Number of concurrent workers to expect. Default: 5.
-        - ratelimit (float, optional): Number of requests per second.
+
+        Extra arguments are accepted and ignored: a downloaded user source may still
+        pass the rate limit this used to take, and a TypeError here makes that source
+        vanish from the index rather than fail loudly.
         """
         if not self._futures:
             self._futures = set()
 
         self.close()  # cleanup previous initialization
-
-        if ratelimit and ratelimit > 0:
-            workers = 1  # use single worker if ratelimit is being applied
-            self._limiter = RateLimiter(ratelimit)
-        elif hasattr(self, "_limiter"):
-            del self._limiter
 
         self._executor = ThreadPoolExecutor(
             max_workers=workers or 1,
@@ -104,9 +94,6 @@ class TaskManager:
         if not self._submit:
             raise Exception("No executor is available")
 
-        if hasattr(self, "_limiter"):
-            fn = self._limiter.wrap(fn)
-
         f = self._submit(fn, *args, **kwargs)
         self._futures.add(f)
         f.add_done_callback(self._futures.remove)
@@ -115,22 +102,20 @@ class TaskManager:
 
     def progress_bar(
         self,
-        iterable: Optional[Iterable[T]] = None,
-        unit: Optional[str] = None,
-        desc: Optional[str] = None,
-        total: Optional[float] = None,
-        disable: Optional[bool] = None,
+        iterable: Iterable[T] | None = None,
+        unit: str | None = None,
+        desc: str | None = None,
+        total: float | None = None,
+        disable: bool | None = None,
     ):
         if not ctx.logger.progress_bar:
             disable = True
         elif disable is None:
             disable = False
 
-        if not disable:
-            # Since we are showing progress bar, it is not good to
-            # resolve multiple list of futures at once
-            if not _resolver.acquire(True, 30):
-                pass
+        # Two visible bars overwrite each other, so a second one waits a while for its turn, and
+        # is then shown regardless.
+        has_turn = not disable and _resolver.acquire(timeout=30)
 
         bar = (
             tqdm(
@@ -153,7 +138,9 @@ class TaskManager:
 
         def extended_close() -> None:
             self._bars.discard(bar)
-            if not bar.disable:
+            nonlocal has_turn
+            if has_turn:
+                has_turn = False
                 _resolver.release()
             original_close()
 
@@ -175,14 +162,16 @@ class TaskManager:
     def resolve(
         self,
         futures: Iterable[Future[T]],
-        disable_bar: Optional[bool] = None,
-        desc: Optional[str] = None,
-        unit: Optional[str] = None,
+        disable_bar: bool | None = None,
+        desc: str | None = None,
+        unit: str | None = None,
         fail_fast: bool = False,
-        signal: Optional[Event] = None,
-        timeout: Optional[float] = None,
-    ) -> Generator[Optional[T], None, None]:
-        """Create a generator output to resolve the futures.
+        signal: Event | None = None,
+        timeout: float | None = None,
+    ) -> Generator[T | None, None, None]:
+        """Yield each result as it completes, which is not the order of *futures*.
+
+        Use `resolve_futures` where the order matters, such as the pages of a chapter list.
 
         Args:
             futures: A iterable list of futures to resolve.
@@ -206,6 +195,7 @@ class TaskManager:
             unit=unit,
             disable=disable_bar,
         )
+        reported: set[str] = set()
         try:
             for future in as_completed(futures, timeout):
                 if signal.is_set():
@@ -220,7 +210,10 @@ class TaskManager:
                     signal.set()
                     raise
                 except Exception as e:
-                    bar.write(repr(e))
+                    # Once each, or a book with hundreds of locked chapters buries the rest.
+                    if repr(e) not in reported:
+                        reported.add(repr(e))
+                        bar.write(repr(e))
                     yield None
                 finally:
                     bar.update()
@@ -230,22 +223,24 @@ class TaskManager:
         finally:
             Thread(
                 target=self.cancel_futures,
-                kwargs=dict(futures=futures),
-                # daemon=True,
+                kwargs={"futures": futures},
             ).start()
             bar.close()
 
     def resolve_futures(
         self,
         futures: Iterable[Future[T]],
-        disable_bar: Optional[bool] = None,
-        desc: Optional[str] = None,
-        unit: Optional[str] = None,
+        disable_bar: bool | None = None,
+        desc: str | None = None,
+        unit: str | None = None,
         fail_fast: bool = False,
-        signal: Optional[Event] = None,
-        timeout: Optional[float] = None,
+        signal: Event | None = None,
+        timeout: float | None = None,
     ):
-        """Wait for the futures to be done.
+        """Wait for the futures to be done and return the results in the order of *futures*.
+
+        A failed future gives None unless *fail_fast* is set, so set it for a chapter list:
+        a missing page would otherwise be a gap in the book that nothing reports.
 
         Args:
             futures: A iterable list of futures to resolve.
@@ -256,26 +251,31 @@ class TaskManager:
             signal: The abort signal
         """
 
-        return list(
-            self.resolve(
-                futures=futures,
-                disable_bar=disable_bar,
-                desc=desc,
-                unit=unit,
-                fail_fast=fail_fast,
-                signal=signal,
-                timeout=timeout,
-            )
-        )
+        futures = list(futures)
+        for _ in self.resolve(
+            futures=futures,
+            disable_bar=disable_bar,
+            desc=desc,
+            unit=unit,
+            fail_fast=fail_fast,
+            signal=signal,
+            timeout=timeout,
+        ):
+            pass
+        return [
+            None if future.exception() else future.result()
+            for future in futures
+            if future.done() and not future.cancelled()
+        ]
 
     def as_completed(
         self,
-        disable_bar: Optional[bool] = None,
-        desc: Optional[str] = None,
-        unit: Optional[str] = None,
+        disable_bar: bool | None = None,
+        desc: str | None = None,
+        unit: str | None = None,
         fail_fast: bool = False,
-        signal: Optional[Event] = None,
-        timeout: Optional[float] = None,
+        signal: Event | None = None,
+        timeout: float | None = None,
     ):
         """Wait for the futures in this task manager to be done.
 

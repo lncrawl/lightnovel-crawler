@@ -18,7 +18,7 @@ class VolumeHandler(BatchHandler):
 
         added_chapters = set()
         if self.job.is_running:
-            added_chapters = set([job.extra.get("chapter_id") for job in self.children])
+            added_chapters = {job.extra.get("chapter_id") for job in self.children}
         else:
             self._set_running()
 

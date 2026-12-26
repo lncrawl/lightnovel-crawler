@@ -1,11 +1,13 @@
-from typing import List, Literal, Union
+from typing import Literal
 
 from fastapi import APIRouter, Body, Query
 
 from ...context import ctx
+from ...utils.proxy_tools import ProxyExit
 from ..models import (
     ConfigSection,
     ConfigUpdateRequest,
+    ProxyItem,
 )
 from ..models.activity import (
     DailyActiveUsers,
@@ -36,6 +38,16 @@ def status() -> bool:
     return bool(ctx.scheduler.running)
 
 
+@router.get("/proxies", summary="List configured proxies and what each is doing")
+def list_proxies() -> list[ProxyItem]:
+    return [ProxyItem(**item) for item in ctx.scraper.proxies()]
+
+
+@router.put("/proxies", summary="Replace the configured proxies")
+def set_proxies(body: list[ProxyExit] = Body()) -> list[ProxyItem]:
+    return [ProxyItem(**item) for item in ctx.scraper.set_proxies(body)]
+
+
 @router.post("/runner/start", summary="Start the runner")
 def start() -> bool:
     ctx.scheduler.start()
@@ -52,7 +64,7 @@ def stop() -> bool:
     "/configs",
     summary="List application configs",
 )
-def list_configs() -> List[ConfigSection]:
+def list_configs() -> list[ConfigSection]:
     return ctx.admin.config_sections()
 
 
@@ -61,7 +73,7 @@ def list_configs() -> List[ConfigSection]:
     summary="Update application configs",
 )
 def patch_configs(
-    body: List[ConfigUpdateRequest] = Body(...),
+    body: list[ConfigUpdateRequest] = Body(...),
 ) -> None:
     ctx.admin.update_config(body)
 
@@ -88,15 +100,15 @@ def get_activity_data(
         le=840,
         description="Minutes to add to UTC for hourly-heatmap bucketing (= -Date.getTimezoneOffset())",
     ),
-) -> Union[
-    GlobalActivitySummary,
-    List[DailyActiveUsers],
-    List[DailyTypeCount],
-    List[TopUserActivity],
-    List[TopNovelActivity],
-    List[EngagementBucket],
-    List[HourlyActivityCell],
-]:
+) -> (
+    GlobalActivitySummary
+    | list[DailyActiveUsers]
+    | list[DailyTypeCount]
+    | list[TopUserActivity]
+    | list[TopNovelActivity]
+    | list[EngagementBucket]
+    | list[HourlyActivityCell]
+):
     if type == "summary":
         return ctx.activity.get_admin_summary(days)
     elif type == "dau":

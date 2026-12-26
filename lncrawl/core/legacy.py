@@ -1,33 +1,39 @@
 from abc import abstractmethod
-from typing import Any, Dict, Iterable, List, Optional, Union
+from collections.abc import Iterable
+from typing import TYPE_CHECKING, Any, Optional
 
 from ..utils.event_lock import EventLock
 from .models import Chapter, Novel, SearchResult, Volume
-from .template import BrowserTemplate
+from .template import CrawlerTemplate
+
+if TYPE_CHECKING:
+    from scraper import Scraper
 
 
-class LegacyCrawler(BrowserTemplate):
+class LegacyCrawler(CrawlerTemplate):
     def __init__(
         self,
-        parser: Optional[str] = None,
-        origin: Optional[str] = None,
+        parser: str | None = None,
+        origin: str | None = None,
+        *,
+        scraper: Optional["Scraper"] = None,
     ) -> None:
         if isinstance(self.base_url, str):
             self.base_url = [self.base_url]
 
         self.home_url = self.base_url[0]
-        super().__init__(parser, origin)
+        super().__init__(parser, origin, scraper=scraper)
 
         self._lock = EventLock()
         self.novel_url: str = ""
         self.novel_title: str = ""
         self.novel_author: str = ""
-        self.novel_cover: Optional[str] = None
+        self.novel_cover: str | None = None
         self.is_rtl: bool = False
         self.novel_synopsis: str = ""
-        self.novel_tags: List[str] = []
-        self.volumes: List[Union[dict, Volume]] = []
-        self.chapters: List[Union[dict, Chapter]] = []
+        self.novel_tags: list[str] = []
+        self.volumes: list[dict | Volume] = []
+        self.chapters: list[dict | Chapter] = []
 
     def close(self) -> None:
         self._lock.abort()
@@ -75,11 +81,11 @@ class LegacyCrawler(BrowserTemplate):
     # ------------------------------------------------------------------------- #
 
     @property
-    def headers(self) -> Dict[str, Union[str, bytes]]:
+    def headers(self) -> dict[str, str | bytes]:
         return dict(self.scraper.headers)
 
     @property
-    def cookies(self) -> Dict[str, Optional[str]]:
+    def cookies(self) -> dict[str, str | None]:
         return dict(self.scraper.cookies)
 
     def get_response(self, *args: Any, **kwargs: Any):
@@ -108,6 +114,9 @@ class LegacyCrawler(BrowserTemplate):
 
     def post_soup(self, *args: Any, **kwargs: Any):
         return self.scraper.post_soup(*args, **kwargs)
+
+    def render_soup(self, *args: Any, **kwargs: Any):
+        return self.scraper.render_soup(*args, **kwargs)
 
     # ------------------------------------------------------------------------- #
     # Crawler
@@ -155,7 +164,7 @@ class LegacyCrawler(BrowserTemplate):
     # Methods to implement in legacy crawler
     # ------------------------------------------------------------------------- #
 
-    def search_novel(self, query: str) -> List[Union[SearchResult, Dict[str, Any]]]:
+    def search_novel(self, query: str) -> list[SearchResult | dict[str, Any]]:
         raise NotImplementedError()
 
     @abstractmethod

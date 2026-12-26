@@ -15,7 +15,7 @@ class NovelBatchHandler(BatchHandler):
 
         added_urls = set()
         if self.job.is_running:
-            added_urls = set([job.extra.get("url") for job in self.children])
+            added_urls = {job.extra.get("url") for job in self.children}
         else:
             self._set_running()
 

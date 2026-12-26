@@ -15,7 +15,35 @@ from .api import router as api
 from .api.translator import TranslatorDashboard
 from .middleware.staticfiles import CustomStaticFiles, StaticFilesGuard
 
-web_dir = (Path(__file__).parent / "web").absolute()
+web_dir = (Path(__file__).parent / "web").resolve()
+
+# On Windows the registry decides these, and an install that lists `.js` as plain text leaves
+# the page blank: a browser refuses to run a module that is not served as a script.
+for _suffix, _type in {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+    ".webmanifest": "application/manifest+json",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".ico": "image/vnd.microsoft.icon",
+}.items():
+    mimetypes.add_type(_type, _suffix)
+
+
+def _find_web_file(path: str) -> Path | None:
+    """The file under web_dir that `path` names, or None if there is no such file.
+
+    The path is resolved before it is compared, because the address may hold an encoded
+    `..`, and comparing without resolving would let it reach any file on the machine.
+    """
+    try:
+        file = web_dir.joinpath(path).resolve()
+        return file if file.is_relative_to(web_dir) and file.is_file() else None
+    except (OSError, ValueError):
+        return None  # such as a name that is too long or holds a null byte
 
 
 @asynccontextmanager
@@ -114,11 +142,9 @@ async def serve_web(fallback: str):
     # Unknown API paths must fail fast, not silently serve the SPA shell.
     if fallback == "api" or fallback.startswith("api/"):
         raise ServerErrors.not_found
-    target_file = web_dir.joinpath(fallback)
-    if not target_file.is_relative_to(web_dir):
-        raise ServerErrors.not_found
-    loop = asyncio.get_event_loop()
-    if not await loop.run_in_executor(None, target_file.is_file):
+    loop = asyncio.get_running_loop()
+    target_file = await loop.run_in_executor(None, _find_web_file, fallback)
+    if target_file is None:
         target_file = web_dir / "index.html"
     mime_type, _ = mimetypes.guess_type(target_file)
     if not mime_type:

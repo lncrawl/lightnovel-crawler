@@ -4,9 +4,6 @@ from pathlib import Path
 import shutil
 import sys
 
-if sys.version_info[:2] < (3, 9):
-    raise RuntimeError("This app only supports Python 3.9 and later.")
-
 IS_WINDOWS = sys.platform == "win32"
 
 ROOT = Path(__file__).resolve().parent
@@ -53,6 +50,13 @@ def build_command():
 def gather_packages():
     packages = [
         "pylsp",
+        "translator",
+        "curl_cffi",
+        # Unconditional, and it has to be. The solver imports websockets lazily per the
+        # AppContext contract, so PyInstaller's static analysis never sees it — and a
+        # frozen build would ship the solver with no transport, falling back to no
+        # solver at all without saying so. Exactly the bug that left curl_cffi out.
+        "websockets",
     ]
     return [f"--collect-all={pkg}" for pkg in packages]
 
@@ -77,12 +81,6 @@ def gather_hidden_imports():
     hidden = [
         "passlib.handlers.argon2",
     ]
-
-    for py_file in (ROOT / "sources").rglob("*.py"):
-        rel_path = str(py_file.relative_to(ROOT / "sources"))
-        if all(x[0].isalnum() for x in rel_path.split(os.sep)):
-            module = "sources." + rel_path[:-3].replace(os.sep, ".")
-            hidden.append(module)
 
     return [f"--hidden-import={module}" for module in hidden]
 

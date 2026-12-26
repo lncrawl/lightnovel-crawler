@@ -1,15 +1,22 @@
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from functools import cached_property
 from threading import Event
-import traceback
-from typing import Any, List, Optional
+from typing import Any
+
+from scraper import failure_kind
 
 from ....context import ctx
+from ....core.diagnosis import describe, diagnosis_extra
 from ....dao import Job, JobStatus
-from ....exceptions import AbortedException
+from ....exceptions import AbortedException, LNException, ScraperErrorGroup
+from ....utils.error_tools import full_traceback, unexpected_message
 from ....utils.time_utils import current_timestamp
 
 
+# ------------------------------------------------------------------ #
+#                           Request Handler                          #
+# ------------------------------------------------------------------ #
 class HandlerException(Exception):
     def __init__(self, message: str) -> None:
         self.message = message
@@ -20,7 +27,7 @@ class BaseHandler(ABC):
     def __init__(
         self,
         job: Job,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
         self.job = job
         self.signal = signal or Event()
@@ -36,15 +43,7 @@ class BaseHandler(ABC):
 
     def process(self) -> bool:
         self._log_entry()
-        try:
-            self.run()
-            return self._set_success()
-        except AbortedException:
-            return False  # ignore error
-        except HandlerException as e:
-            return self._set_failure(e.message, e)
-        except Exception as e:
-            return self._set_failure("Failed to create requests", e)
+        return self._guarded(self._set_success)
 
     # ------------------------------------------------------------------ #
     #                               Helpers                              #
@@ -97,57 +96,89 @@ class BaseHandler(ABC):
         ctx.job_notifier.notify(self.user, self.job)
         return True
 
-    def _set_failure(self, error: str = "", err_source: Optional[Exception] = None) -> bool:
-        if error and err_source:
-            lines = traceback.format_exception(
-                type(err_source),
-                value=err_source,
-                tb=err_source.__traceback__,
-                chain=True,
-            )
-            lines += ["", error]
-            error = "".join(lines)
+    def _set_failure(
+        self,
+        error: str = "",
+        err_source: Exception | None = None,
+        **extra: Any,
+    ) -> bool:
+        if err_source is not None:
+            extra["traceback"] = full_traceback(err_source)
 
         with ctx.db.session() as sess:
-            ctx.jobs._fail(sess, self.job.id, error.strip())
+            ctx.jobs._fail(sess, self.job.id, error.strip(), extra)
             sess.commit()
             self.job = sess.get_one(Job, self.job.id)
 
         ctx.job_notifier.notify(self.user, self.job)
         return False
 
+    def _guarded(self, on_success: Callable[[], bool]) -> bool:
+        try:
+            self.run()
+            return on_success()
+        except AbortedException:
+            return False  # ignore error
+        except HandlerException as e:
+            return self._set_failure(e.message, e)
+        except ScraperErrorGroup as e:
+            return self._set_diagnosed(e)
+        except LNException as e:
+            # Raised on purpose and worded for a reader, such as a chapter that needs a
+            # membership, so the message is the explanation.
+            return self._set_failure(str(e) or unexpected_message(e), e)
+        except Exception as e:
+            action = self.job.type.name.lower().replace("_", " ")
+            return self._set_failure(unexpected_message(e, action), e)
 
+    def _set_diagnosed(self, error: Exception) -> bool:
+        """Fail the job with what the retrieval concluded, not with a stack.
+
+        Every member of the group is the site's answer being unusable rather than our
+        code breaking, so what the reader needs is the conclusion rather than the frames
+        that reached it. The stack is still kept, in `extra` like every other failure —
+        it is only the message it is no longer part of.
+        """
+        reason = failure_kind(error)
+        ctx.logger.warn(
+            f"[yellow]{reason}[/yellow] [b]{self.job.id}[/b] | {self.job.job_title}",
+            exc_info=ctx.logger.is_debug,
+        )
+        if self.job.domain:
+            ctx.health.record(self.job.domain, reason, str(error))
+        return self._set_failure(
+            describe(error),
+            error,
+            **diagnosis_extra(error),
+        )
+
+
+# ------------------------------------------------------------------ #
+#                           Batch Requests                           #
+# ------------------------------------------------------------------ #
 class BatchHandler(BaseHandler):
     def __init__(
         self,
         job: Job,
-        signal: Optional[Event] = None,
+        signal: Event | None = None,
     ) -> None:
-        self.children: List[Job] = []
+        self.children: list[Job] = []
         super().__init__(job, signal)
 
     def process(self) -> bool:
         self._log_entry()
 
+        # A job that is running already was interrupted. It runs again whatever its children
+        # say, because they do not tell whether it got around to creating all of them.
         if self.job.is_running:
             self.children = ctx.jobs.get_children(self.job.id)
-            for job in self.children:
-                if not job.is_done:
-                    break
-            else:
-                return self._set_success()
 
-        try:
-            self.run()
-            return self._increment()
-        except AbortedException:
-            return False  # ignore error
-        except HandlerException as e:
-            return self._set_failure(e.message, e)
-        except Exception as e:
-            return self._set_failure("Failed to create requests", e)
+        return self._guarded(self._increment)
 
 
+# ------------------------------------------------------------------ #
+#                               Fallback                             #
+# ------------------------------------------------------------------ #
 class FallbackHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:

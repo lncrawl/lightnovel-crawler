@@ -1,8 +1,8 @@
+from collections.abc import Callable
 import gc
 import logging
 from threading import Event, Lock, Thread, current_thread
 import time
-from typing import Callable, List
 
 from ...context import ctx
 from ...exceptions import AbortedException
@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 # how long stop() waits for all worker threads to exit, in seconds
 _STOP_TIMEOUT = 30
+
+# how long a worker waits after an unexpected error, such as a database that is down
+_ERROR_PAUSE = 5
 
 
 def run_scrubber(signal: Event) -> None:
@@ -33,7 +36,7 @@ def reset_runner(signal: Event):
 
 class JobScheduler:
     def __init__(self) -> None:
-        self._threads: List[Thread] = []
+        self._threads: list[Thread] = []
         self._state_lock = Lock()
         self._signal = Event()
         self._signal.set()
@@ -95,5 +98,6 @@ class JobScheduler:
                 break
             except Exception:
                 logger.error("Unexpected error in scheduler", exc_info=True)
+                self._signal.wait(_ERROR_PAUSE)
         if self.running:
             logger.warning(f"Worker {current_thread().name!r} exited while scheduler is running")

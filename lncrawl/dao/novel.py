@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 from pydantic import computed_field
 import sqlmodel as sa
 
@@ -14,14 +12,12 @@ class Novel(BaseTable, table=True):
     url: str = sa.Field(unique=True, description="Full URL of the novel main page")
 
     title: str = sa.Field(description="Title of the novel")
-    authors: Optional[str] = sa.Field(default=None, description="Comma-separated list of authors")
-    synopsis: Optional[str] = sa.Field(
-        default=None, description="Brief synopsis or novel description"
-    )
-    tags: List[str] = sa.Field(
+    authors: str | None = sa.Field(default=None, description="Comma-separated list of authors")
+    synopsis: str | None = sa.Field(default=None, description="Brief synopsis or novel description")
+    tags: list[str] = sa.Field(
         default=[], sa_type=sa.JSON, description="List of genre or thematic tags"
     )
-    cover_url: Optional[str] = sa.Field(
+    cover_url: str | None = sa.Field(
         default=None,
         description="Cover image URL",
     )
@@ -31,7 +27,7 @@ class Novel(BaseTable, table=True):
         default=False, description="True if text reads right-to-left (e.g. Arabic, Hebrew)"
     )
     manga: bool = sa.Field(default=False, description="True if this entry is a manga/manhua/comic")
-    language: Optional[str] = sa.Field(
+    language: str | None = sa.Field(
         default=None,
         sa_column=sa.Column(sa.CHAR(2), index=True),
         description="ISO 639-1 two-letter language code (e.g. 'en', 'ja', 'zh')",
@@ -77,8 +73,8 @@ class NovelTranslation(BaseTable, table=True):
     language: str = sa.Field(description="Target language code, e.g. 'fr'")
 
     title: str = sa.Field(description="Translated title of the novel")
-    authors: Optional[str] = sa.Field(default=None, description="Translated list of authors")
-    synopsis: Optional[str] = sa.Field(default=None, description="Translated synopsis or novel")
+    authors: str | None = sa.Field(default=None, description="Translated list of authors")
+    synopsis: str | None = sa.Field(default=None, description="Translated synopsis or novel")
 
 
 class NovelGlossary(BaseTable, table=True):

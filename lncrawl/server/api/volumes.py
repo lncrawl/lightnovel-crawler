@@ -1,5 +1,3 @@
-from typing import Optional
-
 from fastapi import APIRouter, Path, Query, Security
 
 from ...context import ctx
@@ -15,7 +13,7 @@ router = APIRouter()
 def get_volume(
     volume_id: str = Path(),
     user: User = Security(ensure_user),
-    language: Optional[LanguageCode] = Query(
+    language: LanguageCode | None = Query(
         default=None,
         description="Target language code, e.g. 'fr', 'zh-CN'",
     ),
@@ -37,7 +35,7 @@ async def get_volume_chapters(
     volume_id: str = Path(),
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),
-    language: Optional[LanguageCode] = Query(
+    language: LanguageCode | None = Query(
         default=None,
         description="Target language code, e.g. 'fr', 'zh-CN'",
     ),
