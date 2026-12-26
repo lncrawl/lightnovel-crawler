@@ -35,7 +35,7 @@ The same package includes a web app that can run on your desktop or on a server 
 
 <!-- auto generated source count -->
 
-Currently **565 sources** across 12 languages.
+Currently **586 sources** across 12 languages.
 
 <!-- auto generated source count -->
 
