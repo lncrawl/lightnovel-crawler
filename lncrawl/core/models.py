@@ -45,7 +45,7 @@ def _json_safe(v: Any, _seen: set[int] | None = None) -> Any:
         elif isinstance(v, dict):
             out = {}
             for k, val in v.items():
-                if callable(val) or k.startswith("__"):
+                if callable(val) or (isinstance(k, str) and k.startswith("__")):
                     continue
                 safe = _json_safe(val, _seen)
                 if safe or isinstance(safe, (int, float, bool)):
