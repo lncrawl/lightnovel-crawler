@@ -149,7 +149,7 @@ def fetch_volumes(
     user: User = Security(ensure_user),
     body: FetchVolumesRequest = Body(),
 ) -> Job:
-    volumes = list(set(body.volumes))
+    volumes = list(dict.fromkeys(body.volumes))
     if not volumes:
         raise ServerErrors.no_volumes_to_download
     if len(volumes) == 1:
@@ -162,7 +162,7 @@ def fetch_chapters(
     user: User = Security(ensure_user),
     body: FetchChaptersRequest = Body(),
 ) -> Job:
-    chapters = list(set(body.chapters))
+    chapters = list(dict.fromkeys(body.chapters))
     if not chapters:
         raise ServerErrors.no_chapters_to_download
     if len(chapters) == 1:
@@ -254,7 +254,7 @@ def translate_volumes(
         raise ServerErrors.translation_disabled
     if not ctx.tier.translation_enabled(user):
         raise ServerErrors.tier_not_allowed
-    volume_ids = list(set(body.volumes))
+    volume_ids = list(dict.fromkeys(body.volumes))
     if not volume_ids:
         raise ServerErrors.no_volumes_to_download
     # Any volume translation fans out into every chapter it contains.
@@ -274,7 +274,7 @@ def translate_chapters(
         raise ServerErrors.translation_disabled
     if not ctx.tier.translation_enabled(user):
         raise ServerErrors.tier_not_allowed
-    chapters = list(set(body.chapters))
+    chapters = list(dict.fromkeys(body.chapters))
     if not chapters:
         raise ServerErrors.no_chapters_to_download
     if len(chapters) > 1 and not ctx.tier.batch_translation_enabled(user):
