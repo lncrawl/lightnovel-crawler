@@ -9,7 +9,7 @@ import tempfile
 
 from slugify import slugify
 
-from .platforms import Platform
+from .platforms import NO_WINDOW, Platform
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +71,7 @@ def folder_size(folder: str | Path) -> int:
                 "-Command",
                 f"(Get-ChildItem -LiteralPath '{folder}' -Recurse -Force -File | Measure-Object Length -Sum).Sum",
             ]
-            out = subprocess.check_output(cmd, text=True).strip()
+            out = subprocess.check_output(cmd, text=True, **NO_WINDOW).strip()
             return int(out) if out else 0
         elif Platform.posix:
             cmd = shlex.split(f'du -s -B1 "{folder}"')

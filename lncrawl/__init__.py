@@ -4,6 +4,14 @@ from contextlib import suppress
 import os
 import sys
 
+# A program without a console, such as `lncrawlw.exe`, has no streams, and whatever prints or
+# logs would raise. What is written goes nowhere there.
+for _name in ("stdout", "stderr"):
+    if getattr(sys, _name) is None:
+        setattr(sys, _name, open(os.devnull, "w", encoding="utf-8"))  # noqa: SIM115
+if sys.stdin is None:
+    sys.stdin = open(os.devnull, encoding="utf-8")  # noqa: SIM115
+
 # For encoding
 with suppress(Exception):
     reconfigure = getattr(sys.stdout, "reconfigure", None)
@@ -27,17 +35,32 @@ if os.getenv("CI") or (is_frozen and sys.platform == "win32"):
     os.environ["NO_COLOR"] = "1"
 
 
+def _is_windowed() -> bool:
+    """Whether this is `lncrawlw`, the program that only opens the app, under any platform."""
+    for path in (sys.executable, sys.argv[0] if sys.argv else ""):
+        name = os.path.basename(path or "").lower()
+        if os.path.splitext(name)[0] == "lncrawlw":
+            return True
+    return False
+
+
+def gui():
+    """Open the app in its own window. `lncrawlw` runs this, and takes no arguments."""
+    from .server.webview import start
+
+    start(manage_console=True)
+
+
 def main():
     if os.environ.get("LNCRAWL_PYLSP") == "1":
         # Start pylsp server
         from pylsp import __main__ as _pylsp_main
 
         _pylsp_main.main()
-    elif is_frozen and len(sys.argv) <= 1:
-        # No CLI args: double-click launch — start the GUI
-        from .server.webview import start
-
-        start(manage_console=True)
+    elif is_frozen and (len(sys.argv) <= 1 or _is_windowed()):
+        # No CLI args: double-click launch — start the GUI. The program without a console
+        # is only for that, as a command would have nowhere to print.
+        gui()
     else:
         # Start main app
         from .app import app

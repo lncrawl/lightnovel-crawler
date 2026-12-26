@@ -13,6 +13,7 @@ if BUILD_DMG and sys.platform != "darwin":
 
 APP_NAME = "Lightnovel Crawler"
 BUNDLE_ID = "com.github.lncrawl"
+GUI_EXE_NAME = "lncrawlw"
 
 ROOT = Path(__file__).resolve().parent
 
@@ -38,7 +39,8 @@ BUILD_DIR = SPEC_DIR / "build"
 APP_DIST_DIR = DIST_DIR / "app"
 
 
-def build_command():
+def spec_options():
+    """What describes the program, which is all that a spec file is made from."""
     if BUILD_DMG:
         # Only a windowed build is made into an app bundle, and a bundle wants a folder.
         mode = ["--onedir", "--windowed", f"--osx-bundle-identifier={BUNDLE_ID}"]
@@ -47,19 +49,54 @@ def build_command():
     command = [
         str(ROOT / "lncrawl" / "__main__.py"),
         *mode,
-        "--clean",
-        "--noconfirm",
         "--name=lncrawl",
         f"--icon={ROOT / 'res' / 'lncrawl.ico'}",
-        f"--distpath={APP_DIST_DIR if BUILD_DMG else DIST_DIR}",
         f"--specpath={SPEC_DIR}",
-        f"--workpath={BUILD_DIR}",
     ]
     command += gather_packages()
     command += gather_data_files()
     command += gather_hidden_imports()
     command += gather_excluded_modules()
     return command
+
+
+def build_options():
+    return [
+        "--clean",
+        "--noconfirm",
+        f"--distpath={APP_DIST_DIR if BUILD_DMG else DIST_DIR}",
+        f"--workpath={BUILD_DIR}",
+    ]
+
+
+def windows_spec() -> Path:
+    """Write the spec file with a second program in it, which opens the app without a console.
+
+    `lncrawl.exe` is a console program, as the commands need one, so Windows opens a console
+    for it even when it is started from a shortcut. The twin shares every other file with it.
+    PyInstaller makes two programs for one folder from a spec file only.
+    """
+    from PyInstaller.building import makespec  # type: ignore
+    from PyInstaller.utils.cliutils.makespec import generate_parser  # type: ignore
+
+    args = generate_parser().parse_args(spec_options())
+    spec = Path(makespec.main(args.scriptname, **vars(args)))
+
+    text = spec.read_text(encoding="utf-8")
+    start, end = text.find("exe = EXE("), text.find("coll = COLLECT(")
+    collect = "coll = COLLECT(\n    exe,\n"
+    program = text[start:end]
+    twin = (
+        program.replace("exe = EXE(", "exew = EXE(")
+        .replace("name='lncrawl'", f"name='{GUI_EXE_NAME}'")
+        .replace("console=True", "console=False")
+    )
+    if not 0 <= start < end or text.count(collect) != 1 or twin.count("console=False") != 1:
+        raise SystemExit("❌ Build failed: the spec file is not laid out as expected.")
+    spec.write_text(
+        text.replace(collect, twin + "coll = COLLECT(\n    exe,\n    exew,\n"), encoding="utf-8"
+    )
+    return spec
 
 
 def gather_packages():
@@ -115,18 +152,21 @@ def gather_excluded_modules():
 
 
 def package():
-    command = build_command()
-
-    print("🔧 Running PyInstaller:")
-    print(" ".join(command))
-    print("-" * 60)
-
     # Cleanup only build artifacts inside the spec dir, not the whole directory
     # (installer.iss and other files in windows/ must be preserved)
     shutil.rmtree(BUILD_DIR, ignore_errors=True)
     for spec_file in SPEC_DIR.glob("*.spec"):
         spec_file.unlink(missing_ok=True)
     SPEC_DIR.mkdir(parents=True, exist_ok=True)
+
+    if IS_WINDOWS:
+        command = [str(windows_spec()), *build_options()]
+    else:
+        command = spec_options() + build_options()
+
+    print("🔧 Running PyInstaller:")
+    print(" ".join(command))
+    print("-" * 60)
 
     # Run PyInstaller
     from PyInstaller import __main__ as pyi  # type: ignore
@@ -143,6 +183,8 @@ def package():
     # Final output confirmation
     OUTPUT_WIN = DIST_DIR / "lncrawl" / "lncrawl.exe"  # onedir (Windows)
     OUTPUT_POSIX = DIST_DIR / "lncrawl"  # onefile (Mac/Linux)
+    if IS_WINDOWS and not OUTPUT_WIN.with_name(f"{GUI_EXE_NAME}.exe").is_file():
+        raise SystemExit(f"❌ Build failed: {GUI_EXE_NAME}.exe not found.")
     if OUTPUT_WIN.is_file():
         print(f"✅ Executable created: {OUTPUT_WIN}")
     elif OUTPUT_POSIX.is_file():

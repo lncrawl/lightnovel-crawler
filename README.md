@@ -57,6 +57,9 @@ Currently **565 sources** across 12 languages.
   has a glossary that keeps names consistent.
 - **Accounts.** A server supports many users, with tiers, quotas, e-mail notifications and admin pages.
 - **Source editor.** Admins can add or fix a site in the browser, test it, and use the change right away.
+- **Site logins.** An admin can save a username and password for a site under
+  **Settings > Site logins**. It is stored encrypted and used whenever that site is crawled, for the chapters
+  only your account can read.
 - **REST API.** Everything the web app does is available through an API. A running server documents it at
   `/docs` and `/redoc`.
 
@@ -74,6 +77,12 @@ This does not need Python. Download the file for your system and run it. No logi
 | Linux   | [lncrawl](https://go.bitanon.dev/lncrawl-linux)       |
 | macOS   | [lncrawl.dmg](https://go.bitanon.dev/lncrawl-mac)     |
 
+On Windows, the installer adds **Lightnovel Crawler** to the Start menu, which opens the app in its own window
+without a console. For the commands, tick **Add to PATH** in the installer and use `lncrawl` in a terminal.
+
+On Linux, make the file executable with `chmod +x lncrawl`. Run it without arguments to open the app, or with a
+command.
+
 On macOS, open the disk image and drag the app to Applications. It is for Apple Silicon and is not signed with an Apple developer account, so the first time you have to open it with a right click and **Open**, or allow it under **System Settings → Privacy & Security**.
 
 Older versions are on the [releases page](https://github.com/lncrawl/lightnovel-crawler/releases).
@@ -88,6 +97,9 @@ lncrawl -h
 ```
 
 If `pip` is not found, use `python -m pip`. If `lncrawl` is not found, use `python -m lncrawl`.
+
+It installs two programs. `lncrawl` runs the commands, and `lncrawlw` only opens the app in its own window. On
+Windows `lncrawlw` has no console, so a shortcut to it opens nothing but the app.
 
 <details>
 <summary>Install from the repository</summary>
@@ -124,8 +136,8 @@ UTC clock and all three opened with the right time zone.
 
 ## Web app
 
-`lncrawl app` opens the web app in a desktop window without a login. `lncrawl server` serves it on your network with
-accounts, as the Docker image does.
+`lncrawl app` opens the web app in a desktop window without a login, and so does `lncrawlw`, without a terminal.
+`lncrawl server` serves it on your network with accounts, as the Docker image does.
 
 1. Paste the URL of a novel into the search bar, or pick a site from **Crawlers**.
 2. Choose the chapters, the output formats and, if you want a translation, the language.
@@ -163,6 +175,9 @@ lncrawl dev explain https://example.com/
 # open the web app, or run it as a server
 lncrawl app
 lncrawl server --port 8181
+
+# bring in the novels that version 3 saved on disk, without downloading anything
+lncrawl import "path/to/Lightnovels"
 ```
 
 `lncrawl <command> -h` shows the options of a command. `lncrawl config` reads and changes the same settings as the

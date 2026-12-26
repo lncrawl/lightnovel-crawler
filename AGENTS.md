@@ -86,7 +86,8 @@ each other the same way).
 ### Entry points
 
 - [lncrawl/\_\_main\_\_.py](lncrawl/__main__.py) → `main()` in `lncrawl/__init__.py`: frozen
-  (PyInstaller) double-click launches the desktop webview; an env flag re-execs the exe as
+  (PyInstaller) double-click launches the desktop webview, and so does `gui()`, which the
+  `lncrawlw` program runs with no console; an env flag re-execs the exe as
   the Python LSP server; otherwise the Typer CLI in [lncrawl/app.py](lncrawl/app.py)
   (`version`, `config`, `sources`, `crawl`, `search`, `server`, `app`, plus a hidden `dev`
   group with the migration commands).

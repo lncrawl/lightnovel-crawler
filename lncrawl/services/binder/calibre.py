@@ -11,6 +11,7 @@ from ...assets.images import default_cover_image
 from ...context import ctx
 from ...dao import Artifact, LanguageCode, Novel, OutputFormat
 from ...exceptions import AbortedException, ServerErrors
+from ...utils.platforms import NO_WINDOW
 
 logger = logging.getLogger(__name__)
 
@@ -134,7 +135,7 @@ def __ebook_convert(
     # Into a file, because it stops and waits forever once a pipe that nobody reads is full.
     with (
         TemporaryFile() as output,
-        subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT) as p,
+        subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT, **NO_WINDOW) as p,
     ):
         while p.poll() is None:
             if signal.is_set():

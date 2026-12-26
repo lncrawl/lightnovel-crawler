@@ -121,6 +121,10 @@ lightnovel-crawler = "lncrawl:main"
 lightnovel_crawler = "lncrawl:main"
 lncrawl = "lncrawl:main"
 
+# Opens the app in its own window, with no terminal. On Windows it has no console at all.
+[project.gui-scripts]
+lncrawlw = "lncrawl:gui"
+
 [tool.setuptools]
 include-package-data = true
 

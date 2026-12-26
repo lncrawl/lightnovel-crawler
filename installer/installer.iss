@@ -10,6 +10,8 @@
 #define MyAppPublisher "LNCrawl"
 #define MyAppURL       "https://github.com/lncrawl/lightnovel-crawler"
 #define MyAppExeName   "lncrawl.exe"
+; Opens the app without a console. `lncrawl.exe` is for the command line and always has one.
+#define MyAppGuiName   "lncrawlw.exe"
 ; Stable AppId — never change this GUID, it identifies the app for upgrades/uninstalls
 #define MyAppID        "{{4A2E8B3D-7F1C-4E6A-9D5B-2C0F8A3E7B1D}"
 
@@ -55,9 +57,9 @@ Type: filesandordirs; Name: "{app}\_internal"
 Source: "..\dist\lncrawl\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#MyAppName}";                          Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\{#MyAppName}";                          Filename: "{app}\{#MyAppGuiName}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}";    Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}";                    Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autodesktop}\{#MyAppName}";                    Filename: "{app}\{#MyAppGuiName}"; Tasks: desktopicon
 
 [Registry]
 ; Add install dir to current-user PATH when "addtopath" task is selected
@@ -79,6 +81,6 @@ begin
 end;
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; \
+Filename: "{app}\{#MyAppGuiName}"; \
   Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; \
   Flags: nowait postinstall skipifsilent

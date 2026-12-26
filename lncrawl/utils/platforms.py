@@ -4,6 +4,10 @@ import sys
 
 from .common import static_cached_property
 
+# Arguments for `subprocess` that keep a console program from opening a console window of its
+# own, which it does on Windows when the app runs without one.
+NO_WINDOW: dict = {"creationflags": 0x08000000} if sys.platform == "win32" else {}
+
 
 class Screen:
     width = 1920

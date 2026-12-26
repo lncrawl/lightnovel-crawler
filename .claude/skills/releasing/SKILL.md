@@ -61,6 +61,11 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
   `Info.plist` gets its name and version — Apple Silicon will not start one with a broken
   signature. It is not notarized, so Gatekeeper asks on the first open. The app has no console:
   anything it must tell or ask the user goes through `_dialog` in `server/webview.py`.
+- The Windows folder holds two programs that share every other file: `lncrawl.exe` for the
+  commands, and `lncrawlw.exe`, which has no console and only opens the app. `setup_pyi.py`
+  writes the spec file and adds the second one to it, since PyInstaller's command line makes
+  one program only. The installer's shortcuts point to `lncrawlw.exe`. The wheel has the same
+  pair, as a script and a GUI script.
 - Inno Setup (`installer/installer.iss`): the **AppId GUID must never change** — it identifies
   the app for upgrades/uninstalls. Install is per-user (`PrivilegesRequired=lowest`). The
   doubled `{{` in the AppId is Inno's escape for a literal brace — don't "fix" it.

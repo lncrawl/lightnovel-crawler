@@ -90,15 +90,46 @@ def _owns_console() -> bool:
     return False
 
 
+def _terminal_hwnd(console: int):
+    """The window of the terminal that shows *console*, or None when it shows itself.
+
+    Under Windows Terminal the console window is a stand-in that is never on screen, so
+    hiding it changes nothing. The terminal makes its own window the owner of that one.
+    """
+    import ctypes
+
+    with suppress(Exception):
+        user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+        user32.GetAncestor.restype = ctypes.c_void_p
+        user32.GetAncestor.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+        owner = user32.GetAncestor(console, 3)  # GA_ROOTOWNER
+        if owner and owner != console:
+            return owner
+    return None
+
+
+def _show_window(hwnd: int, command: int) -> None:
+    import ctypes
+
+    user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+    user32.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    user32.ShowWindow(hwnd, command)
+
+
 def _hide_console() -> None:
     global _console_hidden
     hwnd = _console_hwnd()
     if not hwnd:
         return
-    import ctypes
-
-    ctypes.windll.user32.ShowWindow(hwnd, 0)  # SW_HIDE  # type: ignore[attr-defined]
-    _console_hidden = True
+    with suppress(Exception):
+        terminal = _terminal_hwnd(hwnd)
+        if terminal:
+            # Minimized and not hidden: the window can hold other tabs, which would be
+            # out of reach until this app closes.
+            _show_window(terminal, 6)  # SW_MINIMIZE
+        else:
+            _show_window(hwnd, 0)  # SW_HIDE
+        _console_hidden = True
 
 
 def _restore_console() -> None:
@@ -110,18 +141,31 @@ def _restore_console() -> None:
     if hwnd:
         import ctypes
 
-        ctypes.windll.user32.ShowWindow(hwnd, 5)  # SW_SHOW  # type: ignore[attr-defined]
-        ctypes.windll.user32.SetForegroundWindow(hwnd)  # type: ignore[attr-defined]
+        with suppress(Exception):
+            terminal = _terminal_hwnd(hwnd)
+            if terminal:
+                _show_window(terminal, 9)  # SW_RESTORE
+            else:
+                _show_window(hwnd, 5)  # SW_SHOW
+            ctypes.windll.user32.SetForegroundWindow(  # type: ignore[attr-defined]
+                ctypes.c_void_p(terminal or hwnd)
+            )
     _console_hidden = False
 
 
 # ---------------------------------------------------------------------------
-# macOS app bundle, which has no console
+# Without a console: a macOS app bundle, and `lncrawlw.exe` on Windows
 # ---------------------------------------------------------------------------
 
 
 def _no_console() -> bool:
     """True where nothing can be printed or typed, as in an app opened from the Finder."""
+    if sys.platform == "win32":
+        import ctypes
+
+        with suppress(Exception):
+            return not ctypes.windll.kernel32.GetConsoleWindow()
+        return False
     if sys.platform != "darwin":
         return False
     with suppress(Exception):
@@ -131,6 +175,14 @@ def _no_console() -> bool:
 
 def _dialog(message: str, button: str) -> bool:
     """Show a message and wait for its button. False if it could not be shown."""
+    if sys.platform == "win32":
+        import ctypes
+
+        with suppress(Exception):
+            # A message box has no button of our naming. 0x10000 brings it to the front.
+            text = f"{message}\n\nPress OK to {button.lower()}."
+            return bool(ctypes.windll.user32.MessageBoxW(None, text, APP_NAME, 0x10000))
+        return False
     script = (
         "display dialog (item 1 of argv) with title (item 2 of argv)"
         " buttons {item 3 of argv} default button 1"
