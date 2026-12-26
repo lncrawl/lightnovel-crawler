@@ -148,7 +148,7 @@ def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> list[st
             a = chunk[0]
             b = chunk[-1]
             sa = a.serial if isinstance(a, Chapter) else a[0]
-            sb = b.serial if isinstance(b, Chapter) else b[0]
+            sb = b.serial if isinstance(b, Chapter) else b[1]
             new_groups.append((sa, sb, chunk))
         groups = new_groups
 
