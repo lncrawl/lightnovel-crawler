@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Solving a challenge with Chrome no longer needs the `websockets` package.** Firefox still does.
 - **Updated `lncrawl-scraper`** to 1.12.0 or newer.
 - **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
+- **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** tor-pool 0.5.0 shows its dashboard under an IP address but not under a domain name, unless the name is listed there.
 
 ### Fixed
 

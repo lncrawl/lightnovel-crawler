@@ -37,7 +37,7 @@ services:
       - pgdata:/var/lib/postgresql/data
 
   calibre-api:
-    image: ghcr.io/lncrawl/ebook-convert-api:v0.2.0
+    image: ghcr.io/lncrawl/ebook-convert-api:latest
     restart: unless-stopped
     ports:
       - "8182:8000"
@@ -70,8 +70,8 @@ services:
     volumes:
       - tor_data:/var/lib/tor
     environment:
-      POOL_SIZE: "3"
-      MIN_READY: "1"
+      POOL_SIZE: "5"
+      MIN_READY: "2"
       AUTH_DISABLED: "true"
       PIN_EXIT_RELAY: "true"
       # One password-free port per instance, from this number up. A browser cannot send
