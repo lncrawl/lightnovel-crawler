@@ -26,8 +26,8 @@ from ..utils.time_utils import current_timestamp
 
 logger = logging.getLogger(__name__)
 
-#: What a token made for an address can open: the files under `/static`, or one
-#: connection to the language server.
+#: What a token made for an address can open: the files under `/static` and the site
+#: icons of `/api/meta/favicon`, or the language server for a minute.
 URL_TOKEN_STATIC = "static"
 URL_TOKEN_LSP = "lsp"
 

@@ -1,4 +1,4 @@
-from fastapi import Security
+from fastapi import Query, Security
 from fastapi.security import (
     HTTPAuthorizationCredentials,
     HTTPBasic,
@@ -10,6 +10,7 @@ from fastapi.security import (
 from ..context import ctx
 from ..dao.user import User, UserRole
 from ..exceptions import ServerErrors
+from ..services.users import URL_TOKEN_STATIC
 from .models import LoginRequest
 
 basic_auth = HTTPBasic(auto_error=False)
@@ -44,6 +45,28 @@ def ensure_user(
     bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
 ) -> User:
     return authenticate(basic, bearer, security_scopes.scopes)
+
+
+def ensure_static_user(
+    token: str | None = Query(
+        default=None,
+        description="The `static` token of `POST /api/auth/me/url-token/static`",
+    ),
+    basic: HTTPBasicCredentials | None = Security(basic_auth),
+    bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
+) -> User:
+    """For a route that an `<img>` loads, which cannot send a header: the user of the
+    `static` token in `?token=`, or else of the headers `ensure_user` reads.
+
+    The login token is never taken from the address, where logs and history keep it.
+    The `static` token carries no scopes, so a route that needs one cannot use this.
+    """
+    if token is None:
+        return authenticate(basic, bearer, [])
+    user = ctx.users.verify_url_token(token, URL_TOKEN_STATIC)
+    if not user.is_active:
+        raise ServerErrors.inactive_user
+    return user
 
 
 def ensure_admin(

@@ -79,7 +79,8 @@ def me(
 )
 def create_url_token(
     use: Literal["static", "lsp"] = Path(
-        description="`static` for the files under /static, `lsp` for one language server connection",
+        description="`static` for the files under /static and the site icons,"
+        " `lsp` for the language server, for a minute",
     ),
     user: User = Security(ensure_user),
 ) -> TokenResponse:

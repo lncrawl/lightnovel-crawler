@@ -60,9 +60,9 @@ class FetchService:
     ) -> Path:
         """The icon of the site at *url*, or the default one.
 
-        Anyone can ask for any address here, without a login, so the request only goes to the
-        public internet, and only a small picture is kept. Files are in a folder of their own,
-        because the one used before could hold whatever a server had answered.
+        Any user can ask for any address here, so the request only goes to the public internet,
+        and only a small picture is kept. Files are in a folder of their own, because the one
+        used before could hold whatever a server had answered.
         """
         favicon_url = f"{extract_base(url)}favicon.ico"
 
