@@ -13,6 +13,7 @@ from ..context import ctx
 from ..exceptions import ServerErrors, get_exception_handlers
 from .api import router as api
 from .api.translator import TranslatorDashboard
+from .middleware.headers import SecurityHeaders
 from .middleware.staticfiles import CustomStaticFiles, StaticFilesGuard
 
 web_dir = (Path(__file__).parent / "web").resolve()
@@ -96,6 +97,10 @@ app.add_middleware(
 )
 
 app.add_middleware(StaticFilesGuard, prefix="/static")
+
+# After the ones above, so that it also covers what they answer themselves. Before
+# `/browse`, which answers with pages of another site and is left as it is.
+app.add_middleware(SecurityHeaders)
 
 # Experimental Features
 if ctx.config.server.enable_browse_route:

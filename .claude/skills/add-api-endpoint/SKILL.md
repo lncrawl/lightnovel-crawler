@@ -46,6 +46,9 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   own `use`, not the login token. `GET /api/auth/me` also sends the `static` one in an
   `X-Static-Token` header, next to `X-Refresh-Token`, so the web UI starts with one request;
   a header the web UI reads from another origin must be in `expose_headers` in `app.py`.
+- `SecurityHeaders` (`server/middleware/headers.py`) adds `nosniff`, a referrer policy and
+  "no framing by other sites" to every response. `/api/translator` is the exception to the
+  framing part, as the web UI shows it in a frame.
 
 ## Conventions
 

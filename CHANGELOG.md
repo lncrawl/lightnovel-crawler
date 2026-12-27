@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The crawler only fetches addresses on the public internet.** On a shared server, a novel URL or a `/browse/` address could point at the server's own services and read them. A redirect to such an address is refused too. To crawl a site on your own network, turn on **Allow Crawling This Machine And Its Network** in the crawler settings.
 - **A script in a chapter or a synopsis can no longer run in the reader.** What a site puts in a chapter was stored and shown as it came, so a site could run code in the browser of whoever read it, with their login. Scripts, event handlers, forms and style sheets are now removed when a chapter is stored, and again by the web app when it is shown, which also covers chapters downloaded before.
 - **Your login is no longer part of the address of every cover, picture and download.** An address is kept in server logs and browser history, and anyone who read it there could use the account for a week. The web app now asks for a separate token that opens files and nothing else, and the code editor asks for one that opens its language server for a minute.
+- **Pages of the app can no longer be shown inside another site, and load scripts only from the app itself.** The server also tells the browser not to guess the type of a file, and not to tell other sites the address of your server.
 
 ### Changed
 
