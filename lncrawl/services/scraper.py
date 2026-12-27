@@ -55,6 +55,7 @@ class ScraperService:
         self._plain: Scraper | None = None
         self._solver: BrowserSolver | None = None
         self._solver_ready = False
+        self._no_browser = ""
         self._image_hosts: set[str] = set()
 
     # ------------------------------------------------------------------------- #
@@ -115,14 +116,30 @@ class ScraperService:
                 self._solver_ready = True
             return self._solver
 
+    @property
+    def no_browser(self) -> str:
+        """Why there is no browser to answer a challenge with, and what to do about it.
+
+        Empty when there is one. Worded for the reader of a failed job, who cannot see the
+        log and could only guess between a setting and a missing program.
+        """
+        with self._lock:
+            return "" if self.solver else self._no_browser
+
     def _build_solver(self) -> BrowserSolver | None:
+        self._no_browser = ""
         if not ctx.config.crawler.can_use_browser:
             logger.info("Browser crawling is disabled in the configuration")
+            self._no_browser = "Browser Crawling is off. Turn it on in the crawler settings."
             return None
 
         # Both solvers talk their protocol over a WebSocket
         if not util.find_spec("websockets"):
             logger.info("The websockets package is missing; challenges will not be solved")
+            self._no_browser = (
+                "The Python package websockets is missing, and no browser can be used without it."
+                " Install it and restart lncrawl."
+            )
             return None
 
         # Normalised: an unrecognised value here would silently mean "chrome"
@@ -146,6 +163,10 @@ class ScraperService:
                 return BidiSolver(executable=firefox, mode=mode)
             if wanted == "firefox":
                 logger.info("No Firefox executable found; challenges will not be solved")
+                self._no_browser = (
+                    "Challenge Solver Browser is set to firefox, and Firefox is not installed."
+                    " Install it and restart lncrawl, or choose auto in the crawler settings."
+                )
                 return None
 
         chromium = pick_chromium()
@@ -155,6 +176,16 @@ class ScraperService:
             return CdpSolver(executable=chromium, mode=mode, args=["--test-type"])
 
         logger.info("No browser executable found; challenges will not be solved")
+        if wanted == "chrome":
+            self._no_browser = (
+                "Challenge Solver Browser is set to chrome, and Chrome is not installed."
+                " Install it and restart lncrawl, or choose auto in the crawler settings."
+            )
+        else:
+            self._no_browser = (
+                "No browser is installed where lncrawl runs."
+                " Install Firefox or Chrome there and restart lncrawl."
+            )
         return None
 
     def _crawl_settings(self) -> dict[str, Any]:
