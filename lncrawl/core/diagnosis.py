@@ -1,10 +1,10 @@
 """What a scraper failure means *here*, in terms an operator can act on.
 
 The scraper says what happened and what the binding detection layer reads. Neither
-sentence knows what this application can offer, so neither can finish the thought — and
+sentence knows what this application can offer, so neither can finish the thought, and
 "what would help" is the only part of a diagnosis a person can act on. That is the split:
 :mod:`scraper.failure` owns the objective half, and every string below names something
-lncrawl actually has — a crawler setting, a proxy list, a browser toggle. A library
+lncrawl actually has (a crawler setting, a proxy list, a browser toggle). A library
 asserting them would be wrong for the next consumer.
 
 Two functions rather than one on purpose. :func:`describe` is prose for a person,
@@ -33,7 +33,7 @@ from scraper.failure import RENDER_FAILED, SOLVE_FAILED
 # appending to it. Keyed off `status_note` rather than its text: if the scraper rephrases,
 # the override still lands, and lncrawl's wording is meant to win either way.
 _STATUS_INFERENCE = {
-    404: "The page is not there — this source's URLs have almost certainly changed.",
+    404: "The page is not there. This source's URLs have almost certainly changed.",
 }
 
 # What to do about a failure the layer model has nothing to say about, because the site
@@ -47,31 +47,35 @@ _ADVICE = {
     ),
     SOLVE_FAILED: (
         "Check that a browser is installed and able to open a window, and that the solve"
-        " timeout leaves it enough time. This is a local capability failing, not the site"
+        " timeout leaves it enough time. This is a problem on this machine, not the site"
         " refusing us."
     ),
 }
 
 _REMEDY = {
     Stance.SATISFY: (
-        "the request signature is what has to change, which is the scraper's own work"
-        " and not a setting here"
+        "the way the scraper sends requests has to change. That is the scraper's own work,"
+        " not a setting here"
     ),
     Stance.LEASE: (
-        "only a better address helps — configure a proxy or a tor-pool in the crawler settings"
+        "only a better address helps, such as a proxy or a tor-pool set up in the crawler settings"
     ),
     Stance.ACCUMULATE: (
-        "the site is measuring history, so giving this source a slower rate limit helps"
-        " and changing address does not"
+        "a slower rate limit for this source helps. Changing address does not, because"
+        " that throws away the history the site is measuring"
     ),
     Stance.SOLVE: "a real browser clears this once per site",
-    Stance.AVOID: "there is nothing to defeat here; the source should not be asking for what tripped it",
-    Stance.DELEGATE: (
-        "the only tier above this one is a paid per-request service, which lncrawl does"
-        " not integrate — so there is nothing here to configure and this source is past"
-        " what the stack reaches"
+    Stance.AVOID: (
+        "there is nothing to get past, and the source should stop requesting whatever set it off"
     ),
-    Stance.REFUSE: "there is no bypass; this content needs credentials or a registered agent",
+    Stance.DELEGATE: (
+        "the only thing left is a paid per-request service, which lncrawl does not support."
+        " There is nothing to configure here, and this source is beyond what lncrawl can reach"
+    ),
+    Stance.REFUSE: (
+        "there is no way around it. This content needs valid credentials or a registered"
+        " signing key"
+    ),
 }
 
 
