@@ -25,7 +25,7 @@ from ...context import ctx
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["load_disabled", "sync_specs", "unpack_specs"]
+__all__ = ["load_dates", "load_disabled", "sync_specs", "unpack_specs"]
 
 PUBLISHED = "https://lncrawl.github.io/sources/"
 DOWNLOADS = 8
@@ -106,6 +106,25 @@ def load_disabled(root: Path | None) -> dict[str, str]:
         except Exception as e:
             logger.warning(f"\\[{path}] could not be read: {e!r}")
     return disabled
+
+
+def load_dates(root: Path | None) -> dict[str, int]:
+    """Host -> when its definition last changed, in UNIX seconds, where the manifest says so."""
+    if root is None:
+        return {}
+    try:
+        manifest = json.loads((root / MANIFEST).read_bytes())
+        return {
+            host: int(entry["updated"])
+            for group in ("specs", "disabled")
+            for host, entry in manifest[group].items()
+            if "updated" in entry
+        }
+    except FileNotFoundError:
+        return {}  # a checkout, whose files are dated by whoever works on them
+    except (ValueError, KeyError, TypeError) as e:
+        logger.warning(f"Could not read when the sources changed: {e!r}")
+        return {}
 
 
 def _wanted(manifest: dict[str, Any]) -> dict[str, str]:

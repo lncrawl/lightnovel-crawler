@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.15.3] - 2026-12-27
+
+### Fixed
+
+- **The crawler list shows the latest sources first again.** The server never said when a source last changed, so every order by date came out alphabetical. The date now comes from the published sources, as a file on the server only tells when it was downloaded.
+- **Updating the crawlers no longer stops the whole server.** Nothing else was answered until it had finished, for ten seconds or more.
+- **Pressing Update twice no longer ends in an error.** The second press waits for the first one and shares its result, and a failed download says what went wrong.
+
 ## [4.15.2] - 2026-12-26
 
 ### Changed

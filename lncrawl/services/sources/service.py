@@ -2,7 +2,7 @@ import asyncio
 from copy import copy
 import logging
 from pathlib import Path
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 import time
 import traceback
 from urllib.parse import urlsplit
@@ -36,7 +36,7 @@ from .helper import (
 )
 from .local import load_local, remove_local, save_local
 from .matching import match_base
-from .spec_sync import load_disabled, sync_specs, unpack_specs
+from .spec_sync import load_dates, load_disabled, sync_specs, unpack_specs
 from .spec_tier import available, load_specs
 from .tester import run_crawler_test
 
@@ -49,7 +49,8 @@ SPEC_SYNC_INTERVAL = 60
 class Sources:
     def __init__(self) -> None:
         self._signal: Event
-        self._loader: Thread
+        self._loaded = Event()  # set while no load() is on its way
+        self._loaded.set()
         self._store: FTSStore
         self._index: CrawlerIndex
         self._sync_lock: EventLock
@@ -60,6 +61,8 @@ class Sources:
         # Map of host without a source -> crawler that reads it anyway, or None if no base does
         self._matches: dict[str, type[Crawler] | None] = {}
         self._last_spec_sync = float("-inf")
+        self._refresh_lock = Lock()
+        self._last_refresh = float("-inf")
 
     @property
     def version(self) -> int:
@@ -95,33 +98,33 @@ class Sources:
         self._sync_lock.abort()
 
     def ensure_load(self):
-        try:
-            if hasattr(self, "_loader") and isinstance(self._loader, Thread):
-                self._loader.join()
-        except AbortedException:
-            pass
-        finally:
-            if hasattr(self, "_loader"):
-                delattr(self, "_loader")
+        # Not a `join`: requests wait here side by side, and on Python 3.11 two of them joining the
+        # same thread can fail.
+        self._loaded.wait()
 
     def load(self, sync_remote=True):
         self._signal = Event()
         self._store = FTSStore()
         self._sync_lock = EventLock()
 
+        loaded = Event()
+
         def loader():
-            # load offline sources first
-            self._unpack_specs()
-            if sync_remote:
-                remove_downloaded()
-            self.load_index(load_source(ctx.config.crawler.local_index_file))
+            try:
+                # load offline sources first
+                self._unpack_specs()
+                if sync_remote:
+                    remove_downloaded()
+                self.load_index(load_source(ctx.config.crawler.local_index_file))
 
-            # check online sources update
-            if sync_remote:
-                self.try_update()
+                # check online sources update
+                if sync_remote:
+                    self.try_update()
+            finally:
+                loaded.set()
 
-        self._loader = Thread(target=loader, daemon=True)
-        self._loader.start()
+        self._loaded = loaded
+        Thread(target=loader, daemon=True).start()
 
     def try_update(self) -> None:
         """Update if possible. The sources already loaded are good enough when it is not."""
@@ -134,6 +137,23 @@ class Sources:
         if self._update_specs(ignore_cache) and hasattr(self, "_index"):
             self.load_index(self._index)
             logger.info("Source synced.")
+
+    def refresh(self) -> None:
+        """Download what is new and read every source again.
+
+        Whoever asks while this runs gets the result of that run instead of another one.
+        """
+        asked = time.monotonic()
+        with self._refresh_lock:
+            if self._last_refresh > asked:
+                return
+            self.ensure_load()
+            try:
+                self._update_specs(ignore_cache=True)
+            finally:
+                # Also without a download, for the files somebody changed on this server.
+                self.load_index(load_source(ctx.config.crawler.local_index_file))
+            self._last_refresh = time.monotonic()
 
     def _unpack_specs(self) -> None:
         """Use the specs this build carries until the first download. A source checkout has none."""
@@ -211,6 +231,7 @@ class Sources:
 
         # last, because a site that anything above reads is not turned off here
         self.load_disabled()
+        self.load_dates()
 
     def load_crawlers(self, *files: Path):
         for crawler in batch_import(*files):
@@ -257,6 +278,13 @@ class Sources:
             if host not in self.sources:
                 self.disabled[host] = create_disabled_item(host, reason)
                 self._store.insert(normalize_url(self.disabled[host].url), host)
+
+    def load_dates(self) -> None:
+        """Say when each definition last changed. Its file only tells when it was downloaded."""
+        for host, updated_at in load_dates(ctx.config.crawler.spec_sources).items():
+            item = self.sources.get(host) or self.disabled.get(host)
+            if item is not None and item.tier == SPEC and not item.is_local:
+                item.updated_at = updated_at
 
     def log_tier_tally(self):
         """How many hosts each tier ended up serving.

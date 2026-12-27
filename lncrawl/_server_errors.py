@@ -335,6 +335,10 @@ class ServerErrors:
         status.HTTP_501_NOT_IMPLEMENTED,
         "Sources are not loaded",
     )
+    source_not_updated = _se(
+        status.HTTP_503_SERVICE_UNAVAILABLE,
+        "Could not download the latest sources",
+    )
     no_crawler = _se(
         status.HTTP_501_NOT_IMPLEMENTED,
         "No crawler found for the domain",

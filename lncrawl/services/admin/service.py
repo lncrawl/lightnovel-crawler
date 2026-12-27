@@ -1,4 +1,5 @@
 from ...context import ctx
+from ...exceptions import ScraperErrorGroup, ServerErrors
 from ...server.models import ConfigUpdateRequest
 from .config import list_config_sections, update_config
 
@@ -28,6 +29,8 @@ class AdminService:
             ctx.scraper.invalidate()
 
     def update_sources(self) -> int:
-        ctx.sources.load(False)
-        ctx.sources.update(True)
+        try:
+            ctx.sources.refresh()
+        except (ValueError, *ScraperErrorGroup) as e:
+            raise ServerErrors.source_not_updated.with_extra(e) from e
         return ctx.sources.version
