@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 from pydantic import HttpUrl
 from starlette.responses import FileResponse
 
+from ...assets.images import favicon_icon
 from ...context import ctx
 from ..models import SourceItem
 from ..security import ensure_user
@@ -40,5 +41,10 @@ def get_favicon(
         file,
         filename="favicon.ico",
         media_type="image/x-icon",
-        headers={"Cache-Control": "public, max-age=31536000, immutable"},
+        headers={
+            "Cache-Control": "public, max-age=31536000, immutable"
+            if file != favicon_icon()
+            else "public, max-age=3600",
+            "X-Content-Type-Options": "nosniff",
+        },
     )

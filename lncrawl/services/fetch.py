@@ -1,15 +1,19 @@
 import hashlib
+from io import BytesIO
 import logging
 from pathlib import Path
-import shutil
+import threading
 from threading import Event
+import time
 from typing import Any
 
+from PIL import Image
 import requests
 from scraper import extract_base
 
 from ..assets.images import favicon_icon
 from ..context import ctx
+from ..utils.public_http import fetch_public
 
 logger = logging.getLogger(__name__)
 
@@ -54,18 +58,52 @@ class FetchService:
         url: str,
         signal: Event | None = None,
     ) -> Path:
+        """The icon of the site at *url*, or the default one.
+
+        Anyone can ask for any address here, without a login, so the request only goes to the
+        public internet, and only a small picture is kept. Files are in a folder of their own,
+        because the one used before could hold whatever a server had answered.
+        """
         favicon_url = f"{extract_base(url)}favicon.ico"
 
-        filename = hashlib.md5(favicon_url.encode()).hexdigest()
-        out_file = ctx.files.resolve(f"images/{filename}.ico")
+        filename = hashlib.sha256(favicon_url.encode()).hexdigest()[:32]
+        out_file = ctx.files.resolve(f"favicons/{filename}.ico")
         if out_file.is_file():
             return out_file
 
+        with _failed_lock:
+            failed_at = _failed.get(filename)
+        if failed_at is not None and time.monotonic() - failed_at < _RETRY_AFTER:
+            return favicon_icon()
+
         try:
-            self.download(favicon_url, out_file, signal)
+            content = fetch_public(favicon_url, max_bytes=_MAX_FAVICON_BYTES)
+            _require_picture(content)
+            out_file.parent.mkdir(parents=True, exist_ok=True)
+            tmp_file = out_file.with_suffix(f".tmp{threading.get_ident()}")
+            tmp_file.write_bytes(content)
+            tmp_file.replace(out_file)
         except Exception:
             logger.info(f"Failed to download favicon: {url}")
-            out_file.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(favicon_icon(), out_file)
+            # Remembered here, not on disk: a file for every address asked for would fill it.
+            with _failed_lock:
+                if len(_failed) >= _MAX_FAILED:
+                    _failed.pop(next(iter(_failed)))
+                _failed[filename] = time.monotonic()
+            return favicon_icon()
 
         return out_file
+
+
+_MAX_FAVICON_BYTES = 512 * 1024
+_PICTURE_FORMATS = {"ICO", "PNG", "JPEG", "GIF", "WEBP", "BMP"}
+_RETRY_AFTER = 6 * 3600.0
+_MAX_FAILED = 4096
+_failed: dict[str, float] = {}
+_failed_lock = threading.Lock()
+
+
+def _require_picture(content: bytes) -> None:
+    """Raise unless *content* is a picture in a format a browser shows as one."""
+    with Image.open(BytesIO(content), formats=sorted(_PICTURE_FORMATS)) as image:
+        image.verify()
