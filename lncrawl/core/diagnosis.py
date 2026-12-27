@@ -64,10 +64,7 @@ _REMEDY = {
         "the site is measuring history, so giving this source a slower rate limit helps"
         " and changing address does not"
     ),
-    Stance.SOLVE: (
-        "a real browser clears this once per site — check that browser crawling is"
-        " enabled and a browser is installed"
-    ),
+    Stance.SOLVE: "a real browser clears this once per site",
     Stance.AVOID: "there is nothing to defeat here; the source should not be asking for what tripped it",
     Stance.DELEGATE: (
         "the only tier above this one is a paid per-request service, which lncrawl does"
@@ -78,8 +75,12 @@ _REMEDY = {
 }
 
 
-def describe(error: BaseException, *, url: str = "") -> str:
-    """One legible paragraph: what happened, what caused it, what would help."""
+def describe(error: BaseException, *, url: str = "", no_browser: str = "") -> str:
+    """One legible paragraph: what happened, what caused it, what would help.
+
+    *no_browser* is why this installation has no browser to use, and is said only where a
+    browser is what would have helped.
+    """
     parts = summarise(error, url=url)
 
     code = status_code(error)
@@ -92,6 +93,8 @@ def describe(error: BaseException, *, url: str = "") -> str:
     facts = LAYERS.get(layer) if layer is not None else None
     if facts is not None:
         parts.append(f"It reads {reads(facts.trait)}, so {_REMEDY[facts.stance]}.")
+        if facts.stance is Stance.SOLVE and no_browser:
+            parts.append(no_browser)
 
     advice = _ADVICE.get(failure_kind(error))
     if advice:

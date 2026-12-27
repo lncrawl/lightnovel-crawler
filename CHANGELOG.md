@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.
+
 ## [4.15.3] - 2026-12-27
 
 ### Changed

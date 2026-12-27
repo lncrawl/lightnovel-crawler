@@ -147,7 +147,7 @@ class BaseHandler(ABC):
         if self.job.domain:
             ctx.health.record(self.job.domain, reason, str(error))
         return self._set_failure(
-            describe(error),
+            describe(error, no_browser=ctx.scraper.no_browser),
             error,
             **diagnosis_extra(error),
         )
