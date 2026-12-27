@@ -53,6 +53,10 @@ class SearchSourceHandler(BatchHandler):
             query=query,
             domain=domain,
             signal=self.signal,
+            # One of hundreds in a search of all sources. There is a single browser, and a
+            # challenge can keep it for minutes, so a few challenged sites would hold every
+            # runner while nothing else starts. A source searched by name is worth the wait.
+            probe=self.job.parent_job_id is not None,
         )
         if not results:
             return []

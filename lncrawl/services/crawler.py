@@ -20,6 +20,9 @@ logger = logging.getLogger(__name__)
 # How often a chapter that came back empty is fetched again before it is left alone
 MAX_EMPTY_ATTEMPTS = 3
 
+# Seconds a site gets to answer a search of many. The default of `lncrawl search` too.
+PROBE_TIMEOUT = 30.0
+
 
 def _normalize_language(lang: str | None) -> str | None:
     """A known base language code or None. Source-derived values include
@@ -49,10 +52,15 @@ class CrawlerService:
         url: str,
         signal: Event | None = None,
         custom_crawler: Crawler | None = None,
+        probe: bool = False,
     ):
         crawler = custom_crawler
         if crawler is None:
-            crawler = ctx.sources.init_crawler(url)
+            crawler = ctx.sources.init_crawler(
+                url,
+                timeout=PROBE_TIMEOUT if probe else None,
+                probe=probe,
+            )
 
         crawler.novel_url = url
         prev_signal = crawler.scraper.signal
@@ -341,10 +349,15 @@ class CrawlerService:
         domain: str,
         signal: Event | None = None,
         custom: Crawler | None = None,
+        probe: bool = False,
     ) -> list[SearchResult]:
+        """Search *domain* for *query*, best match first.
+
+        *probe* is for one source of many: see `ScraperService.probe`.
+        """
         # get crawler
         source = ctx.sources.get_source(domain)
-        with self.prepare_crawler(user_id, source.url, signal, custom) as crawler:
+        with self.prepare_crawler(user_id, source.url, signal, custom, probe) as crawler:
             logger.info(f"Using {_origin_of(crawler)} to search {domain}")
             results = list(crawler.search(query))
             results.sort(key=lambda x: -SequenceMatcher(a=x.title, b=query).ratio())
