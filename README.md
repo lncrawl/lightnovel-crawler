@@ -279,7 +279,7 @@ Many novel sites block automated requests. The app finds out what kind of block 
 
 - It starts with a plain request.
 - If the site objects to your address, it tries another one, provided you have added a proxy.
-- If the site shows a browser challenge, it opens Firefox or Chrome in the background and solves it there. The
+- If the site shows a browser challenge, it opens Chrome or Firefox in the background and solves it there. The
   result is saved and used for the rest of the novel.
 - If the site limits the number of requests, it slows down.
 

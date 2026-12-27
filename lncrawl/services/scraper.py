@@ -133,16 +133,7 @@ class ScraperService:
             self._no_browser = "Browser Crawling is off. Turn it on in the crawler settings."
             return None
 
-        # Both solvers talk their protocol over a WebSocket
-        if not util.find_spec("websockets"):
-            logger.info("The websockets package is missing; challenges will not be solved")
-            self._no_browser = (
-                "The Python package websockets is missing, and no browser can be used without it."
-                " Install it and restart lncrawl."
-            )
-            return None
-
-        # Normalised: an unrecognised value here would silently mean "chrome"
+        # Normalised: an unrecognised value here would silently mean "firefox"
         wanted = (ctx.config.crawler.browser_driver or "").strip().lower()
         if wanted not in ("auto", "firefox", "chrome"):
             logger.warning("Unknown browser_driver %r; using auto", wanted)
@@ -154,37 +145,53 @@ class ScraperService:
             logger.warning("Unknown browser_mode %r; using auto", mode)
             mode = "auto"
 
-        # Firefox first as that reaches the most sites
-        if wanted in ("auto", "firefox"):
-            firefox = pick_firefox()
-            if firefox:
-                from scraper import BidiSolver
+        # Chrome first. It takes a pipe, where Firefox is driven over a WebSocket and offers
+        # nothing else, so Firefox alone needs a package that may be missing.
+        if wanted in ("auto", "chrome"):
+            chromium = pick_chromium()
+            if chromium:
+                from scraper import CdpSolver
 
-                return BidiSolver(executable=firefox, mode=mode)
-            if wanted == "firefox":
-                logger.info("No Firefox executable found; challenges will not be solved")
+                return CdpSolver(executable=chromium, mode=mode, args=["--test-type"])
+            if wanted == "chrome":
+                logger.info("No Chrome executable found; challenges will not be solved")
                 self._no_browser = (
-                    "Challenge Solver Browser is set to firefox, and Firefox is not installed."
+                    "Challenge Solver Browser is set to chrome, and Chrome is not installed."
                     " Install it and restart lncrawl, or choose auto in the crawler settings."
                 )
                 return None
 
-        chromium = pick_chromium()
-        if chromium:
-            from scraper import CdpSolver
+        firefox = pick_firefox()
+        if firefox and util.find_spec("websockets"):
+            from scraper import BidiSolver
 
-            return CdpSolver(executable=chromium, mode=mode, args=["--test-type"])
+            return BidiSolver(executable=firefox, mode=mode)
+
+        if firefox:
+            logger.info("The websockets package is missing; challenges will not be solved")
+            if wanted == "firefox":
+                self._no_browser = (
+                    "Challenge Solver Browser is set to firefox, and the Python package websockets"
+                    " that Firefox needs is missing. Install it and restart lncrawl, or choose auto"
+                    " in the crawler settings."
+                )
+            else:
+                self._no_browser = (
+                    "Firefox is installed, but the Python package websockets that it needs is missing,"
+                    " and Chrome is not installed. Install websockets or Chrome and restart lncrawl."
+                )
+            return None
 
         logger.info("No browser executable found; challenges will not be solved")
-        if wanted == "chrome":
+        if wanted == "firefox":
             self._no_browser = (
-                "Challenge Solver Browser is set to chrome, and Chrome is not installed."
+                "Challenge Solver Browser is set to firefox, and Firefox is not installed."
                 " Install it and restart lncrawl, or choose auto in the crawler settings."
             )
         else:
             self._no_browser = (
                 "No browser is installed where lncrawl runs."
-                " Install Firefox or Chrome there and restart lncrawl."
+                " Install Chrome or Firefox there and restart lncrawl."
             )
         return None
 

@@ -683,13 +683,12 @@ class CrawlerConfig(_Section):
         """Challenge Solver Browser.
 
         Which browser answers a challenge: `firefox`, `chrome`, or `auto` to use whichever one
-        is installed, preferring Firefox. Default is `auto`.
+        is installed, preferring Chrome. Default is `auto`.
 
-        Firefox is preferred because whichever browser solves also decides what every later
-        request has to look like — a clearance is only valid for the fingerprint it was earned
-        under — and Firefox is the fingerprint that gets through the most sites. The two clear
-        about equally well but disagree on which sites, so if one particular site refuses you,
-        naming the other browser here is worth trying.
+        Whichever browser solves also decides what every later request has to look like, because
+        a clearance is only valid for the fingerprint it was earned under. The two clear about
+        equally well but disagree on which sites, so if one particular site refuses you, naming
+        the other browser here is worth trying.
         """
         return self._get("browser_driver", "auto")
 
