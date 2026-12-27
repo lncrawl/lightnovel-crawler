@@ -7,7 +7,10 @@ class LoginData(BaseModel):
 
 
 class SiteLogin(BaseModel):
-    """The login a server keeps for a site. The password never leaves the server."""
+    """A user's login of a site, used only for that user's downloads.
+
+    The password never leaves the server.
+    """
 
     host: str = Field(..., description="The site it is for, such as `example.com`")
     username: str = Field(..., description="Username or email")

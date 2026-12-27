@@ -14,6 +14,7 @@ from .lsp import router as lsp
 from .meta import router as metadata
 from .novels import router as novel
 from .settings import router as settings
+from .site_logins import router as site_logins
 from .source_bases import router as source_bases
 from .sources import router as sources
 from .users import router as user
@@ -42,6 +43,13 @@ router.include_router(
     settings,
     prefix="/settings",
     tags=["Settings"],
+    dependencies=[Security(ensure_user)],
+)
+
+router.include_router(
+    site_logins,
+    prefix="/site-login",
+    tags=["Site Logins"],
     dependencies=[Security(ensure_user)],
 )
 

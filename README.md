@@ -57,9 +57,8 @@ Currently **592 sources** across 12 languages.
   has a glossary that keeps names consistent.
 - **Accounts.** A server supports many users, with tiers, quotas, e-mail notifications and admin pages.
 - **Source editor.** Admins can add or fix a site in the browser, test it, and use the change right away.
-- **Site logins.** An admin can save a username and password for a site under
-  **Settings > Site logins**. It is stored encrypted and used whenever that site is crawled, for the chapters
-  only your account can read.
+- **Site logins.** Save your username and password for a site under **Site Logins**. It is stored
+  encrypted and used only for your own downloads from that site, for the chapters only your account can read.
 - **REST API.** Everything the web app does is available through an API. A running server documents it at
   `/docs` and `/redoc`.
 

@@ -732,7 +732,7 @@ wheels = [
 
 [[package]]
 name = "fastapi"
-version = "0.169.0"
+version = "0.169.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -743,9 +743,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d0/4b/0647f8c32f07385635943722f6310d88e3c9d8a0a3a8201867ed5791ae56/fastapi-0.169.0.tar.gz", hash = "sha256:570fb89e968688a9e7714eb7b193f9c6b069c6339f2bce15f6864c97bd40eb87", size = 579038, upload-time = "2026-12-27T12:55:15.468Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/0b/2233c6688697f55de2e1f2db264b63b2e04b0f7674e58a0712681f1f307f/fastapi-0.169.1.tar.gz", hash = "sha256:2c3bdf812f96a5c4da374312e888acf53616422f1bd37245ad012d8fd8fb1538", size = 579435, upload-time = "2026-12-27T20:44:35.324Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/70/ce4b0fbad7e319ceb5e92649f6effb4bb18cbaf2490481377d5d5fc0897d/fastapi-0.169.0-py3-none-any.whl", hash = "sha256:c612853cb48e34377e462428547401d35ed688141ee16ad574d84bf66db5cfa2", size = 169844, upload-time = "2026-12-27T12:55:13.365Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/44/56f322228e3be06180d3576bb4fed44d6c0568aab628181b5cf58c209a5e/fastapi-0.169.1-py3-none-any.whl", hash = "sha256:36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995", size = 169905, upload-time = "2026-12-27T20:44:33.678Z" },
 ]
 
 [[package]]
@@ -1069,7 +1069,7 @@ dev = [
 
 [[package]]
 name = "lncrawl-scraper"
-version = "1.12.1"
+version = "1.12.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1078,9 +1078,9 @@ dependencies = [
     { name = "requests", extra = ["socks"] },
     { name = "soupsieve" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8c/2c/7f38c2d6590035651e5e5914d26dbdd14285e07bbdf6b2db7cf5ad96a1d9/lncrawl_scraper-1.12.1.tar.gz", hash = "sha256:bf966f3007f1cb2110976bf096a0747f96b676fc565987da1945a9d64f3934ff", size = 1663487, upload-time = "2026-12-27T19:15:43.016Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6b/f0/44e241a2820cbf16046a05be8d51479de0b39f41626390786298a3f7b8e5/lncrawl_scraper-1.12.2.tar.gz", hash = "sha256:8f15747bdf53112664ff3b1a0471d7114e6775d51b6721d5010515f88aa05134", size = 1664555, upload-time = "2026-12-27T20:47:33.231Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/22/e9/45d2ad9373ec6f65645b664234c52ec64191223bbb627b342a69678852e4/lncrawl_scraper-1.12.1-py3-none-any.whl", hash = "sha256:1406f71ff37ae445fa690009448a1ea4df339057364c1638557b953e84139826", size = 180972, upload-time = "2026-12-27T19:15:41.418Z" },
+    { url = "https://files.pythonhosted.org/packages/27/f5/27287209bdfbf22a67dff9bda2a35a9e38f08ad989ab5ce2240f05742ec3/lncrawl_scraper-1.12.2-py3-none-any.whl", hash = "sha256:3ac6a51485e0c41b0f19276000dbfe618d078394225c3633fe0b01b057f4e47f", size = 181225, upload-time = "2026-12-27T20:47:31.705Z" },
 ]
 
 [package.optional-dependencies]
