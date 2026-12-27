@@ -6,11 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [4.15.3] - 2026-12-27
 
+### Changed
+
+- **Python 3.11.5 or newer is required** for an install with `pip`. The first fixed version of a library that reads the pages needs it. The Windows, macOS and Linux downloads and the Docker image bring their own Python.
+
 ### Fixed
 
+- **A page can no longer keep the crawler busy for minutes** with a few kilobytes of nested elements (CVE-2026-126190).
 - **The crawler list shows the latest sources first again.** The server never said when a source last changed, so every order by date came out alphabetical. The date now comes from the published sources, as a file on the server only tells when it was downloaded.
 - **Updating the crawlers no longer stops the whole server.** Nothing else was answered until it had finished, for ten seconds or more.
 - **Pressing Update twice no longer ends in an error.** The second press waits for the first one and shares its result, and a failed download says what went wrong.
+- **Every mail that asks for an invitation gets its answer, and only one.** Some mail servers do not announce new mail, so the app now also looks for it every 30 seconds.
 
 ## [4.15.2] - 2026-12-26
 

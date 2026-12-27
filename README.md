@@ -89,7 +89,7 @@ Older versions are on the [releases page](https://github.com/lncrawl/lightnovel-
 
 ### pip
 
-This needs Python 3.11 or newer.
+This needs Python 3.11.5 or newer.
 
 ```bash
 pip install -U lightnovel-crawler
