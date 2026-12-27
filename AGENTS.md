@@ -113,8 +113,10 @@ Full contracts and the add-a-job-type recipe: **`add-job-type` skill**.
 
 Every site is read from a definition in [lncrawl/sources](https://github.com/lncrawl/sources). No Python
 crawler is left here: [sources/](sources/) holds only the generated index, which 4.14 and older read to
-learn what is turned off. Python crawlers that users wrote still load from `ctx.config.crawler.user_sources`,
-for hosts that have neither a definition nor an entry in `disabled/`. That ends after 4.15.
+learn what is turned off. They refuse every host in it, so one that their own crawlers still read is kept
+out by `READ_BY_OLD_CRAWLERS` in [scripts/index_gen.py](scripts/index_gen.py). Python crawlers that users
+wrote still load from `ctx.config.crawler.user_sources`, for hosts that have neither a definition nor an
+entry in `disabled/`. That ends after 4.15.
 Base classes in [lncrawl/core/](lncrawl/core/): `Crawler` (abstract) → `CrawlerTemplate` → `SoupTemplate`
 (declarative selectors) and `LegacyCrawler` (the classic `read_novel_info`/`download_chapter_body` API,
 kept only for those users).

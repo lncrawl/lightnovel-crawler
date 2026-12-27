@@ -4,6 +4,7 @@ Write the lists of supported and turned-off sites, from the published definition
 
 Releases before 4.15.0 read `sources/_index.zip` from the `dev` branch to learn which sites are
 turned off, so it keeps its place and its format, although no crawlers are listed in it any more.
+They refuse every site under `rejected`, even one that the Python crawlers they came with can read.
 """
 
 import gzip
@@ -55,6 +56,17 @@ HELP_RESULT_QUE = "<!-- auto generated command line output -->"
 DEFINITIONS_REPO = "https://github.com/lncrawl/sources"
 DEFINITIONS_URL = f"{DEFINITIONS_REPO}/blob/main/specs"
 
+# Turned off because no definition can read them, but the crawlers in 4.14.0 still do. They are left
+# out of the index, which only older releases follow, and stay listed as rejected in SOURCES.md.
+# Each was read with 4.14.0 on 2026-12-27. Add a host here only after doing the same.
+READ_BY_OLD_CRAWLERS = {
+    "author.today",  # free works
+    "ixdzs8.tw",
+    "m.webnovel.com",  # free chapters
+    "tw.m.ixdzs.com",
+    "webnovel.com",  # free chapters
+}
+
 # =========================================================================================== #
 # The index data
 # =========================================================================================== #
@@ -101,6 +113,7 @@ assert SOURCES_FOLDER.is_dir()
 
 logger.info("Loading the published definitions")
 definitions: dict[str, CrawlerInfo] = {}
+rejected_urls: dict[str, str] = {}
 with TemporaryDirectory() as folder:
     archive = Path(folder) / "sources.zip"
     archive.write_bytes(session.get(PUBLISHED + "sources.zip").raise_for_status().content)
@@ -108,9 +121,11 @@ with TemporaryDirectory() as folder:
     for host, spec in load_specs(Path(folder)).items():
         definitions[f"https://{host}/"] = create_crawler_info(spec)
     for host, reason in sorted(load_disabled(Path(folder)).items()):
-        INDEX_DATA["rejected"][f"https://{host}/"] = reason
+        rejected_urls[f"https://{host}/"] = reason
+        if host not in READ_BY_OLD_CRAWLERS:
+            INDEX_DATA["rejected"][f"https://{host}/"] = reason
 
-logger.info(f"{len(definitions)} definitions. {len(INDEX_DATA['rejected'])} rejected urls.")
+logger.info(f"{len(definitions)} definitions. {len(rejected_urls)} rejected urls.")
 if not definitions:
     logger.error("No definition could be loaded")
     exit(1)
@@ -185,14 +200,14 @@ logger.info("Generated supported sources list.")
 
 before, rejected, after = sources_text.split(REJECTED_SOURCE_LIST_QUE)
 rejected = "\n\n"
-rejected += f"We have rejected {len(INDEX_DATA['rejected'])} sources due to the following reasons."
+rejected += f"We have rejected {len(rejected_urls)} sources due to the following reasons."
 rejected += "\n\n"
 rejected += "<table>\n<tbody>\n"
 rejected += "<tr>"
 rejected += "<th>Source URL</th>\n"
 rejected += "<th>Rejection Cause</th>\n"
 rejected += "</tr>\n"
-for url, cause in INDEX_DATA["rejected"].items():
+for url, cause in rejected_urls.items():
     rejected += "<tr>"
     rejected += f'<td><a href="{url}" target="_blank">{url}</a></td>\n'
     rejected += f"<td>{escape(cause, quote=False)}</td>\n"
