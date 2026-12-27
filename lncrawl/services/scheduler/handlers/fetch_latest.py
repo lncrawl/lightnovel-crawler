@@ -59,7 +59,7 @@ class FetchLatestHandler(BatchHandler):
             raise AbortedException()
 
         # Step 3: Make epub artifact once chapters finish
-        if JobType.ARTIFACT not in added_types:
+        if ctx.config.crawler.auto_artifacts and JobType.ARTIFACT not in added_types:
             ctx.jobs.make_artifact(
                 self.user,
                 novel_id=novel_id,

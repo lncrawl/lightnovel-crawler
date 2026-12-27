@@ -830,6 +830,19 @@ class CrawlerConfig(_Section):
         self._set("ignore_images", v)
 
     @property
+    def auto_artifacts(self) -> bool:
+        """Auto Create Artifacts.
+
+        Build an e-book automatically when a full novel download or a fetch-latest job finishes.
+        Turn it off to only build e-books when you ask for them. On by default.
+        """
+        return self._get("auto_artifacts", True)
+
+    @auto_artifacts.setter
+    def auto_artifacts(self, v: bool) -> None:
+        self._set("auto_artifacts", v)
+
+    @property
     def runner_concurrency(self) -> int:
         """Runner Concurrency.
 
