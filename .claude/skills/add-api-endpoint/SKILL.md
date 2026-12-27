@@ -33,6 +33,10 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   check matters because the Basic-auth path bypasses scope verification).
 - `ensure_local` exists but is currently used by no endpoint — don't copy it as a live
   pattern without checking.
+- `ensure_admin_here` is for what happens on the machine the server runs on, such as the browser
+  window of `/api/browser-login`: an admin whose request comes from that machine, and not through
+  a proxy on it. The desktop app passes, and so does a browser on the machine of
+  `lncrawl server`. In Docker nobody does.
 - WebSocket routers must **not** inherit HTTP security dependencies — that's why the LSP
   router is included first, without a parent dependency (see the comment in
   `api/__init__.py`). The only WebSocket is `/api/lsp`.

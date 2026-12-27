@@ -15,17 +15,64 @@ core stops being a deletion.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+import json
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from .crawler import Crawler
 from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import SPEC
 
-__all__ = ["CREDENTIALS", "SpecCrawler", "to_novel"]
+__all__ = ["CREDENTIALS", "BrowserLoginPage", "LoginForm", "SpecCrawler", "to_novel"]
 
 #: The key in a hook's `ctx.state` under which a login is given: `username` and `password`.
 CREDENTIALS = "credentials"
+
+# What the file of a `login` hook may have beside the hook, for this application. The hook alone
+# knows what it takes for a login. None of it is part of the format, which leaves how a login
+# reaches a hook to the application.
+_BROWSER_LOGIN = "BROWSER_LOGIN"
+_LOGIN_FORM = "LOGIN_FORM"
+_CHECK_LOGIN = "check_login"
+
+
+class BrowserLoginPage(NamedTuple):
+    """Where a person signs in to a site, and what of it is the login."""
+
+    url: str
+    #: The username that the hook expects with it.
+    username: str
+    #: The cookie whose value is the password of the login.
+    cookie: str = ""
+    #: For a site that keeps its login in local storage: how the key starts, and the name of the
+    #: password in the JSON that is kept under it.
+    storage: str = ""
+    field: str = ""
+
+    def password(self, cookies: Mapping[str, str], local_storage: Mapping[str, str]) -> str:
+        """The login in what a browser window left, or nothing when nobody signed in."""
+        if not self.storage:
+            return cookies.get(self.cookie, "")
+        for key, value in local_storage.items():
+            if key.startswith(self.storage):
+                try:
+                    return str(json.loads(value)[self.field] or "")
+                except (ValueError, KeyError, TypeError):
+                    continue
+        return ""
+
+
+@dataclass(frozen=True)
+class LoginForm:
+    """What to ask for, where the site has another meaning for a username and a password."""
+
+    #: What the password is, such as an access token.
+    password: str = ""
+    #: Where to find it, and what a login does that a reader should know.
+    help: str = ""
+    #: The only usernames that the hook takes, each with what it does.
+    usernames: Mapping[str, str] = field(default_factory=dict)
 
 
 class SpecCrawler(Crawler):
@@ -59,6 +106,28 @@ class SpecCrawler(Crawler):
             )
         return self._interpreter
 
+    @classmethod
+    def browser_login(cls) -> BrowserLoginPage | None:
+        """How to sign in to this site with a browser, if its `login` hook says."""
+        declared = getattr(cls._login_hook(), _BROWSER_LOGIN, None)
+        return BrowserLoginPage(**declared) if declared else None
+
+    @classmethod
+    def login_form(cls) -> LoginForm:
+        return LoginForm(**(getattr(cls._login_hook(), _LOGIN_FORM, None) or {}))
+
+    @classmethod
+    def can_check_login(cls) -> bool:
+        return callable(getattr(cls._login_hook(), _CHECK_LOGIN, None))
+
+    @classmethod
+    def _login_hook(cls) -> Any | None:
+        from sourcelib.engine.hooks import HookRegistry  # type: ignore
+
+        hooks = cls.spec.hooks
+        reference = hooks if isinstance(hooks, str) else (hooks or {}).get("login")
+        return HookRegistry(cls.root).load(reference) if reference else None
+
     def login(self, username_or_email: str, password_or_token: str) -> None:
         """Leave the login where the `login` hook of the definition finds it.
 
@@ -69,6 +138,14 @@ class SpecCrawler(Crawler):
             "username": username_or_email,
             "password": password_or_token,
         }
+
+    def check_login(self) -> None:
+        """Ask the site whether it takes the login that `login` was given.
+
+        Raises a ValueError with the reason when it does not. The `login` hook alone cannot say,
+        since it may do no more than look at the shape of a token.
+        """
+        getattr(self._login_hook(), _CHECK_LOGIN)(self.interpreter.crawl.ctx)
 
     def search(self, query: str) -> Iterable[SearchResult]:
         return _search_results(self.interpreter.search(query))

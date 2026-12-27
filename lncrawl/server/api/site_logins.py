@@ -1,32 +1,62 @@
-from fastapi import APIRouter, Body, Path, Security
+from fastapi import APIRouter, Body, Path, Query, Security
 
 from ...context import ctx
 from ...dao import User
-from ..models import LoginData, SiteLogin
+from ..models import LoginData, LoginSite, LoginTest
 from ..security import ensure_user
 
 # The root router. Every login is the caller's own, and is used only for the caller's downloads.
 router = APIRouter()
 
-
-@router.get("s", summary="List the sites you have a login saved for")
-def list_site_logins(user: User = Security(ensure_user)) -> list[SiteLogin]:
-    return ctx.secrets.list_site_logins(user.id)
+_host = Path(description="The site, such as `example.com`")
+_username = Query(description="The username of one of your logins of this site")
 
 
-@router.put("/{host}", summary="Save your login of a site, in place of the one before")
-def set_site_login(
-    host: str = Path(description="The site, such as `example.com`"),
+@router.get("s", summary="List the sites that can use a login, with yours")
+def list_sites(user: User = Security(ensure_user)) -> list[LoginSite]:
+    return ctx.site_logins.sites(user.id)
+
+
+@router.put("/{host}", summary="Save a login of a site, in place of yours with this username")
+def save(
+    host: str = _host,
     body: LoginData = Body(),
     user: User = Security(ensure_user),
-) -> SiteLogin:
-    return ctx.secrets.set_site_login(user.id, host, body)
+) -> LoginSite:
+    return ctx.site_logins.save(user.id, host, body)
 
 
-@router.delete("/{host}", summary="Forget your login of a site")
-def delete_site_login(
-    host: str = Path(description="The site, such as `example.com`"),
+@router.post("/{host}/use", summary="Use this one of your logins of a site")
+def use(
+    host: str = _host,
+    username: str = _username,
     user: User = Security(ensure_user),
-) -> bool:
-    ctx.secrets.delete_site_login(user.id, host)
-    return True
+) -> LoginSite:
+    return ctx.site_logins.use(user.id, host, username)
+
+
+@router.post("/{host}/test", summary="Ask the site whether it takes one of your logins")
+def test(
+    host: str = _host,
+    username: str = _username,
+    user: User = Security(ensure_user),
+) -> LoginTest:
+    return ctx.site_logins.test(user.id, host, username)
+
+
+@router.delete("/{host}/test", summary="Stop testing one of your logins")
+def stop_test(
+    host: str = _host,
+    username: str = _username,
+    user: User = Security(ensure_user),
+) -> None:
+    ctx.site_logins.stop_test(user.id, host, username)
+
+
+@router.delete("/{host}", summary="Forget one of your logins of a site")
+def forget(
+    host: str = _host,
+    username: str = _username,
+    user: User = Security(ensure_user),
+) -> LoginSite:
+    return ctx.site_logins.forget(user.id, host, username)

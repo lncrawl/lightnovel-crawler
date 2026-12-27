@@ -1,4 +1,7 @@
-from fastapi import Query, Security
+from ipaddress import ip_address
+from urllib.parse import urlsplit
+
+from fastapi import Query, Request, Security
 from fastapi.security import (
     HTTPAuthorizationCredentials,
     HTTPBasic,
@@ -85,3 +88,45 @@ def ensure_local(
     if user.role != UserRole.ADMIN:
         raise ServerErrors.forbidden
     return user
+
+
+# What a proxy adds to say whom it speaks for.
+_FORWARDED = ("forwarded", "x-forwarded-for", "x-forwarded-host", "x-real-ip", "via")
+
+
+def is_at_this_machine(request: Request) -> bool:
+    """Whether the request was made by a browser on the machine this server runs on.
+
+    A proxy on this machine connects from it too, for whoever is behind it. Most say so in a
+    header, and one that does not still passes on the address of the page that asked.
+    """
+    if not request.client or not _is_loopback(request.client.host):
+        return False
+    if any(name in request.headers for name in _FORWARDED):
+        return False
+    pages = [f"//{request.headers.get('host', '')}"]
+    pages += [request.headers[name] for name in ("origin", "referer") if name in request.headers]
+    return all(_is_loopback(_hostname(page)) for page in pages)
+
+
+def ensure_admin_here(request: Request, user: User = Security(ensure_admin)) -> User:
+    """An administrator at the machine itself, for what opens a window on it."""
+    if not is_at_this_machine(request):
+        raise ServerErrors.forbidden
+    return user
+
+
+def _hostname(url: str) -> str:
+    try:
+        return urlsplit(url).hostname or ""
+    except ValueError:
+        return ""
+
+
+def _is_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ip_address(host).is_loopback
+    except ValueError:
+        return False

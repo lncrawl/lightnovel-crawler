@@ -8,9 +8,10 @@ migration.
 """
 
 from contextlib import suppress
-import ipaddress
 import socket
 from urllib.parse import urlsplit
+
+from scraper.utils.address import is_public as is_public_address
 
 from .text_tools import normalize
 
@@ -36,8 +37,4 @@ def is_public(url: str) -> bool:
         return False
     except OSError:
         return True
-    for *_, address in found:
-        ip = ipaddress.ip_address(str(address[0]).split("%")[0])
-        if not (getattr(ip, "ipv4_mapped", None) or ip).is_global:
-            return False
-    return True
+    return all(is_public_address(str(address[0])) for *_, address in found)

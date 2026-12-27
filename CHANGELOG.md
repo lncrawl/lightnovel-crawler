@@ -18,12 +18,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The code editor is part of the app, and no longer loaded from a CDN** each time it opens.
 - **Pages of the app can no longer be shown inside another site, and load scripts only from the app itself.** The server also tells the browser not to guess the type of a file, and not to tell other sites the address of your server.
 
+### Added
+
+- **Site Logins shows every site that can use a login**, with a card for each. Before, you had to know which sites those were.
+- **Keep several logins for a site and choose the one to use.** On wuxiaworld.com a login can only read, spend keys or spend karma, and changing that meant typing the login again. Only the selected one is used for your downloads.
+- **Test a login.** The site itself is asked whether it takes the login, so you do not find out from a failed download. Nothing is unlocked or spent.
+- **Sign in to a site in a browser window.** Some sites cannot be signed in to with a name and a password from here, and you had to copy a cookie or a token out of the browser's developer tools. Now press **Sign in with browser** on the card of the site, and your login is saved when you close the window. It works for uaa.com, and for wuxiaworld.com with `lncrawl-scraper` 1.15.0. The window opens where the server runs, so the button is for the desktop app, and for an admin who opens the web app on the server's own computer. **Browser Crawling** must be on.
+
 ### Changed
 
 - **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.
 - **Chrome answers browser challenges by default, and Firefox when there is no Chrome.** It was the other way around. To keep Firefox, choose it under **Challenge Solver Browser** in the crawler settings.
 - **Solving a challenge with Chrome no longer needs the `websockets` package.** Firefox still does.
-- **Updated `lncrawl-scraper`** to 1.12.0 or newer.
+- **Updated `lncrawl-scraper`** to 1.13.0 or newer.
 - **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
 - **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** tor-pool 0.5.0 shows its dashboard under an IP address but not under a domain name, unless the name is listed there.
 

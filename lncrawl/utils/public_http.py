@@ -6,13 +6,13 @@ reply can redirect. So the check is made on the connection itself, on every hop,
 is sent over it.
 """
 
-import ipaddress
 import socket
 import time
 from typing import Any
 
 import requests
 from requests.adapters import HTTPAdapter
+from scraper.utils.address import is_public
 from urllib3.connection import HTTPConnection, HTTPSConnection
 from urllib3.connectionpool import HTTPConnectionPool, HTTPSConnectionPool
 
@@ -26,9 +26,8 @@ class NotPublic(OSError):
 
 
 def _require_public_peer(sock: socket.socket) -> None:
-    peer = str(sock.getpeername()[0]).split("%")[0]
-    ip = ipaddress.ip_address(peer)
-    if not (getattr(ip, "ipv4_mapped", None) or ip).is_global:
+    peer = str(sock.getpeername()[0])
+    if not is_public(peer):
         sock.close()
         raise NotPublic(f"{peer} is not a public address")
 

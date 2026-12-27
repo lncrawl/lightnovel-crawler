@@ -1,9 +1,14 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
 class LoginData(BaseModel):
     username: str = Field(..., description="Username or email")
-    password: str = Field(..., description="Password or token")
+    password: str = Field(
+        default="",
+        description="Password or token. Empty to use the one you have saved for this site",
+    )
 
 
 class SiteLogin(BaseModel):
@@ -12,9 +17,50 @@ class SiteLogin(BaseModel):
     The password never leaves the server.
     """
 
-    host: str = Field(..., description="The site it is for, such as `example.com`")
     username: str = Field(..., description="Username or email")
     saved_at: int = Field(..., description="When it was saved (UNIX ms)")
+    in_use: bool = Field(..., description="True for the one that downloads use")
+
+
+class LoginChoice(BaseModel):
+    """A username that a site gives a meaning of its own, such as a mode of its login."""
+
+    username: str
+    label: str = Field(..., description="What a login with this username does")
+
+
+class LoginSite(BaseModel):
+    """A site that can use a login, and the logins that a user has for it."""
+
+    host: str = Field(..., description="The site, such as `example.com`")
+    url: str
+    language: str = Field(default="", description="2 letter language code")
+    can_login: bool = Field(
+        default=False,
+        description="False if the site is turned off or has no login step now",
+    )
+    can_test: bool = Field(default=False, description="True if a login can be tested")
+    password_label: str = Field(default="", description="What the password is, if not a password")
+    help: str = Field(default="", description="Where to find the password, and what to know")
+    choices: list[LoginChoice] = Field(
+        default=[], description="The only usernames it takes. Empty if any will do"
+    )
+    logins: list[SiteLogin] = Field(default=[], description="Yours, of which one is in use")
+
+
+class LoginTest(BaseModel):
+    works: bool = Field(..., description="True if the site took the login")
+    message: str = Field(default="", description="Why it did not")
+
+
+class BrowserLogin(BaseModel):
+    """A sign-in in a browser window on the machine the app runs on, and how it went."""
+
+    host: str = Field(..., description="The site it is for, such as `example.com`")
+    status: Literal["waiting", "saved", "failed", "cancelled"] = Field(
+        ..., description="`waiting` while the window is open"
+    )
+    error: str = Field(default="", description="Why it failed")
 
 
 class ProxyItem(BaseModel):

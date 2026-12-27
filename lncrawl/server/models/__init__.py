@@ -11,7 +11,15 @@ if TYPE_CHECKING:
     from .activity import UserActivityStats
     from .announcement import AnnouncementCreateRequest, AnnouncementUpdateRequest
     from .config import ConfigProperty, ConfigSection, ConfigUpdateRequest
-    from .crawler import LoginData, ProxyItem, SiteLogin
+    from .crawler import (
+        BrowserLogin,
+        LoginChoice,
+        LoginData,
+        LoginSite,
+        LoginTest,
+        ProxyItem,
+        SiteLogin,
+    )
     from .feedback import (
         Feedback,
         FeedbackCreateRequest,
@@ -91,7 +99,11 @@ __all__ = [
     "PRCreateRequest",
     "PRResponse",
     # crawler
+    "BrowserLogin",
+    "LoginChoice",
     "LoginData",
+    "LoginSite",
+    "LoginTest",
     "ProxyItem",
     "SiteLogin",
     # job
@@ -146,7 +158,11 @@ _LAZY: dict[str, str] = {
     "ConfigProperty": ".config",
     "ConfigSection": ".config",
     "ConfigUpdateRequest": ".config",
+    "BrowserLogin": ".crawler",
+    "LoginChoice": ".crawler",
     "LoginData": ".crawler",
+    "LoginSite": ".crawler",
+    "LoginTest": ".crawler",
     "ProxyItem": ".crawler",
     "SiteLogin": ".crawler",
     "Feedback": ".feedback",

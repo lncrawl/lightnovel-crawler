@@ -188,6 +188,10 @@ class ServerErrors:
         status.HTTP_404_NOT_FOUND,
         "No such secret",
     )
+    no_such_login = _se(
+        status.HTTP_404_NOT_FOUND,
+        "No such login",
+    )
     no_such_volume = _se(
         status.HTTP_404_NOT_FOUND,
         "No such volume",
@@ -342,6 +346,10 @@ class ServerErrors:
     no_crawler = _se(
         status.HTTP_501_NOT_IMPLEMENTED,
         "No crawler found for the domain",
+    )
+    browser_login_open = _se(
+        status.HTTP_409_CONFLICT,
+        "A window to sign in to another site is still open",
     )
     crawler_test_failure = _se(
         status.HTTP_417_EXPECTATION_FAILED,

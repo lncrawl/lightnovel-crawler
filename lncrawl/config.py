@@ -805,6 +805,10 @@ class CrawlerConfig(_Section):
         crawler. Turn it on only when you are the only user and need to crawl a site on your own
         network, or when your VPN or DNS answers every name with a private address. Off by
         default.
+
+        An HTTP or SOCKS proxy looks up the names of sites itself, so the crawler cannot see
+        when a name leads to the network of the proxy. If you run such a proxy for a shared
+        server, set the proxy to refuse private addresses. Tor already does.
         """
         return self._get("allow_private_addresses", False)
 

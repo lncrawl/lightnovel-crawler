@@ -5,6 +5,7 @@ from .admin import router as admin
 from .announcements import router as announcement
 from .artifacts import router as artifact
 from .auth import router as auth
+from .browser_logins import router as browser_logins
 from .chapters import router as chapter
 from .feedback import router as feedback
 from .history import router as history
@@ -49,6 +50,13 @@ router.include_router(
 router.include_router(
     site_logins,
     prefix="/site-login",
+    tags=["Site Logins"],
+    dependencies=[Security(ensure_user)],
+)
+
+router.include_router(
+    browser_logins,
+    prefix="/browser-login",
     tags=["Site Logins"],
     dependencies=[Security(ensure_user)],
 )

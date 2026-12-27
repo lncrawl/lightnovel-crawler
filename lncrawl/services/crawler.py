@@ -73,7 +73,7 @@ class CrawlerService:
             logged_in = getattr(crawler, "__logged_in__", False)
             if can_login and not logged_in:
                 # The user's own login, never another's: it can spend what the account holds.
-                login = ctx.secrets.site_login(user_id, url)
+                login = ctx.site_logins.in_use(user_id, url)
                 if login:
                     crawler.login(login.username, login.password)
                     setattr(crawler, "__logged_in__", True)
