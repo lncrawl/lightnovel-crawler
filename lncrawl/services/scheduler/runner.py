@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import dataclass
 import logging
 from threading import Event
@@ -17,6 +18,9 @@ class _Claim:
     user_id: str
     domain: str | None
     started_at: int
+    # The root job, which is what somebody asked for
+    root_id: str
+    artifact: bool
 
 
 _lock = EventLock()
@@ -60,12 +64,15 @@ class JobRunner:
             while not signal.is_set():
                 saturated_domains = JobRunner._saturated_domains()
                 active_users = {c.user_id for c in _queue.values()}
+                # Artifacts have a worker of their own, so they take nothing from the others
+                running = Counter(c.root_id for c in _queue.values() if c.artifact == artifact)
                 # get next pending job for a user that doesn't have any running job
                 job = ctx.jobs._pending(
                     artifact,
                     skip_job_ids=_queue.keys(),
                     skip_user_ids=active_users,
                     skip_domains=saturated_domains,
+                    running=running,
                 )
                 # if no job for unique users, get pending job for active users.
                 # The domain cap stays hard at the source's derived concurrency:
@@ -76,6 +83,7 @@ class JobRunner:
                         artifact,
                         skip_job_ids=_queue.keys(),
                         skip_domains=saturated_domains,
+                        running=running,
                     )
                 if not job:
                     return None  # no pending job
@@ -88,7 +96,15 @@ class JobRunner:
 
                 # add the job to queue
                 job_signal = Event()
-                _queue[job.id] = _Claim(job_signal, job.user_id, job.domain, current_timestamp())
+                root = ctx.jobs.get_root(job.id) if job.parent_job_id else None
+                _queue[job.id] = _Claim(
+                    signal=job_signal,
+                    user_id=job.user_id,
+                    domain=job.domain,
+                    started_at=current_timestamp(),
+                    root_id=root.id if root else job.id,
+                    artifact=artifact,
+                )
                 return job, job_signal
         return None
 

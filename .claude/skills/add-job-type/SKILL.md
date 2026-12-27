@@ -58,11 +58,14 @@ N general runners (count from `ctx.config.crawler.runner_concurrency`), one dedi
 ## Scheduling model (what to know when debugging)
 
 - Find-and-claim happens in `JobRunner._claim_next()` under a module-level `EventLock`; the
-  actual `run_job()` executes outside the lock. Fairness: skips users and domains that
-  already have a running claim, then falls back without fairness if nothing matched.
-- `_pending` selects PENDING (or just-started RUNNING with no progress) jobs whose
-  `depends_on` is done, ordered by priority then age. The artifact worker sees only
-  `JobType.ARTIFACT`; general runners see everything else.
+  actual `run_job()` executes outside the lock. Fairness: a user on the free tier who has a
+  running claim is skipped, unless nothing else is left. A domain at its source's
+  `max_jobs()` is always skipped.
+- `_pending` selects PENDING (or interrupted RUNNING) jobs whose `depends_on` is done,
+  ordered by priority, then by how many jobs the same request (root job) has running, then
+  by age. Without the middle one, a request that queued hundreds of chapters held every
+  runner until its last one was done. The artifact worker sees only `JobType.ARTIFACT`;
+  general runners see everything else.
 - Cancel = set the claim's `Event` (in-memory) + mark the job and its descendants CANCELED in
   DB (`ctx.jobs.cancel`). `reset_stale` re-signals claims older than the configured max age.
 - Progress (`done/failed/total`) rolls up ancestor chains via recursive CTEs

@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - **A search of all sources no longer keeps other requests pending.** It opened a browser for every site that asks for one, one after the other and for up to five minutes each, and nothing else could start meanwhile. Those sites are now skipped and listed as failed, which `lncrawl search` already did.
+- **A long request no longer keeps the ones after it waiting.** Jobs ran in the order they were created, so translating a novel of 200 chapters held every runner until the last chapter was done. The runners are now shared between the requests that are open.
 - **Chapters translate again for a novel with a long synopsis or a very large glossary.** The translator refuses a request whose synopsis is over 5000 characters or that carries more than 50,000 terms, so every chapter of such a novel failed. The synopsis now goes as plain text, cut to fit, and only the terms found in the text are sent.
 
 ## [4.15.3] - 2026-12-27

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import builtins
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from typing import Any, TypeVar
 
 from sqlalchemy.orm import aliased
@@ -24,7 +24,7 @@ from ...exceptions import ServerErrors
 from ...server.models import Paginated
 from ...utils.time_utils import current_timestamp
 from ...utils.url_tools import is_public
-from .utils import select_ancestors, select_descendants
+from .utils import select_ancestors, select_descendants, select_load
 
 T = TypeVar("T")
 
@@ -895,9 +895,22 @@ class JobService:
         skip_job_ids: Iterable[str] = [],
         skip_user_ids: Iterable[str] = [],
         skip_domains: Iterable[str] = [],
+        running: Mapping[str, int] | None = None,
     ) -> Job | None:
+        """The job to run next, or None.
+
+        *running* says how many jobs each request has running, by the id of its root job. Of
+        the same priority, the request with the fewest goes first. By age alone, a request that
+        queued hundreds of chapters held every worker until the last one was done.
+        """
         with ctx.db.session() as sess:
             stmt = sq.select(Job)
+            order: builtins.list[Any] = [sq.desc(Job.priority)]
+            if running:
+                load = select_load(running)
+                stmt = stmt.outerjoin(load, sq.col(Job.id) == load.c.id)
+                order.append(sq.func.coalesce(load.c.load, 0))
+            order.append(sq.asc(Job.updated_at))
 
             job_alias = aliased(Job)
             dep_is_done = (
@@ -962,11 +975,7 @@ class JobService:
                 else:
                     stmt = stmt.where(Job.type != JobType.ARTIFACT)
 
-            stmt = stmt.order_by(
-                sq.desc(Job.priority),
-                sq.asc(Job.updated_at),
-            )
-            return sess.exec(stmt.limit(1)).first()
+            return sess.exec(stmt.order_by(*order).limit(1)).first()
 
     def _update(self, sess: Session, job_id: str, **values) -> None:
         sess.exec(

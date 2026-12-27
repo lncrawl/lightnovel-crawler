@@ -1,6 +1,33 @@
-from sqlmodel import col, select
+from collections.abc import Mapping
+
+from sqlmodel import case, col, select
 
 from ...dao import Job
+
+
+def select_load(running: Mapping[str, int]):
+    """Each unfinished job under the given root jobs, with the number its root was given.
+
+    WITH RECURSIVE request_load(id, load) AS (
+        SELECT jobs.id, CASE WHEN jobs.id = %(root)s THEN %(count)s END FROM jobs
+            WHERE jobs.id IN (%(roots)s)
+        UNION ALL
+        SELECT jobs.id, request_load.load FROM jobs
+            JOIN request_load ON jobs.parent_job_id = request_load.id
+            WHERE jobs.is_done IS false
+    )
+    """
+    load = case(*((col(Job.id) == root, count) for root, count in running.items()), else_=0)
+    cte = (
+        select(col(Job.id).label("id"), load.label("load"))
+        .where(col(Job.id).in_(list(running)))
+        .cte("request_load", recursive=True)
+    )
+    return cte.union_all(
+        select(col(Job.id).label("id"), cte.c.load)
+        .join(cte, col(Job.parent_job_id) == cte.c.id)
+        .where(col(Job.is_done).is_(False))
+    )
 
 
 def select_ancestors(job_id: str, inclusive: bool = False):
