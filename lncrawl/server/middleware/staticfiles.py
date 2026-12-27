@@ -6,8 +6,9 @@ from starlette.requests import Request
 from starlette.staticfiles import StaticFiles
 
 from ...context import ctx
-from ...dao import ActivityType
+from ...dao import ActivityType, User
 from ...exceptions import ServerError, ServerErrors
+from ...services.users import URL_TOKEN_STATIC
 
 _WHITELIST = frozenset(["novels", "images", "sources"])
 
@@ -26,6 +27,19 @@ def _is_public_file(file_path: str) -> bool:
         return file.is_relative_to(ctx.files.resolve(folder).resolve()) and file.is_file()
     except (OSError, ValueError):
         return False  # such as a name that is too long or holds a null byte
+
+
+def _user_of(token: str) -> User:
+    """Whose token this is. The web app sends one that opens only these files.
+
+    A login token is still taken, for a script that downloads with one and for a web app
+    older than the server. It is the one in an address that gives the account away, and
+    the web app no longer puts it there.
+    """
+    try:
+        return ctx.users.verify_url_token(token, URL_TOKEN_STATIC)
+    except ServerError:
+        return ctx.users.verify_token(token, [])
 
 
 class StaticFilesGuard:
@@ -58,7 +72,7 @@ class StaticFilesGuard:
 
         loop = asyncio.get_event_loop()
         try:
-            user = await loop.run_in_executor(None, lambda: ctx.users.verify_token(token, []))
+            user = await loop.run_in_executor(None, _user_of, token)
         except ServerError as e:
             # the exception handlers of the app do not cover its middleware
             await e.to_response()(scope, receive, send)

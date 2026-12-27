@@ -26,6 +26,15 @@ from ..utils.time_utils import current_timestamp
 
 logger = logging.getLogger(__name__)
 
+#: What a token made for an address can open: the files under `/static`, or one
+#: connection to the language server.
+URL_TOKEN_STATIC = "static"
+URL_TOKEN_LSP = "lsp"
+
+_STATIC_TOKEN_WINDOW = 6 * 3600
+# Long enough to open the connection it was asked for, and no use after that
+_LSP_TOKEN_SECONDS = 60
+
 
 class UserService:
     def __init__(self) -> None:
@@ -78,6 +87,12 @@ class UserService:
         payload["exp"] = datetime.now(UTC) + timedelta(minutes=minutes)
         return jwt.encode(payload, key, algorithm)
 
+    def encode_claims(self, payload: dict[str, Any]) -> str:
+        """Sign *payload* as it is, with the expiry it already carries."""
+        key = ctx.config.server.token_secret
+        algorithm = ctx.config.server.token_algo
+        return jwt.encode(payload, key, algorithm)
+
     def decode_token(self, token: str) -> dict[str, Any]:
         try:
             key = ctx.config.server.token_secret
@@ -102,10 +117,36 @@ class UserService:
         }
         return self.encode_token(payload, expiry_minutes)
 
+    def generate_url_token(self, user: User, use: str) -> str:
+        """A token that is safe to put in an address, because it opens only *use*.
+
+        An address ends up in the access log of every proxy on the way, in the history of
+        the browser and in whatever a user copies and shares. A login token there would
+        hand over the whole account, so the web app asks for one of these instead.
+        """
+        now = int(datetime.now(UTC).timestamp())
+        if use == URL_TOKEN_STATIC:
+            # Cut to a fixed window, so that every request within one gets the same token.
+            # The address of a file then stays the same and the browser can cache it.
+            # It is valid for one to two windows.
+            exp = (now // _STATIC_TOKEN_WINDOW + 2) * _STATIC_TOKEN_WINDOW
+        elif use == URL_TOKEN_LSP:
+            exp = now + _LSP_TOKEN_SECONDS
+        else:
+            raise ServerErrors.forbidden
+        return self.encode_claims({"sub": user.id, "use": use, "exp": exp})
+
+    def verify_url_token(self, token: str, use: str) -> User:
+        payload = self.decode_token(token)
+        user_id = payload.get("sub")
+        if not user_id or payload.get("use") != use:
+            raise ServerErrors.unauthorized
+        return self.get(user_id)
+
     def refresh_token(self, token: str) -> str | None:
         payload = self.decode_token(token)
         user_id = payload.get("sub")
-        if not user_id:
+        if not user_id or payload.get("use"):
             return None
 
         # Absolute session cap: stop sliding once the original sign-in is too old, so a
@@ -141,7 +182,8 @@ class UserService:
         payload = self.decode_token(token)
         user_id = payload.get("sub")
         token_scopes = payload.get("scopes", [])
-        if not user_id:
+        # A token made for an address opens what it names and nothing else
+        if not user_id or payload.get("use"):
             raise ServerErrors.unauthorized
         if any(scope not in token_scopes for scope in required_scopes):
             raise ServerErrors.forbidden

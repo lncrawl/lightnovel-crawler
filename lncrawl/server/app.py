@@ -87,7 +87,7 @@ app.add_middleware(
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Refresh-Token"],
+    expose_headers=["X-Refresh-Token", "X-Static-Token"],
 )
 
 app.add_middleware(

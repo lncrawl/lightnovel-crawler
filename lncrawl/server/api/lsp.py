@@ -6,8 +6,9 @@ import time
 from fastapi import APIRouter, Query, WebSocket, status
 
 from ...context import ctx
-from ...exceptions import WebSocketError
+from ...exceptions import ServerError, WebSocketError
 from ...services.lsp import _PROJECT_ROOT
+from ...services.users import URL_TOKEN_LSP
 
 logger = logging.getLogger(__name__)
 
@@ -179,7 +180,10 @@ async def _relay_tcp(client: WebSocket, host: str, port: int) -> None:
 async def lsp_proxy(ws: WebSocket, token: str = Query()):
     """Proxy WebSocket connections to a dedicated pylsp subprocess."""
     try:
-        user = ctx.users.verify_token(token)
+        try:
+            user = ctx.users.verify_url_token(token, URL_TOKEN_LSP)
+        except ServerError:
+            user = ctx.users.verify_token(token)
         # Its settings can name a program to run, so it is not for every user.
         if not user.is_active or not user.is_admin:
             await ws.close(code=status.WS_1008_POLICY_VIOLATION)

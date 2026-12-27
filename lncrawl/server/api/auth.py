@@ -1,9 +1,12 @@
-from fastapi import APIRouter, Body, Form, Query, Response, Security
+from typing import Literal
+
+from fastapi import APIRouter, Body, Form, Path, Query, Response, Security
 from fastapi.security import HTTPAuthorizationCredentials
 
 from ...context import ctx
 from ...dao import ActivityType, User, UserToken
 from ...exceptions import ServerErrors
+from ...services.users import URL_TOKEN_LSP, URL_TOKEN_STATIC
 from ..models import (
     ForgotPasswordRequest,
     LoginRequest,
@@ -64,7 +67,26 @@ def me(
         refreshed = ctx.users.refresh_token(bearer.credentials)
         if refreshed:
             response.headers["X-Refresh-Token"] = refreshed
+    # The web app starts with this request, and would have to make a second one
+    # for the token it loads covers and pictures with.
+    response.headers["X-Static-Token"] = ctx.users.generate_url_token(user, URL_TOKEN_STATIC)
     return user
+
+
+@router.post(
+    "/me/url-token/{use}",
+    summary="Get a token to put in an address, which opens only what it names",
+)
+def create_url_token(
+    use: Literal["static", "lsp"] = Path(
+        description="`static` for the files under /static, `lsp` for one language server connection",
+    ),
+    user: User = Security(ensure_user),
+) -> TokenResponse:
+    # Its settings can name a program to run, so it is not for every user.
+    if use == URL_TOKEN_LSP and not user.is_admin:
+        raise ServerErrors.forbidden
+    return TokenResponse(token=ctx.users.generate_url_token(user, use))
 
 
 @router.get("/me/stats", summary="Get current user's activity stats")

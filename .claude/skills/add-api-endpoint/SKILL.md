@@ -39,6 +39,13 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
 - Protected static files (`/static/novels|images|sources/...`) authenticate via a `?token=`
   **query param** (`StaticFilesGuard` middleware), not headers — that's how the web UI loads
   images and downloads artifacts.
+- A token in an address ends up in logs and history, so the web UI does not put the login
+  token there. `POST /api/auth/me/url-token/{static|lsp}` gives one with a `use` claim
+  (`generate_url_token` in `services/users.py`) that `/static` or `/api/lsp` accepts and
+  `verify_token` refuses, so it opens no API route. A new thing loaded by address gets its
+  own `use`, not the login token. `GET /api/auth/me` also sends the `static` one in an
+  `X-Static-Token` header, next to `X-Refresh-Token`, so the web UI starts with one request;
+  a header the web UI reads from another origin must be in `expose_headers` in `app.py`.
 
 ## Conventions
 
