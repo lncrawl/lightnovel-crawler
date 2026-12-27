@@ -64,6 +64,11 @@ class SourceItem(_CommonSourceInfo):
     total_novels: int = Field(default=0, description="Total number of novels")
     is_disabled: bool = Field(default=False, description="True if the source is disabled")
     disable_reason: str | None = Field(default=None, description="Reason for disabling")
+    # Apart from `version`, which stored chapters are compared with and which every new copy of
+    # the definitions changes.
+    updated_at: int | None = Field(
+        default=None, description="When it last changed, in UNIX seconds, if that is known"
+    )
     # On SourceItem rather than on _CommonSourceInfo, because CrawlerInfo is the published
     # index's wire format and must stay byte-identical for clients that only know the old one.
     tier: str = Field(

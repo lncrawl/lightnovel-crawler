@@ -26,7 +26,8 @@ router = APIRouter()
 
 
 @router.post("/update-sources", summary="Update sources from the repository")
-async def update() -> int:
+def update() -> int:
+    # Not `async`: it takes seconds, and nothing else would be answered meanwhile.
     return ctx.admin.update_sources()
 
 

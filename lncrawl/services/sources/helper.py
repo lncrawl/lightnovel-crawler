@@ -173,6 +173,7 @@ def create_source_item(url: str, info: CrawlerInfo, tier: str = LEGACY):
         file_path=info.file_path,
         md5=info.md5,
         version=info.version,
+        updated_at=info.version,
         language=info.language,
         has_manga=info.has_manga,
         has_mtl=info.has_mtl,
