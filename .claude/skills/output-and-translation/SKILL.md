@@ -57,8 +57,13 @@ and persistence; the package owns engines, routing lanes, rate limits, retries, 
   facade `AbortedError` → `AbortedException`. The job `signal` and
   `ctx.config.translator.request_timeout` are passed to every engine call.
 - **Glossary loop** — `translate_novel/volume/chapter` load the stored `NovelGlossary`,
-  send it with each request, and merge returned `new_terms` back. Chapter translation
-  dedupes via a content hash and stores results through `ctx.files.save_text`.
+  send the terms the request's text contains, and merge returned `new_terms` back (a stored
+  term keeps its translation). Chapter translation dedupes via a content hash and stores
+  results through `ctx.files.save_text`.
+- **Request limits** — the package validates a request before any engine sees it and
+  refuses it whole: 5000 characters per context field, 50,000 glossary terms
+  (`translator/schemas.py`). The endpoint wrappers cut to those (`_limit`, `_terms_in`), so
+  anything new put into a request has to pass through them.
 - **Detection** — `ctx.translator.detect_language(text)` (local, no quota, no event loop)
   returns an ISO 639-1 code or None. `fetch_novel`/`fetch_chapter` use it to fill
   `Novel.language` when the source doesn't provide one; values are normalized via

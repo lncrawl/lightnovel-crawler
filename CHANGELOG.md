@@ -19,6 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Updated `lncrawl-scraper`** to 1.12.0 or newer.
 - **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
 
+### Fixed
+
+- **Chapters translate again for a novel with a long synopsis or a very large glossary.** The translator refuses a request whose synopsis is over 5000 characters or that carries more than 50,000 terms, so every chapter of such a novel failed. The synopsis now goes as plain text, cut to fit, and only the terms found in the text are sent.
+
 ## [4.15.3] - 2026-12-27
 
 ### Changed

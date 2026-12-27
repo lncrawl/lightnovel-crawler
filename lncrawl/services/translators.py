@@ -3,9 +3,12 @@
 Translation runs in-process: the package's `TranslatorService` (stateless,
 multi-engine, glossary-aware) is owned lazily by this service, and its
 dashboard is mounted into the server API. This service owns the glossary
-loop: it loads a novel's stored glossary, sends it with every request, and
-merges the `new_terms` the engine returns back into storage so names stay
-consistent across chapters.
+loop: it loads a novel's stored glossary, sends the terms a request's text
+contains, and merges the `new_terms` the engine returns back into storage so
+names stay consistent across chapters.
+
+The package refuses a request that is over one of its limits before it asks
+any engine, so what is sent is cut to them here: see `_limit`.
 """
 
 from collections.abc import Callable
@@ -44,6 +47,11 @@ T = TypeVar("T")
 # How many characters of the previous translated chapter to pass as continuity context.
 _PREV_TAIL_CHARS = 500
 
+# The package's request limits, for a version of it that does not name one: the glossary
+# limit came with 0.4.0. A limit that is not there is not enforced either.
+_MAX_CONTEXT_CHARS = 5_000
+_MAX_GLOSSARY_TERMS = 50_000
+
 # Serializes read-modify-write of a glossary row per (novel_id, language). Concurrent
 # chapter/volume translation jobs of the same novel+language would otherwise both insert
 # the first row (IntegrityError on the UniqueConstraint) or clobber each other's terms.
@@ -75,6 +83,41 @@ def _source_code(novel: Novel) -> str | None:
         return LanguageCode(lang).value
     except ValueError:
         return None
+
+
+def _limit(name: str, default: int) -> int:
+    """A request limit of the installed translator package, by its name in
+    `translator.schemas`. A request over one fails as a whole, whatever the engine."""
+    from translator import schemas
+
+    value: Any = getattr(schemas, name, None)
+    return value if isinstance(value, int) and value > 0 else default
+
+
+def _plain_text(html: str) -> str:
+    """The text of `html`, read the way the package reads a chapter to look for
+    glossary terms in it."""
+    from bs4 import BeautifulSoup
+
+    return BeautifulSoup(html, "html.parser").get_text(" ")
+
+
+def _terms_in(glossary: dict[str, str] | None, text: str) -> dict[str, str]:
+    """The terms of `glossary` that occur in `text`, and no more of them than one
+    request may carry.
+
+    The package makes the same search and hands an engine nothing else, so a term left
+    out here would not have been used. Sending them all only got the request refused
+    once a long novel had collected enough of them.
+    """
+    if not glossary:
+        return {}
+    found: dict[str, str] = {k: v for k, v in glossary.items() if k and k in text}
+    limit = _limit("MAX_GLOSSARY_TERMS", _MAX_GLOSSARY_TERMS)
+    if len(found) > limit:
+        # The longer a term, the less likely it is in the text by accident.
+        found = {k: found[k] for k in sorted(found, key=len, reverse=True)[:limit]}
+    return found
 
 
 class TranslationService:
@@ -138,12 +181,12 @@ class TranslationService:
         payload: dict[str, Any] = {
             "texts": texts,
             "target_lang": _code(target),
-            "glossary": glossary or {},
+            "glossary": _terms_in(glossary, "\n".join(texts)),
         }
         if source:
             payload["source_lang"] = source
         if context:
-            payload["context"] = context
+            payload["context"] = context[: _limit("MAX_CONTEXT_CHARS", _MAX_CONTEXT_CHARS)]
         return self._invoke(
             lambda: self.engine.translate_text(
                 payload,
@@ -166,13 +209,15 @@ class TranslationService:
         payload: dict[str, Any] = {
             "html": html,
             "target_lang": _code(target),
-            "glossary": glossary or {},
+            "glossary": _terms_in(glossary, _plain_text(html)) if glossary else {},
             "extract_terms": extract_terms,
         }
         if source:
             payload["source_lang"] = source
         if context:
-            payload["context"] = context
+            # Every field is a hint to the engine, so the start of a long one will do.
+            limit = _limit("MAX_CONTEXT_CHARS", _MAX_CONTEXT_CHARS)
+            payload["context"] = {k: v[:limit] for k, v in context.items() if v}
         return self._invoke(
             lambda: self.engine.translate_html(
                 payload,
@@ -196,6 +241,9 @@ class TranslationService:
             return dict(row.terms) if row else {}
 
     def _merge_glossary(self, novel_id: str, target: Any, new_terms: dict[str, str]) -> None:
+        """Add the terms an engine proposed to the stored glossary. A stored term keeps
+        its translation: the package only leaves out a proposal for a term it was sent,
+        and it is not sent the ones the text does not contain."""
         if not new_terms:
             return
         language = _code(target)
@@ -208,7 +256,8 @@ class TranslationService:
             ).first()
             if row:
                 merged = dict(row.terms)
-                merged.update(new_terms)
+                for term, translation in new_terms.items():
+                    merged.setdefault(term, translation)
                 row.terms = merged
                 sess.add(row)
             else:
@@ -354,7 +403,8 @@ class TranslationService:
         if novel.title:
             context["novel_title"] = novel.title
         if novel.synopsis:
-            context["synopsis"] = novel.synopsis
+            # Stored as HTML, and only a hint here: its text says the same in less.
+            context["synopsis"] = " ".join(_plain_text(novel.synopsis).split())
         tail = self._previous_chapter_tail(chapter, target)
         if tail:
             context["previous_chapter_tail"] = tail
