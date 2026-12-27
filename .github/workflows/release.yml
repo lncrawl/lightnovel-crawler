@@ -112,6 +112,8 @@ jobs:
         with:
           artifacts: "dist/lncrawl.exe"
           allowUpdates: true
+          omitBodyDuringUpdate: true
+          omitDraftDuringUpdate: true
           artifactErrorsFailBuild: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -169,6 +171,8 @@ jobs:
         with:
           artifacts: "dist/lncrawl-mac,dist/lncrawl.dmg"
           allowUpdates: true
+          omitBodyDuringUpdate: true
+          omitDraftDuringUpdate: true
           artifactErrorsFailBuild: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -216,6 +220,8 @@ jobs:
         with:
           artifacts: "dist/lncrawl-linux,dist/*.whl"
           allowUpdates: true
+          omitBodyDuringUpdate: true
+          omitDraftDuringUpdate: true
           artifactErrorsFailBuild: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -265,4 +271,5 @@ jobs:
         with:
           draft: false
           allowUpdates: true
+          omitBodyDuringUpdate: true
           token: ${{ secrets.GITHUB_TOKEN }}
