@@ -5,7 +5,7 @@ import logging
 from urllib.parse import quote, unquote, urljoin, urlparse
 
 from scraper import Scraper
-from scraper.exceptions import Blocked
+from scraper.exceptions import Blocked, NotPublic
 from starlette.datastructures import MutableHeaders
 from starlette.requests import Request
 from starlette.responses import RedirectResponse, Response
@@ -100,20 +100,26 @@ class BrowserNavigation:
             cookies = _load_cookies(domain_cookie)
 
         try:
-            resp = scraper.fetch(request.method, path, data=body or None)
-        except Blocked as e:
-            # The escalating path is out of options. Re-send once with the visitor's
-            # own headers and cookies and no redirect following — their session may
-            # carry a clearance this process has no way to earn.
-            logger.warning(f"{path}: {e!r}")
-            resp = scraper.transport.send(
-                request.method,
-                path,
-                headers=dict(headers),
-                data=body or None,
-                cookies=cookies,
-                allow_redirects=False,
-            )
+            try:
+                resp = scraper.fetch(request.method, path, data=body or None)
+            except Blocked as e:
+                # The escalating path is out of options. Re-send once with the visitor's
+                # own headers and cookies and no redirect following — their session may
+                # carry a clearance this process has no way to earn.
+                logger.warning(f"{path}: {e!r}")
+                resp = scraper.transport.send(
+                    request.method,
+                    path,
+                    headers=dict(headers),
+                    data=body or None,
+                    cookies=cookies,
+                    allow_redirects=False,
+                )
+        except NotPublic as e:
+            # Answered here and not with the redirect below: whatever is at that address
+            # belongs to this machine or its network, and the visitor is not sent there.
+            logger.warning(f"{path}: {e}")
+            return Response("This address is not on the public internet.", status_code=403)
 
         if resp.status_code >= 400:
             return RedirectResponse(path)

@@ -797,6 +797,23 @@ class CrawlerConfig(_Section):
         self._set("archive_max_age", _at_least("archive_max_age", v, 0.0))
 
     @property
+    def allow_private_addresses(self) -> bool:
+        """Allow Crawling This Machine And Its Network.
+
+        Normally the crawler refuses any address that is not on the public internet, such as
+        `localhost` or another machine on the same network, also when a page redirects to one.
+        On a shared server this stops a user from reading the server's own services through the
+        crawler. Turn it on only when you are the only user and need to crawl a site on your own
+        network, or when your VPN or DNS answers every name with a private address. Off by
+        default.
+        """
+        return self._get("allow_private_addresses", False)
+
+    @allow_private_addresses.setter
+    def allow_private_addresses(self, v: bool) -> None:
+        self._set("allow_private_addresses", v)
+
+    @property
     def ignore_images(self) -> bool:
         """Ignore Images When Crawling.
 

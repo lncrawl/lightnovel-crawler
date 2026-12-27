@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Security
+
+- **The crawler only fetches addresses on the public internet.** On a shared server, a novel URL or a `/browse/` address could point at the server's own services and read them. A redirect to such an address is refused too. To crawl a site on your own network, turn on **Allow Crawling This Machine And Its Network** in the crawler settings.
+
 ### Changed
 
 - **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.

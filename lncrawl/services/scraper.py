@@ -205,6 +205,12 @@ class ScraperService:
             "solve_timeout": crawler.solve_timeout,
             "archive": crawler.use_archive,
             "archive_max_age": crawler.archive_max_age,
+            # The addresses come from whoever is using the app: a novel URL, a link on a
+            # page, anything typed after /browse/. On a server that is other people, and
+            # without this one of them could read this machine's own services through it.
+            # Only crawl traffic. Our own Calibre and translator APIs are meant to be on
+            # this network, and they go through the plain config.
+            "public_only": not crawler.allow_private_addresses,
         }
         if crawler.impersonate:
             settings["impersonate"] = crawler.impersonate
