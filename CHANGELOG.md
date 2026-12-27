@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.
+- **Updated `lncrawl-scraper`** to 1.12.0 or newer.
+- **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
 
 ## [4.15.3] - 2026-12-27
 
