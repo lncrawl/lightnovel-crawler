@@ -14,6 +14,7 @@ from scraper import extract_base
 from ..context import ctx
 from ..exceptions import LNException
 from ..utils.file_tools import atomic_write
+from ..utils.safe_html import safe_html
 from ..utils.text_tools import format_title, normalize
 from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import LEGACY
@@ -285,6 +286,7 @@ class Crawler(ABC):
         novel.title = format_title(novel.title)
         novel.author = ", ".join(filter(None, map(format_title, novel.author.split(","))))
         novel.tags = list(filter(None, map(normalize, set(novel.tags or []))))
+        novel.synopsis = safe_html(novel.synopsis)
 
         total_volumes = len(novel.volumes)
         total_chapters = len(novel.chapters)
@@ -336,7 +338,9 @@ class Crawler(ABC):
         chapter.crawler_version = crawler_version
 
         chapter.title = format_title(chapter.title)
-        chapter.body = (chapter.body or "").strip()
+        # A site's markup is shown inside the app and its e-books, so only what
+        # formats text is kept: no script, no event handler, no form.
+        chapter.body = safe_html(chapter.body).strip()
         chapter.success = bool(chapter.body)
         self._extract_images(chapter)
 

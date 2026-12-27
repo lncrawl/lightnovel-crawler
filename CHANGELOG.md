@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Security
 
 - **The crawler only fetches addresses on the public internet.** On a shared server, a novel URL or a `/browse/` address could point at the server's own services and read them. A redirect to such an address is refused too. To crawl a site on your own network, turn on **Allow Crawling This Machine And Its Network** in the crawler settings.
+- **A script in a chapter or a synopsis can no longer run in the reader.** What a site puts in a chapter was stored and shown as it came, so a site could run code in the browser of whoever read it, with their login. Scripts, event handlers, forms and style sheets are now removed when a chapter is stored, and again by the web app when it is shown, which also covers chapters downloaded before.
 
 ### Changed
 

@@ -1,0 +1,148 @@
+"""Markup from a crawled site, cut down to what a chapter needs.
+
+A chapter body and a synopsis are stored as HTML and shown inside the web app,
+in e-books and in other readers. They come from a site nobody here controls, so
+left as they are, a script or an event handler in them would run as the app, in
+the browser of whoever reads the chapter.
+
+Everything is written out again from an allow-list, never edited in place:
+
+- a tag that formats text is kept, with the few attributes that mean something;
+- a tag that runs, loads or posts something is dropped with what is inside it;
+- any other tag is dropped and its text kept;
+- text is escaped, so a stray ``<`` cannot become a tag in a browser.
+
+The page is read in one walk whose cost does not grow with how deeply it is
+nested, since a small page of nested tags is the cheapest way to keep a worker
+busy.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from html import escape
+import re
+
+from bs4 import BeautifulSoup, Tag
+from bs4.element import NavigableString, PageElement, PreformattedString
+
+__all__ = ["safe_html"]
+
+#: Kept, with their text. A table keeps its shape and ruby its reading.
+_KEPT_TAGS = frozenset(
+    {"a", "abbr", "article", "aside", "b", "bdi", "bdo", "big", "blockquote", "br"}
+    | {"canvas", "caption", "center", "cite", "code", "col", "colgroup", "dd", "del"}
+    | {"details", "dfn", "div", "dl", "dt", "em", "figcaption", "figure", "h1", "h2"}
+    | {"h3", "h4", "h5", "h6", "hr", "i", "img", "ins", "kbd", "li", "main", "mark"}
+    | {"ol", "p", "pre", "q", "rp", "rt", "ruby", "s", "samp", "section", "small"}
+    | {"span", "strike", "strong", "sub", "summary", "sup", "table", "tbody", "td"}
+    | {"tfoot", "th", "thead", "time", "tr", "tt", "u", "ul", "var", "wbr"}
+)
+#: Dropped with everything inside: they run, load or post something, or a browser
+#: reads what is inside them by other rules than this parser does.
+_DROPPED_TAGS = frozenset(
+    {"applet", "audio", "base", "button", "datalist", "dialog", "embed", "fieldset"}
+    | {"form", "frame", "frameset", "head", "iframe", "input", "link", "math", "meta"}
+    | {"noembed", "noframes", "noscript", "object", "option", "output", "plaintext"}
+    | {"portal", "script", "select", "source", "style", "svg", "template", "textarea"}
+    | {"title", "track", "video", "xmp"}
+)
+_VOID_TAGS = frozenset({"br", "col", "hr", "img", "wbr"})
+
+_ANY_TAG_ATTRS = frozenset({"title", "lang", "dir"})
+_TAG_ATTRS: dict[str, frozenset[str]] = {
+    "a": frozenset({"href"}),
+    "img": frozenset({"src", "alt", "width", "height"}),
+    "canvas": frozenset({"width", "height"}),
+    "td": frozenset({"colspan", "rowspan"}),
+    "th": frozenset({"colspan", "rowspan", "scope"}),
+    "col": frozenset({"span"}),
+    "colgroup": frozenset({"span"}),
+    "ol": frozenset({"start", "reversed", "type"}),
+    "li": frozenset({"value"}),
+    "time": frozenset({"datetime"}),
+    "del": frozenset({"datetime"}),
+    "ins": frozenset({"datetime"}),
+    "details": frozenset({"open"}),
+}
+#: The only styling kept: it carries meaning in prose, and none of it can move an
+#: element over the page or fetch anything.
+_STYLE_PROPERTIES = frozenset({"font-style", "font-weight", "text-align", "text-decoration"})
+_STYLE_VALUE = re.compile(r"[a-z0-9 \-]{1,40}", re.IGNORECASE)
+
+# A browser drops these from an address before reading its scheme.
+_IGNORED_IN_SCHEME = re.compile(r"[\x00-\x20]+")
+_SCHEME = re.compile(r"([a-z][a-z0-9+.\-]*):", re.IGNORECASE)
+_INLINE_IMAGE = re.compile(r"data:image/(png|jpe?g|gif|webp|avif|bmp);base64,", re.IGNORECASE)
+
+
+def _safe_address(value: str, *, image: bool) -> bool:
+    """Whether a browser would only ever fetch *value*, never run it."""
+    compact = _IGNORED_IN_SCHEME.sub("", value)
+    scheme = _SCHEME.match(compact)
+    if scheme is None:
+        return True  # relative: a path, a fragment, or ``//host/path``
+    name = scheme.group(1).lower()
+    if name in ("http", "https"):
+        return True
+    if image:
+        return _INLINE_IMAGE.match(compact) is not None
+    return name == "mailto"
+
+
+def _safe_style(value: str) -> str:
+    kept = []
+    for declaration in value.split(";"):
+        name, _, setting = declaration.partition(":")
+        name, setting = name.strip().lower(), setting.strip()
+        if name in _STYLE_PROPERTIES and _STYLE_VALUE.fullmatch(setting):
+            kept.append(f"{name}:{setting}")
+    return ";".join(kept)
+
+
+def _attributes(tag: Tag) -> str:
+    allowed = _TAG_ATTRS.get(tag.name, frozenset())
+    parts = []
+    for name, raw in tag.attrs.items():
+        name = name.lower()
+        value = " ".join(raw) if isinstance(raw, list) else str(raw if raw is not None else "")
+        if name == "style":
+            value = _safe_style(value)
+            kept = bool(value)
+        elif name in ("href", "src"):
+            kept = name in allowed and _safe_address(value, image=name == "src")
+        else:
+            kept = name in allowed or name in _ANY_TAG_ATTRS
+        if kept:
+            parts.append(f' {name}="{escape(value, quote=True)}"')
+    return "".join(parts)
+
+
+def safe_html(html: str | None) -> str:
+    """*html* with only harmless markup left. Text is never lost, except what is
+    inside a tag that is dropped whole, such as a script or a form."""
+    if not html:
+        return ""
+    soup = BeautifulSoup(html, "html.parser")
+    parts: list[str] = []
+    stack: list[tuple[Iterator[PageElement], str]] = [(iter(soup.contents), "")]
+    while stack:
+        children, closing = stack[-1]
+        child = next(children, None)
+        if child is None:
+            parts.append(closing)
+            stack.pop()
+        elif isinstance(child, PreformattedString):
+            pass  # a comment, a doctype, a CDATA section
+        elif isinstance(child, NavigableString):
+            parts.append(escape(str(child), quote=False))
+        elif not isinstance(child, Tag) or child.name in _DROPPED_TAGS:
+            pass
+        elif child.name not in _KEPT_TAGS:
+            stack.append((iter(child.contents), ""))  # unwrapped: its text stays
+        elif child.name in _VOID_TAGS:
+            parts.append(f"<{child.name}{_attributes(child)}/>")
+        else:
+            parts.append(f"<{child.name}{_attributes(child)}>")
+            stack.append((iter(child.contents), f"</{child.name}>"))
+    return "".join(parts)
