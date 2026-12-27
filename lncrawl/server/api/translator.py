@@ -38,6 +38,9 @@ _PUBLIC_GET_PATHS = frozenset(
 )
 
 
+_FORWARDED_PREFIX = b"x-forwarded-prefix"
+
+
 def _mount_relative_path(scope: Scope) -> str:
     """Starlette keeps the full path in scope and the mount prefix in root_path."""
     full_path: str = scope.get("path") or "/"
@@ -85,6 +88,11 @@ class TranslatorDashboard:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
+
+        # Translator versions before 0.4.0 let this header move the path their router matches,
+        # so a request approved here as "/static/..." would be served as an API route.
+        scope = dict(scope)
+        scope["headers"] = [h for h in scope["headers"] if h[0] != _FORWARDED_PREFIX]
 
         path = _mount_relative_path(scope)
         method: str = scope.get("method", "GET")
