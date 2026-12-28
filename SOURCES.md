@@ -18,7 +18,7 @@ The link next to each source opens the definition that reads it.
 ## Sources
 <!-- auto generated supported sources list -->
 
-We are supporting 592 sources, each with a [definition](https://github.com/lncrawl/sources) of its own.
+We are supporting 593 sources, each with a [definition](https://github.com/lncrawl/sources) of its own.
 
 ### `ar` Arabic
 
@@ -1040,7 +1040,7 @@ We are supporting 592 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://mainichitl.com/" target="_blank">https://mainichitl.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/mainichitl.com.yaml">mainichitl.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://mandarinmikan.wordpress.com/" target="_blank">https://mandarinmikan.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/mandarinmikan.wordpress.com.yaml">mandarinmikan.wordpress.com.yaml</a></td>
 </tr>
@@ -1820,7 +1820,7 @@ We are supporting 592 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://suzurantranslations.wordpress.com/" target="_blank">https://suzurantranslations.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/suzurantranslations.wordpress.com.yaml">suzurantranslations.wordpress.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://sweetdreamstranslations.blogspot.com/" target="_blank">https://sweetdreamstranslations.blogspot.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/sweetdreamstranslations.blogspot.com.yaml">sweetdreamstranslations.blogspot.com.yaml</a></td>
 </tr>
@@ -2076,7 +2076,7 @@ We are supporting 592 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://wuxiaspot.com/" target="_blank">https://wuxiaspot.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaspot.com.yaml">wuxiaspot.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://wuxiaworld.com/" target="_blank">https://wuxiaworld.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/wuxiaworld.com.yaml">wuxiaworld.com.yaml</a></td>
 </tr>
@@ -2515,6 +2515,10 @@ We are supporting 592 sources, each with a [definition](https://github.com/lncra
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://twkan.com/" target="_blank">https://twkan.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/twkan.com.yaml">twkan.com.yaml</a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://uaa.com/" target="_blank">https://uaa.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/uaa.com.yaml">uaa.com.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://uukanshu.cc/" target="_blank">https://uukanshu.cc/</a></td>
