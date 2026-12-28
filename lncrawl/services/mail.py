@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 import contextlib
 from email.mime.text import MIMEText
 from functools import cached_property
@@ -172,6 +173,21 @@ class MailService:
             raise
         except Exception as e:
             raise ServerErrors.email_send_failure from e
+
+    def in_background(self, send: Callable[[], None]) -> None:
+        """Run *send* on a thread of its own, and only log what goes wrong.
+
+        For a mail that anybody can ask for: the request is answered at once, so that
+        neither its time nor an error tells whether there was a mail to send.
+        """
+
+        def run() -> None:
+            try:
+                send()
+            except Exception as e:
+                logger.error(f"Failed to send an email. {e!r}", exc_info=ctx.logger.is_debug)
+
+        Thread(target=run, name="mail", daemon=True).start()
 
     def send_invite(
         self,

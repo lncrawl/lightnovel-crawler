@@ -155,7 +155,7 @@ def reset_password_with_token(
 def send_otp(
     user: User = Security(ensure_user),
 ) -> TokenResponse:
-    token = ctx.users.send_otp(user.email)
+    token = ctx.users.send_otp(user)
     return TokenResponse(token=token)
 
 
@@ -194,7 +194,5 @@ def send_invite(
     user: User = Security(ensure_user),
     body: SendInviteRequest = Body(description="The invite request"),
 ) -> bool:
-    if ctx.users.get_user_exists(body.email):
-        raise ServerErrors.user_exists
-    ctx.users.send_invite_email(user, body.email)
+    ctx.users.invite(user, body.email)
     return True

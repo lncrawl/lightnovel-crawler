@@ -73,8 +73,21 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   `setup_admin` takes care not to: a new hash is a new print. A token without `pwd` is from
   before 4.16 and is still taken (`_is_current`).
 - The desktop window gets its login in `?authToken=`, on the command line of the browser,
-  so `LocalServer.url()` makes it last five minutes. The web UI swaps it for a usual one with
+  so `LocalServer.url()` makes it last ten minutes. The web UI swaps it for a usual one with
   its first `GET /api/auth/me`.
+- The code mailed by `POST /api/auth/me/send-otp` comes with a token of the `verify` use.
+  The token holds an HMAC of the code made with the token key (`_code_print`), never a
+  plain hash: six digits can all be tried against a hash at home. `verify_otp` counts the
+  tries of a code and `send_otp` the codes of a user, with `Attempts`
+  (`utils/attempts.py`), which counts in memory, for each process by itself. Use it for
+  anything else that can be guessed or asked for over and over.
+- A route that takes an email address from a stranger must not tell whether it has an
+  account: not by its answer, its time, or an error of the mail server. `verify` answers
+  `wrong_login` for both and checks a dummy hash when there is no user.
+  `send_password_reset_link` always succeeds and sends on a thread
+  (`ctx.mail.in_background`). `invite` mails "you already have an account" in place of the
+  invitation. `POST /api/auth/signup` is the one left: it makes the account at once, so it
+  says when the address is taken, to someone who holds an invitation.
 - `SecurityHeaders` (`server/middleware/headers.py`) adds `nosniff`, a referrer policy and
   "no framing by other sites" to every response. `/api/translator` is the exception to the
   framing part, as the web UI shows it in a frame.

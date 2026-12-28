@@ -2,6 +2,7 @@ import builtins
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 import hashlib
+import hmac
 import logging
 import secrets
 from typing import Any
@@ -24,6 +25,7 @@ from ..server.models import (
     SignupRequest,
     UpdateRequest,
 )
+from ..utils.attempts import Attempts
 from ..utils.time_utils import current_timestamp
 
 logger = logging.getLogger(__name__)
@@ -35,6 +37,10 @@ URL_TOKEN_LSP = "lsp"
 #: The token in the link of a password reset mail. It sets a new password and nothing else.
 URL_TOKEN_RESET = "reset"
 
+#: The token that goes with a code sent by mail. With the code it proves that the address
+#: is the user's, and it opens nothing.
+TOKEN_USE_VERIFY = "verify"
+
 # Not a setting: one that the key does not fit would stop every sign-in
 _TOKEN_ALGORITHM = "HS256"
 
@@ -45,12 +51,24 @@ _LSP_TOKEN_SECONDS = 60
 _MAIL_TOKEN_SECONDS = 30 * 24 * 3600
 # The mail says so: `assets/emails/repass.html.j2`
 _RESET_TOKEN_SECONDS = 5 * 60
+# Reset mails wait their turn on a thread each. This is how many one account can have waiting.
+_RESET_MAILS = 3
+_RESET_MAILS_SECONDS = 15 * 60
+# The mail says so: `assets/emails/otp.html.j2`
+_CODE_MINUTES = 5
+# A code is one of a million. Five tries at each of five codes an hour leave a guesser
+# one chance in 40,000 an hour, and the owner of the address a mail for every code.
+_CODE_TRIES = 5
+_CODES_PER_HOUR = 5
 
 
 class UserService:
     def __init__(self) -> None:
         self._admin: User | None = None
         self._default_password_refused = False
+        self._codes_sent = Attempts(_CODES_PER_HOUR, 3600)
+        self._code_tries = Attempts(_CODE_TRIES, _CODE_MINUTES * 60 + 60)
+        self._reset_mails = Attempts(_RESET_MAILS, _RESET_MAILS_SECONDS)
         self._passlib = CryptContext(
             schemes=["argon2"],
             deprecated="auto",
@@ -383,9 +401,11 @@ class UserService:
             q = sq.select(User).where(User.email == creds.email)
             user = sess.exec(q).first()
             if not user:
-                raise ServerErrors.no_such_user
+                # The answer of a wrong password, constant time
+                self._passlib.dummy_verify()
+                raise ServerErrors.wrong_login
             if not self._check(creds.password, user.password):
-                raise ServerErrors.unauthorized
+                raise ServerErrors.wrong_login
             if not user.is_active:
                 raise ServerErrors.inactive_user
             return user
@@ -470,53 +490,93 @@ class UserService:
 
             sess.commit()
 
-    def send_otp(self, email: str) -> str:
-        with ctx.db.session() as sess:
-            user = sess.exec(sq.select(User).where(User.email == email).limit(1)).first()
-            if user and user.is_verified:
-                raise ServerErrors.email_already_verified
+    def send_otp(self, user: User) -> str:
+        """Mail a code to the address of *user*. The token that is returned goes back with it."""
+        if user.is_verified:
+            raise ServerErrors.email_already_verified
+        if not self._codes_sent.take(user.id):
+            raise ServerErrors.too_many_codes
 
-        otp = str(secrets.randbelow(1000000)).zfill(6)
-        ctx.mail.send_otp(email, otp)
+        code = str(secrets.randbelow(1000000)).zfill(6)
+        ctx.mail.send_otp(user.email, code)
 
+        code_id = secrets.token_urlsafe(12)
         return self.encode_token(
             {
-                "otp": self._hash(otp),
-                "email": email,
+                "sub": user.id,
+                "use": TOKEN_USE_VERIFY,
+                "email": user.email,
+                "jti": code_id,
+                "code": self._code_print(code_id, code),
             },
-            5,
+            _CODE_MINUTES,
         )
 
-    def verify_otp(self, token: str, input_otp: str) -> None:
-        payload = self.decode_token(token)
-        email = payload.get("email")
-        if not email:
-            raise ServerErrors.not_found
+    @staticmethod
+    def _code_print(code_id: str, code: str) -> str:
+        """What a token holds of its code.
 
-        hashed_otp = payload.get("otp") or ""
-        if not self._check(input_otp, hashed_otp):
+        Made with the key of the server. Without it nobody can tell which of the million
+        codes fits, so every guess has to be sent here, where they are counted.
+        """
+        key = ctx.secrets.get_token_key()
+        return hmac.new(key, f"email-code:{code_id}:{code}".encode(), hashlib.sha256).hexdigest()
+
+    def verify_otp(self, token: str, code: str) -> None:
+        try:
+            payload = self.decode_token(token)
+        except ServerError as e:
+            raise ServerErrors.code_expired from e
+        user_id = payload.get("sub")
+        code_id = payload.get("jti")
+        if payload.get("use") != TOKEN_USE_VERIFY or not user_id or not code_id:
+            raise ServerErrors.code_expired
+
+        if not self._code_tries.take(str(code_id)):
+            raise ServerErrors.too_many_wrong_codes
+        print_ = self._code_print(str(code_id), code.strip())
+        if not secrets.compare_digest(print_, str(payload.get("code") or "")):
             raise ServerErrors.wrong_otp
 
-        self.set_verified(email)
+        user = self.get(user_id)
+        if user.email != payload.get("email"):
+            raise ServerErrors.code_expired
+        self.set_verified(user.email)
 
     def send_password_reset_link(self, email: str) -> None:
+        """Mail a reset link to *email*, if an account that is in use has that address.
+
+        Anybody can ask, so the caller is told nothing: not whether there is an account,
+        and not by how long this takes or whether the mail could be sent.
+        """
         with ctx.db.session() as sess:
             q = sq.select(User).where(User.email == email)
             user = sess.exec(q).first()
-            if not user:
-                raise ServerErrors.no_such_user
-            if not user.is_active:
-                raise ServerErrors.inactive_user
+        if not user or not user.is_active:
+            return
+        if not self._reset_mails.take(user.id):
+            return
 
         token = self.generate_reset_token(user)
         base_url = ctx.config.server.base_url
         link = f"{base_url}/reset-password?token={token}"
-        ctx.mail.send_reset_password_link(email, link)
+        ctx.mail.in_background(lambda: ctx.mail.send_reset_password_link(email, link))
 
     def get_user_exists(self, email: str) -> bool:
         with ctx.db.session() as sess:
             stmt = sq.select(sq.func.count()).where(User.email == email)
             return sess.exec(stmt).one() != 0
+
+    def invite(self, inviter: User, email: str) -> None:
+        """Mail an invitation of *inviter* to *email*.
+
+        Who has an account already is told so, in a mail too, and the inviter is told
+        nothing of it: the answer would say whose address is on this server.
+        """
+        if self.get_user_exists(email):
+            ctx.mail.send_account_exists(email)
+        else:
+            self.send_invite_email(inviter, email)
 
     def send_invite_email(
         self,
