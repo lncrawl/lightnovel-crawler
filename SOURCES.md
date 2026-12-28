@@ -132,7 +132,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://ancientheartloss.wordpress.com/" target="_blank">https://ancientheartloss.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/ancientheartloss.wordpress.com.yaml">ancientheartloss.wordpress.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://archiveofourown.org/" target="_blank">https://archiveofourown.org/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/archiveofourown.org.yaml">archiveofourown.org.yaml</a></td>
 </tr>
@@ -168,7 +168,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://awanderingpotato.com/" target="_blank">https://awanderingpotato.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/awanderingpotato.com.yaml">awanderingpotato.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://azurechronicles.com/" target="_blank">https://azurechronicles.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/azurechronicles.com.yaml">azurechronicles.com.yaml</a></td>
 </tr>
@@ -328,11 +328,11 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://chireads.com/" target="_blank">https://chireads.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/chireads.com.yaml">chireads.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://cindertl.com/" target="_blank">https://cindertl.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/cindertl.com.yaml">cindertl.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://citrusaurora.com/" target="_blank">https://citrusaurora.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/citrusaurora.com.yaml">citrusaurora.com.yaml</a></td>
 </tr>
@@ -500,7 +500,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://dummynovels.com/" target="_blank">https://dummynovels.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/dummynovels.com.yaml">dummynovels.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://duskblossoms.com/" target="_blank">https://duskblossoms.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/duskblossoms.com.yaml">duskblossoms.com.yaml</a></td>
 </tr>
@@ -528,7 +528,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://ensjtrans.wordpress.com/" target="_blank">https://ensjtrans.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/ensjtrans.wordpress.com.yaml">ensjtrans.wordpress.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://eternalune.com/" target="_blank">https://eternalune.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/eternalune.com.yaml">eternalune.com.yaml</a></td>
 </tr>
@@ -600,7 +600,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://foolishtranslationss.wordpress.com/" target="_blank">https://foolishtranslationss.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/foolishtranslationss.wordpress.com.yaml">foolishtranslationss.wordpress.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://forum.questionablequesting.com/" target="_blank">https://forum.questionablequesting.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/forum.questionablequesting.com.yaml">forum.questionablequesting.com.yaml</a></td>
 </tr>
@@ -1012,7 +1012,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://localizermeerkat.pages.dev/" target="_blank">https://localizermeerkat.pages.dev/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/localizermeerkat.pages.dev.yaml">localizermeerkat.pages.dev.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lorenovels.com/" target="_blank">https://lorenovels.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/lorenovels.com.yaml">lorenovels.com.yaml</a></td>
 </tr>
@@ -1156,7 +1156,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://moonlaxnovel.wordpress.com/" target="_blank">https://moonlaxnovel.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlaxnovel.wordpress.com.yaml">moonlaxnovel.wordpress.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://moonlightteatime.com/" target="_blank">https://moonlightteatime.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/moonlightteatime.com.yaml">moonlightteatime.com.yaml</a></td>
 </tr>
@@ -1452,7 +1452,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://panda-translations.com/" target="_blank">https://panda-translations.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/panda-translations.com.yaml">panda-translations.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pasteltales.com/" target="_blank">https://pasteltales.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/pasteltales.com.yaml">pasteltales.com.yaml</a></td>
 </tr>
@@ -2264,7 +2264,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://kakuyomu.jp/" target="_blank">https://kakuyomu.jp/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/kakuyomu.jp.yaml">kakuyomu.jp.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://pixiv.net/" target="_blank">https://pixiv.net/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/pixiv.net.yaml">pixiv.net.yaml</a></td>
 </tr>
