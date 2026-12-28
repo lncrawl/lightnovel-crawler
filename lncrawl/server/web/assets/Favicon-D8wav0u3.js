@@ -1,1 +1,0 @@
-import{N as e,W as t}from"./index-BT0S-BRT.js";import{at as n}from"./vendor-antd-DntL2l74.js";import{h as r}from"./vendor-react-Cfhj485X.js";var i=r(),a=({url:r,...a})=>{let o=t(r);return i.jsx(n,{size:24,icon:i.jsx(e,{}),...a,src:o})};export{a as t};
