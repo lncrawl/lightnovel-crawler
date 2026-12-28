@@ -20,7 +20,7 @@ from ..models import (
     UpdateRequest,
     UserActivityStats,
 )
-from ..security import bearer_auth, ensure_user
+from ..security import bearer_auth, ensure_user, keep_signed_in
 
 # The root router
 router = APIRouter()
@@ -117,10 +117,13 @@ def self_name_update(
 
 @router.put("/me/password", summary="Update current user password")
 def self_password_update(
+    response: Response,
     user: User = Security(ensure_user),
+    bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
     body: PasswordUpdateRequest = Body(description="The update request"),
 ) -> bool:
     ctx.users.change_password(user, body)
+    keep_signed_in(response, bearer)
     return True
 
 

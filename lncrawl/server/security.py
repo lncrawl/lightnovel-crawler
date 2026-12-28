@@ -1,7 +1,7 @@
 from ipaddress import IPv4Address, IPv6Address, ip_address
 from urllib.parse import urlsplit
 
-from fastapi import Query, Request, Security
+from fastapi import Query, Request, Response, Security
 from fastapi.security import (
     HTTPAuthorizationCredentials,
     HTTPBasic,
@@ -70,6 +70,20 @@ def ensure_static_user(
     if not user.is_active:
         raise ServerErrors.inactive_user
     return user
+
+
+def keep_signed_in(response: Response, bearer: HTTPAuthorizationCredentials | None) -> None:
+    """Give the session that has just changed its own password a login to go on with.
+
+    The change ends every login made before it, and the one of this request is among
+    them. The new one goes where the web app looks for a renewed login. A caller that
+    signed in with its password, and not a token, has nothing to renew.
+    """
+    if bearer is None:
+        return
+    renewed = ctx.users.renew_after_password_change(bearer.credentials)
+    if renewed:
+        response.headers["X-Refresh-Token"] = renewed
 
 
 def ensure_admin(

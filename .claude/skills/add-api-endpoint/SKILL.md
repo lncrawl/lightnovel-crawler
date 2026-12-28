@@ -64,6 +64,17 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   refuses it once the password it was sent for is gone. Its failures are 403
   (`reset_link_invalid`), as the web UI logs out on a 401. Anything else that a mail or a
   link lets a visitor do gets its own `use` the same way.
+- A login token carries `pwd`, a print of the stored password hash (`_password_mark`), and
+  `verify_token` and `refresh_token` refuse one whose print is not the current one. So a new
+  password ends every login made before it, with no table of sessions. A route that lets a
+  user change their own password calls `keep_signed_in(response, bearer)` (`security.py`)
+  after the change: it sends a login for the new password in `X-Refresh-Token`, which the
+  web UI takes from any response. Never rehash a password that did not change, as
+  `setup_admin` takes care not to: a new hash is a new print. A token without `pwd` is from
+  before 4.16 and is still taken (`_is_current`).
+- The desktop window gets its login in `?authToken=`, on the command line of the browser,
+  so `LocalServer.url()` makes it last five minutes. The web UI swaps it for a usual one with
+  its first `GET /api/auth/me`.
 - `SecurityHeaders` (`server/middleware/headers.py`) adds `nosniff`, a referrer policy and
   "no framing by other sites" to every response. `/api/translator` is the exception to the
   framing part, as the web UI shows it in a frame.

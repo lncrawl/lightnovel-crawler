@@ -1,10 +1,11 @@
-from fastapi import APIRouter, Body, Path, Query, Security
+from fastapi import APIRouter, Body, Path, Query, Response, Security
+from fastapi.security import HTTPAuthorizationCredentials
 
 from ...context import ctx
 from ...dao import User
 from ...exceptions import ServerErrors
 from ..models import CreateRequest, Paginated, UpdateRequest, UserActivityStats
-from ..security import ensure_user
+from ..security import bearer_auth, ensure_user, keep_signed_in
 
 # The root router
 router = APIRouter()
@@ -48,7 +49,9 @@ def get_user(
 
 @router.put("/{user_id}", summary="Update the user")
 def update_user(
+    response: Response,
     user: User = Security(ensure_user),
+    bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
     body: UpdateRequest = Body(
         default=...,
         description="The signup request",
@@ -59,6 +62,8 @@ def update_user(
         body.role = None
         body.is_active = None
     ctx.users.update(user_id, body)
+    if user_id == user.id and body.password is not None:
+        keep_signed_in(response, bearer)
     return True
 
 

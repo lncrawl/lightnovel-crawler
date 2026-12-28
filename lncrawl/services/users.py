@@ -62,6 +62,12 @@ class UserService:
     def _check(self, plain: str, hashed: str) -> bool:
         return self._passlib.verify(plain, hashed)
 
+    def _still_fits(self, plain: str, hashed: str) -> bool:
+        try:
+            return self._check(plain, hashed)
+        except ValueError:
+            return False  # what is stored is not a hash this can read
+
     def setup_admin(self) -> None:
         email = ctx.config.app.admin_email
         password = ctx.config.app.admin_password
@@ -80,7 +86,8 @@ class UserService:
                 sess.add(user)
             else:
                 logger.info("Updating admin user")
-                user.password = self._hash(password)
+                if not self._still_fits(password, user.password):
+                    user.password = self._hash(password)
                 user.role = UserRole.ADMIN
                 user.tier = UserTier.VIP
                 user.is_active = True
@@ -130,8 +137,25 @@ class UserService:
             "sub": user.id,
             "scopes": list(token_scopes),
             "auth_time": int(datetime.now(UTC).timestamp()),
+            "pwd": self._password_mark(user),
         }
         return self.encode_token(payload, expiry_minutes)
+
+    def _is_current(self, payload: dict[str, Any], user: User) -> bool:
+        """Whether a login was made for the password the user has now.
+
+        A login names its password by a mark. When the password changes, by its owner, by
+        a reset link or by an admin, every login of before stops working, so that a user
+        who changes it to lock somebody out does lock them out.
+
+        A login from before version 4.16 has no mark and is taken as it is. Such a one
+        runs out by itself, in a week unless the server was set otherwise, and gets a mark
+        when it is renewed. Refuse it here once those are gone.
+        """
+        mark = payload.get("pwd")
+        if mark is None:
+            return True
+        return secrets.compare_digest(str(mark), self._password_mark(user))
 
     def generate_url_token(self, user: User, use: str) -> str:
         """A token that is safe to put in an address, because it opens only *use*.
@@ -220,8 +244,7 @@ class UserService:
         if not user_id or payload.get("use"):
             return None
 
-        # Absolute session cap: stop sliding once the original sign-in is too old, so a
-        # leaked token cannot be kept alive forever by periodically calling /me.
+        # Absolute session cap: no renew if the original sign-in is too old
         auth_time = payload.get("auth_time")
         max_lifetime = ctx.config.server.session_max_lifetime
         if auth_time and max_lifetime:
@@ -229,25 +252,39 @@ class UserService:
             if age_minutes > max_lifetime:
                 return None
 
-        # Re-derive role/tier from the live user so a demotion or deactivation takes
-        # effect on the next refresh instead of being frozen at sign-in time. Non-DB
-        # scopes granted at token creation (e.g. LOCAL) are preserved.
         try:
             user = self.get(user_id)
         except ServerError:
             return None
-        if not user.is_active:
+        if not user.is_active or not self._is_current(payload, user):
             return None
+        return self._renew(payload, user)
+
+    def _renew(self, payload: dict[str, Any], user: User) -> str:
+        """The same sign-in for a new while, as the user is now."""
         prior_scopes = set(payload.get("scopes", []))
         token_scopes: set[Any] = {s for s in prior_scopes if s == UserRole.LOCAL}
         token_scopes.add(user.role)
         token_scopes.add(user.tier)
         new_payload = {
-            "sub": user_id,
+            "sub": user.id,
             "scopes": list(token_scopes),
-            "auth_time": auth_time,
+            "auth_time": payload.get("auth_time"),
+            "pwd": self._password_mark(user),
         }
         return self.encode_token(new_payload)
+
+    def renew_after_password_change(self, token: str) -> str | None:
+        """A login in place of *token*, for the session that has just changed its password.
+
+        The change ends every login of before, and that includes the one it was made with.
+        Only for a token that was checked before the change: this does not look at its mark.
+        """
+        payload = self.decode_token(token)
+        user_id = payload.get("sub")
+        if not user_id or payload.get("use"):
+            return None
+        return self._renew(payload, self.get(user_id))
 
     def verify_token(self, token: str, required_scopes: Iterable[str] = ()) -> User:
         payload = self.decode_token(token)
@@ -258,7 +295,10 @@ class UserService:
             raise ServerErrors.unauthorized
         if any(scope not in token_scopes for scope in required_scopes):
             raise ServerErrors.forbidden
-        return self.get(user_id)
+        user = self.get(user_id)
+        if not self._is_current(payload, user):
+            raise ServerErrors.unauthorized
+        return user
 
     def count(self) -> int:
         with ctx.db.session() as sess:

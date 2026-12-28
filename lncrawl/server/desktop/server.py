@@ -47,9 +47,12 @@ class LocalServer:
 
     def url(self) -> str:
         """The address of the app, with a token that signs the window in."""
+        # It is on the command line of the browser and in its history, so it lasts only
+        # as long as the window needs to open. The web app swaps it for a renewed one
+        # with its first request, and goes on with that.
         token = ctx.users.generate_token(
             user=ctx.users.get_admin(),
-            expiry_minutes=1 * 365 * 24 * 60,  # 1 year
+            expiry_minutes=10,
             scopes=[UserRole.LOCAL],
         )
         return f"http://{self.host}:{self.port}/?authToken={token}"
