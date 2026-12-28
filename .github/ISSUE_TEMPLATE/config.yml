@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Report a broken site
+    url: https://github.com/lncrawl/sources/issues/new?template=broken-source.yml
+    about: A site fails, or gives wrong data or missing chapters. A bot there reads the report and tries to fix it.
   - name: Request a new site
     url: https://github.com/lncrawl/sources/issues/new?template=new-source.yml
     about: Sources live in lncrawl/sources. Send a link to one novel and it is tried right away.
