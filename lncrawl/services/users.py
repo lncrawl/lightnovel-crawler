@@ -1,6 +1,7 @@
 import builtins
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
+import hashlib
 import logging
 import secrets
 from typing import Any
@@ -31,6 +32,8 @@ logger = logging.getLogger(__name__)
 #: icons of `/api/meta/favicon`, or the language server for a minute.
 URL_TOKEN_STATIC = "static"
 URL_TOKEN_LSP = "lsp"
+#: The token in the link of a password reset mail. It sets a new password and nothing else.
+URL_TOKEN_RESET = "reset"
 
 # Not a setting: one that the key does not fit would stop every sign-in
 _TOKEN_ALGORITHM = "HS256"
@@ -40,6 +43,8 @@ _STATIC_TOKEN_WINDOW = 6 * 3600
 _LSP_TOKEN_SECONDS = 60
 # A mail is opened days after it was sent
 _MAIL_TOKEN_SECONDS = 30 * 24 * 3600
+# The mail says so: `assets/emails/repass.html.j2`
+_RESET_TOKEN_SECONDS = 5 * 60
 
 
 class UserService:
@@ -151,6 +156,56 @@ class UserService:
         """A token for the download links of a mail. It opens files only, for 30 days."""
         exp = int(datetime.now(UTC).timestamp()) + _MAIL_TOKEN_SECONDS
         return self.encode_claims({"sub": user.id, "use": URL_TOKEN_STATIC, "exp": exp})
+
+    def generate_reset_token(self, user: User) -> str:
+        """A token for the link of a password reset mail. It sets a new password, once.
+
+        It is not a login: whoever reads the link in a mailbox, a log or a history gets
+        nothing else with it. It names the password it was sent for, so it is spent when
+        that password is gone, by this link or any other way.
+        """
+        exp = int(datetime.now(UTC).timestamp()) + _RESET_TOKEN_SECONDS
+        return self.encode_claims(
+            {
+                "sub": user.id,
+                "use": URL_TOKEN_RESET,
+                # for the page that asks for the new password, to show whose it is
+                "email": user.email,
+                "pwd": self._password_mark(user),
+                "exp": exp,
+            }
+        )
+
+    @staticmethod
+    def _password_mark(user: User) -> str:
+        """A short print of the stored hash. It changes with the password and tells nothing of it."""
+        return hashlib.sha256(user.password.encode()).hexdigest()[:16]
+
+    def reset_password(self, token: str, password: str) -> None:
+        """Set a new password with the token of a reset link, and nothing but such a token.
+
+        The link reached the mailbox, so the address is the user's: it is marked verified.
+        """
+        try:
+            payload = self.decode_token(token)
+        except ServerError as e:
+            raise ServerErrors.reset_link_invalid from e
+        user_id = payload.get("sub")
+        if not user_id or payload.get("use") != URL_TOKEN_RESET:
+            raise ServerErrors.reset_link_invalid
+        with ctx.db.session() as sess:
+            user = sess.get(User, user_id)
+            if not user:
+                raise ServerErrors.reset_link_invalid
+            if not user.is_active:
+                raise ServerErrors.inactive_user
+            mark = str(payload.get("pwd") or "")
+            if not secrets.compare_digest(mark, self._password_mark(user)):
+                raise ServerErrors.reset_link_invalid
+            user.password = self._hash(password)
+            sess.commit()
+            email = user.email
+        self.set_verified(email)
 
     def verify_url_token(self, token: str, use: str) -> User:
         payload = self.decode_token(token)
@@ -413,7 +468,7 @@ class UserService:
             if not user.is_active:
                 raise ServerErrors.inactive_user
 
-        token = self.generate_token(user, 5)
+        token = self.generate_reset_token(user)
         base_url = ctx.config.server.base_url
         link = f"{base_url}/reset-password?token={token}"
         ctx.mail.send_reset_password_link(email, link)

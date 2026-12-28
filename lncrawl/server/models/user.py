@@ -57,7 +57,7 @@ class ForgotPasswordRequest(BaseModel):
 
 
 class ResetPasswordRequest(BaseModel):
-    password: str | None = Field(default=None, description="User password")
+    password: str = Field(min_length=1, description="The new password")
 
 
 class PutNotificationRequest(BaseModel):

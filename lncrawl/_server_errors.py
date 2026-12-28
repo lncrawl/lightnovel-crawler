@@ -110,6 +110,11 @@ class ServerErrors:
         status.HTTP_403_FORBIDDEN,
         "Token expired",
     )
+    # Not a 401, which the web app takes for a login that ended
+    reset_link_invalid = _se(
+        status.HTTP_403_FORBIDDEN,
+        "This reset link has expired or was already used",
+    )
     inactive_user = _se(
         status.HTTP_403_FORBIDDEN,
         "User is inactive",

@@ -132,14 +132,19 @@ def send_password_reset_link(
     return True
 
 
-@router.post("/reset-password-with-token", summary="Verify token and change password")
+@router.post(
+    "/reset-password-with-token",
+    summary="Set a new password with the token of a reset link",
+)
 def reset_password_with_token(
-    user: User = Security(ensure_user),
+    bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
     body: ResetPasswordRequest = Body(description="The request body"),
 ) -> bool:
-    request = UpdateRequest(password=body.password)
-    ctx.users.update(user.id, request)
-    ctx.users.set_verified(user.email)
+    # Not `ensure_user`: a login must not be enough here, or whoever holds one could set
+    # a password without knowing the current one, which `PUT /me/password` asks for.
+    if not bearer:
+        raise ServerErrors.reset_link_invalid
+    ctx.users.reset_password(bearer.credentials, body.password)
     return True
 
 
