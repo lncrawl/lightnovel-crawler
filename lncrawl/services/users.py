@@ -34,6 +34,8 @@ URL_TOKEN_LSP = "lsp"
 _STATIC_TOKEN_WINDOW = 6 * 3600
 # Long enough to open the connection it was asked for, and no use after that
 _LSP_TOKEN_SECONDS = 60
+# A mail is opened days after it was sent
+_MAIL_TOKEN_SECONDS = 30 * 24 * 3600
 
 
 class UserService:
@@ -135,6 +137,11 @@ class UserService:
         else:
             raise ServerErrors.forbidden
         return self.encode_claims({"sub": user.id, "use": use, "exp": exp})
+
+    def generate_mail_token(self, user: User) -> str:
+        """A token for the download links of a mail. It opens files only, for 30 days."""
+        exp = int(datetime.now(UTC).timestamp()) + _MAIL_TOKEN_SECONDS
+        return self.encode_claims({"sub": user.id, "use": URL_TOKEN_STATIC, "exp": exp})
 
     def verify_url_token(self, token: str, use: str) -> User:
         payload = self.decode_token(token)

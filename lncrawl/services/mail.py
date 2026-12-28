@@ -239,7 +239,11 @@ class MailService:
             return
 
         novel = ctx.novels.get(novel_id)
-        artifacts = ctx.artifacts.list_latest(novel.id)
+        latest = ctx.artifacts.list_latest(
+            novel.id,
+            language=job.extra.get("language"),
+            volume=job.extra.get("volume"),
+        )
 
         base_url = ctx.config.server.base_url
         job_url = f"{base_url}/job/{job.id}"
@@ -250,7 +254,7 @@ class MailService:
         # A synopsis is markup. Only its text goes into the mail, cut after the tags are gone.
         novel_synopsis = Markup(novel.synopsis or "").striptags()
 
-        token = ctx.users.generate_token(user, 30 * 24 * 60)
+        token = ctx.users.generate_mail_token(user)
         artifacts = [
             {
                 "format": str(item.format),
@@ -258,7 +262,8 @@ class MailService:
                 "name": ctx.files.resolve(item.output_file).name,
                 "url": f"{base_url}/static/{item.output_file}?token={token}",
             }
-            for item in artifacts
+            for item in latest
+            if item.updated_at >= job.created_at
         ]
 
         if len(novel_synopsis) > 300:
