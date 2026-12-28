@@ -10,7 +10,6 @@ import os
 from pathlib import Path
 import time
 from typing import Annotated, Any, TypeVar, cast
-import uuid
 
 import dotenv
 import typer
@@ -985,31 +984,17 @@ class ServerConfig(_Section):
         self._set("base_url", v)
 
     @property
-    def token_secret(self) -> Annotated[str, Sensitive]:
+    def token_secret(self) -> Annotated[str, Sensitive, Hidden]:
         """JWT Token Secret.
 
-        Private value used to sign login sessions. If you do not set one, the app generates and
-        remembers a random value for you; set it yourself if several servers must agree on the
-        same secret.
+        The key that signed login sessions before 4.16.0. It is copied to the database at the
+        first start, and has no effect after that.
         """
-        return self._get("token_secret", lambda: str(uuid.uuid4()))
+        return self._get("token_secret", "")
 
     @token_secret.setter
     def token_secret(self, v: str) -> None:
         self._set("token_secret", v)
-
-    @property
-    def token_algo(self) -> str:
-        """JWT Signing Algorithm.
-
-        Cryptographic method used to sign session tokens. The usual default `HS256` is fine for
-        most deployments.
-        """
-        return self._get("token_algorithm", "HS256")
-
-    @token_algo.setter
-    def token_algo(self, v: str) -> None:
-        self._set("token_algorithm", v)
 
     @property
     def token_expiry(self) -> int:

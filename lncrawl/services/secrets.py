@@ -1,4 +1,5 @@
 import logging
+from secrets import token_bytes
 from typing import Any
 
 from cryptography.fernet import Fernet
@@ -10,12 +11,16 @@ from ..exceptions import ServerErrors
 from ..server.models import Paginated
 
 SECRET_KEY_ID = "--server-secret-key--"
+TOKEN_KEY_ID = "--token-signing-key--"
+_SERVER_KEYS = frozenset([SECRET_KEY_ID, TOKEN_KEY_ID])
+
 logger = logging.getLogger(__name__)
 
 
 class SecretService:
     def __init__(self) -> None:
         self._secret_key: bytes | None = None
+        self._token_key: bytes | None = None
 
     def setup_secret(self) -> None:
         admin = ctx.users.get_admin()
@@ -31,7 +36,19 @@ class SecretService:
                 )
                 sess.add(secret)
                 sess.commit()
-        self._secret_key = secret.value
+            token_key = sess.get(Secret, TOKEN_KEY_ID)
+            if not token_key:
+                logger.info("Creating token signing key")
+                old_secret = ctx.config.server.token_secret.encode()
+                token_key = Secret(
+                    name=TOKEN_KEY_ID,
+                    user_id=admin.id,
+                    value=old_secret or token_bytes(32),
+                )
+                sess.add(token_key)
+                sess.commit()
+            self._secret_key = secret.value
+            self._token_key = token_key.value
         ctx.site_logins.adopt_shared(admin.id)
 
     def get_secret_key(self) -> bytes:
@@ -39,6 +56,12 @@ class SecretService:
             self.setup_secret()
             assert self._secret_key
         return self._secret_key
+
+    def get_token_key(self) -> bytes:
+        if not self._token_key:
+            self.setup_secret()
+            assert self._token_key
+        return self._token_key
 
     def encrypt(self, value: bytes) -> bytes:
         key = self.get_secret_key()
@@ -62,7 +85,7 @@ class SecretService:
             # Apply filter
             conditions: list[Any] = []
             conditions.append(Secret.user_id == user_id)
-            conditions.append(Secret.name != SECRET_KEY_ID)
+            conditions.append(col(Secret.name).not_in(_SERVER_KEYS))
             if search:
                 conditions.append(col(Secret.name).ilike(f"%{search}%"))
 
@@ -93,7 +116,7 @@ class SecretService:
         name: str,
         value: str,
     ) -> Secret:
-        if name == SECRET_KEY_ID:
+        if name in _SERVER_KEYS:
             raise ServerErrors.invalid_input
         with ctx.db.session() as sess:
             secret = Secret(
@@ -106,7 +129,7 @@ class SecretService:
             return secret
 
     def get(self, user_id: str, name: str) -> Secret:
-        if name == SECRET_KEY_ID:
+        if name in _SERVER_KEYS:
             raise ServerErrors.no_such_secret
         with ctx.db.session() as sess:
             secret = sess.get(Secret, name)
@@ -115,7 +138,7 @@ class SecretService:
             return secret
 
     def delete(self, user_id: str, name: str) -> None:
-        if name == SECRET_KEY_ID:
+        if name in _SERVER_KEYS:
             return
         with ctx.db.session() as sess:
             secret = sess.get(Secret, name)

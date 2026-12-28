@@ -30,6 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- **JWT Signing Algorithm is no longer a setting.** A wrong value stopped every sign-in, the admin's too. It is always `HS256` now. If you had set another one, everyone has to sign in again.
+- **The key that signs logins is kept in the database.** The **JWT Token Secret** in your `config.json` is copied there at the first start, so nobody is signed out. After that the setting has no effect, and it is no longer on the settings page.
 - **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.
 - **Chrome answers browser challenges by default, and Firefox when there is no Chrome.** It was the other way around. To keep Firefox, choose it under **Challenge Solver Browser** in the crawler settings.
 - **Solving a challenge with Chrome no longer needs the `websockets` package.** Firefox still does.

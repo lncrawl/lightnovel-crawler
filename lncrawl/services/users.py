@@ -31,6 +31,9 @@ logger = logging.getLogger(__name__)
 URL_TOKEN_STATIC = "static"
 URL_TOKEN_LSP = "lsp"
 
+# Not a setting: one that the key does not fit would stop every sign-in
+_TOKEN_ALGORITHM = "HS256"
+
 _STATIC_TOKEN_WINDOW = 6 * 3600
 # Long enough to open the connection it was asked for, and no use after that
 _LSP_TOKEN_SECONDS = 60
@@ -82,24 +85,19 @@ class UserService:
         payload: dict[str, Any],
         expiry_minutes: int | None = None,
     ) -> str:
-        key = ctx.config.server.token_secret
-        algorithm = ctx.config.server.token_algo
         default_expiry = ctx.config.server.token_expiry
         minutes = expiry_minutes if expiry_minutes else default_expiry
         payload["exp"] = datetime.now(UTC) + timedelta(minutes=minutes)
-        return jwt.encode(payload, key, algorithm)
+        return self.encode_claims(payload)
 
     def encode_claims(self, payload: dict[str, Any]) -> str:
         """Sign *payload* as it is, with the expiry it already carries."""
-        key = ctx.config.server.token_secret
-        algorithm = ctx.config.server.token_algo
-        return jwt.encode(payload, key, algorithm)
+        return jwt.encode(payload, ctx.secrets.get_token_key(), _TOKEN_ALGORITHM)
 
     def decode_token(self, token: str) -> dict[str, Any]:
         try:
-            key = ctx.config.server.token_secret
-            algorithm = ctx.config.server.token_algo
-            return jwt.decode(token, key, algorithms=[algorithm])
+            key = ctx.secrets.get_token_key()
+            return jwt.decode(token, key, algorithms=[_TOKEN_ALGORITHM])
         except Exception as e:
             raise ServerErrors.unauthorized from e
 
