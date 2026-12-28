@@ -20,12 +20,6 @@ if TYPE_CHECKING:
         ProxyItem,
         SiteLogin,
     )
-    from .feedback import (
-        Feedback,
-        FeedbackCreateRequest,
-        FeedbackRespondRequest,
-        FeedbackUpdateRequest,
-    )
     from .history import ContinueReadingResponse, ReadHistoryNovel
     from .job import (
         FetchChaptersRequest,
@@ -140,11 +134,6 @@ __all__ = [
     "ResetPasswordRequest",
     "PutNotificationRequest",
     "SendInviteRequest",
-    # feedback
-    "Feedback",
-    "FeedbackCreateRequest",
-    "FeedbackUpdateRequest",
-    "FeedbackRespondRequest",
     # history
     "ContinueReadingResponse",
     "ReadHistoryNovel",
@@ -165,10 +154,6 @@ _LAZY: dict[str, str] = {
     "LoginTest": ".crawler",
     "ProxyItem": ".crawler",
     "SiteLogin": ".crawler",
-    "Feedback": ".feedback",
-    "FeedbackCreateRequest": ".feedback",
-    "FeedbackRespondRequest": ".feedback",
-    "FeedbackUpdateRequest": ".feedback",
     "ContinueReadingResponse": ".history",
     "ReadHistoryNovel": ".history",
     "FetchChaptersRequest": ".job",

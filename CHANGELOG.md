@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A new password signs out every other device.** When an admin sets it, the user signs in again everywhere.
 - **The code that proves your email address can no longer be guessed.** It gets five tries, and at most five codes are mailed in an hour.
 - **Signing in and asking for a reset link no longer tell whether an address has an account.**
-- **Proposing a source no longer publishes your email address.** The commit carries your name only. Another user can no longer wipe your open proposal or replace its description, and a feedback search stays within this project.
+- **Proposing a source no longer publishes your email address.** The commit carries your name only. Another user can no longer wipe your open proposal or replace its description.
 - **A web page can no longer sign in to the desktop app** and run code on your machine. The app answers only its own window, whose login address now lasts ten minutes, not a year.
 - **Pages of the app can no longer be shown inside another site, and load scripts only from the app itself.** The code editor no longer comes from a CDN.
 
@@ -40,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A request that fails on a browser challenge says why no browser was used.**
 - **A chapter list that breaks off at a page the site refused is now an error**, not a novel with chapters missing.
 - **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** To open the tor-pool dashboard under a domain name, list the name there.
+- **Feedback is no longer kept in the app.** The **Feedback** link opens the issues page on GitHub, and a link to an old feedback opens its issue there. The `/api/feedback` routes are gone.
 - **Passwords are hashed by `argon2-cffi` itself, and `passlib` is no longer installed.** Passwords stored before work as they did.
 - **Updated** `lncrawl-scraper` to 1.16.0, `lncrawl-sourcelib` to 0.6.0 and `lncrawl-translator` to 0.4.2, or newer.
 

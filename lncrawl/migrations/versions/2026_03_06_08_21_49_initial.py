@@ -5,6 +5,7 @@ Revises:
 Create Date: 2026-03-06 08:21:49.013198
 """
 
+from enum import IntEnum
 from typing import Sequence, Union
 
 from alembic import op
@@ -13,8 +14,6 @@ import sqlmodel as sa
 from sqlmodel.sql.sqltypes import AutoString
 
 from lncrawl.enums import (
-    FeedbackStatus,
-    FeedbackType,
     JobPriority,
     JobStatus,
     JobType,
@@ -33,6 +32,20 @@ try:
     dialect = op.get_context().dialect.name
 except Exception:
     dialect = ""
+
+
+# The feedback table was dropped by a later migration, and the app has no feedback any
+# more. These are its enums as they were, kept here for the table this one creates.
+class FeedbackType(IntEnum):
+    GENERAL = 0
+    ISSUE = 1
+    FEATURE = 2
+
+
+class FeedbackStatus(IntEnum):
+    PENDING = 0
+    ACCEPTED = 1
+    RESOLVED = 2
 
 
 def upgrade() -> None:

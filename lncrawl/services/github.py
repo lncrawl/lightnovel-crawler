@@ -9,6 +9,7 @@ from ..core.tiers import SPEC
 from ..dao import User
 from ..exceptions import ServerErrors
 from ..server.models import PRCreateRequest, PRResponse
+from ..utils.attempts import Attempts
 from ..utils.github import GithubClient
 from .sources.bases import base_file, check_base
 from .sources.local import check_spec, spec_file
@@ -17,7 +18,18 @@ from .sources.spec_tier import is_spec
 logger = logging.getLogger(__name__)
 
 
+# Reserved for names that never lead anywhere (RFC 2606)
+_NO_MAIL_DOMAIN = "users.lncrawl.invalid"
+
+# Every one of them is a commit and a pull request in a public repository, made with the
+# token of this server.
+_PROPOSALS_PER_HOUR = 10
+
+
 class GitHubService:
+    def __init__(self) -> None:
+        self._proposals = Attempts(_PROPOSALS_PER_HOUR, 3600)
+
     def get_source_code(self, domain: str) -> str:
         crawler = ctx.sources.get_crawler(domain)
         crawler_file = getattr(crawler, "__file__", None)
@@ -32,8 +44,9 @@ class GitHubService:
         ctx.sources.ensure_load()
         source = ctx.sources.sources.get(domain)
         in_specs = source is None or source.tier == SPEC
+        branch = _source_branch(domain)
         with GithubClient.for_specs() if in_specs else GithubClient() as gh:
-            return _open_pr(gh, f"fix/{domain}")
+            return _open_pr(gh, branch)
 
     def fetch_base_pr(self, name: str) -> PRResponse:
         with GithubClient.for_specs() as gh:
@@ -74,7 +87,10 @@ class GitHubService:
             file_path = source.file_path
             client = GithubClient()
 
-        return self._submit(client, user, domain, f"fix/{domain}", file_path, req)
+        # The branch is named like the file, not like the address the request came by:
+        # the two have to be about the same site.
+        branch = _source_branch(domain)
+        return self._submit(client, user, branch.removeprefix("fix/"), branch, file_path, req)
 
     def _submit(
         self,
@@ -85,6 +101,10 @@ class GitHubService:
         file_path: str,
         req: PRCreateRequest,
     ) -> PRResponse:
+        if not user.is_admin and not self._proposals.take(user.id):
+            raise ServerErrors.rate_limit.with_extra(
+                f"You can propose {_PROPOSALS_PER_HOUR} changes an hour. Try again later."
+            )
         with client as gh:
             try:
                 return self._propose(gh, user, subject, branch, file_path, req)
@@ -108,7 +128,7 @@ class GitHubService:
         body = req.body
 
         user_hash = hashlib.shake_256(user.email.encode()).hexdigest(6)
-        labels = ["source-update", f"user:{user_hash}"]
+        user_label = f"user:{user_hash}"
 
         pr = gh.find_open_pr(branch)
         if not pr:
@@ -120,7 +140,9 @@ class GitHubService:
             content=req.content,
             file_path=file_path,
             user_name=user.name or "Server User",
-            user_email=user.email,
+            # A commit is public and stays. It gets the name the user goes by here, and
+            # in place of the address one that tells users apart and reaches nobody.
+            user_email=f"user-{user_hash}@{_NO_MAIL_DOMAIN}",
         )
         if file_path.startswith("specs/"):
             # A site there is either served or turned off, never both.
@@ -130,17 +152,32 @@ class GitHubService:
                 file_path=file_path.replace("specs/", "disabled/", 1),
             )
 
-        if pr:
-            gh.update_pr(pr["number"], title, body)
-        elif not committed:
-            raise ServerErrors.invalid_input.with_extra(
-                "Source content is identical to the current version"
-            )
-        else:
+        identical = ServerErrors.invalid_input.with_extra(
+            "Source content is identical to the current version"
+        )
+        labels = ["source-update"]
+        if not pr:
+            if not committed:
+                raise identical
             pr = gh.create_pr(title, body, branch)
+            labels.append(user_label)
+        elif user.is_admin or user_label in {label["name"] for label in pr.get("labels", [])}:
+            gh.update_pr(pr["number"], title, body)
+        elif committed:
+            # Somebody else opened it. The change is one more commit there, and what they
+            # wrote about theirs stays: this one is told about below it. The label is not
+            # added, or the next change by this user would pass for the opener's.
+            gh.add_comment(pr["number"], f"**{title}**\n\n{body}".strip())
+        else:
+            raise identical
 
         gh.add_labels(pr["number"], labels)
         return _as_response(pr)
+
+
+def _source_branch(domain: str) -> str:
+    """The branch for changes to the source of *domain*, named by the host as files are."""
+    return f"fix/{Path(spec_file(domain)).stem}"
 
 
 def _base_branch(name: str) -> str:

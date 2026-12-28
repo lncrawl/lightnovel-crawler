@@ -151,9 +151,9 @@ class SourceDraft(BaseModel):
 
 
 class PRCreateRequest(BaseModel):
-    title: str = Field(default="", description="Commit message and PR title")
-    body: str = Field(default="", description="PR description body")
-    content: str = Field(..., description="Updated file content")
+    title: str = Field(default="", description="Commit message and PR title", max_length=200)
+    body: str = Field(default="", description="PR description body", max_length=60000)
+    content: str = Field(..., description="Updated file content", max_length=500000)
 
 
 class PRResponse(BaseModel):

@@ -88,6 +88,18 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   (`ctx.mail.in_background`). `invite` mails "you already have an account" in place of the
   invitation. `POST /api/auth/signup` is the one left: it makes the account at once, so it
   says when the address is taken, to someone who holds an invitation.
+- What a user does on GitHub is done with the token of the server (`services/github.py`,
+  `utils/github.py`), in public repositories:
+  - Name a branch by the normalised host (`_source_branch`), never by the path parameter.
+    `GithubClient` refuses a branch or file name that would cut a request address short,
+    and `ensure_branch` moves a branch only when GitHub says that it exists.
+  - A commit gets the user's name and `user-<hash>@users.lncrawl.invalid`. The account's
+    address never goes to GitHub.
+  - Only the opener of a pull request (its `user:<hash>` label) or an admin replaces its
+    title and description. Anybody else adds a commit and a comment, and gets no label.
+  - Text a user typed never goes into a GitHub search as it is: GitHub reads a search as a
+    query, and `OR repo:...` in it leaves the repository.
+  - Count what a user asks for with `Attempts`. An admin is not counted.
 - `SecurityHeaders` (`server/middleware/headers.py`) adds `nosniff`, a referrer policy and
   "no framing by other sites" to every response. `/api/translator` is the exception to the
   framing part, as the web UI shows it in a frame.

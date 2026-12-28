@@ -89,18 +89,6 @@ class NotificationItem(IntEnum):
     ARTIFACT_SUCCESS = 60
 
 
-class FeedbackType(IntEnum):
-    GENERAL = 0
-    ISSUE = 1
-    FEATURE = 2
-
-
-class FeedbackStatus(IntEnum):
-    PENDING = 0
-    ACCEPTED = 1
-    RESOLVED = 2
-
-
 class NovelSort(str, Enum):
     popular = "popular"
     updated = "updated"

@@ -163,12 +163,6 @@ class __AppContext__:
         return LibraryService()
 
     @cached_property
-    def feedback(self):
-        from .services.feedback import FeedbackService
-
-        return FeedbackService()
-
-    @cached_property
     def announcements(self):
         from .services.announcements import AnnouncementService
 

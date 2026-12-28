@@ -7,7 +7,6 @@ from .artifacts import router as artifact
 from .auth import router as auth
 from .browser_logins import router as browser_logins
 from .chapters import router as chapter
-from .feedback import router as feedback
 from .history import router as history
 from .jobs import router as job
 from .libraries import router as library
@@ -107,13 +106,6 @@ router.include_router(
     history,
     prefix="/read-history",
     tags=["Read History"],
-    dependencies=[Security(ensure_user)],
-)
-
-router.include_router(
-    feedback,
-    prefix="/feedback",
-    tags=["Feedback"],
     dependencies=[Security(ensure_user)],
 )
 
