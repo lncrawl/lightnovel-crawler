@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Chrome answers browser challenges by default, and Firefox when there is no Chrome.** It was the other way around. To keep Firefox, choose it under **Challenge Solver Browser** in the crawler settings.
 - **Solving a challenge with Chrome no longer needs the `websockets` package.** Firefox still does.
 - **Updated `lncrawl-scraper`** to 1.16.0 or newer.
+- **Updated `lncrawl-sourcelib`** to 0.6.0 or newer. A chapter list that breaks off at a page the site refused is now an error, where the novel used to end up with only the chapters before it. A pattern in a source that never finishes is stopped after ten seconds.
 - **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
 - **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** tor-pool 0.5.0 shows its dashboard under an IP address but not under a domain name, unless the name is listed there.
 
