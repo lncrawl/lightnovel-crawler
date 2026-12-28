@@ -11,7 +11,8 @@ from ...assets.epub import epub_chapter_xhtml, epub_cover_xhtml, epub_style_css
 from ...context import ctx
 from ...dao import Artifact, Chapter, LanguageCode, Novel, Volume
 from ...exceptions import AbortedException
-from ...utils.text_tools import xml_markup, xml_text
+from ...utils.safe_html import book_html
+from ...utils.text_tools import xml_text
 from .details import novel_details, translators
 from .scope import book_id, book_title, single_volume
 
@@ -47,7 +48,7 @@ def build_cover() -> epub.EpubHtml:
 
 
 def build_intro(novel: Novel, title: str) -> epub.EpubHtml:
-    synopsis = xml_markup(novel.synopsis)
+    synopsis = book_html(xml_text(novel.synopsis))
     if "<" not in synopsis:
         # Plain text has only its line breaks, which markup ignores.
         synopsis = "".join(f"<p>{line}</p>" for line in synopsis.splitlines() if line.strip())
@@ -131,7 +132,7 @@ def build_chapter(chapter: Chapter, language: LanguageCode | None) -> epub.EpubH
     <div id="chapter">
         <h4 style="opacity: 0.75" aria-hidden="true">#{chapter.serial}</h4>
         <h1>{html.escape(title)}</h1>
-        {xml_markup(text)}
+        {book_html(xml_text(text))}
     </div>
     """,
     )

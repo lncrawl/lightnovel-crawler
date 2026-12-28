@@ -26,7 +26,7 @@ import re
 from bs4 import BeautifulSoup, Tag
 from bs4.element import NavigableString, PageElement, PreformattedString
 
-__all__ = ["safe_html"]
+__all__ = ["book_html", "safe_html"]
 
 #: Kept, with their text. A table keeps its shape and ruby its reading.
 _KEPT_TAGS = frozenset(
@@ -90,6 +90,18 @@ def _safe_address(value: str, *, image: bool) -> bool:
     return name == "mailto"
 
 
+# What a page of a book may point at: the web, itself, and the pictures packed with it.
+_BOOK_LINK = re.compile(r"https?://|mailto:|#", re.IGNORECASE)
+_BOOK_IMAGE = re.compile(r"https?://|images/[\w\-]+\.jpg\Z", re.IGNORECASE)
+
+
+def _book_address(value: str, *, image: bool) -> bool:
+    """Whether *value* leads to no file of the machine that converts the book."""
+    if image:
+        return bool(_BOOK_IMAGE.match(value) or _INLINE_IMAGE.match(value))
+    return _BOOK_LINK.match(value) is not None
+
+
 def _safe_style(value: str) -> str:
     kept = []
     for declaration in value.split(";"):
@@ -100,7 +112,8 @@ def _safe_style(value: str) -> str:
     return ";".join(kept)
 
 
-def _attributes(tag: Tag) -> str:
+def _attributes(tag: Tag, in_book: bool) -> str:
+    may_point_at = _book_address if in_book else _safe_address
     allowed = _TAG_ATTRS.get(tag.name, frozenset())
     parts = []
     for name, raw in tag.attrs.items():
@@ -110,7 +123,7 @@ def _attributes(tag: Tag) -> str:
             value = _safe_style(value)
             kept = bool(value)
         elif name in ("href", "src"):
-            kept = name in allowed and _safe_address(value, image=name == "src")
+            kept = name in allowed and may_point_at(value, image=name == "src")
         else:
             kept = name in allowed or name in _ANY_TAG_ATTRS
         if kept:
@@ -121,6 +134,19 @@ def _attributes(tag: Tag) -> str:
 def safe_html(html: str | None) -> str:
     """*html* with only harmless markup left. Text is never lost, except what is
     inside a tag that is dropped whole, such as a script or a form."""
+    return _write_again(html, in_book=False)
+
+
+def book_html(html: str | None) -> str:
+    """`safe_html` for a page of an e-book, without the relative addresses too.
+
+    A browser looks those up on the site. Calibre takes them for files beside the book, and
+    can be led out of it to pack a picture or a page of this machine into what it converts.
+    """
+    return _write_again(html, in_book=True)
+
+
+def _write_again(html: str | None, *, in_book: bool) -> str:
     if not html:
         return ""
     soup = BeautifulSoup(html, "html.parser")
@@ -141,8 +167,8 @@ def safe_html(html: str | None) -> str:
         elif child.name not in _KEPT_TAGS:
             stack.append((iter(child.contents), ""))  # unwrapped: its text stays
         elif child.name in _VOID_TAGS:
-            parts.append(f"<{child.name}{_attributes(child)}/>")
+            parts.append(f"<{child.name}{_attributes(child, in_book)}/>")
         else:
-            parts.append(f"<{child.name}{_attributes(child)}>")
+            parts.append(f"<{child.name}{_attributes(child, in_book)}>")
             stack.append((iter(child.contents), f"</{child.name}>"))
     return "".join(parts)
