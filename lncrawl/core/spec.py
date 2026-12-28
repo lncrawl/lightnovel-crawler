@@ -14,12 +14,14 @@ core stops being a deletion.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
 from typing import Any, NamedTuple
 
+from ..exceptions import LNException
 from .crawler import Crawler
 from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import SPEC
@@ -69,8 +71,10 @@ class LoginForm:
 
     #: What the password is, such as an access token.
     password: str = ""
-    #: Where to find it, and what a login does that a reader should know.
+    #: Where to find it.
     help: str = ""
+    #: What to know before using the login, such as what it spends.
+    note: str = ""
     #: The only usernames that the hook takes, each with what it does.
     usernames: Mapping[str, str] = field(default_factory=dict)
 
@@ -151,17 +155,43 @@ class SpecCrawler(Crawler):
         return _search_results(self.interpreter.search(query))
 
     def read_novel(self, novel: Novel) -> None:
-        to_novel(self.interpreter.read_novel(str(novel.url)), novel)
+        with self._reasons("novel"):
+            source = self.interpreter.read_novel(str(novel.url))
+        to_novel(source, novel)
 
     def download_chapter(self, chapter: Chapter) -> None:
         # The interpreter needs the novel only for its address, so a bare stand-in is
         # enough. Reading the novel again here would fetch its page once per chapter.
-        source = self.interpreter.download_chapter(
-            _as_source_novel(self.novel_url or self.base_url[0]),
-            _as_source_chapter(chapter),
-        )
+        with self._reasons("chapter"):
+            source = self.interpreter.download_chapter(
+                _as_source_novel(self.novel_url or self.base_url[0]),
+                _as_source_chapter(chapter),
+            )
         chapter.body = source.body
         chapter.images = dict(source.images or {})
+
+    @contextmanager
+    def _reasons(self, what: str) -> Iterator[None]:
+        """Pass on why a hook gave up, worded for a reader.
+
+        A hook raises a ValueError with the reason, such as an account that has no chapters left
+        for today. As any other error it would be reported as a fault in the app.
+        """
+        try:
+            yield
+        except ValueError as e:
+            if not self._is_from_hook(e):
+                raise
+            raise LNException(f"This {what} could not be read: {e}") from e
+
+    def _is_from_hook(self, error: ValueError) -> bool:
+        # A subclass, such as a JSONDecodeError, is something that the hook did not expect.
+        frame = error.__traceback__
+        if type(error) is not ValueError or not str(error) or frame is None:
+            return False
+        while frame.tb_next:
+            frame = frame.tb_next
+        return Path(frame.tb_frame.f_code.co_filename).resolve().is_relative_to(self.root.resolve())
 
 
 def to_novel(source: Any, novel: Novel) -> None:

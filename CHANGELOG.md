@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.15.4] - 2026-12-27
+## [4.16.0] - 2026-12-28
 
 ### Security
 
@@ -24,19 +24,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Site Logins shows every site that can use a login**, with a card for each. Before, you had to know which sites those were.
 - **Keep several logins for a site and choose the one to use.** On wuxiaworld.com a login can only read, spend keys or spend karma, and changing that meant typing the login again. Only the selected one is used for your downloads.
 - **Test a login.** The site itself is asked whether it takes the login, so you do not find out from a failed download. Nothing is unlocked or spent.
-- **Sign in to a site in a browser window.** Some sites cannot be signed in to with a name and a password from here, and you had to copy a cookie or a token out of the browser's developer tools. Now press **Sign in with browser** on the card of the site, and your login is saved when you close the window. It works for uaa.com, and for wuxiaworld.com with `lncrawl-scraper` 1.15.0. The window opens where the server runs, so the button is for the desktop app, and for an admin who opens the web app on the server's own computer. **Browser Crawling** must be on.
+- **Sign in to a site in a browser window.** Some sites cannot be signed in to with a name and a password from here, and you had to copy a cookie or a token out of the browser's developer tools. Now press **Sign in with browser** on the card of the site, and your login is saved when you close the window. It works for uaa.com and wuxiaworld.com, where you first choose whether the login may spend keys or karma. The window opens where the server runs, so the button is for the desktop app, and for an admin who opens the web app on the server's own computer. **Browser Crawling** must be on.
+- **A browser window opens for the check that you are a person.** Such a site could refuse every download, and a test of your login could not ask it. Pass the check in the window, and it closes by itself. Your downloads are let in too, until the site asks again. A download first tries without you, which can take 45 seconds. Testing a login opens the window for an admin who uses the app on the server's own computer. It needs Chrome, with **Browser Crawling** on.
 
 ### Changed
 
 - **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.
 - **Chrome answers browser challenges by default, and Firefox when there is no Chrome.** It was the other way around. To keep Firefox, choose it under **Challenge Solver Browser** in the crawler settings.
 - **Solving a challenge with Chrome no longer needs the `websockets` package.** Firefox still does.
-- **Updated `lncrawl-scraper`** to 1.13.0 or newer.
+- **Updated `lncrawl-scraper`** to 1.16.0 or newer.
 - **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
 - **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** tor-pool 0.5.0 shows its dashboard under an IP address but not under a domain name, unless the name is listed there.
 
 ### Fixed
 
+- **A failed job says why the site gave no chapter.** When an account had used up its free chapters for the day, for example, the job blamed a fault in the app.
 - **A search of all sources no longer keeps other requests pending.** It opened a browser for every site that asks for one, one after the other and for up to five minutes each, and nothing else could start meanwhile. Those sites are now skipped and listed as failed, which `lncrawl search` already did.
 - **A long request no longer keeps the ones after it waiting.** Jobs ran in the order they were created, so translating a novel of 200 chapters held every runner until the last chapter was done. The runners are now shared between the requests that are open.
 - **Chapters translate again for a novel with a long synopsis or a very large glossary.** The translator refuses a request whose synopsis is over 5000 characters or that carries more than 50,000 terms, so every chapter of such a novel failed. The synopsis now goes as plain text, cut to fit, and only the terms found in the text are sent.
@@ -149,9 +151,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - **51 new sources**, across English, Spanish, Chinese, Russian and Turkish. Most cost almost nothing to add: two new templates read any site built on WordPress categories or Blogger labels, which is what a large share of translation blogs are.
-- **A link from an unsupported site can now be read by guessing the page structure** — off by default, via **Guess Unsupported Sites**. Chapter text comes out reliably; the chapter *list* is inferred, so every result says how much of the list it could account for. Read that before trusting the download: a site that hides part of its list behind a button produces a book quietly missing chapters.
+- **A link from an unsupported site can now be read by guessing the page structure** — off by default, via **Guess Unsupported Sites**. Chapter text comes out reliably; the chapter _list_ is inferred, so every result says how much of the list it could account for. Read that before trusting the download: a site that hides part of its list behind a button produces a book quietly missing chapters.
 - **A Proxies screen, and proxies can now say what kind of address they are.** Only ISP, residential and mobile addresses get past a site that blocks on reputation, and every proxy used to be read as datacenter — so a residential proxy bought for exactly that was never used for it. Existing configuration imports automatically.
-- **Six crawler settings you could not reach before**, including how many requests a site gets at once, and whether pages may be read from the Web Archive. Archive reading can recover a novel from a site that is gone for good; it is off by default because it sends the first visit to *every* site to a snapshot.
+- **Six crawler settings you could not reach before**, including how many requests a site gets at once, and whether pages may be read from the Web Archive. Archive reading can recover a novel from a site that is gone for good; it is off by default because it sends the first visit to _every_ site to a snapshot.
 
 ### Changed
 
@@ -170,7 +172,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **An empty chapter is no longer saved and marked finished** — the most common way a source breaks, with no signal for it anywhere. It is retried now, and chapters already stored empty are reopened on their own. A challenge page served as `200` is no longer parsed as chapter content either.
 - **A failed job says why, instead of showing a stack trace** — which defence is blocking, and whether any setting could help.
 - **`allow_fallback_on_proxy_miss` said the opposite of what it does.** The direct address joins the proxy list ranked ahead of Tor and datacenter ones, so with a tor-pool configured at the default, requests were leaving from the machine's own address.
-- **`lncrawl search` now ends when it says it will.** A 10 second timeout measured 74; the same search finishes in 16 and returns *more*.
+- **`lncrawl search` now ends when it says it will.** A 10 second timeout measured 74; the same search finishes in 16 and returns _more_.
 - **The server no longer leaks memory on every failed request** — 66 MB per 800 requests, now flat over 6,400.
 - Smaller: a page that never finished rendering is a diagnosis rather than a crash; a source's chosen HTML parser is finally used; a source's main address no longer varies between runs; what a crawl learned survives the command exiting; `chireads` search results have titles again.
 

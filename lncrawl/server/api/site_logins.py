@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Body, Path, Query, Security
+from fastapi import APIRouter, Body, Path, Query, Request, Security
 
 from ...context import ctx
 from ...dao import User
 from ..models import LoginData, LoginSite, LoginTest
-from ..security import ensure_user
+from ..security import ensure_user, is_admin_here
 
 # The root router. Every login is the caller's own, and is used only for the caller's downloads.
 router = APIRouter()
@@ -37,11 +37,18 @@ def use(
 
 @router.post("/{host}/test", summary="Ask the site whether it takes one of your logins")
 def test(
+    request: Request,
     host: str = _host,
     username: str = _username,
+    window: bool = Query(
+        default=False,
+        description="Open a browser window if the site first checks that you are a person",
+    ),
     user: User = Security(ensure_user),
 ) -> LoginTest:
-    return ctx.site_logins.test(user.id, host, username)
+    # A window opens on the machine this runs on, so only for somebody who is there.
+    here = is_admin_here(request, user)
+    return ctx.site_logins.test(user.id, host, username, here, window)
 
 
 @router.delete("/{host}/test", summary="Stop testing one of your logins")

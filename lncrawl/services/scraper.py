@@ -22,9 +22,13 @@ if TYPE_CHECKING:
         Scraper,
         ScraperConfig,
         SharedState,
+        SolveResult,
     )
 
 logger = logging.getLogger(__name__)
+
+# Seconds that a person gets to pass the check of a site
+PERSON_TIMEOUT = 300.0
 
 # Pictures per second to ask of a host that is not known to mind
 IMAGE_RATE_LIMIT = 5.0
@@ -231,8 +235,9 @@ class ScraperService:
         raise_for_status: bool = True,
         timeout: float | None = None,
         probe: bool = False,
+        person: bool = False,
     ) -> ScraperConfig:
-        from scraper import PacingPolicy, ScraperConfig
+        from scraper import CdpSolver, PacingPolicy, ScraperConfig
 
         settings = self._crawl_settings()
         settings["raise_for_status"] = raise_for_status
@@ -244,6 +249,14 @@ class ScraperService:
             settings["browser"] = None
             settings["archive"] = False
             settings["max_attempts"] = 1
+            settings["max_rotations"] = 0
+            warmup = False
+        if person:
+            # At once, where a crawl tries hidden first. Somebody is waiting for the window.
+            settings["browser"] = CdpSolver(mode="headed")
+            settings["interactive_solve_timeout"] = PERSON_TIMEOUT
+            settings["archive"] = False
+            settings["max_attempts"] = 3
             settings["max_rotations"] = 0
             warmup = False
         settings["pacing"] = PacingPolicy(warmup=warmup)
@@ -375,6 +388,39 @@ class ScraperService:
             rate_limit,
             self._crawl_config(parser=parser, timeout=timeout, probe=True),
         )
+
+    @property
+    def can_ask_person(self) -> bool:
+        """Whether a window can be opened here for a person to pass the check of a site.
+
+        It is Chrome's, so not where Firefox answers for the crawls: what one browser earned is
+        refused when it comes from the other. Nor where the settings say never to open one.
+        """
+        from scraper import CdpSolver
+
+        return isinstance(self.solver, CdpSolver) and self.solver.interactive
+
+    def keep_clearance(self, url: str, clearance: SolveResult) -> None:
+        """Let every crawl of *url*'s site use what a Chrome window of this machine earned."""
+        if self.solver is None or self.solver.impersonation != "chrome":
+            return
+        with self._session(url, 0, self._crawl_config()) as scraper:
+            if scraper.keep_clearance(url, clearance):
+                logger.info(f"The check of {scraper.memory.key(url)} was passed in the window")
+
+    def ask_person(self, url: str, signal: threading.Event | None = None) -> None:
+        """Open a window at *url*, and wait for somebody to pass the check of its site.
+
+        What it earns is shared with every crawl of the site, until the site ends it. Raises what
+        a request raises when nobody passed it, and `Aborted` when *signal* was set.
+        """
+        # It was refused just now, or nobody would be asked. Kept, it would be tried again
+        # before a window opens.
+        self.memory.profile(url).remember_clearance(None)
+        with self._session(
+            url, 0, self._crawl_config(raise_for_status=False, person=True)
+        ) as scraper:
+            scraper.fetch("GET", url, signal=signal)
 
     def _session(
         self,

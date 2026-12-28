@@ -28,12 +28,14 @@ from ..dao import Secret
 from ..exceptions import ServerError, ServerErrors
 from ..server.models import LoginChoice, LoginData, LoginSite, LoginTest, SiteLogin
 from ..utils.time_utils import current_timestamp
+from .scraper import PERSON_TIMEOUT
 
 logger = logging.getLogger(__name__)
 
 PREFIX = "site-login:"
 
-# Seconds for each request of a test, and for all of it. Somebody is waiting for the answer.
+# Seconds for each request of a test, and for all of it. Somebody is waiting for the answer. The
+# time to pass a check in a window comes on top.
 TEST_TIMEOUT = 30.0
 TEST_LIMIT = 60.0
 
@@ -107,7 +109,7 @@ class SiteLoginService:
         # Any user can save one, so only for a site that has a use for it.
         if not self._can_login(host):
             raise ServerErrors.invalid_input.with_extra(f"{host} has no login")
-        username = self._username(host, login.username)
+        username = self.known_username(host, login.username)
         with ctx.db.session() as sess:
             kept = self._load(sess, user_id, host, lock=True)
             password = login.password
@@ -121,21 +123,23 @@ class SiteLoginService:
             self._store(sess, user_id, host, kept)
         return self._describe(host, kept)
 
-    def renew(self, user_id: str, host: str, login: LoginData) -> LoginSite:
+    def renew(self, user_id: str, host: str, login: LoginData, chosen: bool = False) -> LoginSite:
         """Save the login of somebody who just signed in to the site.
 
         Where a site has several usernames for one account, all the logins with the password of
         the one in use get the new one, and what is in use stays so. The username of *login* is
-        for the first time, when there is none in use.
+        for the first time, when there is none in use, or for when it was *chosen*.
         """
         with ctx.db.session() as sess:
             kept = self._load(sess, user_id, host, lock=True)
             used = kept.find(kept.active)
             old = [item for item in kept.logins if used and item.password == used.password]
             now = current_timestamp()
-            for username in [item.username for item in old] or [login.username]:
+            chosen = chosen or not used
+            names = {item.username for item in old} | ({login.username} if chosen else set())
+            for username in sorted(names):
                 kept.put(_Login(username=username, password=login.password, saved_at=now))
-            if not used:
+            if chosen:
                 kept.active = login.username
             self._store(sess, user_id, host, kept)
         return self._describe(_host(host), kept)
@@ -156,42 +160,57 @@ class SiteLoginService:
             self._store(sess, user_id, host, kept)
         return self._describe(_host(host), kept)
 
-    def test(self, user_id: str, host: str, username: str) -> LoginTest:
-        """Ask the site itself whether it takes a login. It need not be the one in use."""
+    def test(
+        self,
+        user_id: str,
+        host: str,
+        username: str,
+        here: bool = False,
+        window: bool = False,
+    ) -> LoginTest:
+        """Ask the site itself whether it takes a login. It need not be the one in use.
+
+        A site can first check that a person is asking. With *here* there is one at this machine,
+        and then the answer says that a *window* would help, or the window is opened.
+        """
         with ctx.db.session() as sess:
             kept = self._load(sess, user_id, host)
         login = kept.find(username)
         if not login:
             raise ServerErrors.no_such_login
-        # A probe opens no browser. One that has to answer a check first can take minutes and then
-        # fail, with the login never looked at. A check that a download got past is remembered.
-        crawler = ctx.sources.init_crawler(
-            ctx.sources.get_source(_host(host)).url, timeout=TEST_TIMEOUT, probe=True
-        )
+        here = here and ctx.scraper.can_ask_person
+        window = window and here
+        passed = False
+
         key = (user_id, _host(host), username)
-        stop = crawler.scraper.signal = Event()
+        stop = Event()
         with self._lock:
             before, self._tests[key] = self._tests.get(key), stop
         if before:
             before.set()
         started = monotonic()
-        limit = Timer(TEST_LIMIT, stop.set)
+        allowed = TEST_LIMIT + (PERSON_TIMEOUT if window else 0)
+        limit = Timer(allowed, stop.set)
         limit.daemon = True
         limit.start()
         try:
-            if not isinstance(crawler, SpecCrawler) or not crawler.can_check_login():
-                raise ServerErrors.invalid_input.with_extra(f"{host} has no test for a login")
-            crawler.login(login.username, login.password)
-            crawler.check_login()
+            try:
+                self._ask_site(host, login, stop)
+            except Exception as e:
+                if not window or not _wants_person(e):
+                    raise
+                ctx.scraper.ask_person(getattr(e, "url", "") or f"https://{key[1]}/", stop)
+                passed = True
+                self._ask_site(host, login, stop)
             return LoginTest(works=True)
         except ServerError:
             raise
         except Aborted:
-            if monotonic() - started < TEST_LIMIT:
+            if monotonic() - started < allowed:
                 return LoginTest(works=False, message="The test was stopped.")
             return LoginTest(
                 works=False,
-                message=f"The site gave no answer in {TEST_LIMIT:.0f} seconds."
+                message=f"The site gave no answer in {allowed:.0f} seconds."
                 " Check your token or try again later.",
             )
         except ValueError as e:
@@ -200,21 +219,40 @@ class SiteLoginService:
             return LoginTest(works=False, message=message[:1].upper() + message[1:])
         except Exception as e:
             logger.info(f"Could not test a login of {host}: {e}")
-            layer = blocking_layer(e)
-            if layer is not None and LAYERS[layer].stance is Stance.SOLVE:
-                return LoginTest(
-                    works=False,
-                    message="Not tested. The site wants to check that you are a person before it"
-                    " answers. This says nothing about your login, but a download from here meets"
-                    " the same check.",
+            if not _wants_person(e):
+                reason = describe(e, no_browser=ctx.scraper.no_browser)
+                return LoginTest(works=False, message=f"The site could not be asked. {reason}")
+            if passed:
+                message = "You passed the check, but the site asks for it again. Try again later."
+            elif window:
+                message = "The window closed before the site let you in. Test again for a new one."
+            else:
+                message = (
+                    "The site wants to check that you are a person before it answers. This says"
+                    " nothing about your login, but a download from here meets the same check."
                 )
-            reason = describe(e, no_browser=ctx.scraper.no_browser)
-            return LoginTest(works=False, message=f"The site could not be asked. {reason}")
+            return LoginTest(
+                works=False, message=f"Not tested. {message}", needs_person=here and not window
+            )
         finally:
             limit.cancel()
             with self._lock:
                 if self._tests.get(key) is stop:
                     del self._tests[key]
+
+    def _ask_site(self, host: str, login: LoginData, stop: Event) -> None:
+        # A probe opens no browser. One that has to answer a check first can take minutes and then
+        # fail, with the login never looked at. A check that was passed before is remembered.
+        crawler = ctx.sources.init_crawler(
+            ctx.sources.get_source(_host(host)).url, timeout=TEST_TIMEOUT, probe=True
+        )
+        crawler.scraper.signal = stop
+        try:
+            if not isinstance(crawler, SpecCrawler) or not crawler.can_check_login():
+                raise ServerErrors.invalid_input.with_extra(f"{host} has no test for a login")
+            crawler.login(login.username, login.password)
+            crawler.check_login()
+        finally:
             crawler.close()
 
     def stop_test(self, user_id: str, host: str, username: str) -> None:
@@ -272,6 +310,7 @@ class SiteLoginService:
             form, site.can_test = self._hook(host)
             site.password_label = form.password
             site.help = form.help
+            site.note = form.note
             site.choices = [
                 LoginChoice(username=username, label=label)
                 for username, label in form.usernames.items()
@@ -296,7 +335,7 @@ class SiteLoginService:
             logger.warning(f"The login of {host} cannot be described", exc_info=True)
         return LoginForm(), False
 
-    def _username(self, host: str, username: str) -> str:
+    def known_username(self, host: str, username: str) -> str:
         """*username* the way the site's login spells it, where it names the ones it takes."""
         username = " ".join(username.split())
         known = self._hook(host)[0].usernames
@@ -348,6 +387,12 @@ class SiteLoginService:
         except Exception:
             logger.warning(f"The login saved as '{secret.name}' cannot be read")
             return _Kept()
+
+
+def _wants_person(error: Exception) -> bool:
+    """Whether a site turned a request away with a check that only a person can pass."""
+    layer = blocking_layer(error)
+    return layer is not None and LAYERS[layer].stance is Stance.SOLVE
 
 
 def _host(url_or_host: str) -> str:

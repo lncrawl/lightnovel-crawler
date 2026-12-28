@@ -41,7 +41,8 @@ class LoginSite(BaseModel):
     )
     can_test: bool = Field(default=False, description="True if a login can be tested")
     password_label: str = Field(default="", description="What the password is, if not a password")
-    help: str = Field(default="", description="Where to find the password, and what to know")
+    help: str = Field(default="", description="Where to find the password")
+    note: str = Field(default="", description="What to know before using a login of it")
     choices: list[LoginChoice] = Field(
         default=[], description="The only usernames it takes. Empty if any will do"
     )
@@ -51,6 +52,11 @@ class LoginSite(BaseModel):
 class LoginTest(BaseModel):
     works: bool = Field(..., description="True if the site took the login")
     message: str = Field(default="", description="Why it did not")
+    needs_person: bool = Field(
+        default=False,
+        description="True if the site first checks that you are a person, and a browser window"
+        " can be opened for you to pass that. Test again with `window` to open it",
+    )
 
 
 class BrowserLogin(BaseModel):

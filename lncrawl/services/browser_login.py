@@ -15,9 +15,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import logging
 import threading
-from typing import Any, Literal
+from typing import Literal
 
-import scraper
 from scraper import Aborted, extract_host, pick_chromium, sign_in
 from scraper.browser import has_display
 
@@ -34,16 +33,13 @@ SIGN_IN_TIMEOUT = 15 * 60
 # How long to wait at exit for the window to close and its profile to be deleted
 _CLOSE_WAIT = 15
 
-# From scraper 1.15.0 on. An older one refuses the option, so there a site that keeps its login in
-# local storage is not offered.
-_READS_STORAGE = hasattr(scraper, "SignedIn")
-
 
 @dataclass
 class _Attempt:
     user_id: str
     host: str
     page: BrowserLoginPage
+    chosen: bool = False
     status: Literal["waiting", "saved", "failed", "cancelled"] = "waiting"
     error: str = ""
     done: threading.Event = field(default_factory=threading.Event)
@@ -73,11 +69,14 @@ class BrowserLoginService:
         with self._lock:
             return self._attempt.view() if self._attempt else None
 
-    def start(self, user_id: str, host: str) -> BrowserLogin:
+    def start(self, user_id: str, host: str, username: str = "") -> BrowserLogin:
+        """Open the window. *username* says what the login is for, where the site has several."""
         host = extract_host(host.strip())
         page = self._page(host) if ctx.config.crawler.can_use_browser else None
         if page is None:
             raise ServerErrors.invalid_input.with_extra(f"{host} has no sign-in with a browser")
+        if username:
+            page = page._replace(username=ctx.site_logins.known_username(host, username))
         with self._lock:
             open_one = self._attempt
             if open_one and open_one.status == "waiting":
@@ -85,7 +84,7 @@ class BrowserLoginService:
                 if open_one.host == host and open_one.user_id == user_id:
                     return open_one.view()
                 raise ServerErrors.browser_login_open.with_extra(open_one.host)
-            attempt = _Attempt(user_id=user_id, host=host, page=page)
+            attempt = _Attempt(user_id=user_id, host=host, page=page, chosen=bool(username))
             attempt.thread = threading.Thread(
                 target=self._run,
                 args=(attempt,),
@@ -124,8 +123,7 @@ class BrowserLoginService:
     def _page(self, host: str) -> BrowserLoginPage | None:
         try:
             crawler = ctx.sources.get_crawler(host)
-            page = crawler.browser_login() if issubclass(crawler, SpecCrawler) else None
-            return page if page and (_READS_STORAGE or not page.storage) else None
+            return crawler.browser_login() if issubclass(crawler, SpecCrawler) else None
         except Exception:
             # One hook that does not load must not hide the other sites.
             logger.debug(f"No sign-in with a browser for {host}", exc_info=True)
@@ -135,20 +133,23 @@ class BrowserLoginService:
         error = ""
         try:
             page = attempt.page
-            options: dict[str, Any] = {"local_storage": True} if page.storage else {}
             found = sign_in(
                 page.url,
                 timeout=SIGN_IN_TIMEOUT,
                 done=attempt.done,
                 signal=attempt.cancelled,
-                **options,
+                local_storage=bool(page.storage),
             )
-            password = page.password(found, getattr(found, "local_storage", {}))
+            password = page.password(found, found.local_storage)
             if attempt.cancelled.is_set():
                 return
+            # Whoever passed the check of the site to sign in need not pass it again for a
+            # download.
+            if found.clearance:
+                ctx.scraper.keep_clearance(page.url, found.clearance)
             if password:
                 login = LoginData(username=page.username, password=password)
-                ctx.site_logins.renew(attempt.user_id, attempt.host, login)
+                ctx.site_logins.renew(attempt.user_id, attempt.host, login, attempt.chosen)
             else:
                 error = (
                     f"{attempt.host} did not leave a login in the window."

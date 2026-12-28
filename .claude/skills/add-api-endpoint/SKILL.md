@@ -36,7 +36,8 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
 - `ensure_admin_here` is for what happens on the machine the server runs on, such as the browser
   window of `/api/browser-login`: an admin whose request comes from that machine, and not through
   a proxy on it. The desktop app passes, and so does a browser on the machine of
-  `lncrawl server`. In Docker nobody does.
+  `lncrawl server`, also when it uses the machine's address on the network, as the dev site can.
+  In Docker nobody does. Inside a handler that others may call too, ask `is_admin_here`.
 - WebSocket routers must **not** inherit HTTP security dependencies — that's why the LSP
   router is included first, without a parent dependency (see the comment in
   `api/__init__.py`). The only WebSocket is `/api/lsp`.
