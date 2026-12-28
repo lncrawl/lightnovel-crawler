@@ -1,6 +1,7 @@
 import builtins
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
+from functools import cached_property
 import hashlib
 import hmac
 import logging
@@ -8,8 +9,9 @@ import secrets
 from typing import Any
 from urllib.parse import urlencode
 
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
 import jwt
-from passlib.context import CryptContext
 from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
@@ -69,22 +71,22 @@ class UserService:
         self._codes_sent = Attempts(_CODES_PER_HOUR, 3600)
         self._code_tries = Attempts(_CODE_TRIES, _CODE_MINUTES * 60 + 60)
         self._reset_mails = Attempts(_RESET_MAILS, _RESET_MAILS_SECONDS)
-        self._passlib = CryptContext(
-            schemes=["argon2"],
-            deprecated="auto",
-        )
+        self._hasher = PasswordHasher()
 
     def _hash(self, plain_password: str) -> str:
-        return self._passlib.hash(plain_password)
+        return self._hasher.hash(plain_password)
 
     def _check(self, plain: str, hashed: str) -> bool:
-        return self._passlib.verify(plain, hashed)
-
-    def _still_fits(self, plain: str, hashed: str) -> bool:
         try:
-            return self._check(plain, hashed)
-        except ValueError:
-            return False  # what is stored is not a hash this can read
+            return self._hasher.verify(hashed, plain)
+        except (VerificationError, InvalidHashError):
+            # a wrong password, or what is stored is not a hash this can read
+            return False
+
+    @cached_property
+    def _hash_of_nobody(self) -> str:
+        """A hash that fits no password, to check one against when there is no user."""
+        return self._hash(secrets.token_urlsafe(32))
 
     def setup_admin(self) -> None:
         email = ctx.config.app.admin_email
@@ -104,7 +106,7 @@ class UserService:
                 sess.add(user)
             else:
                 logger.info("Updating admin user")
-                if not self._still_fits(password, user.password):
+                if not self._check(password, user.password):
                     user.password = self._hash(password)
                 user.role = UserRole.ADMIN
                 user.tier = UserTier.VIP
@@ -402,7 +404,7 @@ class UserService:
             user = sess.exec(q).first()
             if not user:
                 # The answer of a wrong password, constant time
-                self._passlib.dummy_verify()
+                self._check(creds.password, self._hash_of_nobody)
                 raise ServerErrors.wrong_login
             if not self._check(creds.password, user.password):
                 raise ServerErrors.wrong_login

@@ -55,7 +55,6 @@ def spec_options():
     ]
     command += gather_packages()
     command += gather_data_files()
-    command += gather_hidden_imports()
     command += gather_excluded_modules()
     return command
 
@@ -127,14 +126,6 @@ def gather_data_files():
         if src.exists():
             results.extend(["--add-data", f"{src.as_posix()}:{dst}"])
     return results
-
-
-def gather_hidden_imports():
-    hidden = [
-        "passlib.handlers.argon2",
-    ]
-
-    return [f"--hidden-import={module}" for module in hidden]
 
 
 def gather_excluded_modules():

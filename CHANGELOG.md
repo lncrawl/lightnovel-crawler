@@ -8,54 +8,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Security
 
-- **The crawler only fetches addresses on the public internet.** On a shared server, a novel URL or a `/browse/` address could point at the server's own services and read them. A redirect to such an address is refused too. To crawl a site on your own network, turn on **Allow Crawling This Machine And Its Network** in the crawler settings.
-- **Site icons need a login, and come only from the public internet.** Anyone who could reach the server, without an account, could have it fetch an address on its own network, such as a cloud metadata service, and read the answer back as the icon of a site (GHSA-h2f2-9ww2-g2rc). Now only a user can ask, only a picture of at most 512 KiB is kept, and the web app loads icons with its token for files. The icons kept by older versions are no longer served, as one could hold such an answer. You can delete the `images` folder in the data folder.
-- **A script in a chapter or a synopsis can no longer run in the reader.** What a site puts in a chapter was stored and shown as it came, so a site could run code in the browser of whoever read it, with their login. Scripts, event handlers, forms and style sheets are now removed when a chapter is stored, and again by the web app when it is shown, which also covers chapters downloaded before.
-- **A novel can no longer put a file of the server into a book.** An older Calibre follows a relative address out of the book, so a site could name a picture or a web page on the server and have it packed into a DOCX or AZW3. Books now point only at the web and at their own pictures.
-- **A site login is each user's own, and used only for that user's downloads.** One login was used for every user, so anyone on the server could spend what the account held, such as the keys and karma that unlock a chapter. Each user now saves their own under **Site Logins**, and the ones saved before become the admin's. A chapter is still stored once for its novel, so what a login downloads can be read by every user.
-- **Your login is no longer part of the address of every cover, picture and download.** An address is kept in server logs and browser history, and anyone who read it there could use the account for a week. The web app now asks for a separate token that opens files and nothing else, and the code editor asks for one that opens its language server for a minute. The download links in an email carried the login too, for 30 days, and now open only files.
-- **Logging out forgets the login on that device.** Before, the login stayed in the browser, and **Switch User** on the login page signed back in without a password. To use two accounts, pick **Add account** instead of logging out.
-- **A link can no longer sign a visitor in to somebody else's account.** The web app took any login from `?authToken=` in the address. It now takes only the one the desktop app makes for itself.
-- **A password reset link sets a new password, once, and does nothing else.** The link in the mail was a login to the whole account for five minutes, and the reset itself took any login, so whoever held one could set a new password without knowing the current one. The link now only resets, and stops working once it was used or the password was changed some other way.
-- **A new password signs out every other device.** A login kept working for up to 30 days after the password was changed or reset, so someone who had taken one stayed in. Now only the device that changes the password stays signed in. When an admin sets the password of a user, that user signs in again everywhere.
-- **The login in the address of the desktop window lasts ten minutes, not a year.** It is on the command line of the browser and in its history, where other programs can read it. The app swaps it for its usual login as it opens.
-- **The code that proves your email address can no longer be guessed.** A hash of the six-digit code went to the browser with every mail, so a program could try all million codes without asking the server, and the server took any number of wrong tries. A code now gets five tries, at most five codes are mailed in an hour, and what the browser gets tells nothing without the key of the server.
-- **The server no longer tells a stranger whether an address has an account.** Signing in answered "No such user" for an unknown address, and sooner than for a wrong password. Asking for a reset link did the same. Both now answer alike, and a reset link is mailed only when there is an account. An invitation to someone who has an account is answered like any other, and that person is told so by mail. Signing up with an invitation still says when the address is taken.
-- **A web page can no longer sign in to the desktop app.** The app is a server on a port of your machine with the default `admin` login, and a page of any site, open in your browser, could sign in there and run code on the machine. The desktop app now answers only its own window and does not take the default password. A server started with `lncrawl server` works as before.
-- **The code editor is part of the app, and no longer loaded from a CDN** each time it opens.
-- **Pages of the app can no longer be shown inside another site, and load scripts only from the app itself.** The server also tells the browser not to guess the type of a file, and not to tell other sites the address of your server.
+- **The crawler only fetches addresses on the public internet**, so a novel URL can no longer read the server's own services. To crawl a site on your own network, turn on **Allow Crawling This Machine And Its Network** in the crawler settings.
+- **Site icons need a login, and come only from the public internet.** Without an account, anyone could read addresses on the server's network through them (GHSA-h2f2-9ww2-g2rc). Icons kept by older versions are no longer served, and you can delete the `images` folder in the data folder.
+- **Scripts in a chapter or a synopsis no longer run in the reader**, also in chapters downloaded before.
+- **A novel can no longer put a file of the server into a book.**
+- **A site login is each user's own**, saved under **Site Logins** and used only for that user's downloads. The ones saved before become the admin's. Chapters are still shared, so every user can read what a login downloads.
+- **Your login is no longer in the address of covers, pictures and downloads**, nor in the links of an email. They carry a token that only opens files.
+- **Logging out forgets the login on that device.** To use two accounts, pick **Add account** instead.
+- **A link can no longer sign a visitor in to somebody else's account.**
+- **A password reset link works once, and only resets the password.** It used to be a login to the whole account.
+- **A new password signs out every other device.** When an admin sets it, the user signs in again everywhere.
+- **The code that proves your email address can no longer be guessed.** It gets five tries, and at most five codes are mailed in an hour.
+- **Signing in and asking for a reset link no longer tell whether an address has an account.**
+- **Proposing a source no longer publishes your email address.** The commit carries your name only. Another user can no longer wipe your open proposal or replace its description, and a feedback search stays within this project.
+- **A web page can no longer sign in to the desktop app** and run code on your machine. The app answers only its own window, whose login address now lasts ten minutes, not a year.
+- **Pages of the app can no longer be shown inside another site, and load scripts only from the app itself.** The code editor no longer comes from a CDN.
 
 ### Added
 
-- **Site Logins shows every site that can use a login**, with a card for each. Before, you had to know which sites those were.
-- **Keep several logins for a site and choose the one to use.** On wuxiaworld.com a login can only read, spend keys or spend karma, and changing that meant typing the login again. Only the selected one is used for your downloads.
-- **Test a login.** The site itself is asked whether it takes the login, so you do not find out from a failed download. Nothing is unlocked or spent.
-- **Sign in to a site in a browser window.** Some sites cannot be signed in to with a name and a password from here, and you had to copy a cookie or a token out of the browser's developer tools. Now press **Sign in with browser** on the card of the site, and your login is saved when you close the window. It works for uaa.com and wuxiaworld.com, where you first choose whether the login may spend keys or karma. The window opens where the server runs, so the button is for the desktop app, and for an admin who opens the web app on the server's own computer. **Browser Crawling** must be on.
-- **A browser window opens for the check that you are a person.** Such a site could refuse every download, and a test of your login could not ask it. Pass the check in the window, and it closes by itself. Your downloads are let in too, until the site asks again. A download first tries without you, which can take 45 seconds. Testing a login opens the window for an admin who uses the app on the server's own computer. It needs Chrome, with **Browser Crawling** on.
-- **Downloads can finish without making an e-book.** Turn off **Auto Create Artifacts** in the crawler settings, and a full novel download, a fetch of the latest chapters or a full translation no longer makes one. **Make Artifact** still does. The setting is for the whole server, and on by default.
+- **Site Logins shows every site that can use a login.** Keep several for a site, choose the one to use, and test it without spending anything.
+- **Sign in to a site in a browser window**, for uaa.com and wuxiaworld.com, instead of copying a cookie or a token. It works in the desktop app, or for an admin on the server's own computer, with **Browser Crawling** on.
+- **A browser window opens for the check that you are a person.** Pass it, and your downloads are let in until the site asks again. It needs Chrome, with **Browser Crawling** on.
+- **Downloads can finish without making an e-book.** Turn off **Auto Create Artifacts** in the crawler settings. **Make Artifact** still makes one.
 
 ### Changed
 
-- **The desktop app opens its window at once.** The window came only after the server had started, which takes seconds. It now opens on a loading page that shows what the app is doing, and goes to the app when the server is up. If the app cannot start, the window says why and keeps the log, with a button to copy it for a report.
-- **JWT Signing Algorithm is no longer a setting.** A wrong value stopped every sign-in, the admin's too. It is always `HS256` now. If you had set another one, everyone has to sign in again.
-- **The key that signs logins is kept in the database.** The **JWT Token Secret** in your `config.json` is copied there at the first start, so nobody is signed out. After that the setting has no effect, and it is no longer on the settings page.
-- **A request that fails on a browser challenge says why no browser was used.** Browser Crawling is off, or no browser is installed. Before, the message named both and left you to find out.
-- **Chrome answers browser challenges by default, and Firefox when there is no Chrome.** It was the other way around. To keep Firefox, choose it under **Challenge Solver Browser** in the crawler settings.
-- **Solving a challenge with Chrome no longer needs the `websockets` package.** Firefox still does.
-- **Updated `lncrawl-scraper`** to 1.16.0 or newer.
-- **Updated `lncrawl-sourcelib`** to 0.6.0 or newer. A chapter list that breaks off at a page the site refused is now an error, where the novel used to end up with only the chapters before it. A pattern in a source that never finishes is stopped after ten seconds.
-- **Updated `lncrawl-translator`** to 0.4.2 or newer. A chapter of deeply nested tags can no longer keep it busy for minutes, and the terms an engine proposes are checked before they are stored.
-- **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** tor-pool 0.5.0 shows its dashboard under an IP address but not under a domain name, unless the name is listed there.
+- **The desktop app opens its window at once**, and shows what it is doing while it starts. If it cannot start, the window says why and has a log to copy for a report.
+- **JWT Signing Algorithm is no longer a setting.** It is always `HS256`. If you had set another one, everyone has to sign in again.
+- **The key that signs logins is kept in the database.** The **JWT Token Secret** in your `config.json` is copied there at the first start, and has no effect after that.
+- **Chrome answers browser challenges by default, and Firefox when there is no Chrome.** To keep Firefox, choose it under **Challenge Solver Browser** in the crawler settings. Chrome no longer needs the `websockets` package.
+- **A request that fails on a browser challenge says why no browser was used.**
+- **A chapter list that breaks off at a page the site refused is now an error**, not a novel with chapters missing.
+- **`server-compose.yml` reads `TOR_POOL_ALLOWED_HOSTS` from `.env`.** To open the tor-pool dashboard under a domain name, list the name there.
+- **Passwords are hashed by `argon2-cffi` itself, and `passlib` is no longer installed.** Passwords stored before work as they did.
+- **Updated** `lncrawl-scraper` to 1.16.0, `lncrawl-sourcelib` to 0.6.0 and `lncrawl-translator` to 0.4.2, or newer.
 
 ### Fixed
 
-- **A failed job says why the site gave no chapter.** When an account had used up its free chapters for the day, for example, the job blamed a fault in the app.
-- **A search of all sources no longer keeps other requests pending.** It opened a browser for every site that asks for one, one after the other and for up to five minutes each, and nothing else could start meanwhile. Those sites are now skipped and listed as failed, which `lncrawl search` already did.
-- **A long request no longer keeps the ones after it waiting.** Jobs ran in the order they were created, so translating a novel of 200 chapters held every runner until the last chapter was done. The runners are now shared between the requests that are open.
-- **Chapters translate again for a novel with a long synopsis or a very large glossary.** The translator refuses a request whose synopsis is over 5000 characters or that carries more than 50,000 terms, so every chapter of such a novel failed. The synopsis now goes as plain text, cut to fit, and only the terms found in the text are sent.
-- **The email about a finished e-book links to that e-book.** For a translation or a single volume it listed the e-books of the whole novel in its original language. An e-book from before the request is no longer listed as if it were new.
-- **A server from before March 2026 can be updated when it holds e-books.** The update of its Postgres or MySQL database stopped with an error.
-- **The web app works after an update of the server without a hard reload.** A browser that opened it while the new version was being put in place could store the start page under the name of a script, and then showed "Could not load this page" or nothing at all on every visit. A browser that has this fault recovers by itself with this version.
+- **A failed job says why the site gave no chapter**, such as when the free chapters of the day are used up.
+- **A search of all sources no longer holds up other requests.** Sites that need a browser are skipped and listed as failed.
+- **A long request no longer keeps the ones after it waiting.** Open requests now share the runners.
+- **Chapters translate again for a novel with a long synopsis or a very large glossary.**
+- **The email about a finished e-book links to that e-book**, also for a translation or a single volume.
+- **A Postgres or MySQL server from before March 2026 can be updated when it holds e-books.**
+- **The web app works after an update of the server without a hard reload.** A browser that already shows "Could not load this page" recovers by itself.
 
 ## [4.15.3] - 2026-12-27
 
