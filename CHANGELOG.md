@@ -49,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A long request no longer keeps the ones after it waiting.** Jobs ran in the order they were created, so translating a novel of 200 chapters held every runner until the last chapter was done. The runners are now shared between the requests that are open.
 - **Chapters translate again for a novel with a long synopsis or a very large glossary.** The translator refuses a request whose synopsis is over 5000 characters or that carries more than 50,000 terms, so every chapter of such a novel failed. The synopsis now goes as plain text, cut to fit, and only the terms found in the text are sent.
 - **The email about a finished e-book links to that e-book.** For a translation or a single volume it listed the e-books of the whole novel in its original language. An e-book from before the request is no longer listed as if it were new.
+- **A server from before March 2026 can be updated when it holds e-books.** The update of its Postgres or MySQL database stopped with an error.
 
 ## [4.15.3] - 2026-12-27
 

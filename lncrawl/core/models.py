@@ -1,7 +1,6 @@
 from datetime import date, datetime
 from typing import Any
 
-from box import Box
 from pydantic import BaseModel
 
 __all__ = [
@@ -36,12 +35,10 @@ def _json_safe(v: Any, _seen: set[int] | None = None) -> Any:
             return [_json_safe(i, _seen) for i in v]
         elif isinstance(v, BaseModel):
             return v.model_dump()
-        elif isinstance(v, _ModelBox):
+        elif isinstance(v, _Model):
             out = v.get_original()
             out["extra"] = v.get_extras()
             return _json_safe(out, _seen)
-        elif isinstance(v, Box):
-            return _json_safe(v.to_dict(), _seen)
         elif isinstance(v, dict):
             out = {}
             for k, val in v.items():
@@ -57,13 +54,28 @@ def _json_safe(v: Any, _seen: set[int] | None = None) -> Any:
         _seen.discard(vid)
 
 
-class _ModelBox(Box):
-    def __new__(cls, *args: Any, **kwargs: Any):
-        obj = super().__new__(cls, *args, **kwargs)
-        existing = obj._box_config.get("box_intact_types", ())
-        if _ModelBox not in existing:
-            obj._box_config["box_intact_types"] = existing + (_ModelBox,)
-        return obj
+class _Model(dict[str, Any]):
+    """A dict whose keys are its attributes too, which is how crawlers read and set them."""
+
+    def __getattr__(self, name: str) -> Any:
+        try:
+            return self[name]
+        except KeyError:
+            # What `getattr` with a default, `hasattr` and `copy` expect of a missing one.
+            raise AttributeError(
+                f"{type(self).__name__!r} object has no attribute {name!r}"
+            ) from None
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        self[name] = value
+
+    def __delattr__(self, name: str) -> None:
+        try:
+            del self[name]
+        except KeyError:
+            raise AttributeError(
+                f"{type(self).__name__!r} object has no attribute {name!r}"
+            ) from None
 
     def __init__(self, **kwargs: Any) -> None:
         _original = list(self.keys())
@@ -87,7 +99,7 @@ class _ModelBox(Box):
         return {k: self[k] for k in keys}
 
 
-class SearchResult(_ModelBox):
+class SearchResult(_Model):
     def __init__(
         self,
         title: str,
@@ -101,7 +113,7 @@ class SearchResult(_ModelBox):
         super().__init__(**kwargs)
 
 
-class CombinedSearchResult(_ModelBox):
+class CombinedSearchResult(_Model):
     def __init__(
         self,
         id: str,
@@ -115,7 +127,7 @@ class CombinedSearchResult(_ModelBox):
         super().__init__(**kwargs)
 
 
-class Chapter(_ModelBox):
+class Chapter(_Model):
     def __init__(
         self,
         id: int,
@@ -139,7 +151,7 @@ class Chapter(_ModelBox):
         super().__init__(**kwargs)
 
 
-class Volume(_ModelBox):
+class Volume(_Model):
     def __init__(
         self,
         id: int,
@@ -155,7 +167,7 @@ class Volume(_ModelBox):
         super().__init__(**kwargs)
 
 
-class Novel(_ModelBox):
+class Novel(_Model):
     def __init__(
         self,
         url: str,

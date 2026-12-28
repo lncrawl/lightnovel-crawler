@@ -8,7 +8,6 @@ Create Date: 2026-03-19 21:33:54.189838
 from typing import Sequence, Tuple, Union
 
 from alembic import op
-from box import Box
 import sqlmodel as sa
 
 from lncrawl.context import ctx
@@ -31,29 +30,14 @@ def upgrade() -> None:
     conn = op.get_bind()
     executor = TaskManager(15)
 
-    def get_size(artifact: Box) -> Tuple[str, int]:
-        file = ctx.files.resolve(artifact.output_file)
+    def get_size(id: str, novel_id: str, file_name: str) -> Tuple[str, int]:
+        file = ctx.files.resolve(f"novels/{novel_id}/artifacts/{file_name}")
         file_size = file.stat().st_size if file.is_file() else 0
-        return (artifact.id, file_size)
+        return (id, file_size)
 
     tasks = [
-        executor.submit_task(
-            get_size,
-            Box(
-                id=row[0],
-                novel_id=row[1],
-                job_id=row[2],
-                user_id=row[3],
-                format=row[4],
-                file_name=row[5],
-            ),
-        )
-        for row in conn.execute(
-            sa.text("""
-                SELECT id, novel_id, job_id, user_id, format, file_name
-                FROM artifacts
-            """)
-        ).all()
+        executor.submit_task(get_size, *row)
+        for row in conn.execute(sa.text("SELECT id, novel_id, file_name FROM artifacts")).all()
     ]
     if not tasks:
         return
