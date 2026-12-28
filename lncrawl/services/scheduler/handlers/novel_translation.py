@@ -52,7 +52,7 @@ class NovelTranslationHandler(BatchHandler):
         if self.signal.is_set():
             raise AbortedException()
 
-        if JobType.ARTIFACT not in added_types:
+        if ctx.config.crawler.auto_artifacts and JobType.ARTIFACT not in added_types:
             ctx.jobs.make_artifact(
                 self.user,
                 novel.id,

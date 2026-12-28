@@ -833,8 +833,9 @@ class CrawlerConfig(_Section):
     def auto_artifacts(self) -> bool:
         """Auto Create Artifacts.
 
-        Build an e-book automatically when a full novel download or a fetch-latest job finishes.
-        Turn it off to only build e-books when you ask for them. On by default.
+        Build an e-book automatically when a full novel download, a fetch-latest job or a full
+        translation finishes. This applies to every user of the server. Turn it off to only
+        build e-books when somebody asks for them. On by default.
         """
         return self._get("auto_artifacts", True)
 
