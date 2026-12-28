@@ -996,7 +996,7 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://littlepandatranslations.com/" target="_blank">https://littlepandatranslations.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/littlepandatranslations.com.yaml">littlepandatranslations.com.yaml</a></td>
 </tr>
-<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<tr><td><span title="Contains machine translations">🤖</span><span title="Supports searching"></span><span title="Supports login">🔑</span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://lnmtl.com/" target="_blank">https://lnmtl.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/lnmtl.com.yaml">lnmtl.com.yaml</a></td>
 </tr>
