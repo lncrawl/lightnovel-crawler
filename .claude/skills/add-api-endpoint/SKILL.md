@@ -38,10 +38,15 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   a proxy on it. The desktop app passes, and so does a browser on the machine of
   `lncrawl server`, also when it uses the machine's address on the network, as the dev site can.
   In Docker nobody does. Inside a handler that others may call too, ask `is_admin_here`.
+- The desktop app adds two things at its start (`LocalServer._serve` in `server/desktop/server.py`), and
+  `lncrawl server` has neither: `OwnWindowOnly` (`server/desktop/middleware.py`) refuses a request
+  whose `Host` or `Origin` is not `localhost` on the app's port, and
+  `ctx.users.refuse_default_password()` makes `verify` refuse the default admin password. On a
+  server the default login is accepted as it is (`SECURITY.md`); do not add checks against it.
 - WebSocket routers must **not** inherit HTTP security dependencies — that's why the LSP
   router is included first, without a parent dependency (see the comment in
   `api/__init__.py`). The only WebSocket is `/api/lsp`.
-- Protected static files (`/static/novels|images|sources/...`) authenticate via a `?token=`
+- Protected static files (`/static/novels|sources/...`) authenticate via a `?token=`
   **query param** (`StaticFilesGuard` middleware), not headers — that's how the web UI loads
   images and downloads artifacts.
 - A token in an address ends up in logs and history, so the web UI does not put the login

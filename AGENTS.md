@@ -86,7 +86,7 @@ each other the same way).
 ### Entry points
 
 - [lncrawl/\_\_main\_\_.py](lncrawl/__main__.py) → `main()` in `lncrawl/__init__.py`: frozen
-  (PyInstaller) double-click launches the desktop webview, and so does `gui()`, which the
+  (PyInstaller) double-click launches the desktop app, and so does `gui()`, which the
   `lncrawlw` program runs with no console; an env flag re-execs the exe as
   the Python LSP server; otherwise the Typer CLI in [lncrawl/app.py](lncrawl/app.py)
   (`version`, `config`, `sources`, `crawl`, `search`, `server`, `app`, plus a hidden `dev`
@@ -95,8 +95,16 @@ each other the same way).
   then starts the background services (mail, scheduler, recommendation warmup) and
   `ctx.destroy()`s on exit. API at `/api`, SPA at `/`, Swagger at `/docs`, `/health` for
   liveness.
-- [lncrawl/server/webview.py](lncrawl/server/webview.py): desktop launcher — Chrome/Edge
-  app-mode, fallback to system browser; logs in via a LOCAL-scope `?authToken=`.
+- [lncrawl/server/desktop/](lncrawl/server/desktop/): desktop launcher — Chrome/Edge
+  app-mode, fallback to system browser; logs in via a LOCAL-scope `?authToken=`. `start` in
+  `launcher.py` runs the steps; `server.py` is the server thread, `window.py` the browser
+  window, `console.py` what is printed or shown in a dialog. The window opens at once on a
+  copy of `assets/pages/loading.html`. A page opened from a file can only load scripts from
+  its folder, so `AppWindow` writes numbered `message-N.js` files there: what the app logs
+  while it starts (`logs.py`), and at the end where to go, or why it failed. The page's
+  `receive` and `AppWindow._tell` have to agree on the keys. Its server answers only its own pages
+  (`middleware.py` in that folder) and does not take the default admin password. A plain
+  `lncrawl server` does both, which is accepted: see [SECURITY.md](SECURITY.md).
 
 ### Job scheduler
 

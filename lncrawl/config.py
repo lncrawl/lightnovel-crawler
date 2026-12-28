@@ -32,6 +32,9 @@ APP_DIR = Path(
 ).absolute()
 DEFAULT_CONFIG_FILE = APP_DIR / "config.json"
 
+DEFAULT_ADMIN_USERNAME = "admin"
+DEFAULT_ADMIN_PASSWORD = "admin"
+
 
 class Sensitive:
     """Use with `typing.Annotated` on config property return types.
@@ -335,7 +338,7 @@ class AppConfig(_Section):
         Sign-in email for the built-in administrator account (for example in the web interface).
         The default is `"admin"`.
         """
-        return self._get("admin_email", "admin")
+        return self._get("admin_email", DEFAULT_ADMIN_USERNAME)
 
     @admin_email.setter
     def admin_email(self, v: str) -> None:
@@ -346,9 +349,10 @@ class AppConfig(_Section):
         """Admin Password.
 
         Password for the built-in administrator. Defaults to `"admin"`; choose a strong password
-        on any shared or public setup.
+        on any shared or public setup. The desktop app signs you in by itself and does not take
+        the default.
         """
-        return self._get("admin_password", "admin")
+        return self._get("admin_password", DEFAULT_ADMIN_PASSWORD)
 
     @admin_password.setter
     def admin_password(self, v: str) -> None:

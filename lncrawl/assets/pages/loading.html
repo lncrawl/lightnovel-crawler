@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lightnovel Crawler</title>
+    <style>
+      /* The colors are the app's own, so that the window does not flash when it gets there:
+         its dark background, and the teal and the grey of its logo.
+
+         The app's own page starts with a copy of the top of this one (the logo, the
+         headline, the line under it and the bar), which it shows until it has loaded:
+         `#boot` in index.html of the lncrawl-web repo. The sizes and the places are the
+         same, so that going from this page to that one moves nothing. A change to one
+         of the two belongs in the other. */
+      :root {
+        color-scheme: dark;
+        --ground: #1c1c1c;
+        --text: #ffffff;
+        --quiet: #a6a6a6;
+        --faint: #606060;
+        --rule: #303030;
+        --teal: #009587;
+        --warning: #d9a441;
+        --failure: #f0736d;
+        --reading:
+          "Sitka Text", "Iowan Old Style", "Palatino Linotype", Palatino,
+          Georgia, serif;
+        --plain: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --console: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--ground);
+        color: var(--text);
+        font: 15px/1.5 var(--plain);
+      }
+      /* The logo stands in the margin, and everything that is read is in one column. */
+      main {
+        box-sizing: border-box;
+        width: min(840px, 100vw - 64px);
+        height: 100%;
+        margin: 0 auto;
+        padding-top: 20vh;
+        display: grid;
+        grid-template-columns: 84px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        column-gap: 28px;
+      }
+      #words,
+      #log,
+      footer {
+        grid-column: 2;
+      }
+
+      /* The book of the logo. It stands still: the bar under the words is what moves. */
+      #book {
+        width: 84px;
+        height: 84px;
+        margin-top: -4px;
+      }
+      #book .cover {
+        fill: var(--teal);
+      }
+      h1 {
+        margin: 0;
+        font: 400 38px/1.15 var(--reading);
+        letter-spacing: -0.01em;
+      }
+      #detail,
+      #advice {
+        margin: 8px 0 0;
+        color: var(--quiet);
+        max-width: 60ch;
+      }
+
+      /* The sign that the app is at work: a piece of the bar runs along it for as long as
+         the start takes. How far the start has come is not known, so it shows no amount. */
+      #progress {
+        height: 3px;
+        margin-top: 26px;
+        border-radius: 2px;
+        background: var(--rule);
+        overflow: hidden;
+      }
+      #progress::before {
+        content: "";
+        display: block;
+        width: 32%;
+        height: 100%;
+        border-radius: 2px;
+        background: var(--teal);
+        animation: sweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      /* The piece is 32% of the bar, so 313% of its own width takes it out at the end */
+      @keyframes sweep {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(313%);
+        }
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      /* What the app logs. The newest line is at the bottom, and the older ones fade out
+         above it. */
+      #log {
+        list-style: none;
+        margin: 32px 0 0;
+        padding: 0 0 0 20px;
+        border-left: 2px solid var(--rule);
+        max-height: min(13.6em, 100% - 32px);
+        align-self: start;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        font: 12.5px/1.7 var(--console);
+        color: var(--quiet);
+        /* Measured from the bottom, so that a few lines are not faded: only the top three
+           of a full list are. */
+        -webkit-mask-image: linear-gradient(
+          to top,
+          #000 8.5em,
+          transparent 13.6em
+        );
+        mask-image: linear-gradient(to top, #000 8.5em, transparent 13.6em);
+      }
+      #log:empty {
+        border-left-color: transparent;
+      }
+      #log li {
+        display: flex;
+        gap: 16px;
+      }
+      #log time {
+        flex: none;
+        color: var(--faint);
+      }
+      #log span {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #log li:last-child {
+        color: var(--text);
+      }
+      #log li.warning {
+        color: var(--warning);
+      }
+      #log li.error {
+        color: var(--failure);
+      }
+
+      footer {
+        padding: 24px 0;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12.5px;
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* When the app could not start: the page stays, with the reason and the whole log. */
+      #advice,
+      #copy {
+        display: none;
+      }
+      .failed #progress {
+        display: none;
+      }
+      .failed #book {
+        filter: grayscale(1);
+        opacity: 0.6;
+      }
+      .failed #detail {
+        color: var(--failure);
+      }
+      .failed #advice {
+        display: block;
+      }
+      .failed #copy {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 7px 14px;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--text);
+        background: transparent;
+        border: 1px solid var(--faint);
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .failed #copy:hover {
+        border-color: var(--teal);
+      }
+      #copy:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .failed main {
+        padding-top: 9vh;
+      }
+      .failed #log {
+        max-height: calc(100% - 28px);
+        margin-top: 28px;
+        overflow: auto;
+        justify-content: flex-start;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .failed #log li:last-child {
+        color: inherit;
+      }
+      .failed #log li.error:last-child {
+        color: var(--failure);
+      }
+
+      /* A narrow window has no room for a margin: the logo goes above the column. */
+      @media (max-width: 620px) {
+        main,
+        .failed main {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto auto minmax(0, 1fr) auto;
+          padding-top: 8vh;
+        }
+        #words,
+        #log,
+        footer {
+          grid-column: 1;
+        }
+        #book {
+          width: 56px;
+          height: 56px;
+          margin: 0 0 16px;
+        }
+        h1 {
+          font-size: 30px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #progress::before {
+          width: 100%;
+          animation: pulse 2.4s ease-in-out infinite;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg id="book" viewBox="0 0 64 64" aria-hidden="true">
+        <path
+          opacity="0.2"
+          d="M10 56v2c0 1.662 1.338 3 3 3h38c1.662 0 3-1.338 3-3v-2c0 1.662-1.338 3-3 3H13c-1.662 0-3-1.338-3-3z"
+        />
+        <path
+          class="cover"
+          d="M13 4c-1.662 0-3 1.338-3 3v50c0 1.662 1.338 3 3 3h38c1.662 0 3-1.338 3-3V7c0-1.662-1.338-3-3-3z"
+        />
+        <path
+          opacity="0.2"
+          d="M13 4c-1.662 0-3 1.338-3 3v50c0 1.662 1.338 3 3 3h5V4z"
+        />
+        <path opacity="0.2" d="M38 5v28l4-4 4 4V5z" />
+        <path fill="#d8d8d8" d="M38 4v28l4-4 4 4V4z" />
+        <path
+          opacity="0.2"
+          fill="#ffffff"
+          d="M13 4c-1.662 0-3 1.338-3 3v1c0-1.662 1.338-3 3-3h38c1.662 0 3 1.338 3 3V7c0-1.662-1.338-3-3-3z"
+        />
+      </svg>
+
+      <div id="words">
+        <h1 id="headline">Opening your library</h1>
+        <p id="detail">Lightnovel Crawler is starting.</p>
+        <div id="progress" role="progressbar" aria-label="Starting"></div>
+        <p id="advice">
+          Close this window and start the app again. If it fails again, report
+          it at
+          <a
+            href="https://github.com/lncrawl/lightnovel-crawler/issues"
+            target="_blank"
+            >lightnovel-crawler/issues</a
+          >
+          with the details below.
+        </p>
+        <button id="copy" type="button">Copy details</button>
+      </div>
+
+      <ol id="log" aria-label="What the app is doing"></ol>
+
+      <footer>
+        <span id="version">Lightnovel Crawler</span>
+        <span id="elapsed"></span>
+      </footer>
+    </main>
+
+    <script>
+      // The desktop app opens its window on a copy of this page while its server starts.
+      // A page opened from a file can ask nothing of the app, but it can load a script from
+      // its own folder. So the app writes its messages next to the copy, as `message-1.js`,
+      // `message-2.js` and so on, and each calls `receive`. This page asks for them in
+      // order. See `AppWindow` in lncrawl/server/desktop/window.py.
+      const SHOWN_LINES = 400;
+
+      const opened = Date.now();
+      const lines = [];
+      let next = 1;
+      let over = false;
+      let version = "";
+
+      const $ = (id) => document.getElementById(id);
+
+      function receive(message) {
+        if (message.version) {
+          version = message.version;
+          $("version").textContent = "Lightnovel Crawler " + version;
+        }
+        (message.logs || []).forEach(addLine);
+        if (message.fail) fail(message.fail.reason);
+        if (message.go) {
+          over = true;
+          $("detail").textContent = "Waking the server up.";
+          location.replace(message.go);
+        }
+      }
+
+      function addLine(record) {
+        lines.push(record.time + "  " + record.text);
+        const item = document.createElement("li");
+        item.className = record.level;
+        const time = document.createElement("time");
+        time.textContent = record.time;
+        const text = document.createElement("span");
+        text.textContent = record.text;
+        item.append(time, text);
+        const log = $("log");
+        log.append(item);
+        while (log.children.length > SHOWN_LINES) log.firstChild.remove();
+      }
+
+      function fail(reason) {
+        over = true;
+        document.body.className = "failed";
+        $("headline").textContent = "Lightnovel Crawler could not start";
+        $("detail").textContent = reason;
+        const log = $("log");
+        log.tabIndex = 0;
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function details() {
+        return [
+          "Lightnovel Crawler " + version + " could not start",
+          $("detail").textContent,
+          "",
+        ]
+          .concat(lines)
+          .join("\n");
+      }
+
+      $("copy").addEventListener("click", function () {
+        const button = this;
+        const done = () => {
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = "Copy details"), 2000);
+        };
+        const byHand = () => {
+          const box = document.createElement("textarea");
+          box.value = details();
+          document.body.append(box);
+          box.select();
+          document.execCommand("copy");
+          box.remove();
+          done();
+        };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(details()).then(done, byHand);
+        } else {
+          byHand();
+        }
+      });
+
+      function ask() {
+        if (over) return;
+        const script = document.createElement("script");
+        script.src = "message-" + next + ".js";
+        script.onload = () => {
+          script.remove();
+          next += 1;
+          ask();
+        };
+        script.onerror = () => {
+          script.remove();
+          setTimeout(ask, 120);
+        };
+        document.head.append(script);
+      }
+
+      setInterval(() => {
+        if (over) return;
+        const seconds = Math.round((Date.now() - opened) / 1000);
+        $("elapsed").textContent = seconds + " s";
+        if (seconds === 15) {
+          $("detail").textContent =
+            "Still starting. The first start, and one after an update, take longer.";
+        }
+      }, 1000);
+
+      ask();
+    </script>
+  </body>
+</html>

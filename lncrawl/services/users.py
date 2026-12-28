@@ -11,6 +11,7 @@ from passlib.context import CryptContext
 from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
+from ..config import DEFAULT_ADMIN_PASSWORD
 from ..context import ctx
 from ..dao import NotificationItem, User, UserRole, UserTier, UserToken
 from ..exceptions import ServerError, ServerErrors
@@ -44,6 +45,7 @@ _MAIL_TOKEN_SECONDS = 30 * 24 * 3600
 class UserService:
     def __init__(self) -> None:
         self._admin: User | None = None
+        self._default_password_refused = False
         self._passlib = CryptContext(
             schemes=["argon2"],
             deprecated="auto",
@@ -79,6 +81,15 @@ class UserService:
                 user.is_active = True
             sess.commit()
         self._admin = user
+
+    def refuse_default_password(self) -> None:
+        """Stop taking the default password of the built-in administrator, in this process.
+
+        For the desktop app, which signs its window in with a token: nobody types that password
+        there, and everybody knows it. A server takes it as before. Nothing is written to the
+        database, as a server may run on the same data, and its admin would be locked out.
+        """
+        self._default_password_refused = True
 
     def encode_token(
         self,
@@ -267,6 +278,12 @@ class UserService:
             return user
 
     def verify(self, creds: LoginRequest) -> User:
+        if (
+            self._default_password_refused
+            and creds.password == DEFAULT_ADMIN_PASSWORD
+            and creds.email == ctx.config.app.admin_email
+        ):
+            raise ServerErrors.unauthorized
         with ctx.db.session() as sess:
             q = sq.select(User).where(User.email == creds.email)
             user = sess.exec(q).first()

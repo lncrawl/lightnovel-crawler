@@ -46,7 +46,7 @@ def _is_windowed() -> bool:
 
 def gui():
     """Open the app in its own window. `lncrawlw` runs this, and takes no arguments."""
-    from .server.webview import start
+    from .server.desktop import start
 
     start(manage_console=True)
 

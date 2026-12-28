@@ -10,7 +10,7 @@ from ...dao import ActivityType, User
 from ...exceptions import ServerError, ServerErrors
 from ...services.users import URL_TOKEN_STATIC
 
-_WHITELIST = frozenset(["novels", "images", "sources"])
+_WHITELIST = frozenset(["novels", "sources"])
 
 
 def _is_public_file(file_path: str) -> bool:

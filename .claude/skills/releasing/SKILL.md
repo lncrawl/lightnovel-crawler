@@ -60,7 +60,7 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
   `dist/app/`, because only a windowed build becomes an `.app`. The bundle is signed again after
   `Info.plist` gets its name and version — Apple Silicon will not start one with a broken
   signature. It is not notarized, so Gatekeeper asks on the first open. The app has no console:
-  anything it must tell or ask the user goes through `_dialog` in `server/webview.py`.
+  anything it must tell or ask the user goes through `dialog` in `server/desktop/console.py`.
 - The Windows folder holds two programs that share every other file: `lncrawl.exe` for the
   commands, and `lncrawlw.exe`, which has no console and only opens the app. `setup_pyi.py`
   writes the spec file and adds the second one to it, since PyInstaller's command line makes

@@ -29,6 +29,12 @@ The following are **out of scope**:
 - Issues that require physical access to the machine
 - Self-inflicted issues from running untrusted user sources (`user_sources` config)
 
+## Accepted risks
+
+These are known and stay as they are. A report about one of them is not treated as a vulnerability.
+
+- **The default `admin` / `admin` login.** The built-in administrator has this login until another Admin Password is set. It is there so that a demo or a first run needs no setup, and the server does nothing to limit it. If other people can reach your server, set another Admin Password before you start it. The desktop app is the exception: it signs you in by itself, does not take the default password, and answers only its own window.
+
 ## Supported versions
 
 Only the latest release receives security fixes. If you are on an older version, please upgrade first.

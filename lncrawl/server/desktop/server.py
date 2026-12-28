@@ -1,0 +1,92 @@
+"""The server of the desktop app, which runs in a thread of the app's own process."""
+
+import logging
+import os
+from threading import Thread
+from typing import Any
+
+from ...context import ctx
+from ...enums import UserRole
+from .logs import StartupLog
+
+logger = logging.getLogger(__name__)
+
+
+class LocalServer:
+    def __init__(self, host: str, port: int, log: StartupLog | None = None) -> None:
+        self.host = host
+        self.port = port
+        self._log = log
+        #: What ended the thread, if something did
+        self.error: BaseException | None = None
+        self._server: Any = None  # the `uvicorn.Server`, once it is made
+        self._thread = Thread(daemon=True, name="server", target=self._run)
+
+    def start(self) -> None:
+        self._thread.start()
+
+    @property
+    def started(self) -> bool:
+        """Whether the server answers.
+
+        It is asked here and not over the network: on Windows a connection to a port that
+        nothing listens on yet takes two seconds to fail. The server says so only after the
+        lifespan's ctx.setup() completes, so `url` can be asked right after.
+        """
+        server = self._server
+        return server is not None and bool(server.started)
+
+    @property
+    def stopped(self) -> bool:
+        """Whether the thread has ended.
+
+        uvicorn swallows a lifespan-startup failure and returns without raising, so the
+        thread can end with no `error` set.
+        """
+        return not self._thread.is_alive()
+
+    def url(self) -> str:
+        """The address of the app, with a token that signs the window in."""
+        token = ctx.users.generate_token(
+            user=ctx.users.get_admin(),
+            expiry_minutes=1 * 365 * 24 * 60,  # 1 year
+            scopes=[UserRole.LOCAL],
+        )
+        return f"http://{self.host}:{self.port}/?authToken={token}"
+
+    def _run(self) -> None:
+        try:
+            self._serve()
+        except BaseException as e:
+            self.error = e
+            logger.exception("Server thread crashed")
+
+    def _serve(self) -> None:
+        import uvicorn
+
+        ctx.setup(log_level=2)
+
+        from ..app import app
+        from .middleware import OwnWindowOnly
+
+        # The window signs in with the token of `url`, and is the only thing that should ask.
+        # A page of another site, open in a browser on this machine, can reach the port too.
+        ctx.users.refuse_default_password()
+        app.add_middleware(OwnWindowOnly, port=self.port)
+
+        # As `lncrawl server` runs it, but kept at hand: it says when it has started.
+        self._server = uvicorn.Server(
+            uvicorn.Config(
+                app,
+                port=self.port,
+                host=self.host,
+                access_log=ctx.logger.is_debug,
+                log_level=ctx.logger.level or "error",
+                use_colors=os.getenv("NO_COLOR") != "1",
+            )
+        )
+        if self._log is not None:
+            # Only now: making the config above has set uvicorn's loggers up anew. What
+            # uvicorn says of a start that failed, such as a port in use, is nowhere else.
+            self._log.listen_to("uvicorn")
+        self._server.run()
