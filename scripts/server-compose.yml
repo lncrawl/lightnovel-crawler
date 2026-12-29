@@ -95,7 +95,7 @@ services:
       resources:
         limits:
           cpus: "1.5"
-          memory: "1.25G"
+          memory: "1.5G"
     labels:
       - autoheal=true
     healthcheck:
@@ -138,7 +138,7 @@ services:
       resources:
         limits:
           cpus: "1.0"
-          memory: "768M"
+          memory: "512M"
 
   solver:
     image: ghcr.io/lncrawl/solver:latest
@@ -151,7 +151,7 @@ services:
       resources:
         limits:
           cpus: "1.5"
-          memory: "768M"
+          memory: "1.25G"
 
 volumes:
   tordata:
