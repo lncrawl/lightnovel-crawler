@@ -28,7 +28,7 @@ services:
     platform: linux/amd64
     shm_size: 128mb
     ports:
-      - "0.0.0.0:5432:5432"
+      - "5432:5432"
     environment:
       POSTGRES_DB: lncrawl
       POSTGRES_USER: pguser
@@ -53,6 +53,8 @@ services:
   translator:
     image: ghcr.io/lncrawl/translator:latest
     restart: unless-stopped
+    ports:
+      - "8184:8184" # dashboard + REST API
     environment:
       LOG_LEVEL: "INFO"
     volumes:
@@ -64,14 +66,14 @@ services:
     image: ghcr.io/lncrawl/tor-pool:latest
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8183:8080" # dashboard + REST API
-      - "127.0.0.1:9250:9250" # socks5 proxy. user is session key, password is token
-      - "127.0.0.1:9251:9251" # http CONNECT proxy
-      - "127.0.0.1:19600-19609:19600-19609" # one per instance
+      - "8183:8080" # dashboard + REST API
+      - "9250:9250" # socks5 proxy. user is session key, password is token
+      - "9251:9251" # http CONNECT proxy
+      - "19600-19604:19600-19604" # one per instance
     volumes:
       - tor_data:/var/lib/tor
     environment:
-      POOL_SIZE: "10"
+      POOL_SIZE: "5"
       MIN_READY: "2"
       AUTH_DISABLED: "true"
       PIN_EXIT_RELAY: "true"

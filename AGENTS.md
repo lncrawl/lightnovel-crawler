@@ -111,8 +111,8 @@ each other the same way).
 [lncrawl/services/scheduler/](lncrawl/services/scheduler/) — `JobScheduler` spawns daemon
 worker threads: general job runners, a dedicated artifact-only worker, a `Scrubber` cleanup
 loop, and a stale-job reset loop. `JobRunner._claim_next()` does find-and-claim under a
-module-level `EventLock` (fairness: free users take turns, of the same priority the request with
-the fewest running jobs goes first, and a source domain never runs more than its `max_jobs()`);
+module-level `EventLock` (fairness: free users take turns, of the same priority the oldest job
+goes first, and a source domain never runs more than its `max_jobs()`);
 `run_job()` executes outside the lock, dispatching to the first matching handler in
 `_HANDLER_REGISTRY`. Cancellation is **cooperative** — a per-claim `Event` that handlers
 poll; nothing kills threads. Job status is polled via REST; the only WebSocket is `/api/lsp`.

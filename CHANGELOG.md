@@ -6,8 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **The oldest request is finished first again**, as before 4.16.0. Sharing the runners equally made every long request finish late.
+
 ### Fixed
 
+- **Downloads no longer slow down when thousands of chapters are waiting.** Since 4.16.0, picking the next one could take seconds on SQLite.
 - **A request canceled just as it starts stays canceled.** It was shown as running, and could go on downloading.
 
 ## [4.16.0] - 2026-12-28
