@@ -1,4 +1,5 @@
 from collections.abc import Iterable, Mapping
+import json
 import sqlite3
 
 from .event_lock import EventLock
@@ -22,12 +23,19 @@ _COUNT_SQL = """
     SELECT COUNT(*) FROM store
 """
 
-_INSERT_SQL = """
-    INSERT INTO store(key, value) VALUES (?, ?)
-"""
-
 _DELETE_SQL = """
     DELETE FROM store WHERE key = ?
+"""
+
+# All rows in one statement. Python waits for its turn again after each one, which takes minutes for
+# a thousand rows while other threads are busy.
+_INSERT_ALL_SQL = """
+    INSERT INTO store(key, value)
+    SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)
+"""
+
+_DELETE_ALL_SQL = """
+    DELETE FROM store WHERE key IN (SELECT json_each.value FROM json_each(?))
 """
 
 _DELETE_MATCHING_SQL = """
@@ -83,8 +91,8 @@ class FTSStore:
     def insert_dict(self, mapping: Mapping[str, str]):
         """Insert multiple items from a key-value mapping"""
         with self._lock, self._db:
-            self._db.executemany(_DELETE_SQL, [[k] for k in mapping])
-            self._db.executemany(_INSERT_SQL, mapping.items())
+            self._db.execute(_DELETE_ALL_SQL, [json.dumps(list(mapping))])
+            self._db.execute(_INSERT_ALL_SQL, [json.dumps(list(mapping.items()))])
 
     def insert(self, key: str, value: str):
         """Insert a single item."""

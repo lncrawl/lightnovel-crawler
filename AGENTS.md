@@ -137,8 +137,10 @@ site needs a parser fix instead.**
 
 `spec_sync.py` keeps the latest release of that repository in `APP_DIR/sources-v2` and `spec_tier.py`
 turns each file into a `Crawler`. A check asks for `VERSION`, the tag of the release, and a new one is
-downloaded as one archive: never a request for each file, which took minutes. The sync is all or
-nothing, and leaves a sibling checkout (`make setup` clones one) or `LNCRAWL_SPECS_PATH` alone. What is merged there reaches users only with a release of
+downloaded as one archive: never a request for each file, which took minutes. A reload reads
+`bundle.json`, which the sync writes next to the files with the text of all of them: opening hundreds of
+files, or a statement for each search key, takes minutes while crawls keep Python busy. So an edit by
+hand in that folder is not read, and is undone after a restart. The sync is all or nothing, and leaves a sibling checkout (`make setup` clones one) or `LNCRAWL_SPECS_PATH` alone. What is merged there reaches users only with a release of
 that repository. Release builds carry the published archive as
 `lncrawl/specs.zip` (`make fetch-specs`, git-ignored), which is unpacked once where nothing has been
 downloaded yet, so a new install works offline.

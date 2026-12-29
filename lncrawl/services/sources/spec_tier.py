@@ -17,6 +17,7 @@ from typing import Any
 
 from ...core import Crawler
 from ...core.spec import SpecCrawler
+from .spec_sync import read_bundle
 
 logger = logging.getLogger(__name__)
 
@@ -39,8 +40,13 @@ def _requirement_hint() -> str:
     )
 
 
-def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]:
-    """The crawler of *host*: a SpecCrawler with what is known about it before it runs."""
+def build_crawler(
+    spec: Any, root: Path, host: str, path: Path, version: int | None = None
+) -> type[Crawler]:
+    """The crawler of *host*: a SpecCrawler with what is known about it before it runs.
+
+    *version* is the date of the file at *path*, where that is known already.
+    """
     from sourcelib.spec.validate import capabilities  # type: ignore[import-not-found]
 
     can = capabilities(spec, set(spec.hooks) if isinstance(spec.hooks, dict) else set())
@@ -72,7 +78,7 @@ def build_crawler(spec: Any, root: Path, host: str, path: Path) -> type[Crawler]
             # An integer, because the index casts it. A content digest arrives with the manifest,
             # and the value stamped on stored content is already normalised to a string in
             # core/tiers.py.
-            "version": _mtime(path),
+            "version": _mtime(path) if version is None else version,
         },
     )
 
@@ -127,18 +133,32 @@ def load_specs(root: Path | None) -> dict[str, type[Crawler]]:
         logger.info(_requirement_hint())
         return {}
 
-    from sourcelib import Registry  # type: ignore[import-not-found]
+    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
 
     from .bases import open_repository
 
-    registry = Registry.load(open_repository(Path(root)))
-    for path, reason in registry.problems:
-        logger.warning(f"\\[{path}] spec could not be read: {reason}")
+    root = Path(root)
+    # Not `Registry.load`, which opens every file. See spec_sync.py for what that costs.
+    bundle = read_bundle(root)
+    if bundle is None:
+        files = [(path, None, None) for path in sorted((root / "specs").glob("*.yaml"))]
+    else:
+        files = [
+            (root / name, date, text)
+            for name, (date, text) in bundle.items()
+            if name.startswith("specs/")
+        ]
+    published = {name: text for name, (_, text) in (bundle or {}).items()}
+    repository = open_repository(root, published=published)
 
     built: dict[str, type[Crawler]] = {}
-    for entry in registry.served:
+    for path, version, text in files:
         try:
-            built[entry.host] = build_crawler(entry.spec, Path(root), entry.host, entry.path)
+            spec = repository.read(path, text)
+            host = normalise_host(str(spec.base_url or ""))
+            if host != path.stem:
+                raise ValueError(f"base_url is for {host!r}")
+            built[host] = build_crawler(spec, root, host, path, version)
         except Exception as error:
-            logger.warning(f"\\[{entry.path}] spec could not be loaded: {error!r}")
+            logger.warning(f"\\[{path}] spec could not be loaded: {error!r}")
     return built

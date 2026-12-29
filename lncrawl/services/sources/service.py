@@ -209,6 +209,7 @@ class Sources:
                 loaded.info, loaded.crawlers, loaded.sources, loaded.disabled = {}, {}, {}, {}
                 loaded._matches = {}  # a base may read now what it did not before
                 loaded._load_tiers()
+                loaded._index(*loaded.sources.values(), *loaded.disabled.values())
                 if not self._signal.is_set():
                     self.__dict__.update(
                         (name, getattr(loaded, name))
@@ -225,6 +226,10 @@ class Sources:
                     self.log_tier_tally()
         except AbortedException:
             pass
+
+    def _index(self, *items: SourceItem) -> None:
+        """Let a search find *items*. All at once, because each call to the store has a cost."""
+        self._store.insert_dict({normalize_url(item.url): item.domain for item in items})
 
     def _load_tiers(self) -> None:
         # the definitions, with the bases this server keeps instead of the published
@@ -248,6 +253,8 @@ class Sources:
         deleted. Nothing tells the two apart, so neither may take a host from the definitions, be it
         served or turned off there.
         """
+        if not files:
+            return
         known = {*self.sources, *load_disabled(ctx.config.crawler.spec_sources)}
         for crawler in batch_import(*files):
             if self._signal.is_set():
@@ -277,7 +284,6 @@ class Sources:
                 return
             if host not in self.sources:
                 self.disabled[host] = create_disabled_item(host, reason)
-                self._store.insert(normalize_url(self.disabled[host].url), host)
 
     def load_dates(self) -> None:
         """Say when each definition last changed. Its file only tells when it was downloaded."""
@@ -332,7 +338,6 @@ class Sources:
             item.is_local = True
             self.sources[item.domain] = item
             self.disabled.pop(item.domain, None)
-            self._store.insert(normalize_url(url), item.domain)
 
     def save_local(self, domain: str, content: str) -> SourceItem:
         """Serve *domain* on this server with *content* from now on."""
@@ -341,6 +346,7 @@ class Sources:
         host = extract_host(f"https://{domain}/")
         for crawler in save_local(host, content, self.sources.get(host)):
             self.add_local(crawler)
+            self._index(*(self.sources[extract_host(url)] for url in crawler.base_url))
         return self.get_source(host)
 
     def remove_local(self, domain: str) -> SourceItem | None:
@@ -382,9 +388,6 @@ class Sources:
         ):
             return
         self.sources[item.domain] = item
-
-        # add keys for searching
-        self._store.insert(normalize_url(url), item.domain)
 
     def list(
         self,
