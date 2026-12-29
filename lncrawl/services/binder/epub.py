@@ -49,7 +49,7 @@ def build_cover() -> epub.EpubHtml:
 
 
 def build_intro(novel: Novel, title: str) -> epub.EpubHtml:
-    synopsis = book_html(xml_text(novel.synopsis))
+    synopsis = book_html(xml_text(novel.synopsis), images=False)
     if "<" not in synopsis:
         # Plain text has only its line breaks, which markup ignores.
         synopsis = "".join(f"<p>{line}</p>" for line in synopsis.splitlines() if line.strip())

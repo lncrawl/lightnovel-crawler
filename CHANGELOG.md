@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **`/health` no longer counts every job and user.** The Docker healthcheck asks every 30 seconds. Its answer has no `users` and `jobs` any more.
 - **The job list can be asked for unfinished jobs.** `is_done=false` returned the finished ones.
 - **A request canceled just as it starts stays canceled.** It was shown as running, and could go on downloading.
+- **A synopsis no longer shows pictures.** They were adverts and donation banners for the most part, and were never downloaded, so they often showed as an empty box.
 - **A picture that a site repeats in every chapter no longer fills the disk.** Every chapter downloaded and kept its own copy, also in the books. Now they share one.
 
 ## [4.16.0] - 2026-12-28

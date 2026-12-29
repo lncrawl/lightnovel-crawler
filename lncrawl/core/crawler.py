@@ -286,7 +286,7 @@ class Crawler(ABC):
         novel.title = format_title(novel.title)
         novel.author = ", ".join(filter(None, map(format_title, novel.author.split(","))))
         novel.tags = list(filter(None, map(normalize, set(novel.tags or []))))
-        novel.synopsis = safe_html(novel.synopsis)
+        novel.synopsis = safe_html(novel.synopsis, images=False).strip()
 
         total_volumes = len(novel.volumes)
         total_chapters = len(novel.chapters)

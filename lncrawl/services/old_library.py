@@ -28,6 +28,7 @@ from ..context import ctx
 from ..core.crawler import Crawler
 from ..core.models import Chapter as CrawlerChapter, Novel as CrawlerNovel, Volume as CrawlerVolume
 from ..dao import Chapter, ChapterImage, Novel
+from ..utils.safe_html import safe_html
 
 logger = logging.getLogger(__name__)
 
@@ -157,7 +158,7 @@ def _read_novel(saved: dict[str, Any]) -> CrawlerNovel:
         title=str(saved.get("title") or "").strip(),
         cover_url=str(saved.get("cover_url") or ""),
         author=", ".join(str(a).strip() for a in authors if a),
-        synopsis=str(saved.get("synopsis") or ""),
+        synopsis=safe_html(str(saved.get("synopsis") or ""), images=False),
         tags=[str(tag) for tag in saved.get("tags") or []],
         language=saved.get("language") or None,
         is_rtl=bool(saved.get("is_rtl")),

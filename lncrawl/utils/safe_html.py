@@ -48,6 +48,9 @@ _DROPPED_TAGS = frozenset(
     | {"title", "track", "video", "xmp"}
 )
 _VOID_TAGS = frozenset({"br", "col", "hr", "img", "wbr"})
+_IMAGE_TAGS = frozenset({"canvas", "img"})
+#: Kept when empty, or the cells after it would move to another column.
+_CELL_TAGS = frozenset({"td", "th"})
 
 _ANY_TAG_ATTRS = frozenset({"title", "lang", "dir"})
 _TAG_ATTRS: dict[str, frozenset[str]] = {
@@ -131,44 +134,61 @@ def _attributes(tag: Tag, in_book: bool) -> str:
     return "".join(parts)
 
 
-def safe_html(html: str | None) -> str:
+def safe_html(html: str | None, *, images: bool = True) -> str:
     """*html* with only harmless markup left. Text is never lost, except what is
-    inside a tag that is dropped whole, such as a script or a form."""
-    return _write_again(html, in_book=False)
+    inside a tag that is dropped whole, such as a script or a form.
+
+    Without *images*, what held nothing but a picture goes too, so that no empty
+    paragraph or link is left in its place. That is for a synopsis: only the
+    pictures of a chapter are downloaded, and those of a synopsis are mostly adverts.
+    """
+    return _write_again(html, in_book=False, images=images)
 
 
-def book_html(html: str | None) -> str:
+def book_html(html: str | None, *, images: bool = True) -> str:
     """`safe_html` for a page of an e-book, without the relative addresses too.
 
     A browser looks those up on the site. Calibre takes them for files beside the book, and
     can be led out of it to pack a picture or a page of this machine into what it converts.
     """
-    return _write_again(html, in_book=True)
+    return _write_again(html, in_book=True, images=images)
 
 
-def _write_again(html: str | None, *, in_book: bool) -> str:
+def _write_again(html: str | None, *, in_book: bool, images: bool) -> str:
     if not html:
         return ""
+    dropped = _DROPPED_TAGS if images else _DROPPED_TAGS | _IMAGE_TAGS
     soup = BeautifulSoup(html, "html.parser")
     parts: list[str] = []
-    stack: list[tuple[Iterator[PageElement], str]] = [(iter(soup.contents), "")]
+    last_content = -1  # where in `parts` the last thing to see is
+    # The children left to read of each open tag, its name if it is kept, and where it opened.
+    stack: list[tuple[Iterator[PageElement], str, int]] = [(iter(soup.contents), "", 0)]
     while stack:
-        children, closing = stack[-1]
+        children, name, opened = stack[-1]
         child = next(children, None)
         if child is None:
-            parts.append(closing)
             stack.pop()
+            if not name:
+                continue
+            if images or name in _CELL_TAGS or last_content > opened:
+                parts.append(f"</{name}>")
+            else:
+                del parts[opened:]
         elif isinstance(child, PreformattedString):
             pass  # a comment, a doctype, a CDATA section
         elif isinstance(child, NavigableString):
+            if child.strip():
+                last_content = len(parts)
             parts.append(escape(str(child), quote=False))
-        elif not isinstance(child, Tag) or child.name in _DROPPED_TAGS:
+        elif not isinstance(child, Tag) or child.name in dropped:
             pass
         elif child.name not in _KEPT_TAGS:
-            stack.append((iter(child.contents), ""))  # unwrapped: its text stays
+            stack.append((iter(child.contents), "", 0))  # unwrapped: its text stays
         elif child.name in _VOID_TAGS:
+            if child.name == "hr":
+                last_content = len(parts)
             parts.append(f"<{child.name}{_attributes(child, in_book)}/>")
         else:
+            stack.append((iter(child.contents), child.name, len(parts)))
             parts.append(f"<{child.name}{_attributes(child, in_book)}>")
-            stack.append((iter(child.contents), f"</{child.name}>"))
     return "".join(parts)
