@@ -32,7 +32,6 @@ services:
 
   server:
     image: ghcr.io/lncrawl/lightnovel-crawler:latest
-    init: true
     ports:
       - "23457:8080"
     command: -ll server -p 8080
