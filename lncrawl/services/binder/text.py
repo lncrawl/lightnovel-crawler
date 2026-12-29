@@ -9,6 +9,7 @@ from ...dao import Artifact, LanguageCode
 from ...exceptions import AbortedException
 from ...utils.html_tools import extract_text
 from .details import novel_details
+from .pictures import BookPictures
 from .scope import book_title, single_volume
 
 logger = logging.getLogger(__name__)
@@ -44,13 +45,9 @@ def make_text(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
 
         if signal.is_set():
             raise AbortedException()
-        for image in ctx.images.list(
-            novel_id=artifact.novel_id,
-            volume_id=only.id if only else None,
-        ):
-            if image.is_available:
-                img_data = ctx.files.load(image.image_file)
-                zipf.writestr(f"images/{image.id}.jpg", img_data)
+        for image in BookPictures(artifact, only).images:
+            img_data = ctx.files.load(image.image_file)
+            zipf.writestr(f"images/{image.id}.jpg", img_data)
 
         if signal.is_set():
             raise AbortedException()

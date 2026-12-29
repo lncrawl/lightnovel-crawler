@@ -29,7 +29,8 @@ class ChapterHandler(BatchHandler):
             raise HandlerException("Failed to fetch contents")
 
         if JobType.IMAGE_BATCH not in added_types:
-            images = ctx.images.list(chapter_id=chapter.id, is_crawled=False)
+            images = ctx.images.list(chapter_id=chapter.id)
+            images = [image for image in images if not image.is_available]
             if not images:
                 return
 

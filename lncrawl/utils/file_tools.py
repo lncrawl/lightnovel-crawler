@@ -4,6 +4,7 @@ import logging
 import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import tempfile
 
@@ -37,6 +38,22 @@ def atomic_write(path: str | Path, mode: str = "wb") -> Iterator:
         with suppress(OSError):
             os.unlink(tmp_name)
         raise
+
+
+def link_or_copy(source: Path, target: Path) -> None:
+    """Make `target` another name of the file `source`, which takes no space of its own.
+
+    It becomes a copy where the disk has no hard links, such as exFAT and some network drives.
+    A `target` that is there already is left alone.
+    """
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.link(source, target)
+    except FileExistsError:
+        return
+    except OSError:
+        with source.open("rb") as src, atomic_write(target) as dst:
+            shutil.copyfileobj(src, dst)
 
 
 def format_size(num_bytes: int, decimals: int = 1, suffix: str = "B") -> str:

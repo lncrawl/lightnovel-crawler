@@ -7,7 +7,10 @@ from ._base import BaseTable
 
 class ChapterImage(BaseTable, table=True):
     __tablename__ = "chapter_images"  # type: ignore
-    __table_args__ = (sa.Index("ix_chapter_image_chapter", "chapter_id"),)
+    __table_args__ = (
+        sa.Index("ix_chapter_image_chapter", "chapter_id"),
+        sa.Index("ix_chapter_image_novel", "novel_id"),
+    )
 
     novel_id: str = sa.Field(foreign_key="novels.id", ondelete="CASCADE")
     chapter_id: str = sa.Field(foreign_key="chapters.id", ondelete="CASCADE")
@@ -19,7 +22,11 @@ class ChapterImage(BaseTable, table=True):
     @property
     def image_file(self) -> str:
         """Image file path"""
-        return f"novels/{self.novel_id}/images/{self.id}.jpg"
+        return self.file_of(self.novel_id, self.id)
+
+    @staticmethod
+    def file_of(novel_id: str, image_id: str) -> str:
+        return f"novels/{novel_id}/images/{image_id}.jpg"
 
     @computed_field  # type: ignore[misc]
     @property

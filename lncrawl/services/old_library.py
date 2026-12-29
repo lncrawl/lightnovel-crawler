@@ -251,7 +251,9 @@ def _copy_images(images: dict[str, tuple[str, Path]]) -> int:
             image = sess.get(ChapterImage, image_id)
             if not image:
                 continue
-            _copy(file, ctx.files.resolve(image.image_file))
+            # It is there already when another chapter has the same picture.
+            if not image.is_available:
+                _copy(file, ctx.files.resolve(image.image_file))
             image.is_done = True
             sess.add(image)
             sess.commit()

@@ -328,7 +328,8 @@ class CrawlerService:
                 logger.debug(f"Skipped: {novel.title}] - Image {image.id}")
                 return image
 
-            # download image
+            # download image, unless another chapter has the same one
+            ctx.images.reuse(image)
             file = ctx.files.resolve(image.image_file)
             crawler.download_image(str(url), file)
 

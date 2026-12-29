@@ -5,6 +5,7 @@ import sqlmodel as sq
 from ..context import ctx
 from ..dao import Chapter, ChapterImage
 from ..exceptions import ServerErrors
+from ..utils.file_tools import link_or_copy
 
 
 class ChapterImageService:
@@ -105,4 +106,42 @@ class ChapterImageService:
                     file = existing[id].image_file
                     ctx.files.resolve(file).unlink(True)
 
+            sess.commit()
+
+        if to_insert:
+            self.reuse(*self.list(chapter_id=chapter.id))
+
+    def reuse(self, *images: ChapterImage) -> None:
+        """Give each of *images*, all of one novel, the file of the same picture in another chapter.
+
+        Some sites put one picture in every chapter, and a novel can have thousands. Each chapter
+        keeps a row and a file name of its own, so it can be refreshed or deleted alone, but the
+        names lead to a single file that was downloaded once.
+        """
+        missing = {image.url: image for image in images if not image.is_available}
+        if not missing:
+            return
+
+        novel_id = images[0].novel_id
+        with ctx.db.session() as sess:
+            # The latest first, since the files of older ones may have been deleted to free space.
+            # Only two columns, because the same picture can have a row for every chapter.
+            known = sess.exec(
+                sq.select(ChapterImage.id, ChapterImage.url)
+                .where(
+                    ChapterImage.novel_id == novel_id,
+                    sq.col(ChapterImage.url).in_(missing.keys()),
+                    sq.col(ChapterImage.is_done).is_(True),
+                )
+                .order_by(sq.col(ChapterImage.updated_at).desc())
+            ).all()
+
+            for known_id, url in known:
+                source = ctx.files.resolve(ChapterImage.file_of(novel_id, known_id))
+                if url not in missing or not source.is_file():
+                    continue
+                image = missing.pop(url)
+                link_or_copy(source, ctx.files.resolve(image.image_file))
+                image.is_done = True
+                sess.merge(image)
             sess.commit()

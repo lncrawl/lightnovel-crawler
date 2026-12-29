@@ -14,6 +14,7 @@ from ...exceptions import AbortedException
 from ...utils.safe_html import book_html
 from ...utils.text_tools import xml_text
 from .details import novel_details, translators
+from .pictures import BookPictures
 from .scope import book_id, book_title, single_volume
 
 logger = logging.getLogger(__name__)
@@ -114,7 +115,11 @@ def build_volume(volume: Volume) -> epub.EpubHtml:
     return item
 
 
-def build_chapter(chapter: Chapter, language: LanguageCode | None) -> epub.EpubHtml:
+def build_chapter(
+    chapter: Chapter,
+    language: LanguageCode | None,
+    pictures: BookPictures,
+) -> epub.EpubHtml:
     text: str = ""
     if language:
         translated = ctx.chapters.get_chapter_translation(chapter, language)
@@ -132,7 +137,7 @@ def build_chapter(chapter: Chapter, language: LanguageCode | None) -> epub.EpubH
     <div id="chapter">
         <h4 style="opacity: 0.75" aria-hidden="true">#{chapter.serial}</h4>
         <h1>{html.escape(title)}</h1>
-        {book_html(xml_text(text))}
+        {book_html(xml_text(pictures.point(text)))}
     </div>
     """,
     )
@@ -237,6 +242,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     # add volumes and chapters pages
     if signal.is_set():
         raise AbortedException()
+    pictures = BookPictures(artifact, only)
     volumes = [only] if only else ctx.volumes.list(artifact.novel_id, language)
     for volume in volumes:
         if signal.is_set():
@@ -246,7 +252,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
         for chapter in ctx.chapters.list(volume_id=volume.id, language=language):
             if not chapter.is_available:
                 continue
-            chapter_item = build_chapter(chapter, language)
+            chapter_item = build_chapter(chapter, language, pictures)
             volume_contents.append(chapter_item)
 
         if not volume_contents:
@@ -271,12 +277,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     # add images
     if signal.is_set():
         raise AbortedException()
-    for image in ctx.images.list(
-        novel_id=artifact.novel_id,
-        volume_id=only.id if only else None,
-    ):
-        if not image.is_available:
-            continue
+    for image in pictures.images:
         image_item = epub.EpubImage(
             file_name=f"images/{image.id}.jpg",
             media_type="image/jpeg",

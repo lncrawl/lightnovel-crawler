@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Downloads no longer slow down when thousands of chapters are waiting.** Since 4.16.0, picking the next one could take seconds on SQLite.
 - **A request canceled just as it starts stays canceled.** It was shown as running, and could go on downloading.
+- **A picture that a site repeats in every chapter no longer fills the disk.** Every chapter downloaded and kept its own copy, also in the books. Now they share one.
 
 ## [4.16.0] - 2026-12-28
 

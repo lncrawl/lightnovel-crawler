@@ -8,6 +8,7 @@ import zipfile
 from ...context import ctx
 from ...dao import Artifact, LanguageCode
 from ...exceptions import AbortedException
+from .pictures import BookPictures
 from .scope import single_volume
 
 logger = logging.getLogger(__name__)
@@ -22,6 +23,7 @@ def make_json(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     only = single_volume(artifact, language)
     novel_data = novel.model_dump()
     novel_data["volumes"] = []
+    pictures = BookPictures(artifact, only)
 
     with zipfile.ZipFile(tmp_file, "w", zipfile.ZIP_DEFLATED) as zipf:
         if signal.is_set():
@@ -47,20 +49,16 @@ def make_json(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
                     content = ctx.files.load_text(chapter.content_file)
 
                 if content:
-                    content_data = dict(**chap_data, content=content)
+                    content_data = dict(**chap_data, content=pictures.point(content))
                     content_json = json.dumps(content_data, indent=2, ensure_ascii=False)
                     chapter_file = f"{volume.serial:03}/{chapter.serial:05}.json"
                     zipf.writestr(chapter_file, content_json.encode())
 
         if signal.is_set():
             raise AbortedException()
-        for image in ctx.images.list(
-            novel_id=artifact.novel_id,
-            volume_id=only.id if only else None,
-        ):
-            if image.is_available:
-                img_data = ctx.files.load(image.image_file)
-                zipf.writestr(f"images/{image.id}.jpg", img_data)
+        for image in pictures.images:
+            img_data = ctx.files.load(image.image_file)
+            zipf.writestr(f"images/{image.id}.jpg", img_data)
 
         if signal.is_set():
             raise AbortedException()
