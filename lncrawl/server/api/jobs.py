@@ -115,8 +115,9 @@ def cancel_job(
 ) -> bool:
     user_id = ctx.jobs.verify_access(user, job_id)
     who = "user" if user.id == user_id else "admin"
-    ctx.scheduler.stop_job(job_id)
+    # In this order, or a worker that picks the job up in between is never told to stop
     ctx.jobs.cancel(job_id, who)
+    ctx.scheduler.stop_job(job_id)
     return True
 
 

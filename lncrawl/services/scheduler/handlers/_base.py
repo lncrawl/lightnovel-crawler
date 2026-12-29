@@ -66,12 +66,8 @@ class BaseHandler(ABC):
     def _set_running(self) -> None:
         with ctx.db.session() as sess:
             now = current_timestamp()
-            ctx.jobs._update(
-                sess,
-                self.job.id,
-                started_at=now,
-                status=JobStatus.RUNNING,
-            )
+            if not ctx.jobs._start(sess, self.job.id, now):
+                raise AbortedException()
             sess.commit()
             self.job.started_at = now
             self.job.status = JobStatus.RUNNING

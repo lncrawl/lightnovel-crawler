@@ -1059,6 +1059,22 @@ class JobService:
         """
         return bool(sess.exec(sq.select(Job.is_done).where(Job.id == job_id)).first())
 
+    def _start(self, sess: Session, job_id: str, now: int) -> bool:
+        """Mark the job running, unless it is settled or deleted already.
+
+        It can be canceled after a worker picked it up and before it gets here. The check is part
+        of the update, so a cancel cannot come between the two and be written over.
+        """
+        result = sess.exec(
+            sq.update(Job)
+            .where(
+                sq.col(Job.id) == job_id,
+                sq.col(Job.is_done).is_(False),
+            )
+            .values(started_at=now, status=JobStatus.RUNNING)
+        )
+        return result.rowcount > 0
+
     def _increment_up(self, sess: Session, job_id: str, step: int = 1) -> None:
         if self._is_over(sess, job_id):
             return
@@ -1127,12 +1143,10 @@ class JobService:
 
         self.cancel(job.id)
         if root:
-            if root.status == JobStatus.CANCELED:
-                self.cancel(root.id)
-            else:
-                with ctx.db.session() as sess:
-                    self._cancel_down(sess, root.id, False)
-                    sess.commit()
+            # Only what is under it: the root is settled, and keeps who canceled it
+            with ctx.db.session() as sess:
+                self._cancel_down(sess, root.id)
+                sess.commit()
 
         return True
 
