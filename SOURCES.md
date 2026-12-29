@@ -18,7 +18,7 @@ The link next to each source opens the definition that reads it.
 ## Sources
 <!-- auto generated supported sources list -->
 
-We are supporting 593 sources, each with a [definition](https://github.com/lncrawl/sources) of its own.
+We are supporting 598 sources, each with a [definition](https://github.com/lncrawl/sources) of its own.
 
 ### `ar` Arabic
 
@@ -43,6 +43,10 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <tr><th></th>
 <th>Source URL</th>
 <th>Definition</th>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://18.foxaholic.com/" target="_blank">https://18.foxaholic.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/18.foxaholic.com.yaml">18.foxaholic.com.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://69shu.com/" target="_blank">https://69shu.com/</a></td>
@@ -1357,6 +1361,10 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelrare.com.yaml">novelrare.com.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novels.pl/" target="_blank">https://novels.pl/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novels.pl.yaml">novels.pl.yaml</a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://novelscanalations.wordpress.com/" target="_blank">https://novelscanalations.wordpress.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelscanalations.wordpress.com.yaml">novelscanalations.wordpress.com.yaml</a></td>
 </tr>
@@ -1559,6 +1567,10 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://quillofchaos.com/" target="_blank">https://quillofchaos.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/quillofchaos.com.yaml">quillofchaos.com.yaml</a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://quotev.com/" target="_blank">https://quotev.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/quotev.com.yaml">quotev.com.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://qxbluish.wordpress.com/" target="_blank">https://qxbluish.wordpress.com/</a></td>
@@ -2164,6 +2176,10 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://novelaenespanol.com/" target="_blank">https://novelaenespanol.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelaenespanol.com.yaml">novelaenespanol.com.yaml</a></td>
 </tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching">🔍</span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://novelasligeras.net/" target="_blank">https://novelasligeras.net/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/novelasligeras.net.yaml">novelasligeras.net.yaml</a></td>
+</tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://saitoutl.com/" target="_blank">https://saitoutl.com/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/saitoutl.com.yaml">saitoutl.com.yaml</a></td>
@@ -2505,6 +2521,10 @@ We are supporting 593 sources, each with a [definition](https://github.com/lncra
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/shubaow.net.yaml">shubaow.net.yaml</a></td>
 </tr>
 <tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
+<td><a href="https://shubaowb.com/" target="_blank">https://shubaowb.com/</a></td>
+<td><a href="https://github.com/lncrawl/sources/blob/main/specs/shubaowb.com.yaml">shubaowb.com.yaml</a></td>
+</tr>
+<tr><td><span title="Contains machine translations"></span><span title="Supports searching"></span><span title="Supports login"></span><span title="Contains manga/manhua/manhwa"></span></td>
 <td><a href="https://trxs.cc/" target="_blank">https://trxs.cc/</a></td>
 <td><a href="https://github.com/lncrawl/sources/blob/main/specs/trxs.cc.yaml">trxs.cc.yaml</a></td>
 </tr>
@@ -2545,15 +2565,12 @@ an empty book.
 
 <!-- auto generated rejected sources list -->
 
-We have rejected 507 sources due to the following reasons.
+We have rejected 502 sources due to the following reasons.
 
 <table>
 <tbody>
 <tr><th>Source URL</th>
 <th>Rejection Cause</th>
-</tr>
-<tr><td><a href="https://18.foxaholic.com/" target="_blank">https://18.foxaholic.com/</a></td>
-<td>Not confirmed yet. A bot check stands in front of every page, and it has not been passed so far. Checked 2026-12-25.</td>
 </tr>
 <tr><td><a href="https://1ksy.com/" target="_blank">https://1ksy.com/</a></td>
 <td>Web server is down. Recorded by lightnovel-crawler before 2026-12-25.</td>
@@ -3410,9 +3427,6 @@ We have rejected 507 sources due to the following reasons.
 <tr><td><a href="https://novelasligera.com/" target="_blank">https://novelasligera.com/</a></td>
 <td>No response direct, through the tor pool, or in a browser.</td>
 </tr>
-<tr><td><a href="https://novelasligeras.net/" target="_blank">https://novelasligeras.net/</a></td>
-<td>The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.</td>
-</tr>
 <tr><td><a href="https://novelbin.com/" target="_blank">https://novelbin.com/</a></td>
 <td>No response direct, through the tor pool, or in a browser.</td>
 </tr>
@@ -3554,9 +3568,6 @@ We have rejected 507 sources due to the following reasons.
 <tr><td><a href="https://novels.engineeringinsides.com/" target="_blank">https://novels.engineeringinsides.com/</a></td>
 <td>Redirects to an advertising gateway. Recorded by lightnovel-crawler before 2026-12-25.</td>
 </tr>
-<tr><td><a href="https://novels.pl/" target="_blank">https://novels.pl/</a></td>
-<td>A bot check stands in front of every page, and a real browser is turned away as well. Checked 2026-12-25.</td>
-</tr>
 <tr><td><a href="https://novelsala.com/" target="_blank">https://novelsala.com/</a></td>
 <td>Parked. No usable response direct, through the tor pool, or in a browser.</td>
 </tr>
@@ -3674,9 +3685,6 @@ We have rejected 507 sources due to the following reasons.
 <tr><td><a href="https://quanben.me/" target="_blank">https://quanben.me/</a></td>
 <td>Site is down. Recorded by lightnovel-crawler before 2026-12-25.</td>
 </tr>
-<tr><td><a href="https://quotev.com/" target="_blank">https://quotev.com/</a></td>
-<td>The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.</td>
-</tr>
 <tr><td><a href="https://radishfiction.com/" target="_blank">https://radishfiction.com/</a></td>
 <td>Not a novel source. Recorded by lightnovel-crawler before 2026-12-25.</td>
 </tr>
@@ -3769,9 +3777,6 @@ We have rejected 507 sources due to the following reasons.
 </tr>
 <tr><td><a href="https://shiraoritranslation.com/" target="_blank">https://shiraoritranslation.com/</a></td>
 <td>Site is down. Recorded by lightnovel-crawler before 2026-12-25.</td>
-</tr>
-<tr><td><a href="https://shubaowb.com/" target="_blank">https://shubaowb.com/</a></td>
-<td>2026-12-25: the front page answers, a novel page is behind a Cloudflare check. Same name as shubaow.net, which is added, but a different install.</td>
 </tr>
 <tr><td><a href="https://shuhaige.net/" target="_blank">https://shuhaige.net/</a></td>
 <td>The server behind the site does not answer, from two different networks. Checked 2026-12-25.</td>

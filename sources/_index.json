@@ -1,5 +1,5 @@
 {
-  "v": 1798466961,
+  "v": 1798559247,
   "app": {
     "windows": "https://go.bitanon.dev/lncrawl-windows",
     "linux": "https://go.bitanon.dev/lncrawl-linux",
@@ -8,7 +8,6 @@
     "pypi": "https://pypi.org/project/lightnovel-crawler/4.16.0/"
   },
   "rejected": {
-    "https://18.foxaholic.com/": "Not confirmed yet. A bot check stands in front of every page, and it has not been passed so far. Checked 2026-12-25.",
     "https://1ksy.com/": "Web server is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://1stkissnovel.love/": "No response direct or through the tor pool.",
     "https://1stkissnovel.org/": "Domain is parked on parklogic.",
@@ -291,7 +290,6 @@
     "https://novel35.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://novelall.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://novelasligera.com/": "No response direct, through the tor pool, or in a browser.",
-    "https://novelasligeras.net/": "The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.",
     "https://novelbin.com/": "No response direct, through the tor pool, or in a browser.",
     "https://novelbin.me/": "No response direct, through the tor pool, or in a browser.",
     "https://novelbin.net/": "Answers a JWT challenge, and behind it a parking lander with no links.",
@@ -339,7 +337,6 @@
     "https://novelroom.net/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://novels.cloud/": "This domain has expired. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://novels.engineeringinsides.com/": "Redirects to an advertising gateway. Recorded by lightnovel-crawler before 2026-12-25.",
-    "https://novels.pl/": "A bot check stands in front of every page, and a real browser is turned away as well. Checked 2026-12-25.",
     "https://novelsala.com/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://novelsemperor.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://novelshome.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
@@ -379,7 +376,6 @@
     "https://phoenixnovels.com.br/": "Copy protected. A visitor gets every chapter as pictures of the text under a watermark, with a capture blocker, so there is no text to read. Seen 2026-12-25.",
     "https://pianmanga.com/": "Answers a 1 KB doorway page reading 'Click here to enter'.",
     "https://quanben.me/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
-    "https://quotev.com/": "The site blocks automated visitors outright, a browser on a home connection included. Checked 2026-12-25.",
     "https://radishfiction.com/": "Not a novel source. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://raeitranslations.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://randomnovel.com/": "No response direct or through the tor pool.",
@@ -411,7 +407,6 @@
     "https://series.koreanmtl.online/": "Domain is parked. Recorded by lightnovel-crawler before 2026-12-25.",
     "https://shinsori.com/": "The connection is closed on every path: direct, the tor pool and a browser.",
     "https://shiraoritranslation.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
-    "https://shubaowb.com/": "2026-12-25: the front page answers, a novel page is behind a Cloudflare check. Same name as shubaow.net, which is added, but a different install.",
     "https://shuhaige.net/": "The server behind the site does not answer, from two different networks. Checked 2026-12-25.",
     "https://shw5.cc/": "Parked. No usable response direct, through the tor pool, or in a browser.",
     "https://sj.uukanshu.com/": "Site is down. Recorded by lightnovel-crawler before 2026-12-25.",
