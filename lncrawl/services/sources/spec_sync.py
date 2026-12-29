@@ -29,7 +29,7 @@ from ...context import ctx
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["load_dates", "load_disabled", "sync_specs", "unpack_specs"]
+__all__ = ["load_dates", "load_disabled", "load_release", "sync_specs", "unpack_specs"]
 
 PUBLISHED = "https://lncrawl.github.io/sources/"
 
@@ -89,8 +89,9 @@ def _install(archive: Path | BytesIO, target: Path) -> bool:
         (target / name).unlink(missing_ok=True)
     _write(target / MANIFEST, manifest)
     # Last, and from the archive: a cache can still hold the archive of the release before, and
-    # then the next check has to try again.
-    _write(target / RELEASE, release)
+    # then the next check has to try again. The date of the file is when this release came.
+    if release.strip() != _release(target):
+        _write(target / RELEASE, release)
     if changed or removed:
         _forget_hooks(target)
     logger.info(
@@ -98,6 +99,17 @@ def _install(archive: Path | BytesIO, target: Path) -> bool:
         f"{len(changed)} updated, {len(removed)} removed"
     )
     return is_new
+
+
+def load_release(root: Path | None) -> tuple[str, int] | None:
+    """The tag of the release at *root*, and when it came to this machine, in UNIX seconds.
+
+    None for a checkout, which has no file that says so.
+    """
+    tag = _release(root) if root is not None else None
+    if root is None or not tag:
+        return None
+    return tag.decode("utf-8", "replace"), int((root / RELEASE).stat().st_mtime)
 
 
 def _release(target: Path) -> bytes | None:

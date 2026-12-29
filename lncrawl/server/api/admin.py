@@ -8,6 +8,7 @@ from ..models import (
     ConfigSection,
     ConfigUpdateRequest,
     ProxyItem,
+    SourceRelease,
 )
 from ..models.activity import (
     DailyActiveUsers,
@@ -24,7 +25,7 @@ router = APIRouter()
 
 
 @router.post("/update-sources", summary="Update sources from the repository")
-def update() -> int:
+def update() -> SourceRelease:
     # Not `async`: it takes seconds, and nothing else would be answered meanwhile.
     return ctx.admin.update_sources()
 

@@ -20,6 +20,7 @@ from ..models import (
     SourceDraftRequest,
     SourceItem,
     SourceProblem,
+    SourceRelease,
 )
 from ..security import ensure_admin, ensure_user
 
@@ -42,6 +43,14 @@ def list_sources(
     for item in result:
         item.total_novels = count.get(item.domain, 0)
     return result
+
+
+@router.get(
+    "s/release",
+    summary="Get the version of the sources in use, and when it was installed",
+)
+def get_source_release() -> SourceRelease:
+    return ctx.sources.release
 
 
 @router.get(

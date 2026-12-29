@@ -84,6 +84,21 @@ class SourceItem(_CommonSourceInfo):
         return hash(self.domain)
 
 
+class SourceRelease(BaseModel):
+    """The release of `lncrawl/sources` that a server uses."""
+
+    version: str | None = Field(
+        default=None, description="Tag of the release, such as `v0.2.0`, if it is one"
+    )
+    updated_at: int | None = Field(
+        default=None, description="When it was last updated here, in UNIX seconds"
+    )
+    is_checkout: bool = Field(
+        default=False,
+        description="True if the sources are read from a folder that updates leave alone",
+    )
+
+
 class SourceBase(BaseModel):
     """A definition that others extend. It serves no site itself."""
 

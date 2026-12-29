@@ -19,6 +19,7 @@ from ...server.models import (
     SourceBase,
     SourceDiagnosis,
     SourceItem,
+    SourceRelease,
 )
 from ...utils.event_lock import EventLock
 from ...utils.fts_store import FTSStore
@@ -34,7 +35,7 @@ from .helper import (
 )
 from .local import load_local, remove_local, save_local
 from .matching import match_base
-from .spec_sync import load_dates, load_disabled, sync_specs, unpack_specs
+from .spec_sync import load_dates, load_disabled, load_release, sync_specs, unpack_specs
 from .spec_tier import available, load_specs
 from .tester import run_crawler_test
 
@@ -69,6 +70,18 @@ class Sources:
             raise ServerErrors.source_not_loaded
         items = [*self.sources.values(), *self.disabled.values()]
         return max((item.updated_at or item.version for item in items), default=0)
+
+    @property
+    def release(self) -> SourceRelease:
+        """Which release of the definitions is in use, and since when."""
+        self.ensure_load()
+        root = ctx.config.crawler.spec_sources
+        version, updated_at = load_release(root) or (None, None)
+        return SourceRelease(
+            version=version,
+            updated_at=updated_at,
+            is_checkout=root not in (None, ctx.config.crawler.synced_specs),
+        )
 
     @property
     def etag(self) -> str:

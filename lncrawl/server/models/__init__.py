@@ -52,6 +52,7 @@ if TYPE_CHECKING:
         SourceDraftRequest,
         SourceItem,
         SourceProblem,
+        SourceRelease,
     )
     from .user import (
         CreateRequest,
@@ -90,6 +91,7 @@ __all__ = [
     "SourceDraftRequest",
     "SourceItem",
     "SourceProblem",
+    "SourceRelease",
     "PRCreateRequest",
     "PRResponse",
     # crawler
@@ -186,6 +188,7 @@ _LAZY: dict[str, str] = {
     "SourceDraftRequest": ".sources",
     "SourceItem": ".sources",
     "SourceProblem": ".sources",
+    "SourceRelease": ".sources",
     "CreateRequest": ".user",
     "ForgotPasswordRequest": ".user",
     "LoginRequest": ".user",
