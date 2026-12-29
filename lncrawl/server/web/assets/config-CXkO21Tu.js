@@ -1,0 +1,1 @@
+var e=`https://github.com/lncrawl/lightnovel-crawler/issues`,t=`https://github.com/lncrawl/sources/issues`,n=`https://github.com/lncrawl/sources/releases`;export{t as n,n as r,e as t};
