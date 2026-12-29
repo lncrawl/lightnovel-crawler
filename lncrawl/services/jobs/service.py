@@ -81,12 +81,7 @@ class JobService:
             if parent_job_id is not None:
                 conditions.append(Job.parent_job_id == parent_job_id)
             else:
-                conditions.append(
-                    sq.or_(
-                        Job.status == JobStatus.PAUSED,
-                        sq.col(Job.parent_job_id).is_(None),
-                    )
-                )
+                conditions.append(sq.col(Job.parent_job_id).is_(None))
 
             if conditions:
                 stmt = stmt.where(*conditions)

@@ -7,12 +7,27 @@ from ._enum import IntEnumType
 
 _LANGUAGE_CODES = frozenset(LanguageCode)
 
+_IS_REQUEST = sa.text("parent_job_id IS NULL")
+
 
 class Job(BaseTable, table=True):
     __tablename__ = "jobs"  # type: ignore
     __table_args__ = (
         sa.Index("ix_jobs_is_done", "is_done"),
-        sa.Index("ix_jobs_parent_job_id", "parent_job_id"),
+        sa.Index("ix_jobs_children", "parent_job_id", "created_at"),
+        sa.Index(
+            "ix_jobs_requests",
+            "created_at",
+            postgresql_where=_IS_REQUEST,
+            sqlite_where=_IS_REQUEST,
+        ),
+        sa.Index(
+            "ix_jobs_user_requests",
+            "user_id",
+            "created_at",
+            postgresql_where=_IS_REQUEST,
+            sqlite_where=_IS_REQUEST,
+        ),
         sa.Index("ix_jobs_depends_on", "depends_on", "is_done"),
         sa.Index("ix_jobs_scheduler", "status", "done", "type"),
         sa.Index("ix_jobs_ordering", "priority", "user_id", "updated_at"),
