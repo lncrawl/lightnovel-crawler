@@ -69,8 +69,6 @@ class SourceItem(_CommonSourceInfo):
     updated_at: int | None = Field(
         default=None, description="When it last changed, in UNIX seconds, if that is known"
     )
-    # On SourceItem rather than on _CommonSourceInfo, because CrawlerInfo is the published
-    # index's wire format and must stay byte-identical for clients that only know the old one.
     tier: str = Field(
         default=LEGACY,
         description="Which tier serves this host: 'spec' for a declarative definition, "

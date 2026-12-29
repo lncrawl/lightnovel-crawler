@@ -133,15 +133,12 @@ def extract_crawlers(module: types.ModuleType) -> Generator[type[Crawler], None,
 def create_crawler_info(crawler: type[Crawler]):
     file = Path(getattr(crawler, "__file__"))
 
-    local_root = ctx.config.crawler.local_sources.parent
     user_root = ctx.config.crawler.user_sources.parent
     if getattr(crawler, "tier", LEGACY) == SPEC:
         # Relative to the definitions repository, wherever its copy happens to be.
         file_path = f"specs/{file.name}"
     elif file.is_relative_to(ctx.config.crawler.local_edits):
         file_path = file.relative_to(ctx.config.crawler.local_edits).as_posix()
-    elif file.is_relative_to(local_root):
-        file_path = file.relative_to(local_root).as_posix()
     elif file.is_relative_to(user_root):
         file_path = file.relative_to(user_root).as_posix()
     else:

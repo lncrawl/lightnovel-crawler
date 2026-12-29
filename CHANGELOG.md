@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **The oldest request is finished first again**, as before 4.16.0. Sharing the runners equally made every long request finish late.
+- **Updating the sources takes seconds, not minutes.** A new release of [lncrawl/sources](https://github.com/lncrawl/sources) is downloaded as one archive, where each changed file was a request of its own.
+- **The app no longer has a source index of its own.** It asks `lncrawl/sources` for the latest release, and the date shown after an update is when a source last changed. Python crawlers in the `sources` folder inside the installed app are not loaded any more. Those in the data folder still are.
+- **The list of supported sites moved** from `SOURCES.md` to [lncrawl.github.io/sources](https://lncrawl.github.io/sources/).
 
 ### Fixed
 

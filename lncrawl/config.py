@@ -553,23 +553,12 @@ class CrawlerConfig(_Section):
     section = "crawler"
 
     @cached_property
-    def local_sources(self) -> Path:
-        for dir in [ROOT_DIR, ROOT_DIR.parent]:
-            folder = dir / "sources"
-            if folder.is_dir():
-                return folder
-        raise ValueError("No local sources")
-
-    @cached_property
-    def local_index_file(self) -> Path:
-        return self.local_sources / "_index.json"
-
-    @cached_property
     def user_sources(self) -> Path:
         return APP_DIR / "sources"
 
     @cached_property
     def user_index_file(self) -> Path:
+        """What a version before 4.15 downloaded. Only read to delete it."""
         return self.user_sources / "_index.json"
 
     @cached_property

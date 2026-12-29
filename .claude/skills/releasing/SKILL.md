@@ -39,23 +39,18 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
   lncrawl-web repo (or manual/`workflow_call`): checks out lncrawl-web's `artifacts` branch
   into `lncrawl/server/web/` and auto-commits to `dev`. That directory is committed build
   output — **never hand-edit it**.
-- **`index-gen.yml`** — on `dev` pushes touching the index script or `VERSION`. Start it by hand after a
-  release of `lncrawl/sources`, which is where the lists come from: runs
-  `scripts/index_gen.py` and auto-commits the regenerated `sources/_index.json`/`.zip` and
-  README source tables.
 
 ## Changelog & README
 
 - `CHANGELOG.md` sections are curated by hand; the release step extracts the section whose
   heading matches `lncrawl/VERSION` for the release notes. `scripts/changelog_gen.py` is a
   manual maintainer tool that back-fills missing sections from GitHub Releases.
-- `README.md` regions between `<!-- auto generated ... -->` markers (source tables, CLI help)
-  are rewritten by `scripts/index_gen.py` — never hand-edit them.
+- `README.md` holds the output of `lncrawl -h`. Update it by hand when a command changes.
 
 ## Packaging notes
 
-- PyInstaller via `setup_pyi.py`: `--onedir` on Windows, `--onefile` elsewhere. It bundles the
-  `sources/` index as data — a new top-level data dependency may need adding there.
+- PyInstaller via `setup_pyi.py`: `--onedir` on Windows, `--onefile` elsewhere. A new
+  top-level data dependency may need adding to `gather_data_files`.
 - macOS disk image (`build_dmg` in `setup_pyi.py`): a second, windowed PyInstaller run into
   `dist/app/`, because only a windowed build becomes an `.app`. The bundle is signed again after
   `Info.plist` gets its name and version — Apple Silicon will not start one with a broken

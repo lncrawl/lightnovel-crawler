@@ -103,9 +103,12 @@ def _repository_class() -> Any:
 
         `extends` is followed here and not by the interpreter, which reads one folder only. The
         rules are the interpreter's own.
+
+        A document that others extend is read once, because hundreds of sites share a few bases.
+        So this is made anew for each use, and never kept.
         """
 
-        __slots__ = ("drafts", "local", "used")
+        __slots__ = ("_parents", "drafts", "local", "used")
 
         def __init__(self, root: Path, local: Path, drafts: dict[str, str] | None = None) -> None:
             super().__init__(root)
@@ -114,10 +117,18 @@ def _repository_class() -> Any:
             self.drafts = drafts or {}
             #: Every document that something read through this was found to extend.
             self.used: set[str] = set()
+            self._parents: dict[str, tuple[str, dict]] = {}
 
-        def _parent(self, reference: Any) -> tuple[str, str]:
+        def _parent(self, reference: Any) -> tuple[str, dict]:
+            """The name and the content of the document that *reference* names."""
             if not isinstance(reference, str):
                 raise ResolveError("extends must name one document")
+            if reference not in self._parents:
+                name, text = self._find(reference)
+                self._parents[reference] = name, parse_yaml(text)
+            return self._parents[reference]
+
+        def _find(self, reference: str) -> tuple[str, str]:
             root = self.root.resolve()
             target = (root / reference).resolve()
             if not target.is_relative_to(root):
@@ -155,7 +166,7 @@ def _repository_class() -> Any:
                     )
                 self.used.add(name)
                 child = {k: v for k, v in merged.items() if k != "extends"}
-                merged = merge(parse_yaml(parent), child)
+                merged = merge(parent, child)  # makes a new one, and leaves the parent alone
             return merged
 
     return LocalRepository

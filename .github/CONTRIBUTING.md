@@ -83,8 +83,6 @@ uv run python -m lncrawl crawl "https://example.com/novel/some-book" --first 3 -
 The app never updates the checkout. Run `git pull` in it when you want the latest sources. Set
 `LNCRAWL_SPECS_PATH` if your checkout is somewhere else.
 
-Do not commit `sources/_index.json`, `sources/_index.zip` or `SOURCES.md`. CI regenerates them.
-
 ---
 
 ## Opening a PR

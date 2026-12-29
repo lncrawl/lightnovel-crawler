@@ -192,16 +192,10 @@ def _crawlers_in(file: Path) -> Generator[type[Crawler], None, None]:
 
 def _is_published(file: Path) -> bool:
     name = file.relative_to(ctx.config.crawler.local_edits)
-    if file.suffix == ".yaml":
-        roots = [ctx.config.crawler.spec_sources]
-    else:
-        roots = [
-            ctx.config.crawler.user_sources.parent,
-            ctx.config.crawler.local_sources.parent,
-        ]
-    # The first copy that exists is the one that would serve the host.
-    for root in roots:
-        if root is not None and (root / name).is_file():
-            published = (root / name).read_text(encoding="utf-8")
-            return published.strip() == file.read_text(encoding="utf-8").strip()
-    return False
+    is_definition = file.suffix == ".yaml"
+    crawler = ctx.config.crawler
+    root = crawler.spec_sources if is_definition else crawler.user_sources.parent
+    if root is None or not (root / name).is_file():
+        return False
+    published = (root / name).read_text(encoding="utf-8")
+    return published.strip() == file.read_text(encoding="utf-8").strip()

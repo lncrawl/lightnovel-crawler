@@ -55,6 +55,5 @@ COPY --from=builder /app/.venv /app/.venv
 
 COPY pyproject.toml uv.lock ./
 COPY lncrawl ./lncrawl
-COPY sources ./sources
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/app/.venv/bin/python", "-m", "lncrawl"]

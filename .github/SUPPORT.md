@@ -8,4 +8,4 @@
 | Request a new source         | [New Source Request issue](https://github.com/lncrawl/sources/issues/new?template=new-source.yml)   |
 | Report a security issue      | [Security Policy](../SECURITY.md) — do not open a public issue                                                  |
 
-For installation instructions and the CLI reference, see the [README](../README.md). The full list of supported sources is in [SOURCES.md](../SOURCES.md).
+For installation instructions and the CLI reference, see the [README](../README.md). [The list of sources](https://lncrawl.github.io/sources/) shows every supported site.

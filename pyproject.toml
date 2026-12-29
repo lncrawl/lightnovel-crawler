@@ -131,12 +131,11 @@ version = { file = "lncrawl/VERSION" }
 
 [tool.setuptools.packages.find]
 exclude = ["tests*", "docs*", "build*", "dist*"]
-include = ["lncrawl*", "sources*"]
+include = ["lncrawl*"]
 where = ["."]
 
 [tool.setuptools.package-data]
 lncrawl = ["**/*", "!**/*.py", "!**/__pycache__/*"]
-sources = ["**/*", "!**/*.py", "!**/__pycache__/*"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["__pycache__/*", "**/__pycache__/*"]

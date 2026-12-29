@@ -37,13 +37,8 @@ make install       # setup + uv sync --all-extras --all-groups
 make start         # run the server (make dev = with auto-reload)
 make lint          # pyright lncrawl + ruff format --check + ruff check — run before finishing
 make lint-fix      # ruff check --fix + ruff format
-make index-gen     # regenerate source index + SOURCES.md tables — CI's job, not yours
 make check-sources # HTTP reachability probe of source base URLs
 ```
-
-**Do not run `make index-gen`.** A GitHub workflow regenerates the index and the generated
-README/SOURCES tables after a change lands; running it locally buries the actual change under
-hundreds of unrelated regenerated lines.
 
 Run without make: `uv run python -m lncrawl [args]`.
 
@@ -121,9 +116,8 @@ Full contracts and the add-a-job-type recipe: **`add-job-type` skill**.
 ### Source crawlers
 
 Every site is read from a definition in [lncrawl/sources](https://github.com/lncrawl/sources). No Python
-crawler is left here: [sources/](sources/) holds only the generated index, which 4.14 and older read to
-learn what is turned off. They refuse every host in it, so one that their own crawlers still read is kept
-out by `READ_BY_OLD_CRAWLERS` in [scripts/index_gen.py](scripts/index_gen.py). Python crawlers that users
+crawler is left here: [sources/](sources/) holds only the last index, which 4.14 and older download.
+Nothing reads or renews it any more, and it must stay where it is. Python crawlers that users
 wrote still load from `ctx.config.crawler.user_sources`, for hosts that have neither a definition nor an
 entry in `disabled/`. That ends after 4.15.
 Base classes in [lncrawl/core/](lncrawl/core/): `Crawler` (abstract) → `CrawlerTemplate` → `SoupTemplate`
@@ -141,12 +135,13 @@ adding and fixing them are in that repository (`make setup` clones it to `../sou
 folder also records the sites that are turned off and why, which `load_disabled` reads. **A rebuilt
 site needs a parser fix instead.**
 
-`spec_sync.py` mirrors the published manifest into `APP_DIR/sources-v2` and `spec_tier.py` turns
-each file into a `Crawler`. The sync is all or nothing, and leaves a sibling checkout (`make setup`
-clones one) or `LNCRAWL_SPECS_PATH` alone. What is merged there reaches users only with a release of
+`spec_sync.py` keeps the latest release of that repository in `APP_DIR/sources-v2` and `spec_tier.py`
+turns each file into a `Crawler`. A check asks for `VERSION`, the tag of the release, and a new one is
+downloaded as one archive: never a request for each file, which took minutes. The sync is all or
+nothing, and leaves a sibling checkout (`make setup` clones one) or `LNCRAWL_SPECS_PATH` alone. What is merged there reaches users only with a release of
 that repository. Release builds carry the published archive as
 `lncrawl/specs.zip` (`make fetch-specs`, git-ignored), which is unpacked once where nothing has been
-downloaded yet, so a new install works offline. Specs are never written to the source index.
+downloaded yet, so a new install works offline.
 
 What an administrator adds or edits on a server is kept in `APP_DIR/sources-local` by `local.py` and
 serves its hosts ahead of anything else, without a reload. No sync touches that folder, and a file in it is
@@ -197,11 +192,9 @@ and `LNCRAWL_CONFIG` override DB and config file; `.env` is auto-loaded.
   environment marker and ignore at the import site instead. Users run old interpreters.
 - **f-strings** for all string interpolation and **type annotations** on function signatures
   and variable declarations — house conventions (not machine-enforced; follow them anyway).
-- **SOURCES.md** source tables and the **README.md** CLI help and source-count blocks between
-  `<!-- auto generated -->` markers are rewritten by `make index-gen` — don't hand-edit those
-  regions, and keep each marker paired. `README.md` is also the PyPI long description, so
-  every link and image in it must be an absolute URL. `CHANGELOG.md` sections
-  are curated by hand and become release notes.
+- `README.md` is also the PyPI long description, so every link and image in it must be an
+  absolute URL. It holds the output of `lncrawl -h`, so update that when a command changes.
+  `CHANGELOG.md` sections are curated by hand and become release notes.
 - **`CHANGELOG.md`: one line per paragraph, and keep entries short.** The release workflow
   lifts a version's section out verbatim, and the renderer on the other side turns a single
   newline into a line break — so never hard-wrap, or the paragraph arrives as a ragged
@@ -210,8 +203,8 @@ and `LNCRAWL_CONFIG` override DB and config file; `.env` is auto-loaded.
   sentence plus the shortest _why_ that would stop someone undoing it — not the
   investigation that produced it. Reasoning at length belongs in the code comment or the
   docstring, where the reader is already looking at the thing it explains.
-- Prefer patching over refactoring in vendored/generated areas; `lncrawl/server/web/` and
-  `sources/_index.*` are generated.
+- Prefer patching over refactoring in vendored/generated areas; `lncrawl/server/web/` is
+  generated.
 
 ## Commits
 

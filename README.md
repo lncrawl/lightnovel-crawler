@@ -16,7 +16,7 @@ Download web novels as e-books, or run your own server to read, translate and up
 [**Install**](https://github.com/lncrawl/lightnovel-crawler#install) ·
 [**Web app**](https://github.com/lncrawl/lightnovel-crawler#web-app) ·
 [**Command line**](https://github.com/lncrawl/lightnovel-crawler#command-line) ·
-[**Supported sites**](https://github.com/lncrawl/lightnovel-crawler/blob/dev/SOURCES.md) ·
+[**Supported sites**](https://lncrawl.github.io/sources/) ·
 [**Changelog**](https://github.com/lncrawl/lightnovel-crawler/blob/dev/CHANGELOG.md) ·
 [**Contributing**](https://github.com/lncrawl/lightnovel-crawler/blob/dev/.github/CONTRIBUTING.md)
 
@@ -33,11 +33,7 @@ lncrawl crawl "https://example.com/novel/page" -f epub --all
 These two commands install the app, find the chapters of a novel, download all of them and write an EPUB file.
 The same package includes a web app that can run on your desktop or on a server for several people.
 
-<!-- auto generated source count -->
-
-Currently **598 sources** across 12 languages.
-
-<!-- auto generated source count -->
+It reads almost 600 sites. [See the list](https://lncrawl.github.io/sources/).
 
 [![The web app](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/discover.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/discover.png)
 
@@ -185,8 +181,6 @@ lncrawl import "path/to/Lightnovels"
 <details>
 <summary>All commands</summary>
 
-<!-- auto generated command line output -->
-
 ```text
 $ lncrawl -h
 Usage: lncrawl [OPTIONS] COMMAND [ARGS]...                                     
@@ -215,8 +209,6 @@ Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
 │ server   Run web server.                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ```
-
-<!-- auto generated command line output -->
 
 </details>
 
@@ -293,8 +285,8 @@ members. This part of the app is a separate library, [lncrawl-scraper](https://g
 
 ## Supported sites
 
-[SOURCES.md](https://github.com/lncrawl/lightnovel-crawler/blob/dev/SOURCES.md) lists every
-supported site, and the sites that were turned off with the reason for each.
+[The list of sources](https://lncrawl.github.io/sources/) shows every supported site, and the sites that were
+turned off with the reason for each.
 
 Every site is described by a YAML definition in [lncrawl/sources](https://github.com/lncrawl/sources).
 
@@ -327,7 +319,6 @@ make upgrade          # update the lock file to the newest versions
 make dev              # run the server and reload it on changes
 make lint-fix         # fix style problems
 make check-sources    # check which sites are online
-make index-gen        # rebuild the source index, normally done by CI
 
 # version, written to lncrawl/VERSION
 make patch            # or: make minor, make major

@@ -1,14 +1,18 @@
 """Keeping a local copy of the published declarative sources.
 
-The definitions repository publishes a manifest naming every file with its digest, so one small
-request answers whether anything changed. Hooks are Python and run in this process, so the
-publisher is trusted. The digests catch a damaged or half-deployed copy, not a compromised one.
+Every release of the definitions repository publishes its tag, and one archive with all of its
+files. The tag is a few bytes and says whether there is anything new. The archive is one request,
+where a request for each file took minutes. Its manifest names every file with its digest, so only
+what changed is written.
+
+Hooks are Python and run in this process, so the publisher is trusted. The digests catch a damaged
+copy, not a compromised one.
 """
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
+from io import BytesIO
 import json
 import logging
 import os
@@ -16,7 +20,7 @@ from pathlib import Path, PurePosixPath
 import sys
 from threading import Event
 from typing import Any
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from scraper import extract_host
 import yaml
@@ -28,7 +32,10 @@ logger = logging.getLogger(__name__)
 __all__ = ["load_dates", "load_disabled", "sync_specs", "unpack_specs"]
 
 PUBLISHED = "https://lncrawl.github.io/sources/"
-DOWNLOADS = 8
+
+#: The tag of the latest release, such as `v0.2.0`. Also in the archive, and kept next to the files.
+RELEASE = "VERSION"
+ARCHIVE = "sources.zip"
 
 #: Kept next to the files, because it is what says why a site is turned off.
 MANIFEST = "manifest.json"
@@ -39,49 +46,77 @@ FOLDERS = {"hooks": ".py", "base": ".yaml", "specs": ".yaml"}
 
 
 def sync_specs(target: Path, signal: Event) -> bool:
-    """Bring *target* up to date with what is published. True if any file changed.
+    """Bring *target* up to date with the latest release. True if anything changed.
 
     All or nothing: a spec read against an older version of its base fails in ways that look like
-    a broken site, so nothing is written until every download has arrived intact.
+    a broken site, so nothing is written until the whole release has arrived intact.
     """
-    manifest = ctx.http.get(PUBLISHED + MANIFEST, signal)
-    wanted = _wanted(json.loads(manifest))
-    changed = [name for name, sha in wanted.items() if _digest(target / name) != sha]
-    removed = [name for name in _present(target) if name not in wanted]
-    if not changed and not removed and _digest(target / MANIFEST) == _sha(manifest):
+    latest = ctx.http.get(PUBLISHED + RELEASE, signal).strip()
+    if latest == _release(target) and _is_whole(target):
         return False
-
-    def download(name: str) -> bytes:
-        content = ctx.http.get(PUBLISHED + name, signal)
-        if _sha(content) != wanted[name]:
-            raise ValueError(f"{name} does not match its published digest")
-        return content
-
-    with ThreadPoolExecutor(DOWNLOADS) as pool:
-        contents = dict(zip(changed, pool.map(download, changed), strict=True))
+    archive = ctx.http.get(PUBLISHED + ARCHIVE, signal)
     if signal.is_set():
         return False
+    return _install(BytesIO(archive), target)
 
+
+def unpack_specs(archive: Path, target: Path) -> None:
+    """Fill an empty *target* from the copy this build carries. The next sync brings it up to date."""
+    _install(archive, target)
+
+
+def _install(archive: Path | BytesIO, target: Path) -> bool:
+    """Make *target* the release in *archive*. True if that changed anything."""
+    try:
+        with ZipFile(archive) as bundle:
+            release = bundle.read(RELEASE)
+            manifest = bundle.read(MANIFEST)
+            wanted = _wanted(json.loads(manifest))
+            # A file that is the same keeps its date, which is the version of its source.
+            changed = [name for name, sha in wanted.items() if _digest(target / name) != sha]
+            contents = {name: bundle.read(name) for name in changed}
+    except (BadZipFile, KeyError) as e:
+        raise ValueError(f"the published archive is damaged: {e}") from e
+    for name, content in contents.items():
+        if _sha(content) != wanted[name]:
+            raise ValueError(f"{name} does not match its published digest")
+
+    removed = [name for name in _present(target) if name not in wanted]
+    is_new = bool(changed or removed) or _digest(target / MANIFEST) != _sha(manifest)
     for name in sorted(contents, key=_write_order):
         _write(target / name, contents[name])
     for name in removed:
         (target / name).unlink(missing_ok=True)
     _write(target / MANIFEST, manifest)
-    _forget_hooks(target)
-    logger.info(f"Declarative sources: {len(changed)} updated, {len(removed)} removed")
-    return True
+    # Last, and from the archive: a cache can still hold the archive of the release before, and
+    # then the next check has to try again.
+    _write(target / RELEASE, release)
+    if changed or removed:
+        _forget_hooks(target)
+    logger.info(
+        f"Declarative sources {release.decode().strip()}: "
+        f"{len(changed)} updated, {len(removed)} removed"
+    )
+    return is_new
 
 
-def unpack_specs(archive: Path, target: Path) -> None:
-    """Fill an empty *target* from the copy this build carries. The next sync brings it up to date."""
-    with ZipFile(archive) as bundle:
-        manifest = bundle.read(MANIFEST)
-        wanted = _wanted(json.loads(manifest))
-        contents = {name: bundle.read(name) for name in wanted}
-    for name in sorted(contents, key=_write_order):
-        _write(target / name, contents[name])
-    _write(target / MANIFEST, manifest)
-    logger.info(f"Declarative sources: {len(contents)} files unpacked from this build")
+def _release(target: Path) -> bytes | None:
+    """The tag of the release that *target* holds."""
+    try:
+        return (target / RELEASE).read_bytes().strip()
+    except OSError:
+        return None
+
+
+def _is_whole(target: Path) -> bool:
+    """Whether *target* holds exactly the files of its manifest, all of them undamaged."""
+    try:
+        wanted = _wanted(json.loads((target / MANIFEST).read_bytes()))
+    except (OSError, ValueError, KeyError):
+        return False
+    return set(_present(target)) == set(wanted) and all(
+        _digest(target / name) == sha for name, sha in wanted.items()
+    )
 
 
 def load_disabled(root: Path | None) -> dict[str, str]:

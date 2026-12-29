@@ -15,7 +15,6 @@ from ...core import Crawler
 from ...core.tiers import LEGACY, SPEC, TIERS, describe, outranks
 from ...exceptions import AbortedException, ServerError, ServerErrors
 from ...server.models import (
-    CrawlerIndex,
     CrawlerInfo,
     SourceBase,
     SourceDiagnosis,
@@ -31,7 +30,6 @@ from .helper import (
     create_crawler_info,
     create_disabled_item,
     create_source_item,
-    load_source,
     remove_downloaded,
 )
 from .local import load_local, remove_local, save_local
@@ -52,8 +50,8 @@ class Sources:
         self._loaded = Event()  # set while no load() is on its way
         self._loaded.set()
         self._store: FTSStore
-        self._index: CrawlerIndex
         self._sync_lock: EventLock
+        self._ready = False  # True once the sources were read
         self.crawlers: dict[str, type[Crawler]] = {}  # Map of cid -> crawler
         self.info: dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
         self.sources: dict[str, SourceItem] = {}  # Map of host -> source item
@@ -66,10 +64,11 @@ class Sources:
 
     @property
     def version(self) -> int:
-        """When the newest of the sources was written, in UNIX seconds."""
-        if not hasattr(self, "_index"):
+        """When a source last changed, in UNIX seconds."""
+        if not self._ready:
             raise ServerErrors.source_not_loaded
-        return max([self._index.v, *(item.version for item in list(self.sources.values()))])
+        items = [*self.sources.values(), *self.disabled.values()]
+        return max((item.updated_at or item.version for item in items), default=0)
 
     @property
     def etag(self) -> str:
@@ -91,8 +90,7 @@ class Sources:
             self._signal.set()
         if hasattr(self, "_store"):
             self._store.close()
-        if hasattr(self, "_index"):
-            del self._index
+        self._ready = False
         self.sources.clear()
         self.disabled.clear()
         self._sync_lock.abort()
@@ -115,7 +113,7 @@ class Sources:
                 self._unpack_specs()
                 if sync_remote:
                     remove_downloaded()
-                self.load_index(load_source(ctx.config.crawler.local_index_file))
+                self.reload()
 
                 # check online sources update
                 if sync_remote:
@@ -134,8 +132,8 @@ class Sources:
             logger.warning(f"Could not check for newer sources, using the current ones: {e}")
 
     def update(self, ignore_cache=False) -> None:
-        if self._update_specs(ignore_cache) and hasattr(self, "_index"):
-            self.load_index(self._index)
+        if self._update_specs(ignore_cache) and self._ready:
+            self.reload()
             logger.info("Source synced.")
 
     def refresh(self) -> None:
@@ -152,7 +150,7 @@ class Sources:
                 self._update_specs(ignore_cache=True)
             finally:
                 # Also without a download, for the files somebody changed on this server.
-                self.load_index(load_source(ctx.config.crawler.local_index_file))
+                self.reload()
             self._last_refresh = time.monotonic()
 
     def _unpack_specs(self) -> None:
@@ -184,7 +182,8 @@ class Sources:
         except AbortedException:
             return False
 
-    def load_index(self, index: CrawlerIndex) -> None:
+    def reload(self) -> None:
+        """Read every source on this machine again."""
         try:
             with self._sync_lock:
                 if self._signal.is_set():
@@ -193,7 +192,6 @@ class Sources:
                 # Loaded aside and taken over at the end, because it takes seconds and running
                 # jobs look up their source meanwhile.
                 loaded = copy(self)
-                loaded._index = index
                 loaded._store = FTSStore()
                 loaded.info, loaded.crawlers, loaded.sources, loaded.disabled = {}, {}, {}, {}
                 loaded._matches = {}  # a base may read now what it did not before
@@ -202,7 +200,6 @@ class Sources:
                     self.__dict__.update(
                         (name, getattr(loaded, name))
                         for name in (
-                            "_index",
                             "_store",
                             "info",
                             "crawlers",
@@ -211,15 +208,13 @@ class Sources:
                             "_matches",
                         )
                     )
+                    self._ready = True
                     self.log_tier_tally()
         except AbortedException:
             pass
 
     def _load_tiers(self) -> None:
-        # import legacy crawlers (TODO: to be discontinued)
-        self.load_crawlers(*ctx.config.crawler.local_sources.glob("**/*.py"))
-
-        # load the new specs tier, with the bases this server keeps instead of the published
+        # the definitions, with the bases this server keeps instead of the published
         prune_bases()
         self.load_specs()
 
@@ -232,12 +227,6 @@ class Sources:
         # last, because a site that anything above reads is not turned off here
         self.load_disabled()
         self.load_dates()
-
-    def load_crawlers(self, *files: Path):
-        for crawler in batch_import(*files):
-            if self._signal.is_set():
-                return
-            self.add_crawler(crawler)
 
     def load_user_crawlers(self, *files: Path) -> None:
         """Load the Python files in the user's folder, for the hosts left over.
@@ -257,14 +246,12 @@ class Sources:
     def load_specs(self):
         """Register the spec tier, if there is one.
 
-        A Python crawler put into the `sources` folder of the app keeps its host. Silent when the
-        definitions directory or the interpreter is absent.
+        Silent when the definitions directory or the interpreter is absent.
         """
-        for host, crawler in load_specs(ctx.config.crawler.spec_sources).items():
+        for crawler in load_specs(ctx.config.crawler.spec_sources).values():
             if self._signal.is_set():
                 return
-            if host not in self.sources:
-                self.add_crawler(crawler)
+            self.add_crawler(crawler)
 
     def load_disabled(self) -> None:
         """Remember why the sites that nothing here serves are turned off.
@@ -349,14 +336,14 @@ class Sources:
         host = extract_host(f"https://{domain}/")
         if not remove_local(host, self.sources.get(host)):
             raise ServerErrors.not_found.with_extra(f"{host} has no local source")
-        self.load_index(self._index)
+        self.reload()
         return self.sources.get(host)
 
     def save_base(self, name: str, content: str) -> SourceBase:
         """Read every site that extends the base called *name* with *content* from now on."""
         self.ensure_load()
         save_base(name, content)
-        self.load_index(self._index)
+        self.reload()
         return get_base(name)
 
     def remove_base(self, name: str) -> SourceBase | None:
@@ -364,7 +351,7 @@ class Sources:
         self.ensure_load()
         if not remove_base(name):
             raise ServerErrors.not_found.with_extra(f"{name} has no local copy")
-        self.load_index(self._index)
+        self.reload()
         try:
             return get_base(name)
         except ServerError:
