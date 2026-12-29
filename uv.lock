@@ -732,7 +732,7 @@ wheels = [
 
 [[package]]
 name = "fastapi"
-version = "0.170.2"
+version = "0.170.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -743,9 +743,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5a/66/59b0c868f11b4e0834aacd158c1657dbad58b61a5775589c2cb654c0b6b0/fastapi-0.170.2.tar.gz", hash = "sha256:fc899877963fd03556655e6cd7b470f232911b9d156c00c4cfed686858d58efa", size = 582264, upload-time = "2026-12-29T10:58:14.437Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/91/a3fd65972b31254ee279dc4c1c42d58444ea38deee46c0a23fc7caf108ef/fastapi-0.170.3.tar.gz", hash = "sha256:cf1487c3dd14e500d41cf15b3ffe0f926f31a167954941ebd3f4406f2a5c22c0", size = 582865, upload-time = "2026-12-29T15:49:28.579Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/39/d4/8749b77b3432664d5b96e0104522d9dfa126babd569df5ed5f0ae001a0ac/fastapi-0.170.2-py3-none-any.whl", hash = "sha256:2ca4cbef1a1bcc0a948802a65b713d07edd2bc47c47fcca001cc8b7926738b15", size = 170436, upload-time = "2026-12-29T10:58:13Z" },
+    { url = "https://files.pythonhosted.org/packages/31/7d/52223defcf5d50a218e447a5b37088757c78f2d1baf417762e4efa39e365/fastapi-0.170.3-py3-none-any.whl", hash = "sha256:1bc7bfcd9fdc0eea8817a9e97b1eb4dddbe0fa0fd1518e6635eb38e2412655f9", size = 170545, upload-time = "2026-12-29T15:49:27.02Z" },
 ]
 
 [[package]]
@@ -1024,7 +1024,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27.0" },
     { name = "imap-tools", specifier = ">=1.10.0" },
     { name = "jinja2", specifier = ">=3.1.0" },
-    { name = "lncrawl-scraper", extras = ["all"], specifier = ">=1.17.0,<2" },
+    { name = "lncrawl-scraper", extras = ["all"], specifier = ">=1.18.0,<2" },
     { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.6,<1" },
     { name = "lncrawl-translator", specifier = ">=0.4.2" },
     { name = "lxml", specifier = ">=5.4.0,<7.0.0" },
@@ -1065,7 +1065,7 @@ dev = [
 
 [[package]]
 name = "lncrawl-scraper"
-version = "1.17.0"
+version = "1.18.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1074,9 +1074,9 @@ dependencies = [
     { name = "requests", extra = ["socks"] },
     { name = "soupsieve" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1c/d0/4b632e01b056383e2c9f53f4a055cc60ec30238ece635a3b70d741cb0c90/lncrawl_scraper-1.17.0.tar.gz", hash = "sha256:aee17612332d48b96f1b69b3a2516f4ae843b3d5a814e99952d4ae61c655a97c", size = 1436888, upload-time = "2026-12-29T15:33:21.466Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/91/8e/af1b4a39a33293d4a8cfce751a9650c5c8e8ab6fc78eca19e561e3bfcd4d/lncrawl_scraper-1.18.0.tar.gz", hash = "sha256:4343331e0a4cb8c145a1b3e08e12512b84604a6a96abab8d29e877e4f1a9bbbf", size = 1461986, upload-time = "2026-12-29T18:46:55.432Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/64/dcb17328c42a24ca81f716c475bbc26ac89ba7818d0be69c51f3cbaad4ae/lncrawl_scraper-1.17.0-py3-none-any.whl", hash = "sha256:42817d1430efa97b2618778880d8ce784904aab22ffd14d3b032f7d81b80de71", size = 221500, upload-time = "2026-12-29T15:33:19.785Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/99/360c4d52a32d84089348cf0225de13142da91219a3580c9e47b6ae41ac35/lncrawl_scraper-1.18.0-py3-none-any.whl", hash = "sha256:14bcda06ce7d482f65b3ac1241cbc85f9952c87db24686c1a9eb3886bfdfe475", size = 230275, upload-time = "2026-12-29T18:46:53.999Z" },
 ]
 
 [package.optional-dependencies]
@@ -2541,16 +2541,16 @@ wheels = [
 
 [[package]]
 name = "sqlmodel"
-version = "0.0.57"
+version = "0.0.58"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "sqlalchemy" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/71/62/cb2b0a26b6f37f4d55564ca5c84cca821f96def4477c2d08cf1ab8c6ed14/sqlmodel-0.0.57.tar.gz", hash = "sha256:e2e00a48f95bda8a441aab192ee3f09028afbb4ce822c9d5e68d6848b88b7a7f", size = 102928, upload-time = "2026-12-29T15:08:18.671Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/d8/cd25c5dc6e6d181684373a3a8f1e0a1ddda2ba7230d44dc7ee3a2b356592/sqlmodel-0.0.58.tar.gz", hash = "sha256:ec095af022d931f795607aeeba9c19178af88a7f2631530929ad074f88a45e03", size = 103228, upload-time = "2026-12-29T17:02:49.112Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/02/ce4aa320dd7a21fd651b76f81e482e20060826d09d306142010f6c20c39c/sqlmodel-0.0.57-py3-none-any.whl", hash = "sha256:9bd376523e2157912fc651385d10d0d5f2cefebcd40e149592c2a4ff8802c456", size = 33920, upload-time = "2026-12-29T15:08:17.513Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/d7/742c68c03305d269cd35b03f580b0a77c903bdb732be44f45e514de1356a/sqlmodel-0.0.58-py3-none-any.whl", hash = "sha256:aafb69f73c84c2d3a918a4684230dbfd4b35ce4e995255011eab3a2a1bfa6334", size = 34034, upload-time = "2026-12-29T17:02:47.678Z" },
 ]
 
 [[package]]

@@ -137,6 +137,23 @@ class ScraperService:
             self._no_browser = "Browser Crawling is off. Turn it on in the crawler settings."
             return None
 
+        # A service that was named is used, whatever is installed here. Somebody chose it, and
+        # in the image the browser here is one that does not tick a box.
+        address = ctx.config.crawler.solver_url
+        if address:
+            from scraper import FlareSolverrSolver
+
+            try:
+                return FlareSolverrSolver(address, token=ctx.config.crawler.solver_token)
+            except ValueError:
+                # Written straight into config.json or the environment, past the setter
+                logger.warning("The solver service address in the settings is not a web address")
+                self._no_browser = (
+                    "Challenge Solver Service is not a web address."
+                    " Correct it in the crawler settings, or clear it to use a browser installed here."
+                )
+                return None
+
         # Normalised: an unrecognised value here would silently mean "firefox"
         wanted = (ctx.config.crawler.browser_driver or "").strip().lower()
         if wanted not in ("auto", "firefox", "chrome"):

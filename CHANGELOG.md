@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **The hidden browser ticks the "Verify you are human" box of a challenge.** Sites show that box to visitors from a server, a VPN or a proxy, and until now only a person at a window could pass it. Chrome only. Turn it off with **Tick The Box Of A Challenge** in the crawler settings.
 - **Sites that challenge every browser are asked once more under the crawler's own name.** Some let in a program that says what it is. The name is `lncrawl`, and **Crawler Name** in the crawler settings changes it or turns this off.
+- **A solver service can answer challenges in place of a browser installed beside the app.** **Challenge Solver Service** in the crawler settings, or `SOLVER_URL`, names a [lncrawl-solver](https://github.com/lncrawl/solver) or any service that speaks FlareSolverr's interface. The Docker image has no Chrome, so it could not tick the box of a challenge, and through the solver it does. `compose.yml` has a `solver` service for it, started with `--profile solver`.
 
 ### Changed
 

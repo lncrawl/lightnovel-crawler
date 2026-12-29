@@ -729,6 +729,47 @@ class CrawlerConfig(_Section):
         self._set("browser_driver", _one_of("browser_driver", v, ("auto", "firefox", "chrome")))
 
     @property
+    def solver_url(self) -> str:
+        """Challenge Solver Service.
+
+        The address of a service that answers challenges in place of a browser installed here,
+        such as `http://solver:8191`. Blank by default, which uses the browser of this machine.
+
+        The service is lncrawl-solver, or anything else that speaks FlareSolverr's interface. It
+        opens the page in a Chrome of its own, through the same proxy as the request, and hands
+        back what the site gave it. Use it where no Chrome is installed beside lncrawl, as in the
+        Docker image.
+
+        It has to leave by the same address as lncrawl does, so run it on the same machine or
+        behind the same router. A site lets in only the address that passed its challenge. While
+        this is set, the browser settings above are the service's to decide, and no window opens
+        on this machine.
+        """
+        return (self._get("solver_url", "") or os.getenv("SOLVER_URL") or "").strip().rstrip("/")
+
+    @solver_url.setter
+    def solver_url(self, v: str) -> None:
+        from urllib.parse import urlsplit
+
+        address = (v or "").strip()
+        parts = urlsplit(address)
+        if address and (parts.scheme not in ("http", "https") or not parts.hostname):
+            raise ValueError("solver_url must start with http:// or https://, or be blank")
+        self._set("solver_url", address)
+
+    @property
+    def solver_token(self) -> Annotated[str, Sensitive]:
+        """Challenge Solver Service Token.
+
+        The token the solver service asks for, if it was started with one. Blank by default.
+        """
+        return self._get("solver_token", "") or os.getenv("SOLVER_API_TOKEN") or ""
+
+    @solver_token.setter
+    def solver_token(self, v: str) -> None:
+        self._set("solver_token", (v or "").strip())
+
+    @property
     def impersonate(self) -> str:
         """Browser Fingerprint.
 

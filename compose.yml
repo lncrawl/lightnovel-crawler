@@ -11,13 +11,13 @@ services:
       - LNCRAWL_DATA_PATH=/data
       - DATABASE_URL=postgresql+psycopg://pguser:pgpass@postgres:5432/lncrawl
       - PROXY_URLS=torpool;http://tor-pool:8080;socks5h://tor-pool:9250;tp_auth_disabled
+      - SOLVER_URL=${SOLVER_URL:-}
       - TZ=${TZ:-UTC}
     volumes:
       - appdata:/data
     depends_on:
       - postgres
       - calibre-api
-      - translator
       - tor-pool
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -46,30 +46,15 @@ services:
       MAX_CONCURRENT_JOBS: "4"
       CONVERSION_TIMEOUT_SECONDS: "300"
 
-  # Reached by the server at http://translator:8184 (set translator.api_url in
-  # admin settings). Port is intentionally NOT published: the service is
-  # unauthenticated, so it stays on the internal network and the dashboard is
-  # reached only through the server's admin-only /api/translator proxy.
-  translator:
-    image: ghcr.io/lncrawl/translator:latest
-    restart: unless-stopped
-    ports:
-      - "8184:8184" # dashboard + REST API
-    environment:
-      LOG_LEVEL: "INFO"
-    volumes:
-      - translator_data:/data
-
-  # Many tor instances behind one sticky SOCKS port. Ports stay on loopback: there is
-  # no TLS, so the token and the dashboard password would travel in cleartext.
+  # 8183: dashboard and API, 9250: SOCKS5, 9251: HTTP proxy, 19600 and up: one per instance
   tor-pool:
     image: ghcr.io/lncrawl/tor-pool:latest
     restart: unless-stopped
     ports:
-      - "8183:8080" # dashboard + REST API
-      - "9250:9250" # socks5 proxy. user is session key, password is token
-      - "9251:9251" # http CONNECT proxy
-      - "19600-19604:19600-19604" # one per instance
+      - "8183:8080"
+      - "9250:9250"
+      - "9251:9251"
+      - "19600-19604:19600-19604"
     volumes:
       - tor_data:/var/lib/tor
     environment:
@@ -77,10 +62,21 @@ services:
       MIN_READY: "2"
       AUTH_DISABLED: "true"
       PIN_EXIT_RELAY: "true"
-      SESSION_PORT_BASE: "19600" # depends on POOL_SIZE
+      SESSION_PORT_BASE: "19600"
+
+  # Optional: SOLVER_URL=http://solver:8191 docker compose --profile solver up -d
+  solver:
+    image: ghcr.io/lncrawl/solver:latest
+    profiles: ["solver"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6080:6080"
+    environment:
+      TZ: ${TZ:-UTC}
+      SOLVER_WINDOW: ${SOLVER_WINDOW:-0}
+      SOLVER_VNC_PASSWORD: ${SOLVER_VNC_PASSWORD:-}
 
 volumes:
   pgdata:
   appdata:
   tor_data:
-  translator_data:
