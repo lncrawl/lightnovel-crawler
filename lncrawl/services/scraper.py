@@ -156,7 +156,13 @@ class ScraperService:
             if chromium:
                 from scraper import CdpSolver
 
-                return CdpSolver(executable=chromium, mode=mode, args=["--test-type"])
+                return CdpSolver(
+                    executable=chromium,
+                    mode=mode,
+                    args=["--test-type"],
+                    # Only the hidden browser. A window that opens for a person is left to them.
+                    tick=ctx.config.crawler.browser_tick,
+                )
             if wanted == "chrome":
                 logger.info("No Chrome executable found; challenges will not be solved")
                 self._no_browser = (
@@ -225,7 +231,25 @@ class ScraperService:
         }
         if crawler.impersonate:
             settings["impersonate"] = crawler.impersonate
+        name = self._app_name()
+        if name:
+            settings["app_name"] = name
         return settings
+
+    @staticmethod
+    def _app_name() -> str:
+        """The name to give at a site that challenges every browser, or none.
+
+        A value written straight into config.json never passed the setter, and the scraper
+        refuses a bad one while a crawler is being built, for every source at once.
+        """
+        from scraper.config import checked_name
+
+        try:
+            return checked_name(ctx.config.crawler.app_name, warn=False)
+        except ValueError as error:
+            logger.warning(f"The crawler name in the settings is not used: {error}")
+            return ""
 
     def _crawl_config(
         self,

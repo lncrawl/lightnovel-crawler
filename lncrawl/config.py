@@ -682,6 +682,46 @@ class CrawlerConfig(_Section):
         self._set("browser_mode", _one_of("browser_mode", v, ("auto", "headed", "headless")))
 
     @property
+    def browser_tick(self) -> bool:
+        """Tick The Box Of A Challenge.
+
+        Let the hidden browser press the "Verify you are human" box when a challenge shows it and
+        waits. Some sites show that box to every visitor from a server, a VPN or a proxy, and
+        without this only a person at a window can pass them. On by default.
+
+        Only Chrome does it. Nothing is worked out in place of the site's check: the browser
+        runs it as it does for anyone, and the box is pressed. Turn it off if you want a person
+        to answer every such box.
+        """
+        return self._get("browser_tick", True)
+
+    @browser_tick.setter
+    def browser_tick(self, v: bool) -> None:
+        self._set("browser_tick", bool(v))
+
+    @property
+    def app_name(self) -> str:
+        """Crawler Name.
+
+        The name the crawler gives at a site that challenges every browser and lets in a program
+        that says what it is. It is used only after such a challenge, in a plain request that
+        sends nothing a browser sends. Default is `lncrawl`. Leave it blank to never ask that way.
+
+        It may not look like a browser (`Mozilla`, `Chrome/126`) or name a crawler that sites
+        check by address, such as Googlebot. Words like `bot` or `crawler` are allowed, but some
+        sites challenge a name for holding one.
+        """
+        return self._get("app_name", "lncrawl")
+
+    @app_name.setter
+    def app_name(self, name: str) -> None:
+        from scraper.config import checked_name
+
+        # Here, so that the settings page says what is wrong with it. The scraper would only
+        # say so when the next crawler is built, for every source at once.
+        self._set("app_name", checked_name((name or "").strip()))
+
+    @property
     def browser_driver(self) -> str:
         """Challenge Solver Browser.
 

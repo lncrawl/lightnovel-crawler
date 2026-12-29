@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **The hidden browser ticks the "Verify you are human" box of a challenge.** Sites show that box to visitors from a server, a VPN or a proxy, and until now only a person at a window could pass it. Chrome only. Turn it off with **Tick The Box Of A Challenge** in the crawler settings.
+- **Sites that challenge every browser are asked once more under the crawler's own name.** Some let in a program that says what it is. The name is `lncrawl`, and **Crawler Name** in the crawler settings changes it or turns this off.
+
 ### Changed
 
 - **The oldest request is finished first again**, as before 4.16.0. Sharing the runners equally made every long request finish late.
