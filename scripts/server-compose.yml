@@ -16,7 +16,17 @@ services:
   postgres:
     image: postgres:${POSTGRES_VERSION:-17}-alpine
     restart: unless-stopped
-    shm_size: 128mb
+    stop_grace_period: 60s
+    shm_size: 256mb
+    command: >-
+      postgres
+      -c shared_buffers=512MB
+      -c effective_cache_size=1536MB
+      -c work_mem=8MB
+      -c maintenance_work_mem=128MB
+      -c max_wal_size=2GB
+      -c random_page_cost=1.1
+      -c jit=off
     environment:
       POSTGRES_DB: lncrawl
       POSTGRES_USER: pguser
@@ -28,7 +38,7 @@ services:
       resources:
         limits:
           cpus: "2.0"
-          memory: "1G"
+          memory: "2G"
 
   server:
     image: ghcr.io/lncrawl/lightnovel-crawler:latest
@@ -36,10 +46,12 @@ services:
       - "23457:8080"
     command: -ll server -p 8080
     restart: unless-stopped
+    stop_grace_period: 45s
     environment:
       - LNCRAWL_DATA_PATH=/data
       - DATABASE_URL=postgresql+psycopg://pguser:pgpass@postgres:5432/lncrawl
       - PROXY_URLS=torpool;http://tor-pool:8080;socks5h://tor-pool:9250;tp_auth_disabled
+      - SOLVER_URL=http://solver:8191
       - TZ=${TZ:-UTC}
       - MALLOC_ARENA_MAX=2
     volumes:
@@ -66,23 +78,24 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "3.50"
-          memory: "5G"
+          cpus: "2.5"
+          memory: "4.5G"
 
   calibre-api:
     image: ghcr.io/lncrawl/ebook-convert-api:latest
     restart: unless-stopped
     environment:
       MAX_UPLOAD_MB: "100"
-      MAX_CONCURRENT_JOBS: "3"
+      MAX_CONCURRENT_JOBS: "1"
       CONVERSION_TIMEOUT_SECONDS: "600"
     ports:
       - "0.0.0.0:23459:8000"
+    memswap_limit: 4G
     deploy:
       resources:
         limits:
-          cpus: "2.0"
-          memory: 1g
+          cpus: "1.5"
+          memory: "1.25G"
     labels:
       - autoheal=true
     healthcheck:
@@ -124,7 +137,20 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "1.00"
+          cpus: "1.0"
+          memory: "768M"
+
+  solver:
+    image: ghcr.io/lncrawl/solver:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    labels:
+      - autoheal=true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
           memory: "768M"
 
 volumes:

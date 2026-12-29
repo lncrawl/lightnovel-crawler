@@ -1,6 +1,7 @@
 import logging
 import shutil
 from threading import Event
+import time
 
 import sqlmodel as sq
 
@@ -18,6 +19,9 @@ _month = 30 * _day
 
 
 class Scrubber:
+    # size of the data folder, used space of its disk just before that, and when it was measured
+    _measured: tuple[int, int, float] | None = None
+
     @staticmethod
     def run(signal: Event):
         scrubber = Scrubber(signal)
@@ -39,8 +43,9 @@ class Scrubber:
             return
 
         # Check current folder size
-        current_size = folder_size(ctx.config.app.app_dir)
-        logger.info(f"Current folder size: {format_size(current_size)}")
+        if not self.may_exceed(size_limit):
+            return
+        current_size = self.measure()
         if current_size < size_limit:
             return
 
@@ -49,8 +54,7 @@ class Scrubber:
         self.delete_artifacts(current_size, size_limit)
 
         # Check current folder size
-        current_size = folder_size(ctx.config.app.app_dir)
-        logger.info(f"Current folder size: {format_size(current_size)}")
+        current_size = self.measure()
         if current_size < size_limit:
             return
 
@@ -59,8 +63,29 @@ class Scrubber:
         self.delete_novel_data(current_size, size_limit)
 
         # Check current folder size
-        current_size = folder_size(ctx.config.app.app_dir)
-        logger.info(f"Current folder size: {format_size(current_size)}")
+        self.measure()
+
+    def measure(self) -> int:
+        """Size of the data folder. Looks at every file, which takes minutes on a big one."""
+        disk_used = shutil.disk_usage(ctx.config.app.app_dir).used
+        size = folder_size(ctx.config.app.app_dir)
+        Scrubber._measured = (size, disk_used, time.monotonic())
+        logger.info(f"Current folder size: {format_size(size)}")
+        return size
+
+    def may_exceed(self, size_limit: int) -> bool:
+        """Whether the data folder could be over the limit, told without looking at its files.
+
+        It can not have grown by more than its disk did, unless something else on that disk
+        shrank meanwhile. The folder is measured once a day for that case.
+        """
+        if not Scrubber._measured:
+            return True
+        size, disk_used, measured_at = Scrubber._measured
+        if time.monotonic() - measured_at > _day / 1000:
+            return True
+        grown = shutil.disk_usage(ctx.config.app.app_dir).used - disk_used
+        return size + max(0, grown) >= size_limit
 
     def delete_artifacts(self, current_size: int, size_limit: int) -> None:
         now = current_timestamp()

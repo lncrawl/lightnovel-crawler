@@ -10,7 +10,7 @@ class Artifact(BaseTable, table=True):
     __tablename__ = "artifacts"  # type: ignore
 
     novel_id: str = sa.Field(index=True, foreign_key="novels.id", ondelete="CASCADE")
-    job_id: str | None = sa.Field(foreign_key="jobs.id", ondelete="SET NULL")
+    job_id: str | None = sa.Field(index=True, foreign_key="jobs.id", ondelete="SET NULL")
     user_id: str | None = sa.Field(foreign_key="users.id", ondelete="SET NULL")
     language: str | None = sa.Field(default=None, description="Target language code, e.g. 'en'")
     volume: int | None = sa.Field(

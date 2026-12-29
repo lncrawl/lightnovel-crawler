@@ -23,6 +23,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - **Downloads no longer slow down when thousands of chapters are waiting.** Since 4.16.0, picking the next one could take seconds on SQLite.
+- **PostgreSQL no longer keeps a processor busy to pick the next job.** It compiled that query anew each time, which took longer than running it, and every idle worker asked on its own.
+- **Deleting old jobs no longer reads every artifact for each of them.**
+- **The Disk Size Limit no longer reads through all files every half hour.** On a big library that took minutes and filled gigabytes of memory with file names. The files are measured again only when the limit could be reached, and once a day.
+- **`/health` no longer counts every job and user.** The Docker healthcheck asks every 30 seconds. Its answer has no `users` and `jobs` any more.
+- **The job list can be asked for unfinished jobs.** `is_done=false` returned the finished ones.
 - **A request canceled just as it starts stays canceled.** It was shown as running, and could go on downloading.
 - **A picture that a site repeats in every chapter no longer fills the disk.** Every chapter downloaded and kept its own copy, also in the books. Now they share one.
 

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 import logging
 from threading import Event
+import time
 
 from ...context import ctx
 from ...dao import Job
@@ -22,12 +23,17 @@ class _Claim:
 _lock = EventLock()
 _queue: dict[str, _Claim] = {}
 
+# Until when there is nothing to run, for artifacts and for the rest. One runner found that
+# out, and the others need not ask the database again.
+_idle_until: dict[bool, float] = {}
+
 
 def _release(job_id: str) -> None:
     """Release a claimed job from the queue. Caller must hold _lock."""
     claim = _queue.pop(job_id, None)
     if claim:
         claim.signal.set()
+        _idle_until.clear()  # its user, its domain or what waited for it may be free now
 
 
 class JobRunner:
@@ -58,32 +64,25 @@ class JobRunner:
     def _claim_next(signal: Event, artifact: bool) -> tuple[Job, Event] | None:
         with _lock.using(signal):
             while not signal.is_set():
-                saturated_domains = JobRunner._saturated_domains()
-                active_users = {c.user_id for c in _queue.values()}
-                # get next pending job for a user that doesn't have any running job
-                job = ctx.jobs._pending(
-                    artifact,
-                    skip_job_ids=_queue.keys(),
-                    skip_user_ids=active_users,
-                    skip_domains=saturated_domains,
-                )
-                # if no job for unique users, get pending job for active users.
+                if time.monotonic() < _idle_until.get(artifact, 0):
+                    return None
+
                 # The domain cap stays hard at the source's derived concurrency:
                 # one more same-domain job would only block on that source's
                 # shared request limiter, wasting a worker.
+                job = ctx.jobs._pending(
+                    artifact,
+                    held_ids=_queue.keys(),
+                    busy_users={c.user_id for c in _queue.values()},
+                    busy_domains=JobRunner._saturated_domains(),
+                )
                 if not job:
-                    job = ctx.jobs._pending(
-                        artifact,
-                        skip_job_ids=_queue.keys(),
-                        skip_domains=saturated_domains,
-                    )
-                if not job:
-                    return None  # no pending job
+                    _idle_until[artifact] = time.monotonic() + ctx.config.crawler.runner_cooldown
+                    return None
 
                 # if it is an internal job, cancel it if it is part of a finished job
                 if job.parent_job_id and ctx.jobs.cancel_if_dangling(job):
                     logger.debug(f"Dangling job [b]{job.id}[/b] | {job.job_title}")
-                    signal.wait(ctx.config.crawler.runner_cooldown)  # take a rest
                     continue  # dangling job is cancelled; try the next one
 
                 # add the job to queue

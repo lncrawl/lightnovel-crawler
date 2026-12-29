@@ -75,7 +75,7 @@ class JobService:
             if status is not None:
                 conditions.append(Job.status == status)
             if is_done is not None:
-                conditions.append(sq.col(Job.is_done).is_(True))
+                conditions.append(sq.col(Job.is_done).is_(is_done))
             if priority is not None:
                 conditions.append(Job.priority == priority)
             if parent_job_id is not None:
@@ -110,10 +110,6 @@ class JobService:
                 limit=limit,
                 items=list(items),
             )
-
-    def count(self) -> int:
-        with ctx.db.session() as sess:
-            return sess.scalar(sq.select(sq.func.count()).select_from(Job)) or 0
 
     def get(self, job_id: str) -> Job:
         with ctx.db.session() as sess:
@@ -891,84 +887,75 @@ class JobService:
 
     def _pending(
         self,
-        artifact: bool | None = None,
-        skip_job_ids: Iterable[str] = [],
-        skip_user_ids: Iterable[str] = [],
-        skip_domains: Iterable[str] = [],
+        artifact: bool,
+        *,
+        held_ids: Iterable[str] = (),
+        busy_users: Iterable[str] = (),
+        busy_domains: Iterable[str] = (),
     ) -> Job | None:
-        with ctx.db.session() as sess:
-            stmt = sq.select(Job)
+        """The job to run next, or None.
 
-            job_alias = aliased(Job)
-            dep_is_done = (
-                sq.exists(1)
-                .where(sq.col(job_alias.id) == Job.depends_on)
-                .where(sq.col(job_alias.is_done).is_(True))
-            )
-            stmt = stmt.where(sq.or_(sq.col(Job.depends_on).is_(None), dep_is_done))
+        The highest priority goes first. Of the low one, a user with nothing running goes before
+        *busy_users*. Then the oldest, so that long requests finish one after the other and not
+        all late.
 
-            # A running job that nobody holds was interrupted by a restart. Its own step is
-            # still to do as long as everything counted so far came from its children.
-            child = aliased(Job)
-            settled_by_children = (
-                sq.select(
-                    sq.func.coalesce(
-                        sq.func.sum(
-                            sq.case(
-                                (sq.col(child.is_done).is_(True), child.total), else_=child.done
-                            )
-                        ),
-                        0,
-                    )
+        Every runner waits for this query, so it has to stay fast with thousands of open jobs
+        among many more that are finished.
+        """
+        dependency = aliased(Job)
+        dependency_is_done = (
+            sq.exists(1)
+            .where(sq.col(dependency.id) == Job.depends_on)
+            .where(sq.col(dependency.is_done).is_(True))
+        )
+
+        # A running job that nobody holds was interrupted by a restart. Its own step is still
+        # to do as long as everything counted so far came from its children.
+        child = aliased(Job)
+        settled_by_children = (
+            sq.select(
+                sq.func.coalesce(
+                    sq.func.sum(
+                        sq.case((sq.col(child.is_done).is_(True), child.total), else_=child.done)
+                    ),
+                    0,
                 )
-                .where(child.parent_job_id == Job.id)
-                .correlate(Job)
-                .scalar_subquery()
             )
-            job_is_interrupted = sq.and_(
-                Job.status == JobStatus.RUNNING,
+            .where(child.parent_job_id == Job.id)
+            .correlate(Job)
+            .scalar_subquery()
+        )
+        is_interrupted = sq.and_(
+            Job.status == JobStatus.RUNNING,
+            sq.col(Job.done) <= settled_by_children,
+        )
+        must_wait = sq.and_(
+            Job.priority == JobPriority.LOW,
+            sq.col(Job.user_id).in_(list(busy_users)),
+        )
+
+        stmt = (
+            sq.select(Job)
+            .where(
                 sq.col(Job.is_done).is_(False),
-                sq.col(Job.done) <= settled_by_children,
-            )
-            stmt = stmt.where(
+                (Job.type == JobType.ARTIFACT) if artifact else (Job.type != JobType.ARTIFACT),
+                sq.col(Job.id).not_in(list(held_ids)),
                 sq.or_(
-                    Job.status == JobStatus.PENDING,
-                    job_is_interrupted,
-                )
+                    sq.col(Job.domain).is_(None),
+                    sq.col(Job.domain).not_in(list(busy_domains)),
+                ),
+                sq.or_(Job.status == JobStatus.PENDING, is_interrupted),
+                sq.or_(sq.col(Job.depends_on).is_(None), dependency_is_done),
             )
-
-            if skip_job_ids:
-                stmt = stmt.where(sq.col(Job.id).not_in(skip_job_ids))
-
-            if skip_user_ids:
-                stmt = stmt.where(
-                    sq.or_(
-                        Job.priority != JobPriority.LOW,
-                        sq.col(Job.user_id).not_in(skip_user_ids),
-                    )
-                )
-
-            if skip_domains:
-                stmt = stmt.where(
-                    sq.or_(
-                        sq.col(Job.domain).is_(None),
-                        sq.col(Job.domain).not_in(skip_domains),
-                    )
-                )
-
-            if artifact is not None:
-                if artifact:
-                    stmt = stmt.where(Job.type == JobType.ARTIFACT)
-                else:
-                    stmt = stmt.where(Job.type != JobType.ARTIFACT)
-
-            # Oldest first, so that long requests finish one after the other and not all late.
-            # Every runner waits for this query, so it has to stay fast with thousands of jobs.
-            stmt = stmt.order_by(
+            .order_by(
                 sq.desc(Job.priority),
+                sq.case((must_wait, 1), else_=0),
                 sq.asc(Job.updated_at),
             )
-            return sess.exec(stmt.limit(1)).first()
+            .limit(1)
+        )
+        with ctx.db.session() as sess:
+            return sess.exec(stmt).first()
 
     def _update(self, sess: Session, job_id: str, **values) -> None:
         sess.exec(

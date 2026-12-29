@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 from typing import Any
 
+from sqlalchemy import event
 from sqlalchemy.engine import make_url
 import sqlmodel as sa
 
@@ -12,6 +13,17 @@ from ..context import ctx
 from ..dao import SQLModel
 
 logger = logging.getLogger(__name__)
+
+
+def _disable_jit(connection: Any, _record: Any) -> None:
+    """Keep PostgreSQL from compiling queries on a new connection.
+
+    Ours are short. The one for the next job took 10 ms and 40 to 650 ms of compiling, several
+    times a second. It is asked for by name because an old server does not know the setting.
+    """
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT set_config(name, 'off', false) FROM pg_settings WHERE name = 'jit'")
+    connection.commit()  # a rollback would bring it back
 
 
 class DB:
@@ -26,6 +38,11 @@ class DB:
         if "engine" in self.__dict__:
             self.engine.dispose()
             self.__dict__.pop("engine")
+
+    def ping(self) -> None:
+        """Raises when the database does not answer."""
+        with self.engine.connect() as conn:
+            conn.execute(sa.text("SELECT 1"))
 
     def session(
         self,
@@ -194,10 +211,10 @@ class DB:
     # ------------------------------------------------------------------ #
 
     def _schema_fingerprint(self) -> int:
-        """Stable 31-bit fingerprint of the model schema (table/column names).
+        """Stable 31-bit fingerprint of the model schema (table/column/index names).
 
-        Changes whenever a table or column is added/removed/retyped, which is
-        exactly when SQLite needs reconciling. Fits SQLite's signed 32-bit
+        Changes whenever a table, column or index is added/removed/retyped, which
+        is exactly when SQLite needs reconciling. Fits SQLite's signed 32-bit
         ``user_version``.
         """
         import hashlib
@@ -205,7 +222,8 @@ class DB:
         parts = []
         for table in sorted(SQLModel.metadata.tables.values(), key=lambda t: t.name):
             cols = ",".join(sorted(f"{c.name}:{c.type}" for c in table.columns))
-            parts.append(f"{table.name}({cols})")
+            indexes = ",".join(sorted(str(i.name) for i in table.indexes))
+            parts.append(f"{table.name}({cols})[{indexes}]")
         digest = hashlib.sha256("|".join(parts).encode()).digest()
         return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
@@ -404,6 +422,8 @@ class DB:
         engine = sa.create_engine(db_url, **kwargs)
         if ctx.logger.is_debug:
             engine.logger = logger
+        if engine.dialect.name == "postgresql":
+            event.listen(engine, "connect", _disable_jit)
 
         return engine
 
