@@ -30,7 +30,7 @@ class CreateRequest(BaseModel):
     password: str = Field(description="User password")
     name: str | None = Field(default=None, description="Full name")
     role: UserRole = Field(default=UserRole.USER, description="User role")
-    tier: UserTier = Field(default=UserTier.BASIC, description="User tier")
+    tier: UserTier = Field(default=UserTier.READER, description="User tier")
     referrer_id: str | None = Field(default=None, description="Referrer user id")
 
 

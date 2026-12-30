@@ -153,6 +153,19 @@ class ServerErrors:
         status.HTTP_403_FORBIDDEN,
         "You are not allowed to delete your own account",
     )
+    sponsorship_not_set_up = _se(
+        status.HTTP_501_NOT_IMPLEMENTED,
+        "Sponsorship is not set up on this server",
+    )
+    # Not a 401, which the web app takes for a login that ended
+    github_connect_failed = _se(
+        status.HTTP_403_FORBIDDEN,
+        "Could not connect the GitHub account",
+    )
+    github_account_taken = _se(
+        status.HTTP_409_CONFLICT,
+        "This GitHub account is connected to another user",
+    )
     full_novel_not_allowed = _se(
         status.HTTP_403_FORBIDDEN,
         "Full novel is not allowed for this user",

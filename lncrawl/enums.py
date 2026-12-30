@@ -8,9 +8,35 @@ class UserRole(str, Enum):
 
 
 class UserTier(IntEnum):
-    BASIC = 0
-    PREMIUM = 1
-    VIP = 2
+    """What a user may do, from `READER`, which is free, up to `SAGE`.
+
+    Listed in order, lowest first. The numbers are what the database holds and are not
+    the order: there were three tiers once, numbered 0 to 2, and each kept its number
+    when two more came in between. Renumbering would have changed what every stored
+    user has, and an older app could not read its own administrator any more. So never
+    compare two tiers, or take the larger, by number. Use `rank`.
+    """
+
+    READER = 0
+    BOOKWORM = 1
+    COLLECTOR = 3
+    SCHOLAR = 4
+    SAGE = 2
+
+    @property
+    def rank(self) -> int:
+        """The place in the order, `0` for the lowest."""
+        return _TIER_ORDER.index(self)
+
+    @classmethod
+    def higher(cls, first: "UserTier", second: "UserTier | None") -> "UserTier":
+        """The higher of two tiers. Nothing for the second one leaves the first."""
+        if second is None or first.rank >= second.rank:
+            return first
+        return second
+
+
+_TIER_ORDER: list[UserTier] = list(UserTier)
 
 
 class JobType(IntEnum):

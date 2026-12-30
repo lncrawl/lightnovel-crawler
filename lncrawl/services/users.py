@@ -100,7 +100,7 @@ class UserService:
                     password=self._hash(password),
                     name="Server Admin",
                     role=UserRole.ADMIN,
-                    tier=UserTier.VIP,
+                    tier=UserTier.SAGE,
                     created_at=0,
                 )
                 sess.add(user)
@@ -109,7 +109,7 @@ class UserService:
                 if not self._check(password, user.password):
                     user.password = self._hash(password)
                 user.role = UserRole.ADMIN
-                user.tier = UserTier.VIP
+                user.tier = UserTier.SAGE
                 user.is_active = True
             sess.commit()
         self._admin = user

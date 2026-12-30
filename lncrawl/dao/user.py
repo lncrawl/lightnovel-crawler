@@ -25,9 +25,30 @@ class User(BaseTable, table=True):
         description="User role",
     )
     tier: UserTier = sa.Field(
-        default=UserTier.BASIC,
+        default=UserTier.READER,
         sa_column=sa.Column(IntEnumType(UserTier), nullable=False),
-        description="User tier",
+        description="The tier an administrator gave",
+    )
+    # A unique index, and not a constraint, which SQLite cannot add to a table it has.
+    # One GitHub account upgrades one user: without it a sponsor could connect to any
+    # number of accounts here.
+    github_id: int | None = sa.Field(
+        default=None,
+        sa_type=sa.BigInteger,
+        index=True,
+        unique=True,
+        nullable=True,
+        description="Number of the connected GitHub account, which stays when it is renamed",
+    )
+    github_login: str | None = sa.Field(
+        default=None,
+        nullable=True,
+        description="Name of the connected GitHub account, as it was when last seen",
+    )
+    sponsor_tier: UserTier | None = sa.Field(
+        default=None,
+        sa_column=sa.Column(IntEnumType(UserTier), nullable=True),
+        description="The tier a sponsorship gives, while it lasts",
     )
     is_active: bool = sa.Field(default=True, description="Active status")
     is_verified: bool = sa.Field(

@@ -17,6 +17,7 @@ from .settings import router as settings
 from .site_logins import router as site_logins
 from .source_bases import router as source_bases
 from .sources import router as sources
+from .sponsor import router as sponsor
 from .users import router as user
 from .volumes import router as volume
 
@@ -43,6 +44,13 @@ router.include_router(
     settings,
     prefix="/settings",
     tags=["Settings"],
+    dependencies=[Security(ensure_user)],
+)
+
+router.include_router(
+    sponsor,
+    prefix="/sponsor",
+    tags=["Sponsorship"],
     dependencies=[Security(ensure_user)],
 )
 

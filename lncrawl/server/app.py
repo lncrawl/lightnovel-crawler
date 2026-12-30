@@ -53,6 +53,7 @@ async def lifespan(_app: FastAPI):
         ctx.setup(wait_for_sync=False)
         ctx.mail.start()
         ctx.scheduler.start()
+        ctx.sponsors.start()
         ctx.recommendations.warmup()
         yield
     finally:

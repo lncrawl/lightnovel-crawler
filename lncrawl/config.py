@@ -220,6 +220,11 @@ class Config:
         return MailConfig(self)
 
     @cached_property
+    def sponsor(self):
+        """Sponsorship Settings."""
+        return SponsorConfig(self)
+
+    @cached_property
     def db(self):
         """Database Settings."""
         return DatabaseConfig(self)
@@ -1225,6 +1230,121 @@ class MailConfig(_Section):
     @imap_starttls.setter
     def imap_starttls(self, v: bool) -> None:
         self._set("imap_starttls", v)
+
+
+# ------------------------------------------------------------------ #
+#                          Sponsor Section                           #
+# ------------------------------------------------------------------ #
+class SponsorConfig(_Section):
+    """What ties a tier to a sponsorship on GitHub.
+
+    It is on once the three secrets are set. A user proves which GitHub account is theirs
+    by signing in to the OAuth app, and the server reads who sponsors with the token.
+    """
+
+    section = "sponsor"
+
+    @property
+    def account(self) -> str:
+        """Sponsored Account.
+
+        The GitHub user or organization that users sponsor. Default: `lncrawl`.
+        """
+        return self._get("account", "lncrawl").strip().lstrip("@")
+
+    @account.setter
+    def account(self, v: str) -> None:
+        self._set("account", (v or "").strip().lstrip("@"))
+
+    # The callback address of the app is the Base URL of the server settings. It asks for
+    # no permission: the sign-in only tells which account it is.
+    @property
+    def client_id(self) -> str:
+        """Client ID.
+
+        Of a GitHub OAuth app, which lets users connect their GitHub account. Create one at
+        github.com/settings/developers, with the Base URL as its callback address.
+        """
+        return self._get("client_id", "").strip()
+
+    @client_id.setter
+    def client_id(self, v: str) -> None:
+        self._set("client_id", (v or "").strip())
+
+    @property
+    def client_secret(self) -> Annotated[str, Sensitive]:
+        """Client Secret.
+
+        Of the same OAuth app.
+        """
+        return self._get("client_secret", "").strip()
+
+    @client_secret.setter
+    def client_secret(self, v: str) -> None:
+        self._set("client_secret", (v or "").strip())
+
+    # GitHub names `read:user` as what the fields of a sponsorship need. A token made for
+    # pull requests has no such permission, so this is not the GitHub Token of the app.
+    @property
+    def token(self) -> Annotated[str, Sensitive]:
+        """Owner Token.
+
+        A classic token of an owner of the sponsored account, with `read:user` and `read:org`.
+        The server reads the list of sponsors with it.
+        """
+        return self._get("token", "").strip()
+
+    @token.setter
+    def token(self, v: str) -> None:
+        self._set("token", (v or "").strip())
+
+    @property
+    def bookworm_amount(self) -> int:
+        """Bookworm Amount.
+
+        Dollars a month that give the Bookworm tier. Default: `5`.
+        """
+        return int(self._get("bookworm_amount", 5))
+
+    @bookworm_amount.setter
+    def bookworm_amount(self, v: int) -> None:
+        self._set("bookworm_amount", _at_least("bookworm_amount", v, 1))
+
+    @property
+    def collector_amount(self) -> int:
+        """Collector Amount.
+
+        Dollars a month that give the Collector tier. Default: `10`.
+        """
+        return int(self._get("collector_amount", 10))
+
+    @collector_amount.setter
+    def collector_amount(self, v: int) -> None:
+        self._set("collector_amount", _at_least("collector_amount", v, 1))
+
+    @property
+    def scholar_amount(self) -> int:
+        """Scholar Amount.
+
+        Dollars a month that give the Scholar tier. Default: `20`.
+        """
+        return int(self._get("scholar_amount", 20))
+
+    @scholar_amount.setter
+    def scholar_amount(self, v: int) -> None:
+        self._set("scholar_amount", _at_least("scholar_amount", v, 1))
+
+    @property
+    def sage_amount(self) -> int:
+        """Sage Amount.
+
+        Dollars a month that give the Sage tier. Default: `100`.
+        """
+        return int(self._get("sage_amount", 100))
+
+    @sage_amount.setter
+    def sage_amount(self, v: int) -> None:
+        self._set("sage_amount", _at_least("sage_amount", v, 1))
 
 
 # ------------------------------------------------------------------ #

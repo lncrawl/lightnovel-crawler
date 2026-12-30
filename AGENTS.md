@@ -70,7 +70,13 @@ each other the same way).
   instead.
 - Notable services: **`ctx.tier`** (`AccessManager`, [services/access.py](lncrawl/services/access.py))
   — every quota/permission check goes through `ctx.tier.<check>(user)`; limits are per-tier
-  class dicts where `None` means unlimited. **`ctx.scraper`** (`ScraperService`,
+  class dicts where `None` means unlimited. A user has the higher of `tier`, which an
+  administrator gave, and `sponsor_tier` (`tier_of`), so never read `user.tier` for a limit.
+  The numbers of `UserTier` are not its order: compare with `rank`. **`ctx.sponsors`**
+  (`SponsorService`, [services/sponsors.py](lncrawl/services/sponsors.py)) — a user connects a
+  GitHub account by signing in to the OAuth app of the `sponsor` settings, and a thread reads
+  the sponsors of the account there with an owner's token and writes `sponsor_tier`. It never
+  touches `tier`, and changes nothing when GitHub does not answer. **`ctx.scraper`** (`ScraperService`,
   [services/scraper.py](lncrawl/services/scraper.py)) — the only place a `Scraper` is built;
   `open()` for crawl traffic (paced, remembered, routed through the configured exits) and
   `plain()` for everything else. **`ctx.http`** ([services/fetch.py](lncrawl/services/fetch.py))
