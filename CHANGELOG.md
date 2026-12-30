@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Administrators have a Source Health page.** It lists how many jobs of each source succeeded and failed, the worst first, with the common errors. A source can be turned off there for this server only, and stays off through updates until it is turned on again.
 - **The page of a source shows how well it works**: how many of its jobs failed and succeeded lately, and when one last failed.
 - **A user can remove novels from their reading history**, one by one or all at once. The chapters count as unread again.
+- **The desktop app says when a new version is out**, with what is new in it. On Windows it downloads the installer, checks it and opens it. While requests are running it asks first, as the app has to close for it. On macOS and Linux it links to the new file, and after an installation with pip it shows the command.
 
 ### Changed
 

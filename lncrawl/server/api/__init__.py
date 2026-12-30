@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Security
 
-from ..security import ensure_admin, ensure_user
+from ..security import ensure_admin, ensure_admin_here, ensure_user
 from .admin import router as admin
 from .announcements import router as announcement
 from .artifacts import router as artifact
@@ -18,6 +18,7 @@ from .site_logins import router as site_logins
 from .source_bases import router as source_bases
 from .sources import router as sources
 from .sponsor import router as sponsor
+from .updates import router as updates
 from .users import router as user
 from .volumes import router as volume
 
@@ -149,6 +150,14 @@ router.include_router(
     prefix="/admin",
     tags=["Admin"],
     dependencies=[Security(ensure_admin)],
+)
+
+
+router.include_router(
+    updates,
+    prefix="/app-update",
+    tags=["Desktop App"],
+    dependencies=[Security(ensure_admin_here)],
 )
 
 

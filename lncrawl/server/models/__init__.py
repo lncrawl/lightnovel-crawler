@@ -87,6 +87,7 @@ if TYPE_CHECKING:
         StorageProgress,
         StorageUser,
     )
+    from .update import AppUpdate
     from .user import (
         CreateRequest,
         ForgotPasswordRequest,
@@ -203,6 +204,8 @@ __all__ = [
     "StorageOverview",
     "StorageProgress",
     "StorageUser",
+    # update
+    "AppUpdate",
 ]
 
 # name -> submodule holding it (relative to this package)
@@ -282,6 +285,7 @@ _LAZY: dict[str, str] = {
     "StorageOverview": ".storage",
     "StorageProgress": ".storage",
     "StorageUser": ".storage",
+    "AppUpdate": ".update",
     "CreateRequest": ".user",
     "ForgotPasswordRequest": ".user",
     "LoginRequest": ".user",

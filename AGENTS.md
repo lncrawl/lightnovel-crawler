@@ -123,6 +123,9 @@ each other the same way).
   `receive` and `AppWindow._tell` have to agree on the keys. Its server answers only its own pages
   (`middleware.py` in that folder) and does not take the default admin password. A plain
   `lncrawl server` does both, which is accepted: see [SECURITY.md](SECURITY.md).
+  **`ctx.updates`** ([services/updates.py](lncrawl/services/updates.py)) tells its window of a new
+  release, and does nothing until the launcher calls `attach`. The installer replaces the files the
+  app runs from, so the launcher starts it only once the window is closed.
 
 ### Job scheduler
 

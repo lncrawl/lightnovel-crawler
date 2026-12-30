@@ -156,6 +156,21 @@ def _windows_of(pid: int) -> list[int]:
     return found
 
 
+def close_windows(pid: int) -> None:
+    """Ask every window of process *pid* to close, as its close button does."""
+    if sys.platform != "win32":
+        return
+    user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+    user32.PostMessageW.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_uint,
+        ctypes.c_size_t,
+        ctypes.c_ssize_t,
+    ]
+    for hwnd in _windows_of(pid):
+        user32.PostMessageW(hwnd, 0x0010, 0, 0)  # WM_CLOSE
+
+
 def adopt_windows(pid: int, name: str, stop: Event) -> None:
     """Give every window that process *pid* opens the identity of the app, until *stop* is set.
 
