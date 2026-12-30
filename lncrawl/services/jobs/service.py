@@ -181,6 +181,12 @@ class JobService:
                 .limit(1)
             ).first()
 
+    def get_ancestor_ids(self, job_id: str) -> builtins.list[str]:
+        """The job itself, and every job above it."""
+        with ctx.db.session() as sess:
+            ids = sess.exec(select_ancestors(job_id, inclusive=True)).all()
+            return [id for id in ids if id]
+
     def get_root(self, job_id: str) -> Job | None:
         with ctx.db.session() as sess:
             return sess.scalar(

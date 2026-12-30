@@ -1,23 +1,43 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
 from functools import cache
 import logging
 from pathlib import Path
+import re
 import shlex
 import shutil
 import subprocess
-from tempfile import TemporaryFile
-from threading import Event
+from threading import Event, Thread
+from uuid import uuid4
+
+import requests
+from urllib3.exceptions import NewConnectionError
 
 from ...assets.images import default_cover_image
 from ...context import ctx
 from ...dao import Artifact, LanguageCode, Novel, OutputFormat, Volume
-from ...exceptions import AbortedException, ServerErrors
+from ...exceptions import AbortedException, ServerError, ServerErrors
+from ...utils.live_progress import Report, no_report
 from ...utils.platforms import NO_WINDOW
 from .scope import book_title, single_volume
 
 logger = logging.getLogger(__name__)
 
 __is_available = None
-__api_timeout = 600
+
+# Longer than the converter allows itself (`CONVERSION_TIMEOUT_SECONDS`, 600 in compose), so that
+# it ends the conversion and says why. Once this side gives up first, it converts on for nobody.
+__api_timeout = 900
+
+# How often a converter that is busy or restarting is asked, and the wait after the first time.
+__api_attempts = 5
+__api_retry_wait = 5
+
+# Seconds between two looks at how far a conversion is.
+_PROGRESS_INTERVAL = 1.0
+
+# How Calibre says how far it is, such as "34% Running transforms on e-book...".
+_PROGRESS = re.compile(r"^(\d{1,3})% (.+)$", re.MULTILINE)
 
 # How much of the end of a failed conversion's output goes into the error message.
 _ERROR_LOG_SIZE = 5000
@@ -123,6 +143,7 @@ def __ebook_convert(
     tmp_file: Path,
     cli_args: list,
     signal: Event,
+    report: Report,
 ) -> None:
     """
     Calls `ebook-convert` with given args
@@ -136,21 +157,31 @@ def __ebook_convert(
     cmd = list(map(str, cmd))
     logger.info(shlex.join(cmd))  # type: ignore
     # Into a file, because it stops and waits forever once a pipe that nobody reads is full.
+    log_file = tmp_file.with_name("ebook-convert.log")
     with (
-        TemporaryFile() as output,
+        log_file.open("wb") as output,
         subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT, **NO_WINDOW) as p,
     ):
+        polls = 0
         while p.poll() is None:
             if signal.is_set():
                 p.terminate()
                 p.kill()
                 raise AbortedException()
             signal.wait(0.1)
+            polls += 1
+            if polls % 10 == 0 and (found := _PROGRESS.findall(__log_tail(log_file))):
+                report(int(found[-1][0]), found[-1][1].strip())
         if p.returncode != 0:
-            output.seek(0)
-            log = output.read().decode(errors="replace").strip()
-            msg = log[-_ERROR_LOG_SIZE:] or f"exit code {p.returncode}"
+            msg = __log_tail(log_file) or f"exit code {p.returncode}"
             raise ServerErrors.ebook_convert_error.with_extra(msg)
+
+
+def __log_tail(log_file: Path) -> str:
+    """The end of the output. Opened anew, as the converter writes where its own handle points."""
+    with log_file.open("rb") as fp:
+        fp.seek(max(0, log_file.stat().st_size - _ERROR_LOG_SIZE))
+        return fp.read().decode(errors="replace").replace("\r\n", "\n").strip()
 
 
 def __to_form_fields(options: list[Option]) -> dict:
@@ -167,35 +198,110 @@ def __to_form_fields(options: list[Option]) -> dict:
     return data
 
 
+@contextmanager
+def __watch_api(progress_id: str, report: Report) -> Iterator[None]:
+    """Report how far the service is with a conversion while the body runs.
+
+    A service from before it could tell answers 404, which leaves the progress as it is.
+    """
+    url = f"{ctx.config.calibre.api_url}/progress/{progress_id}"
+    done = Event()
+
+    def watch() -> None:
+        while not done.wait(_PROGRESS_INTERVAL):
+            try:
+                resp = requests.get(url, timeout=5)
+                if resp.ok:
+                    data = resp.json()
+                    report(int(data["percent"]), str(data["message"]) or "Starting the converter")
+            except Exception as e:
+                logger.debug(f"No progress from {url}: {e!r}")
+
+    Thread(target=watch, name="CalibreProgress", daemon=True).start()
+    try:
+        yield
+    finally:
+        done.set()
+
+
+def __post_to_api(
+    epub_file: Path,
+    cover_file: Path,
+    fields: dict,
+    report: Report,
+) -> requests.Response:
+    report(0, "Sending the book to the converter")
+    progress_id = uuid4().hex
+    with (
+        open(epub_file, "rb") as fp,
+        open(cover_file, "rb") as cp,
+        __watch_api(progress_id, report),
+    ):
+        return requests.post(
+            f"{ctx.config.calibre.api_url}/convert",
+            params={"progress_id": progress_id},
+            data=fields,
+            files={
+                "file": (epub_file.name, fp),
+                "cover": (cover_file.name, cp),
+            },
+            timeout=(10, __api_timeout),
+        )
+
+
 def __convert_via_api(
     epub_file: Path,
     tmp_file: Path,
     cover_file: Path,
     fields: dict,
     signal: Event,
+    report: Report,
 ) -> None:
-    """Convert the EPUB using the remote ebook-convert-api service."""
-    url = f"{ctx.config.calibre.api_url}/convert"
-    with (
-        open(epub_file, "rb") as fp,
-        open(cover_file, "rb") as cp,
-    ):
-        resp = ctx.http.post(
-            url,
-            signal=signal,
-            data=fields,
-            files={
-                "file": (epub_file.name, fp),
-                "cover": (cover_file.name, cp),
-            },
-            timeout=__api_timeout,
-        )
-        if not resp.ok:
-            # The body carries the API's reason (e.g. which form field failed a
-            # 422 validation) — surface it instead of a bare status code.
-            logger.warning(f"calibre-api {resp.status_code} for {url}: {resp.text}")
-        resp.raise_for_status()
-        tmp_file.write_bytes(resp.content)
+    """Convert the EPUB using the remote ebook-convert-api service.
+
+    Not through `ctx.http`, which sends a request again after any timeout. A book that takes too
+    long would be converted from the start five times over, and keep the service busy for an hour.
+    Only a service that did not take the book is asked again: one that is busy or restarting.
+    """
+    for attempt in range(1, __api_attempts):
+        if signal.is_set():
+            raise AbortedException()
+        try:
+            resp = __post_to_api(epub_file, cover_file, fields, report)
+            if resp.status_code != 503:
+                break
+        except requests.ConnectionError as e:
+            if not __was_unreachable(e):
+                raise
+        report(0, "The converter is busy or restarting, trying again soon")
+        signal.wait(__api_retry_wait * 2 ** (attempt - 1))
+    else:
+        if signal.is_set():
+            raise AbortedException()
+        resp = __post_to_api(epub_file, cover_file, fields, report)
+
+    if not resp.ok:
+        # The body carries the API's reason (e.g. which form field failed a
+        # 422 validation) — surface it instead of a bare status code.
+        logger.warning(f"calibre-api {resp.status_code} for {resp.url}: {resp.text}")
+        raise ServerErrors.ebook_convert_error.with_extra(__api_reason(resp))
+    tmp_file.write_bytes(resp.content)
+
+
+def __was_unreachable(error: requests.ConnectionError) -> bool:
+    """Whether the service never got the request, and did not just die while working on it."""
+    if isinstance(error, requests.ConnectTimeout):
+        return True
+    reason = getattr(error.args[0] if error.args else None, "reason", None)
+    return isinstance(reason, NewConnectionError)
+
+
+def __api_reason(resp: requests.Response) -> str:
+    try:
+        reason = resp.json()["detail"]
+    except Exception:
+        reason = resp.text
+    return str(reason).strip()[-_ERROR_LOG_SIZE:] or f"HTTP {resp.status_code}"
 
 
 def convert_epub(
@@ -203,6 +309,7 @@ def convert_epub(
     artifact: Artifact,
     signal=Event(),
     epub: Artifact | None = None,
+    report: Report = no_report,
 ) -> None:
     out_file = ctx.files.resolve(artifact.output_file)
     tmp_file = working_dir / out_file.name
@@ -231,19 +338,22 @@ def convert_epub(
         try:
             fields = __to_form_fields(options)
             fields["output_format"] = str(artifact.format)
-            __convert_via_api(epub_file, tmp_file, cover_file, fields, signal)
+            __convert_via_api(epub_file, tmp_file, cover_file, fields, signal, report)
             converted = tmp_file.is_file()
         except AbortedException:
             raise
         except Exception as e:
             logger.warning(f"calibre-api conversion failed. {e!r}", exc_info=ctx.logger.is_debug)
-            if not cfg.api_fallback_to_local:
-                raise ServerErrors.ebook_convert_error from e
+            # Without a Calibre to fall back to, the reason to show is the one of the service.
+            if not cfg.api_fallback_to_local or not __calibre_exe_path():
+                if isinstance(e, ServerError):
+                    raise
+                raise ServerErrors.ebook_convert_error.with_extra(e) from e
 
     if not converted:
         args = __to_cli_args(options)
         args += ["--cover", cover_file.as_posix()]
-        __ebook_convert(epub_file, tmp_file, args, signal=signal)
+        __ebook_convert(epub_file, tmp_file, args, signal=signal, report=report)
         converted = tmp_file.is_file()
 
     if not converted:

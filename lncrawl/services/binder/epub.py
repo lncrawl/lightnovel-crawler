@@ -11,8 +11,10 @@ from ...assets.epub import epub_chapter_xhtml, epub_cover_xhtml, epub_style_css
 from ...context import ctx
 from ...dao import Artifact, Chapter, LanguageCode, Novel, Volume
 from ...exceptions import AbortedException
+from ...utils.live_progress import Report, no_report
 from ...utils.safe_html import book_html
 from ...utils.text_tools import xml_text
+from .chapter_count import ChapterCount
 from .details import novel_details, translators
 from .pictures import BookPictures
 from .scope import book_id, book_title, single_volume
@@ -154,7 +156,13 @@ def build_chapter(
     return item
 
 
-def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -> None:
+def make_epub(
+    working_dir: Path,
+    artifact: Artifact,
+    signal=Event(),
+    report: Report = no_report,
+    **kwargs,
+) -> None:
     out_file = ctx.files.resolve(artifact.output_file)
     tmp_file = working_dir / out_file.name
 
@@ -244,6 +252,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
         raise AbortedException()
     pictures = BookPictures(artifact, only)
     volumes = [only] if only else ctx.volumes.list(artifact.novel_id, language)
+    count = ChapterCount(report, volumes)
     for volume in volumes:
         if signal.is_set():
             raise AbortedException()
@@ -254,6 +263,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
                 continue
             chapter_item = build_chapter(chapter, language, pictures)
             volume_contents.append(chapter_item)
+            count.add()
 
         if not volume_contents:
             continue
@@ -275,6 +285,7 @@ def make_epub(working_dir: Path, artifact: Artifact, signal=Event(), **kwargs) -
     book.add_item(epub.EpubNav())
 
     # add images
+    count.finish()
     if signal.is_set():
         raise AbortedException()
     for image in pictures.images:

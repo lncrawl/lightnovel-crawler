@@ -1,5 +1,6 @@
 from ....context import ctx
 from ....enums import JobType, OutputFormat
+from ....utils.live_progress import LiveProgress
 from ._base import AbortedException, BaseHandler, HandlerException
 
 _ALL_OUTPUT_FORMATS = frozenset(OutputFormat)
@@ -41,17 +42,22 @@ class ArtifactHandler(BaseHandler):
         if self.signal.is_set():
             raise AbortedException()
 
-        artifact = ctx.binder.make_artifact(
-            format=format,
-            novel_id=novel_id,
-            novel_title=novel_title,
-            job_id=self.job.id,
-            user_id=self.user.id,
-            epub=epub,
-            language=language,
-            volume=volume,
-            signal=self.signal,
-        )
+        report = LiveProgress(ctx.jobs.get_ancestor_ids(self.job.id), label=f"{format}: ")
+        try:
+            artifact = ctx.binder.make_artifact(
+                format=format,
+                novel_id=novel_id,
+                novel_title=novel_title,
+                job_id=self.job.id,
+                user_id=self.user.id,
+                epub=epub,
+                language=language,
+                volume=volume,
+                signal=self.signal,
+                report=report,
+            )
+        finally:
+            report.close()
         if not artifact.is_available:
             raise HandlerException("Failed to make artifact")
 

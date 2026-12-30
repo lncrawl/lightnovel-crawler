@@ -2,6 +2,7 @@ from pydantic import computed_field
 import sqlmodel as sa
 
 from ..enums import JobPriority, JobStatus, JobType, LanguageCode
+from ..utils.live_progress import find_progress
 from ._base import BaseTable
 from ._enum import IntEnumType
 
@@ -102,7 +103,15 @@ class Job(BaseTable, table=True):
     @property
     def progress(self) -> int:
         """Progress percetage (value is between 0 to 100)"""
-        return (100 * self.done) // self.total
+        live = find_progress(self.id) if self.is_running else None
+        return min(100, (100 * self.done + (live.percent if live else 0)) // self.total)
+
+    @computed_field  # type: ignore[misc]
+    @property
+    def stage(self) -> str | None:
+        """What the job is doing right now, if it tells"""
+        live = find_progress(self.id) if self.is_running else None
+        return live.message if live else None
 
     @computed_field  # type: ignore[misc]
     @property

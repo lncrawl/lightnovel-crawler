@@ -15,11 +15,13 @@ in `requires_zip`.
 **Builder contract** (all builders): `def make_x(working_dir: Path, artifact: Artifact,
 signal=Event(), **kwargs) -> None` — write to a temp file inside `working_dir`, then
 atomically replace `ctx.files.resolve(artifact.output_file)`. Poll `signal.is_set()` and raise
-`AbortedException` for cancellation. `make_artifact` owns the Artifact row, temp-dir lifecycle,
+`AbortedException` for cancellation. Take `report: Report = no_report` and tell it how far the work
+is (`ChapterCount` does so for chapters): `utils/live_progress.py` keeps it in memory, and
+`Job.progress` and `Job.stage` show it while the job runs. `make_artifact` owns the Artifact row, temp-dir lifecycle,
 and cleanup.
 
-**Calibre** (`calibre.py`) has two paths: a remote convert API (posted through
-`ctx.http.session(signal)`) and the local `ebook-convert` executable, with configurable
+**Calibre** (`calibre.py`) has two paths: a remote convert API (posted with `requests`, as
+`ctx.http` would convert a slow book again after every timeout) and the local `ebook-convert` executable, with configurable
 fallback. Options are built backend-agnostic as `(flag, value)` tuples and rendered per path.
 
 **Recipe — new output format**:

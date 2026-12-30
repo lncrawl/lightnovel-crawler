@@ -8,6 +8,7 @@ from ...context import ctx
 from ...dao import Artifact, LanguageCode, OutputFormat
 from ...exceptions import ServerErrors
 from ...utils.file_tools import safe_filename
+from ...utils.live_progress import Report, no_report
 from .calibre import convert_epub, is_calibre_available
 from .epub import make_epub
 from .json import make_json
@@ -67,6 +68,7 @@ class BinderService:
         language: LanguageCode | None = None,
         volume: int | None = None,
         signal=Event(),
+        report: Report = no_report,
     ) -> Artifact:
         make = archive_maker[format]
         if not callable(make):
@@ -95,7 +97,7 @@ class BinderService:
         try:
             shutil.rmtree(working_dir, True)
             working_dir.mkdir(parents=True)
-            make(working_dir, signal=signal, artifact=artifact, epub=epub)
+            make(working_dir, signal=signal, artifact=artifact, epub=epub, report=report)
             file = ctx.files.resolve(artifact.output_file)
             if file.is_file():
                 artifact.file_size = file.stat().st_size

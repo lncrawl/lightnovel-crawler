@@ -265,13 +265,16 @@ def crawl(
     artifacts: dict[OutputFormat, Artifact] = {}
     for fmt in formats:
         try:
-            with console.status(f"Generating {fmt}..."):
+            with console.status(f"Generating {fmt}...") as status:
                 artifact = ctx.binder.make_artifact(
                     novel.id,
                     novel.title,
                     format=fmt,
                     user_id=user.id,
                     epub=artifacts.get(OutputFormat.epub),
+                    report=lambda percent, message, fmt=fmt, status=status: status.update(
+                        f"Generating {fmt}... {percent}% {escape(message)}"
+                    ),
                 )
         except ServerError as e:
             console.print(f"Failed to generate {fmt}: {e.format()}", style="red", markup=False)

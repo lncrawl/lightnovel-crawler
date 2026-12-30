@@ -74,8 +74,9 @@ each other the same way).
   [services/scraper.py](lncrawl/services/scraper.py)) — the only place a `Scraper` is built;
   `open()` for crawl traffic (paced, remembered, routed through the configured exits) and
   `plain()` for everything else. **`ctx.http`** ([services/fetch.py](lncrawl/services/fetch.py))
-  wraps `plain()` for non-crawl HTTP (translators, Calibre API, favicons); pass `signal=`
-  per request rather than assigning it to the session. **`ctx.job_notifier`** — job-state
+  wraps `plain()` for non-crawl HTTP (translators, favicons); pass `signal=` per request
+  rather than assigning it to the session. It sends a request again after a timeout, so the
+  Calibre API is called with `requests` instead. **`ctx.job_notifier`** — job-state
   emails, triggered automatically by handler helpers.
 
 ### Entry points
