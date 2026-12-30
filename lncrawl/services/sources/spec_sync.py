@@ -110,7 +110,7 @@ def _install(archive: Path | BytesIO, target: Path) -> bool:
         (target / name).unlink(missing_ok=True)
     _write(target / MANIFEST, manifest)
     kept = {name: entry for name, entry in bundle.items() if name not in contents}
-    _write_bundle(target, manifest, wanted, kept)
+    _write_bundle(target, manifest, wanted, kept, contents)
     _checked[target] = _sha(manifest)
     # Last, and from the archive: a cache can still hold the archive of the release before, and
     # then the next check has to try again. The date of the file is when this release came.
@@ -156,7 +156,7 @@ def _is_whole(target: Path) -> bool:
     if _held(target) != wanted:
         return False
     # Made anew, because nothing says that the one there is undamaged.
-    _write_bundle(target, manifest, wanted, {})
+    _write_bundle(target, manifest, wanted, {}, {})
     _checked[target] = _sha(manifest)
     return True
 
@@ -194,16 +194,19 @@ def _write_bundle(
     manifest: bytes,
     wanted: dict[str, str],
     kept: dict[str, tuple[int, str]],
+    written: dict[str, bytes],
 ) -> None:
-    """Put the definitions in one file. What is in *kept* is not read again."""
+    """Put the definitions in one file. What is in *kept* or was just *written* is not read again."""
     files: dict[str, tuple[int, str]] = {}
     for name in sorted(wanted):
-        if name.endswith(".yaml"):
-            path = target / name
-            files[name] = kept.get(name) or (
-                int(path.stat().st_mtime),
-                path.read_text(encoding="utf-8"),
-            )
+        if not name.endswith(".yaml"):
+            continue
+        if name in kept:
+            files[name] = kept[name]
+            continue
+        path = target / name
+        text = written[name] if name in written else path.read_bytes()
+        files[name] = int(path.stat().st_mtime), text.decode("utf-8")
     content = json.dumps({"manifest": _sha(manifest), "files": files})
     _write(target / BUNDLE, content.encode())
 
