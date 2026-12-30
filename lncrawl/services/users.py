@@ -11,7 +11,6 @@ from urllib.parse import urlencode
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
-import jwt
 from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
@@ -135,9 +134,13 @@ class UserService:
 
     def encode_claims(self, payload: dict[str, Any]) -> str:
         """Sign *payload* as it is, with the expiry it already carries."""
+        import jwt  # here, as a start in a terminal signs nothing
+
         return jwt.encode(payload, ctx.secrets.get_token_key(), _TOKEN_ALGORITHM)
 
     def decode_token(self, token: str) -> dict[str, Any]:
+        import jwt
+
         try:
             key = ctx.secrets.get_token_key()
             return jwt.decode(token, key, algorithms=[_TOKEN_ALGORITHM])

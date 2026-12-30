@@ -23,6 +23,10 @@ except Exception:
     dialect = ""
 
 
+def _json_default(value: str):
+    return sa.text(f"('{value}')") if dialect == "mysql" else value
+
+
 def upgrade() -> None:
     """Upgrade schema."""
     op.create_table(
@@ -33,7 +37,7 @@ def upgrade() -> None:
         sa.Column("extra", sa.JSON(), nullable=False),
         sa.Column("novel_id", AutoString(), nullable=False),
         sa.Column("language", AutoString(), nullable=False),
-        sa.Column("terms", sa.JSON(), nullable=False, server_default="{}"),
+        sa.Column("terms", sa.JSON(), nullable=False, server_default=_json_default("{}")),
         sa.PrimaryKeyConstraint("id", name=op.f("novel_glossaries_pkey")),
         sa.ForeignKeyConstraint(
             ["novel_id"],

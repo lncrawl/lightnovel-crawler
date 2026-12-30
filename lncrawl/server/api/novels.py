@@ -85,7 +85,7 @@ def get_novel_languages(
 
 
 @router.get("/{novel_id}/volumes", summary="Gets volumes")
-async def get_novel_volumes(
+def get_novel_volumes(
     novel_id: str = Path(),
     language: LanguageCode | None = Query(default=None),
 ) -> list[Volume]:
@@ -93,7 +93,7 @@ async def get_novel_volumes(
 
 
 @router.get("/{novel_id}/chapters", summary="Gets all chapters")
-async def get_novel_chapters(
+def get_novel_chapters(
     novel_id: str = Path(),
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),
@@ -108,7 +108,7 @@ async def get_novel_chapters(
 
 
 @router.get("/{novel_id}/artifacts", summary="Gets latest artifacts")
-async def get_novel_artifacts(
+def get_novel_artifacts(
     novel_id: str = Path(),
     language: LanguageCode | None = Query(default=None),
     volume: int | None = Query(default=None),

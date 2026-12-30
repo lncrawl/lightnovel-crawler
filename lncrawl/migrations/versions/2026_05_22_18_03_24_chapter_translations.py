@@ -62,5 +62,6 @@ def downgrade() -> None:
     """Downgrade schema."""
     op.drop_index(op.f("ix_chapter_translations_updated_at"), table_name="chapter_translations")
     op.drop_index(op.f("ix_chapter_translations_created_at"), table_name="chapter_translations")
-    op.drop_index("ix_chapter_translation_lookup", table_name="chapter_translations")
+    if dialect != "mysql":
+        op.drop_index("ix_chapter_translation_lookup", table_name="chapter_translations")
     op.drop_table("chapter_translations")

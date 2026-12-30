@@ -2,10 +2,10 @@ from collections.abc import Mapping, Sequence
 from functools import cached_property
 import logging
 from pathlib import Path
+import sys
 import time
 from typing import Any
 
-from sqlalchemy import event
 from sqlalchemy.engine import make_url
 import sqlmodel as sa
 
@@ -14,16 +14,60 @@ from ..dao import SQLModel
 
 logger = logging.getLogger(__name__)
 
+_DEFAULT_PORTS = {
+    "postgresql": 5432,
+    "mysql": 3306,
+    "mariadb": 3306,
+}
 
-def _disable_jit(connection: Any, _record: Any) -> None:
-    """Keep PostgreSQL from compiling queries on a new connection.
 
-    Ours are short. The one for the next job took 10 ms and 40 to 650 ms of compiling, several
-    times a second. It is asked for by name because an old server does not know the setting.
+def _localhost_address(port: int, wait: float = 3.0) -> str | None:
+    """The address of `localhost` that takes a connection on *port*, if it has several.
+
+    Windows needs two seconds to give up on an address where nothing listens, and `::1` is
+    tried first. A database in Docker is published on `127.0.0.1` alone, so every new
+    connection to `localhost` waited those two seconds, and a start opens two of them.
+    All addresses are tried at once here, and the one that answers is used from then on.
     """
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT set_config(name, 'off', false) FROM pg_settings WHERE name = 'jit'")
-    connection.commit()  # a rollback would bring it back
+    import select
+    import socket
+
+    try:
+        found = socket.getaddrinfo("localhost", port, type=socket.SOCK_STREAM)
+    except OSError:
+        return None
+    if len(found) < 2:
+        return None
+
+    opened: list[socket.socket] = []
+    waiting: dict[socket.socket, str] = {}
+    try:
+        for family, kind, proto, _, address in found:
+            try:
+                sock = socket.socket(family, kind, proto)
+            except OSError:
+                continue
+            opened.append(sock)
+            sock.setblocking(False)
+            sock.connect_ex(address)
+            waiting[sock] = str(address[0])
+
+        deadline = time.monotonic() + wait
+        while waiting:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                break
+            pending = list(waiting)
+            _, ready, failed = select.select([], pending, pending, left)
+            for sock in ready:
+                if sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR) == 0:
+                    return waiting[sock]
+            for sock in (*ready, *failed):
+                waiting.pop(sock, None)
+        return None
+    finally:
+        for sock in opened:
+            sock.close()
 
 
 class DB:
@@ -100,14 +144,60 @@ class DB:
         # This keeps CLI startup near-free and immune to migration-replay bugs.
         # Server dialects (Postgres/MySQL, multi-user, unrecoverable data) keep
         # real Alembic migrations. See the `db-migration` skill for the rules.
-        self._ensure_database()
+        start_time = time.monotonic()
+        logger.info(f"Database: '{make_url(ctx.config.db.url)}'")
+        if not self._at_newest_revision():
+            self._ensure_database()
+            if not self.has_any_tables():
+                self._bootstrap_fresh()
+            elif self.engine.dialect.name == "sqlite":
+                self._bootstrap_sqlite()
+            else:
+                self._bootstrap_server()
+        logger.info(f"Bootstrap complete in {time.monotonic() - start_time:0.3} seconds")
 
-        if not self.has_any_tables():
-            self._bootstrap_fresh()
-        elif self.engine.dialect.name == "sqlite":
-            self._bootstrap_sqlite()
-        else:
-            self._bootstrap_server()
+    def _at_newest_revision(self) -> bool:
+        """Whether a server database is at the newest revision already, in one query.
+
+        The usual start of one. It loads neither Alembic nor the scripts, and opens no
+        second connection to see that the database is there. Anything but a plain yes, such
+        as a database that is not there yet, goes the long way.
+        """
+        if self.engine.dialect.name == "sqlite":
+            return False
+        newest = self._newest_revision()
+        if not newest:
+            return False
+        try:
+            with self.engine.connect() as conn:
+                found = conn.exec_driver_sql("SELECT version_num FROM alembic_version").all()
+        except Exception:
+            return False
+        return [row[0] for row in found] == [newest]
+
+    def _newest_revision(self) -> str | None:
+        """The newest revision as the scripts name it, read from their text.
+
+        None when that is not plain to read: a script without an id, one that joins two
+        others, or more than one end. Alembic then finds it, as `latest_revision` does.
+        """
+        import re
+
+        line = re.compile(r'^(revision|down_revision)\b[^=\n]*=[ \t]*(?:"(\w+)"|None)[ \t]*$', re.M)
+        versions = Path(__file__).parent.parent / "migrations" / "versions"
+        revisions: set[str] = set()
+        parents: set[str] = set()
+        for script in versions.glob("*.py"):
+            if script.name == "__init__.py":
+                continue
+            named = {m[1]: m[2] for m in line.finditer(script.read_text(encoding="utf-8"))}
+            if not named.get("revision") or "down_revision" not in named:
+                return None
+            revisions.add(named["revision"])
+            if named["down_revision"]:
+                parents.add(named["down_revision"])
+        ends = revisions - parents
+        return ends.pop() if len(ends) == 1 else None
 
     def _bootstrap_fresh(self):
         """Build the current schema directly from models, skipping history."""
@@ -166,6 +256,7 @@ class DB:
         here. Idempotent: once converted, the WHERE clauses match nothing.
         """
         from ..dao._enum import IntEnumType
+        from ..migrations.enum_names import stored_names
 
         columns = [
             (table.name, col.name, col.type.enum_class)
@@ -177,11 +268,15 @@ class DB:
             return
         with self.engine.begin() as conn:
             for table, column, enum_class in columns:
-                for member in enum_class:
-                    conn.exec_driver_sql(
-                        f'UPDATE "{table}" SET "{column}" = ? WHERE "{column}" = ?',
-                        (int(member.value), member.name),
-                    )
+                # One pass over the table for a column, and not one for each member
+                names = stored_names(enum_class)
+                cases = " ".join("WHEN ? THEN ?" for _ in names)
+                marks = ", ".join("?" for _ in names)
+                conn.exec_driver_sql(
+                    f'UPDATE "{table}" SET "{column}" = CASE "{column}" {cases} END'
+                    f' WHERE "{column}" IN ({marks})',
+                    (*(part for pair in names.items() for part in pair), *names),
+                )
 
     def _bootstrap_server(self):
         """Run real Alembic migrations for Postgres/MySQL deployments."""
@@ -286,10 +381,12 @@ class DB:
     def _sqlite_add_column(self, table_name: str, column) -> None:
         # Always add as NULLable: existing rows have no value, and SQLModel
         # supplies one on every insert, so nullability in the DB is harmless.
-        col_type = column.type.compile(dialect=self.engine.dialect)
+        dialect = self.engine.dialect
+        col_type = column.type.compile(dialect=dialect)
         ddl = f'ALTER TABLE "{table_name}" ADD COLUMN "{column.name}" {col_type}'
-        default = getattr(column.server_default, "arg", None)
-        default_sql = getattr(default, "text", default)
+        # As a CREATE TABLE writes it: a text in quotes, and a value in place of its parameter
+        compiler = dialect.ddl_compiler(dialect, None)  # type: ignore[arg-type]
+        default_sql = compiler.get_column_default_string(column)
         if default_sql is not None:
             ddl += f" DEFAULT {default_sql}"
         with self.engine.begin() as conn:
@@ -419,13 +516,20 @@ class DB:
         kwargs.setdefault("pool_pre_ping", True)
 
         # Create the engine
-        engine = sa.create_engine(db_url, **kwargs)
+        engine = sa.create_engine(self._reachable(db_url), **kwargs)
         if ctx.logger.is_debug:
             engine.logger = logger
-        if engine.dialect.name == "postgresql":
-            event.listen(engine, "connect", _disable_jit)
 
         return engine
+
+    def _reachable(self, db_url: str):
+        """The address of a database on `localhost` with the name already resolved."""
+        url = make_url(db_url)
+        port = url.port or _DEFAULT_PORTS.get(url.get_backend_name())
+        if sys.platform != "win32" or url.host != "localhost" or not port:
+            return url
+        address = _localhost_address(port)
+        return url.set(host=address) if address else url
 
     def _sqlite_path(self) -> Path | None:
         url = make_url(ctx.config.db.url)
@@ -472,8 +576,6 @@ class DB:
     def _ensure_database(self, max_retries=10) -> None:
         """Create the database if it doesn't exist (MySQL and PostgreSQL only)."""
         url = make_url(ctx.config.db.url)
-        logger.info(f"Database: '{url}'")
-
         scheme = url.drivername
         database = url.database
 
@@ -484,7 +586,9 @@ class DB:
             raise ValueError("No database name found in the URL")
 
         if "mysql" in scheme:
-            server_url = url.set(database=None)
+            # Not `None`, which `set` reads as "leave it": the address then still names the
+            # database that is not there yet, and the server refuses the connection.
+            server_url = url.set(database="")
             check_query = sa.text(
                 "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = :db_name"
             )

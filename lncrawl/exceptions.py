@@ -10,9 +10,8 @@ from scraper.browser import RenderError, SolveError
 from scraper.exceptions import Aborted as AbortedException, Blocked, Poisoned
 
 if TYPE_CHECKING:
-    # Server-only, FastAPI-dependent names. Kept out of the runtime import graph
-    # so the CLI crawl path never pulls in FastAPI; resolved lazily via
-    # ``__getattr__`` and statically via this block (see _server_errors).
+    # The errors of the services. Their module imports this one, so they are
+    # resolved lazily via ``__getattr__`` and statically via this block.
     from ._server_errors import (
         ServerError,
         ServerErrors,
@@ -55,7 +54,7 @@ ScraperErrorGroup = (
     UnidentifiedImageError,
 )
 
-# Names served lazily from the FastAPI-dependent submodule.
+# Names served lazily from `_server_errors`, which imports this module.
 _SERVER_NAMES = frozenset(
     {
         "ServerError",

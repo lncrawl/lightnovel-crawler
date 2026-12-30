@@ -9,6 +9,7 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlmodel as sa
+from sqlmodel.sql.sqltypes import AutoString
 
 from lncrawl.migrations.read_history import convert_read_history, restore_read_history
 
@@ -28,8 +29,8 @@ def upgrade() -> None:
     """Upgrade schema."""
     op.create_table(
         "read_progress",
-        sa.Column("user_id", sa.String(), nullable=False),
-        sa.Column("novel_id", sa.String(), nullable=False),
+        sa.Column("user_id", AutoString(), nullable=False),
+        sa.Column("novel_id", AutoString(), nullable=False),
         sa.Column("read_at", sa.BigInteger(), nullable=False),
         sa.Column("read_count", sa.Integer(), nullable=False),
         sa.Column("last_serial", sa.Integer(), nullable=False),
@@ -56,10 +57,10 @@ def downgrade() -> None:
         "read_history",
         sa.Column("id", sa.INTEGER(), nullable=False),
         sa.Column("created_at", sa.BIGINT(), nullable=False),
-        sa.Column("user_id", sa.VARCHAR(), nullable=False),
-        sa.Column("chapter_id", sa.VARCHAR(), nullable=False),
-        sa.Column("novel_id", sa.VARCHAR(), nullable=False),
-        sa.Column("volume_id", sa.VARCHAR(), nullable=True),
+        sa.Column("user_id", AutoString(), nullable=False),
+        sa.Column("chapter_id", AutoString(), nullable=False),
+        sa.Column("novel_id", AutoString(), nullable=False),
+        sa.Column("volume_id", AutoString(), nullable=True),
         sa.ForeignKeyConstraint(
             ["chapter_id"],
             ["chapters.id"],
@@ -97,9 +98,5 @@ def downgrade() -> None:
         )
 
     restore_read_history(op.get_bind())
-
-    with op.batch_alter_table("read_progress", schema=None) as batch_op:
-        batch_op.drop_index("ix_read_progress_user_read_at")
-        batch_op.drop_index("ix_read_progress_novel_id")
 
     op.drop_table("read_progress")

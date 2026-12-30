@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A sponsorship on GitHub gives a tier on the server.** A user connects a GitHub account on the Account page, and gets the tier of the monthly amount for as long as the sponsorship lasts. A tier given by an administrator stays as it is. It is off until the new **Sponsorship** settings are filled in: a GitHub OAuth app, and a token of an owner of the sponsored account.
 - **Users can sign in with GitHub.** The Login page has a button for it once the OAuth app of the **Sponsorship** settings is filled in. It signs in the user who connected that GitHub account on the Account page, or the one with the same email address when it is verified both here and on GitHub. It does not create accounts.
 - **Reaching a limit of a tier offers the tier that lifts it.** When a sponsorship gives a tier on the server, the web app opens a dialog with the tier needed and its monthly amount, a link to become a sponsor, and a button that looks for a new sponsorship at once. This covers the limits on jobs, searches, libraries and novels in a library, whole-novel translation and locked output formats. On any other server the message is shown as before.
+- **The Users page can be filtered by tier and by sponsorship**, and marks each user whose sponsorship gives them a tier. The tier is the one a user has, the higher of the administrator's and the sponsorship's. `GET /api/users` takes `tier` and `is_sponsor` for it.
 - **The source editor has more tools for writing and repairing a definition**, in tabs next to the test. **Fields** shows what each field found in a novel and the line to change. **Page** lists the selectors of any page, tries one and inserts it. **Search** tries the search of the definition. **Bases** finds the template that reads a site. **Merged** shows a definition with everything it gets from its base. **Health** tells what stands between the server and the site.
 
 ### Changed
@@ -20,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **Every command starts faster, and much faster with a database on `localhost`.** On Windows each connection to PostgreSQL or MySQL at `localhost` waited two seconds for an address where nothing listens, which made five seconds of every start. The start also no longer loads the migration scripts when the database is up to date, nor the web server in a terminal.
+- **The chapters of a volume open at once on the novel page.** With many novels on the server the list took seconds to load.
+- **A MySQL or MariaDB database works again.** The server could not create one, and stopped while bringing an existing one up to date.
+- **A SQLite database from an early 4.x version opens again.** The start failed with `near ":param_1": syntax error`.
 - **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` on novelight.net, skynovels.net, renovels.org and others until the novel was refreshed by hand. The chapter list is now read again when that happens.
 - **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`, also for a source that works.
 - **A new source written on Windows is saved with the same line endings as the others.**

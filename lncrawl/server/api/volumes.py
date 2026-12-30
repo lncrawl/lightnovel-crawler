@@ -31,7 +31,7 @@ def fetch_volume(
 
 
 @router.get("/{volume_id}/chapters", summary="Gets all chapters")
-async def get_volume_chapters(
+def get_volume_chapters(
     volume_id: str = Path(),
     offset: int = Query(default=0),
     limit: int = Query(default=20, le=100),

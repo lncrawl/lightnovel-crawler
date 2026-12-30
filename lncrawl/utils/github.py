@@ -1,8 +1,6 @@
 import base64
 import re
 
-import httpx
-
 from ..context import ctx
 from ..exceptions import ServerErrors
 
@@ -43,6 +41,8 @@ class GithubClient:
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
         }
+        import httpx  # here, as the models of every start import this module for its addresses
+
         self._gh = httpx.Client(
             headers=headers,
             base_url=_GITHUB_API,

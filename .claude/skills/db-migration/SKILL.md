@@ -17,7 +17,11 @@ differently per dialect** (`services/db.py`):
   is reconciled *additively* — create missing tables/columns/indexes, skip drops and type
   changes — so an older app runs safely against a newer DB and no migration can corrupt data.
 - **Existing Postgres/MySQL (server):** real Alembic migrations (`upgrade head`); never
-  auto-downgrades when the DB is ahead of the code.
+  auto-downgrades when the DB is ahead of the code. The usual start is one query:
+  `_at_newest_revision` compares `alembic_version` with the head that `_newest_revision` reads
+  from the text of the scripts, and loads Alembic only when they differ. That reader wants
+  `revision` and `down_revision` as plain strings in double quotes, as the template writes
+  them; `dev migrate verify` fails when it and Alembic name different heads.
 
 **Migration scripts still matter** — they are the mechanism for the server and the correctness
 gate in CI (`dev migrate verify` replays every script from base and strict-checks against the
@@ -74,5 +78,20 @@ verbatim), backing up and restoring on failure. SQLite only; the server uses mig
 - SQLite is the default (`sqlite.db` in the data dir); `DATABASE_URL` switches to
   Postgres/MySQL. `env.py` enables `render_as_batch` only on SQLite (table-rebuild for
   ALTER/DROP support) — write normal Alembic ops and let batch mode handle it.
+- Index changes go inside `with op.batch_alter_table(...)`, also a plain `create_index`.
+- MySQL: a JSON column takes a default only as an expression (`sa.text("('{}')")`), a
+  `VARCHAR` needs a length (`AutoString()` has one), and `alter_column` makes a column
+  nullable unless it gets `existing_nullable=False`.
+- MySQL keeps an index for each foreign key and drops its own without a word once another
+  index starts with that column. A downgrade that drops such an index creates one for the key
+  first (`if dialect == "mysql": op.create_index("<table>_<column>_fkey", ...)`), and the
+  upgrade ends with `drop_spare_index` (`migrations/mysql_indexes.py`) to remove it again.
+- A database made from the models names its constraints as the database likes, so on MySQL
+  the scripts cannot take it down: their downgrades drop foreign keys by the names the scripts
+  gave. Downgrades are for a database that the scripts built.
+- A member of an IntEnum that is renamed, and that a table ever held by name, goes into
+  `OLD_NAMES` (`migrations/enum_names.py`). The script that turned names into numbers and the
+  start of SQLite both read it, and a name they do not know becomes NULL or stays text.
+- Scripts carry no explanatory comments.
 - Session pattern in services: `with ctx.db.session() as sess:` — `expire_on_commit=False`
   and **no auto-commit**; every writer calls `sess.commit()` explicitly.

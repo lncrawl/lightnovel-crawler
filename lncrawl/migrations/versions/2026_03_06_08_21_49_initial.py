@@ -409,6 +409,7 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Downgrade schema."""
+    has_feedback = "feedback" in sa.inspect(op.get_bind()).get_table_names()
     if dialect != "sqlite":
         op.drop_constraint(op.f("users_referrer_id_fkey"), "users", type_="foreignkey")
         op.drop_constraint(op.f("jobs_user_id_fkey"), "jobs", type_="foreignkey")
@@ -444,7 +445,8 @@ def downgrade() -> None:
         op.drop_constraint(op.f("read_history_novel_id_fkey"), "read_history", type_="foreignkey")
         op.drop_constraint(op.f("read_history_user_id_fkey"), "read_history", type_="foreignkey")
         op.drop_constraint(op.f("read_history_volume_id_fkey"), "read_history", type_="foreignkey")
-        op.drop_constraint(op.f("feedback_user_id_fkey"), "feedback", type_="foreignkey")
+        if has_feedback:
+            op.drop_constraint(op.f("feedback_user_id_fkey"), "feedback", type_="foreignkey")
 
     op.drop_index(op.f("ix_novels_created_at"), "novels")
     op.drop_index(op.f("ix_novels_domain"), "novels")
@@ -478,13 +480,13 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_artifacts_novel_id"), "artifacts")
     op.drop_index(op.f("ix_artifacts_updated_at"), "artifacts")
     op.drop_index(op.f("ix_read_history_user_created"), "read_history")
-    op.drop_index(op.f("ix_feedback_user_id"), "feedback")
-    op.drop_index(op.f("ix_feedback_type"), "feedback")
-    op.drop_index(op.f("ix_feedback_status"), "feedback")
-    op.drop_index(op.f("ix_feedback_created_at"), "feedback")
-    op.drop_index(op.f("ix_feedback_updated_at"), "feedback")
-
-    op.drop_table("feedback")
+    if has_feedback:
+        op.drop_index(op.f("ix_feedback_user_id"), "feedback")
+        op.drop_index(op.f("ix_feedback_type"), "feedback")
+        op.drop_index(op.f("ix_feedback_status"), "feedback")
+        op.drop_index(op.f("ix_feedback_created_at"), "feedback")
+        op.drop_index(op.f("ix_feedback_updated_at"), "feedback")
+        op.drop_table("feedback")
     op.drop_table("read_history")
     op.drop_table("artifacts")
     op.drop_table("chapter_images")
@@ -493,8 +495,8 @@ def downgrade() -> None:
     op.drop_table("verifiedemail")
     op.drop_table("jobs")
     op.drop_table("secrets")
-    op.drop_table("users")
     op.drop_table("user_tokens")
+    op.drop_table("users")
     op.drop_table("library_novels")
     op.drop_table("libraries")
     op.drop_table("tags")

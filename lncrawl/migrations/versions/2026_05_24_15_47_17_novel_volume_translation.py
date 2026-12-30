@@ -24,6 +24,10 @@ except Exception:
     dialect = ""
 
 
+def _json_default(value: str):
+    return sa.text(f"('{value}')") if dialect == "mysql" else value
+
+
 def upgrade() -> None:
     """Upgrade schema."""
     # NovelTranslation table
@@ -38,7 +42,7 @@ def upgrade() -> None:
         sa.Column("title", AutoString(), nullable=False),
         sa.Column("authors", AutoString(), nullable=True),
         sa.Column("synopsis", AutoString(), nullable=True),
-        sa.Column("tags", sa.JSON(), nullable=False, server_default="[]"),
+        sa.Column("tags", sa.JSON(), nullable=False, server_default=_json_default("[]")),
         sa.PrimaryKeyConstraint("id", name=op.f("novel_translations_pkey")),
         sa.ForeignKeyConstraint(
             ["novel_id"],

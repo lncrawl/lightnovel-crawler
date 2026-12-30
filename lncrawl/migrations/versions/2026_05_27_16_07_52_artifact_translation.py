@@ -23,6 +23,10 @@ except Exception:
     dialect = ""
 
 
+def _json_default(value: str):
+    return sa.text(f"('{value}')") if dialect == "mysql" else value
+
+
 def upgrade() -> None:
     """Upgrade schema."""
     with op.batch_alter_table("artifacts") as batch_op:
@@ -36,4 +40,6 @@ def downgrade() -> None:
     with op.batch_alter_table("artifacts") as batch_op:
         batch_op.drop_column("language")
     with op.batch_alter_table("novel_translations") as batch_op:
-        batch_op.add_column(sa.Column("tags", sa.JSON(), nullable=False, server_default="[]"))
+        batch_op.add_column(
+            sa.Column("tags", sa.JSON(), nullable=False, server_default=_json_default("[]"))
+        )

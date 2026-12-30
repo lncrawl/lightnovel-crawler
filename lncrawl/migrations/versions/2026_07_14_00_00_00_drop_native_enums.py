@@ -17,6 +17,7 @@ from alembic import op
 import sqlalchemy as sa
 
 from lncrawl.enums import JobPriority, JobStatus, JobType, OutputFormat, UserRole, UserTier
+from lncrawl.migrations.enum_names import stored_names
 
 # revision identifiers, used by Alembic.
 revision: str = "c3d4e5f6a7b8"
@@ -51,7 +52,9 @@ def upgrade() -> None:
     """Upgrade schema."""
     if dialect == "postgresql":
         for table, column, enum, type_name in INT_COLUMNS:
-            pairs = " ".join(f"WHEN '{m.name}' THEN {int(m.value)}" for m in enum)
+            pairs = " ".join(
+                f"WHEN '{name}' THEN {value}" for name, value in stored_names(enum).items()
+            )
             op.execute(
                 f"ALTER TABLE {table} ALTER COLUMN {column} "
                 f"TYPE smallint USING {_case(column, pairs)}"
@@ -66,12 +69,22 @@ def upgrade() -> None:
         # SQLite/MySQL: convert names to values while the column is still a
         # string, then narrow the type. On a fresh CI database there are no
         # rows, so the UPDATEs are no-ops and only the type change applies.
+        if dialect == "mysql":
+            for table, column, _enum, _name in INT_COLUMNS:
+                op.alter_column(table, column, type_=sa.String(32), existing_nullable=False)
+            for table, column, enum, _name in STR_COLUMNS:
+                op.alter_column(
+                    table,
+                    column,
+                    type_=sa.Enum(enum, native_enum=False),
+                    existing_nullable=False,
+                )
         _convert(to_value=True)
         for table in {t for t, *_ in INT_COLUMNS}:
             with op.batch_alter_table(table) as batch:
                 for t, column, _enum, _name in INT_COLUMNS:
                     if t == table:
-                        batch.alter_column(column, type_=sa.SmallInteger())
+                        batch.alter_column(column, type_=sa.SmallInteger(), existing_nullable=False)
 
 
 def downgrade() -> None:
@@ -97,7 +110,7 @@ def downgrade() -> None:
             with op.batch_alter_table(table) as batch:
                 for t, column, _enum, _name in INT_COLUMNS:
                     if t == table:
-                        batch.alter_column(column, type_=sa.String())
+                        batch.alter_column(column, type_=sa.String(32), existing_nullable=False)
         _convert(to_value=False)
 
 
@@ -105,9 +118,9 @@ def _convert(to_value: bool) -> None:
     """Rewrite IntEnum columns between member name and integer value in place."""
     enum: Type[Enum]
     for table, column, enum, _name in INT_COLUMNS:
-        for member in enum:
-            if to_value:
-                src, dst = f"'{member.name}'", str(int(member.value))
-            else:
-                src, dst = str(int(member.value)), f"'{member.name}'"
-            op.execute(f"UPDATE {table} SET {column} = {dst} WHERE {column} = {src}")
+        if to_value:
+            pairs = [(name, str(value)) for name, value in stored_names(enum).items()]
+        else:
+            pairs = [(str(int(member.value)), member.name) for member in enum]
+        for src, dst in pairs:
+            op.execute(f"UPDATE {table} SET {column} = '{dst}' WHERE {column} = '{src}'")

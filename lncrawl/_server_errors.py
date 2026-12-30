@@ -1,20 +1,23 @@
-"""Server-only error types that depend on FastAPI.
+"""The errors a service answers a request with.
 
-Split out of :mod:`lncrawl.exceptions` so that importing the crawler-level
-exceptions (``LNException``, ``ScraperErrorGroup`` …) on the CLI path does not
-drag in FastAPI. These names remain importable from ``lncrawl.exceptions`` via
-its module-level ``__getattr__``; the server imports FastAPI regardless.
+The services raise them in a terminal as well, where no server runs, so nothing here loads
+FastAPI at import: that alone took a fifth of a second of every start. The class is
+Starlette's, which FastAPI's own is built on, and the responses are loaded where they are
+made. These names are imported from ``lncrawl.exceptions``.
 """
 
 from collections.abc import Callable
 import logging
 import traceback
-from typing import Any, Generic, TypeVar
+from typing import TYPE_CHECKING, Any, Generic, TypeVar
 
-from fastapi import HTTPException, Request, status
-from fastapi.responses import JSONResponse
+from starlette import status
+from starlette.exceptions import HTTPException
 
 from .exceptions import LNException
+
+if TYPE_CHECKING:
+    from starlette.requests import Request
 
 E = TypeVar("E", bound=BaseException)
 
@@ -55,6 +58,8 @@ class ServerError(HTTPException, LNException):
         return f"{self}\n{stack}".strip()
 
     def to_response(self):
+        from starlette.responses import JSONResponse
+
         content: dict[str, Any] = {
             "error": self.detail,
             "detail": self.extra,
@@ -446,10 +451,13 @@ class WebSocketErros:
 
 
 def get_exception_handlers():
-    def server_error_handler(req: Request, err: ServerError):
+    from fastapi import HTTPException as FastAPIHTTPException
+    from starlette.responses import JSONResponse
+
+    def server_error_handler(req: "Request", err: ServerError):
         return err.to_response()
 
-    def http_exception_handler(req: Request, err: HTTPException):
+    def http_exception_handler(req: "Request", err: FastAPIHTTPException):
         logging.error(repr(err), exc_info=True)
         return JSONResponse(
             status_code=err.status_code,
@@ -457,7 +465,7 @@ def get_exception_handlers():
             headers=err.headers,
         )
 
-    def general_exception_handler(req: Request, err: Exception):
+    def general_exception_handler(req: "Request", err: Exception):
         logging.error(repr(err), exc_info=True)
         return JSONResponse(
             status_code=500,
@@ -466,6 +474,6 @@ def get_exception_handlers():
 
     return {
         ServerError: server_error_handler,
-        HTTPException: http_exception_handler,
+        FastAPIHTTPException: http_exception_handler,
         Exception: general_exception_handler,
     }

@@ -64,6 +64,10 @@ each other the same way).
   secrets) → sources. `ctx.destroy()` closes resource-holding services, guarded by
   `if "<name>" in self.__dict__` so never-touched services aren't constructed at shutdown —
   the guard string must match the property name exactly.
+- Every terminal command waits for `ctx.setup()`, and most of that wait is imports. A module
+  it loads (`services/users.py`, `utils/github.py`, `_server_errors.py`, the models) imports
+  FastAPI, `jwt`, `httpx` and Alembic inside the function that needs them, never at its top.
+  `python -X importtime -m lncrawl sources list` shows what a change added.
 - **Adding a service**: new `@cached_property` with lazy import; no constructor args; add a
   `destroy()` guard if it holds threads/connections/files; add a `setup()` call only for
   boot-time initialization; server-start background work goes in the FastAPI lifespan
