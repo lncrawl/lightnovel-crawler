@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` on novelight.net, skynovels.net, renovels.org and others until the novel was refreshed by hand. The chapter list is now read again when that happens.
 - **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`, also for a source that works.
 - **A new source written on Windows is saved with the same line endings as the others.**
 

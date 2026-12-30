@@ -19,9 +19,10 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
+import re
 from typing import Any, NamedTuple
 
-from ..exceptions import LNException
+from ..exceptions import LNException, OutdatedChapter
 from .crawler import Crawler
 from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import SPEC
@@ -30,6 +31,9 @@ __all__ = ["CREDENTIALS", "BrowserLoginPage", "LoginForm", "SpecCrawler", "to_no
 
 #: The key in a hook's `ctx.state` under which a login is given: `username` and `password`.
 CREDENTIALS = "credentials"
+
+#: How the interpreter words a `{chapter.<name>}` that the chapter it was given has no value for.
+_MISSING_CHAPTER_VALUE = re.compile(r"\{chapter\.([\w.]+)\} has no value")
 
 # What the file of a `login` hook may have beside the hook, for this application. The hook alone
 # knows what it takes for a login. None of it is part of the format, which leaves how a login
@@ -160,13 +164,26 @@ class SpecCrawler(Crawler):
         to_novel(source, novel)
 
     def download_chapter(self, chapter: Chapter) -> None:
+        from sourcelib.core.template import TemplateError  # type: ignore
+
         # The interpreter needs the novel only for its address, so a bare stand-in is
         # enough. Reading the novel again here would fetch its page once per chapter.
-        with self._reasons("chapter"):
-            source = self.interpreter.download_chapter(
-                _as_source_novel(self.novel_url or self.base_url[0]),
-                _as_source_chapter(chapter),
-            )
+        try:
+            with self._reasons("chapter"):
+                source = self.interpreter.download_chapter(
+                    _as_source_novel(self.novel_url or self.base_url[0]),
+                    _as_source_chapter(chapter),
+                )
+        except TemplateError as e:
+            # The definition asks for `{chapter.<name>}`, which its chapter list gives, and this
+            # chapter came from another list. Whoever stored it can read the list again.
+            missing = _MISSING_CHAPTER_VALUE.match(str(e))
+            if not missing:
+                raise
+            raise OutdatedChapter(
+                "This chapter could not be read: the site does not list it any more, "
+                f"or lists it without its `{missing[1]}`"
+            ) from e
         chapter.body = source.body
         chapter.images = dict(source.images or {})
 

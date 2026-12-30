@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "LNException",
+    "OutdatedChapter",
     "ServerError",
     "ServerErrors",
     "WebSocketError",
@@ -35,6 +36,14 @@ __all__ = [
 
 class LNException(Exception):
     pass
+
+
+class OutdatedChapter(LNException):
+    """A stored chapter lacks a value that its source takes from the chapter list.
+
+    A definition may fetch a chapter by something only its own list gives, such as the id of the
+    chapter in an API. A chapter that was listed by the crawler it replaced does not have it.
+    """
 
 
 ScraperErrorGroup = (

@@ -27,6 +27,7 @@ __all__ = [
     "stamp",
     "stored_version",
     "is_stale",
+    "is_current",
 ]
 
 #: A declarative spec from the definitions repository.
@@ -132,3 +133,13 @@ def is_stale(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) 
     if version is None:
         return False
     return stored != str(version)
+
+
+def is_current(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) -> bool:
+    """Whether stored content is known to come from this crawler: the same tier and version.
+
+    Not the opposite of `is_stale`, which also answers False where nothing is known.
+    """
+    if version is None or stored_tier(extra) != tier:
+        return False
+    return stored_version(extra) == str(version)

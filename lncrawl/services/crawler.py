@@ -9,10 +9,10 @@ from scraper import extract_host
 
 from ..context import ctx
 from ..core import Chapter as CrawlerChapter, Crawler, Novel as CrawlerNovel, SearchResult
-from ..core.tiers import describe, is_stale, stamp
+from ..core.tiers import describe, is_current, is_stale, stamp
 from ..dao import Chapter, ChapterImage, Novel
 from ..enums import LanguageCode
-from ..exceptions import ServerErrors
+from ..exceptions import LNException, OutdatedChapter, ServerError, ServerErrors
 from .chapters import EMPTY_ATTEMPTS_KEY
 
 logger = logging.getLogger(__name__)
@@ -35,6 +35,20 @@ def _normalize_language(lang: str | None) -> str | None:
         return LanguageCode(base).value
     except ValueError:
         return None
+
+
+def _as_crawler_chapter(chapter: Chapter) -> CrawlerChapter:
+    """What a crawler is given to download *chapter*, with all that its list said of it."""
+    try:
+        url = HttpUrl(chapter.url)
+    except Exception as e:
+        raise ServerErrors.invalid_url from e
+    if not url.host:
+        raise ServerErrors.invalid_url
+
+    model = CrawlerChapter(url=str(url), id=chapter.serial, title=chapter.title)
+    model.update(chapter.extra)
+    return model
 
 
 def _origin_of(crawler: Crawler) -> str:
@@ -200,12 +214,7 @@ class CrawlerService:
     ) -> Chapter:
         chapter = ctx.chapters.get(chapter_id)
         novel = ctx.novels.get(chapter.novel_id)
-        try:
-            url = HttpUrl(chapter.url)
-        except Exception as e:
-            raise ServerErrors.invalid_url from e
-        if not url.host:
-            raise ServerErrors.invalid_url
+        model = _as_crawler_chapter(chapter)
 
         with self.prepare_crawler(user_id, novel.url, signal, custom) as crawler:
             # check if download is necessary. Staleness needs positive evidence: the same
@@ -220,13 +229,13 @@ class CrawlerService:
                 return chapter
 
             # get chapter content
-            model = CrawlerChapter(
-                url=str(url),
-                id=chapter.serial,
-                title=chapter.title,
-            )
-            model.update(chapter.extra)
-            crawler.download_chapter(model)
+            try:
+                crawler.download_chapter(model)
+            except OutdatedChapter:
+                # A second time it is the reason: the site does not list the chapter any more.
+                chapter = self._list_again(user_id, chapter, crawler, signal)
+                model = _as_crawler_chapter(chapter)
+                crawler.download_chapter(model)
             crawler.format_chapter(model)
 
             # The text is stored under the number of the chapter, which a refresh of the novel may
@@ -269,6 +278,33 @@ class CrawlerService:
 
             logger.debug(f"Downloaded chapter: {novel.title}] - Chapter {chapter.serial}")
             return chapter
+
+    def _list_again(
+        self,
+        user_id: str,
+        chapter: Chapter,
+        crawler: Crawler,
+        signal: Event | None,
+    ) -> Chapter:
+        """Read the chapter list of the novel again, and return what it has for *chapter*.
+
+        For a chapter that another crawler listed, where this one fetches a chapter by something
+        that only its own list gives. Nothing reads the list on the way to a chapter otherwise.
+        """
+        # One at a time, as the chapters of a novel tend to fail together.
+        with ctx.chapters.holding(chapter.novel_id):
+            novel = ctx.novels.get(chapter.novel_id)
+            # Once for a novel. After that the list is this crawler's, and reading it for every
+            # chapter that the site has dropped would ask for it hundreds of times.
+            if not is_current(novel.extra, crawler.version, crawler.tier):
+                logger.info(f"Reading the chapter list again, made by another crawler: {novel.url}")
+                self.fetch_novel(user_id, novel.url, signal, crawler)
+        try:
+            return ctx.chapters.get(chapter.id)
+        except ServerError as e:
+            raise LNException(
+                "This chapter could not be read: the site does not list it any more"
+            ) from e
 
     def _chapter_came_back_empty(
         self,
