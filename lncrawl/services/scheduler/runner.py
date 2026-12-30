@@ -80,6 +80,7 @@ class JobRunner:
                     held_ids=_queue.keys(),
                     busy_users={c.user_id for c in _queue.values()},
                     busy_domains=JobRunner._saturated_domains(),
+                    paused_domains=ctx.pauses.worth_waiting(),
                 )
                 if not job:
                     _idle_until[artifact] = time.monotonic() + ctx.config.scheduler.runner_cooldown

@@ -16,6 +16,7 @@ from typing import Any
 
 from scraper import (
     LAYERS,
+    Layer,
     Stance,
     blocking_layer,
     failure_kind,
@@ -105,6 +106,15 @@ def describe(error: BaseException, *, url: str = "", no_browser: str = "") -> st
         parts.append(advice)
 
     return "\n".join(parts)
+
+
+def is_over_limit(error: BaseException) -> bool:
+    """Whether the site refused for how much it was asked, so that later is worth a try.
+
+    A site can also say so in a page that only its definition understands. The hook then raises
+    an error with a true `over_limit`.
+    """
+    return blocking_layer(error) is Layer.BEHAVIOURAL or getattr(error, "over_limit", False) is True
 
 
 def diagnosis_extra(error: BaseException) -> dict[str, Any]:
