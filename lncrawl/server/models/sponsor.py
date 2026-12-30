@@ -15,6 +15,10 @@ class SponsorInfo(BaseModel):
     steps: list[SponsorStep] = Field(description="The tiers a sponsorship gives, lowest first")
 
 
+class GithubLoginInfo(BaseModel):
+    enabled: bool = Field(description="Whether users can sign in with GitHub on this server")
+
+
 class GithubSignIn(BaseModel):
     url: str = Field(description="Where to sign in to GitHub")
 

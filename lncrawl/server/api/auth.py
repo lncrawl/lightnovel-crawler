@@ -9,6 +9,9 @@ from ...exceptions import ServerErrors
 from ...services.users import URL_TOKEN_LSP, URL_TOKEN_STATIC
 from ..models import (
     ForgotPasswordRequest,
+    GithubConnectRequest,
+    GithubLoginInfo,
+    GithubSignIn,
     LoginRequest,
     LoginResponse,
     NameUpdateRequest,
@@ -34,6 +37,28 @@ def login(
     ),
 ) -> LoginResponse:
     user = ctx.users.verify(credentials)
+    token = ctx.users.generate_token(user)
+    return LoginResponse(
+        token=token,
+        user=user,
+    )
+
+
+@router.get("/github", summary="Whether users can sign in with GitHub")
+def github_login_info() -> GithubLoginInfo:
+    return GithubLoginInfo(enabled=ctx.github_login.enabled)
+
+
+@router.post("/github/sign-in", summary="Get the address to sign in to GitHub at, to login")
+def github_sign_in() -> GithubSignIn:
+    return GithubSignIn(url=ctx.github_login.sign_in_address())
+
+
+@router.post("/github", summary="Login with the GitHub account that has just signed in")
+def github_login(
+    body: GithubConnectRequest = Body(description="What GitHub came back with"),
+) -> LoginResponse:
+    user = ctx.github_login.login(body.code, body.state)
     token = ctx.users.generate_token(user)
     return LoginResponse(
         token=token,

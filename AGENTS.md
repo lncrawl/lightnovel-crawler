@@ -76,7 +76,11 @@ each other the same way).
   (`SponsorService`, [services/sponsors.py](lncrawl/services/sponsors.py)) — a user connects a
   GitHub account by signing in to the OAuth app of the `sponsor` settings, and a thread reads
   the sponsors of the account there with an owner's token and writes `sponsor_tier`. It never
-  touches `tier`, and changes nothing when GitHub does not answer. **`ctx.scraper`** (`ScraperService`,
+  touches `tier`, and changes nothing when GitHub does not answer. **`ctx.github_login`**
+  (`GithubLoginService`, [services/github_login.py](lncrawl/services/github_login.py)) — the
+  login with GitHub, by the same OAuth app. It finds the user a GitHub account is connected
+  to, or the one with the same email address when both sides have confirmed it, and never
+  makes an account. **`ctx.scraper`** (`ScraperService`,
   [services/scraper.py](lncrawl/services/scraper.py)) — the only place a `Scraper` is built;
   `open()` for crawl traffic (paced, remembered, routed through the configured exits) and
   `plain()` for everything else. **`ctx.http`** ([services/fetch.py](lncrawl/services/fetch.py))

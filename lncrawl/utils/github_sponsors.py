@@ -1,5 +1,6 @@
 """What tying a tier to a sponsorship asks of GitHub: whose account a sign-in is, and who
-sponsors an account with how much.
+sponsors an account with how much. Signing in to the server with GitHub asks the first of
+the two as well.
 
 Nothing here knows the server. Each call gets what it needs and raises `GithubRefusal`, or
 an error of `httpx`, when GitHub does not give an answer to go by.
@@ -14,6 +15,9 @@ import httpx
 _GITHUB = "https://github.com"
 _GITHUB_API = "https://api.github.com"
 _TIMEOUT = 20
+
+#: The permission to read the email addresses of an account, and nothing else of it
+EMAIL_SCOPE = "user:email"
 
 # A payment made once has no end that GitHub tells of. It counts for this long.
 _ONE_TIME_DAYS = 31
@@ -49,13 +53,16 @@ def sponsors_page(account: str) -> str:
     return f"{_GITHUB}/sponsors/{account}"
 
 
-def sign_in_address(client_id: str, return_to: str, state: str) -> str:
+def sign_in_address(client_id: str, return_to: str, state: str, scope: str = "") -> str:
     """Where a user signs in to GitHub, to come back to *return_to* with a code.
 
-    No permission is asked for. The sign-in is only to learn which account it is.
+    Without *scope* no permission is asked for, and the sign-in only tells which account
+    it is.
     """
-    query = urlencode({"client_id": client_id, "redirect_uri": return_to, "state": state})
-    return f"{_GITHUB}/login/oauth/authorize?{query}"
+    query = {"client_id": client_id, "redirect_uri": return_to, "state": state}
+    if scope:
+        query["scope"] = scope
+    return f"{_GITHUB}/login/oauth/authorize?{urlencode(query)}"
 
 
 def account_of_code(
@@ -71,29 +78,67 @@ def account_of_code(
     this one question and is not kept.
     """
     with httpx.Client(timeout=_TIMEOUT, follow_redirects=True) as http:
-        resp = http.post(
-            f"{_GITHUB}/login/oauth/access_token",
-            headers={"Accept": "application/json"},
-            data={
-                "client_id": client_id,
-                "client_secret": client_secret,
-                "code": code,
-                "redirect_uri": return_to,
-            },
-        )
-        resp.raise_for_status()
-        # A code that is wrong, used or too old is answered with a 200 that names the error
-        answer = resp.json()
-        token = answer.get("access_token")
-        if not token:
-            raise GithubRefusal(
-                answer.get("error_description") or answer.get("error") or "No token"
-            )
+        token = _token_of_code(http, client_id, client_secret, code, return_to)
+        return _account(http, token)
 
-        resp = http.get(f"{_GITHUB_API}/user", headers=_api_headers(token))
+
+def account_and_email_of_code(
+    client_id: str,
+    client_secret: str,
+    code: str,
+    return_to: str,
+) -> tuple[int, str, str | None]:
+    """As `account_of_code`, with the email address of the account when GitHub vouches for it.
+
+    That is the primary address, and only once its owner has confirmed it to GitHub: any
+    other is what somebody typed. It is there when the sign-in asked for `EMAIL_SCOPE` and
+    the user agreed.
+    """
+    with httpx.Client(timeout=_TIMEOUT, follow_redirects=True) as http:
+        token = _token_of_code(http, client_id, client_secret, code, return_to)
+        number, login = _account(http, token)
+        resp = http.get(f"{_GITHUB_API}/user/emails", headers=_api_headers(token))
+        # Not asked for, or not agreed to
+        if resp.status_code in (401, 403, 404):
+            return number, login, None
         resp.raise_for_status()
-        account = resp.json()
-        return int(account["id"]), str(account["login"])
+        for entry in resp.json():
+            if entry.get("primary") and entry.get("verified") and entry.get("email"):
+                return number, login, str(entry["email"])
+        return number, login, None
+
+
+def _token_of_code(
+    http: httpx.Client,
+    client_id: str,
+    client_secret: str,
+    code: str,
+    return_to: str,
+) -> str:
+    resp = http.post(
+        f"{_GITHUB}/login/oauth/access_token",
+        headers={"Accept": "application/json"},
+        data={
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "code": code,
+            "redirect_uri": return_to,
+        },
+    )
+    resp.raise_for_status()
+    # A code that is wrong, used or too old is answered with a 200 that names the error
+    answer = resp.json()
+    token = answer.get("access_token")
+    if not token:
+        raise GithubRefusal(answer.get("error_description") or answer.get("error") or "No token")
+    return str(token)
+
+
+def _account(http: httpx.Client, token: str) -> tuple[int, str]:
+    resp = http.get(f"{_GITHUB_API}/user", headers=_api_headers(token))
+    resp.raise_for_status()
+    account = resp.json()
+    return int(account["id"]), str(account["login"])
 
 
 def monthly_amounts(token: str, account: str) -> dict[int, int]:

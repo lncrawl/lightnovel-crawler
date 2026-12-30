@@ -63,7 +63,13 @@ if TYPE_CHECKING:
         SourceTrialRequest,
         TrialFinding,
     )
-    from .sponsor import GithubConnectRequest, GithubSignIn, SponsorInfo, SponsorStep
+    from .sponsor import (
+        GithubConnectRequest,
+        GithubLoginInfo,
+        GithubSignIn,
+        SponsorInfo,
+        SponsorStep,
+    )
     from .user import (
         CreateRequest,
         ForgotPasswordRequest,
@@ -157,6 +163,7 @@ __all__ = [
     "SendInviteRequest",
     # sponsor
     "GithubConnectRequest",
+    "GithubLoginInfo",
     "GithubSignIn",
     "SponsorInfo",
     "SponsorStep",
@@ -223,6 +230,7 @@ _LAZY: dict[str, str] = {
     "SourceProblem": ".sources",
     "SourceRelease": ".sources",
     "GithubConnectRequest": ".sponsor",
+    "GithubLoginInfo": ".sponsor",
     "GithubSignIn": ".sponsor",
     "SponsorInfo": ".sponsor",
     "SponsorStep": ".sponsor",

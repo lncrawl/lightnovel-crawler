@@ -1240,6 +1240,8 @@ class SponsorConfig(_Section):
 
     It is on once the three secrets are set. A user proves which GitHub account is theirs
     by signing in to the OAuth app, and the server reads who sponsors with the token.
+
+    The OAuth app by itself lets users sign in to the server with GitHub.
     """
 
     section = "sponsor"
@@ -1256,14 +1258,16 @@ class SponsorConfig(_Section):
     def account(self, v: str) -> None:
         self._set("account", (v or "").strip().lstrip("@"))
 
-    # The callback address of the app is the Base URL of the server settings. It asks for
-    # no permission: the sign-in only tells which account it is.
+    # The callback address of the app is the Base URL of the server settings. To connect
+    # an account it asks for no permission: the sign-in only tells which account it is. To
+    # sign in to the server it asks to read the email address.
     @property
     def client_id(self) -> str:
         """Client ID.
 
-        Of a GitHub OAuth app, which lets users connect their GitHub account. Create one at
-        github.com/settings/developers, with the Base URL as its callback address.
+        Of a GitHub OAuth app, which lets users connect their GitHub account and sign in
+        with it. Create one at github.com/settings/developers, with the Base URL as its
+        callback address.
         """
         return self._get("client_id", "").strip()
 

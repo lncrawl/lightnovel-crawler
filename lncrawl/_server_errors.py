@@ -166,6 +166,18 @@ class ServerErrors:
         status.HTTP_409_CONFLICT,
         "This GitHub account is connected to another user",
     )
+    github_login_not_set_up = _se(
+        status.HTTP_501_NOT_IMPLEMENTED,
+        "Signing in with GitHub is not set up on this server",
+    )
+    github_login_failed = _se(
+        status.HTTP_403_FORBIDDEN,
+        "Could not sign in with GitHub",
+    )
+    github_no_account = _se(
+        status.HTTP_403_FORBIDDEN,
+        "No account here goes with this GitHub account",
+    )
     full_novel_not_allowed = _se(
         status.HTTP_403_FORBIDDEN,
         "Full novel is not allowed for this user",

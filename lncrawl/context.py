@@ -31,6 +31,12 @@ class __AppContext__:
         return GitHubService()
 
     @cached_property
+    def github_login(self):
+        from .services.github_login import GithubLoginService
+
+        return GithubLoginService()
+
+    @cached_property
     def health(self):
         from .services.health import SourceHealth
 
