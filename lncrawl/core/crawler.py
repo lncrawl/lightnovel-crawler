@@ -239,6 +239,10 @@ class Crawler(ABC):
             os.utime(output_file)
             return
 
+        self._save_image(url, output_file)
+
+    def _save_image(self, url: str, output_file: Path) -> None:
+        """Fetch the image at *url* and write it as a JPEG, over whatever is there."""
         if url.startswith("http"):
             ctx.scraper.pace_images(url)
         img = self.scraper.get_image(url)
@@ -252,8 +256,15 @@ class Crawler(ABC):
             img.save(tmp, "JPEG", optimized=True)
 
     def download_cover(self, cover_url: str, cover_file: Path) -> None:
+        from ..utils.imgen import GENERATED_COVER_MARK, is_generated_cover
+
         try:
-            self.download_image(cover_url, cover_file)
+            if cover_url and is_generated_cover(cover_file):
+                # A stand-in from a run that could not get the cover. It must not count as
+                # the cover, or the real one is never asked for again.
+                self._save_image(cover_url, cover_file)
+            else:
+                self.download_image(cover_url, cover_file)
             ctx.logger.debug(f"Cover saved: {cover_url} -> {cover_file}")
             return
         except Exception as e:
@@ -273,7 +284,7 @@ class Crawler(ABC):
 
         img = generate_cover_image()
         with atomic_write(cover_file) as tmp:
-            img.save(tmp, "JPEG", optimized=True)
+            img.save(tmp, "JPEG", optimized=True, comment=GENERATED_COVER_MARK)
         ctx.logger.debug(f"Cover generated: {cover_file}")
 
     def format_novel(self, novel: Novel) -> None:

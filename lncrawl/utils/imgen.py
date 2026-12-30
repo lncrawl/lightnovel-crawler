@@ -1,5 +1,6 @@
 # https://github.com/alexwlchan/specktre
 
+from pathlib import Path
 import random
 
 from PIL import Image, ImageDraw
@@ -55,9 +56,30 @@ def generate_image(
     return im
 
 
+#: Written into a generated cover as its JPEG comment, to tell it from a downloaded one.
+GENERATED_COVER_MARK = b"lncrawl:generated-cover"
+
+_COVER_SIZE = (800, 1032)
+
+
+def is_generated_cover(file: Path) -> bool:
+    """Whether *file* is a cover made by `generate_cover_image` and not one from a site.
+
+    One made before the mark existed is known by its size alone. A real cover of exactly that
+    size is taken for one too, which costs a download and nothing else.
+    """
+    try:
+        with Image.open(file) as img:
+            return img.info.get("comment") == GENERATED_COVER_MARK or (
+                img.format == "JPEG" and img.size == _COVER_SIZE
+            )
+    except (OSError, ValueError):
+        return False
+
+
 def generate_cover_image(
-    width: int = 800,
-    height: int = 1032,
+    width: int = _COVER_SIZE[0],
+    height: int = _COVER_SIZE[1],
 ):
     return generate_image(
         width=width,
