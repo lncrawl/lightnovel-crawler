@@ -344,7 +344,13 @@ class DB:
         from alembic.runtime.migration import MigrationContext
 
         with self.engine.connect() as conn:
-            mc = MigrationContext.configure(conn, opts={"compare_type": lambda *a: False})
+            mc = MigrationContext.configure(
+                conn,
+                opts={
+                    "compare_type": lambda *a: False,
+                    "include_object": self.include_object,
+                },
+            )
             diff = list(compare_metadata(mc, SQLModel.metadata))
 
         added_tables: list[str] = []
@@ -625,6 +631,17 @@ class DB:
                 )
                 time.sleep(1)
 
+    def include_object(
+        self, item: Any, name: str | None, kind: str, reflected: bool, compare_to: Any
+    ) -> bool:
+        """Whether Alembic compares *item* of the models with the database.
+
+        An index for one dialect names it in its `info`. Alembic does not read `ddl_if`, and
+        would miss the index in every other database.
+        """
+        only = None if reflected or kind != "index" else item.info.get("dialect")
+        return only is None or only == self.engine.dialect.name
+
     def _verify_schema(self, strict: bool = False):
         logger.debug("Verifying database schema...")
         from alembic.autogenerate import compare_metadata
@@ -645,6 +662,7 @@ class DB:
                 conn,
                 opts={
                     "compare_type": _compare_type,
+                    "include_object": self.include_object,
                 },
             )
 

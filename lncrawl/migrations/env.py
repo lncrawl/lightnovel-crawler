@@ -11,6 +11,7 @@ with ctx.db.engine.connect() as connection:
         connection=connection,
         target_metadata=SQLModel.metadata,
         compare_type=True,
+        include_object=ctx.db.include_object,
         # SQLite cannot ALTER/DROP columns in place on older versions.
         # Batch mode rebuilds the table, making migrations portable across
         # every bundled SQLite version that desktop self-hosters may have.
