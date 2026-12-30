@@ -1011,34 +1011,40 @@ class JobService:
             ],
         )
 
-    def source_health(self, days: int = 7) -> builtins.list[SourceHealthItem]:
+    def source_health(
+        self, days: int = 7, domain: str | None = None
+    ) -> builtins.list[SourceHealthItem]:
         """How the jobs of each source ended in the last *days*, the worst first.
 
         A source with few jobs comes after the others, so that a single failure is not at the top.
         One that is turned off here is always listed, or it could not be turned on again.
+        With a *domain*, only that one is, whether it has any jobs or not.
         """
         ctx.sources.ensure_load()
+        wanted = sq.col(Job.domain).is_not(None) if domain is None else Job.domain == domain
 
         with ctx.db.session() as sess:
             rows = sess.exec(
                 sq.select(Job.domain, Job.status, sq.func.count(), sq.func.max(Job.finished_at))
-                .where(sq.col(Job.domain).is_not(None), *self._tried_since(days))
+                .where(wanted, *self._tried_since(days))
                 .group_by(sq.col(Job.domain), sq.col(Job.status))
             ).all()
 
         tally = ctx.health.tally()
         items: dict[str, SourceHealthItem] = {}
-        for domain, status, count, last_at in rows:
-            if not domain:
+        if domain is not None:
+            items[domain] = SourceHealthItem(domain=domain)
+        for host, status, count, last_at in rows:
+            if not host:
                 continue
-            item = items.setdefault(domain, SourceHealthItem(domain=domain))
+            item = items.setdefault(host, SourceHealthItem(domain=host))
             if status == JobStatus.SUCCESS:
                 item.success = count
             elif status == JobStatus.FAILED:
                 item.failed = count
                 item.last_failed_at = last_at
         for source in ctx.sources.list(include_rejected=True):
-            if source.disabled_here:
+            if source.disabled_here and domain is None:
                 items.setdefault(source.domain, SourceHealthItem(domain=source.domain))
             item = items.get(source.domain)
             if item is not None:

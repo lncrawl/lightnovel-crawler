@@ -28,6 +28,7 @@ from ..models import (
     SourceDisableRequest,
     SourceDraft,
     SourceDraftRequest,
+    SourceHealthItem,
     SourceItem,
     SourceProblem,
     SourceRelease,
@@ -121,6 +122,20 @@ def get_source(domain: str) -> SourceItem:
     if source is None:
         raise ServerErrors.no_crawler.with_extra(domain)
     return source
+
+
+# The errors stay with the administrators: they can name what this server is set up with, and
+# each comes with the request of a user.
+@router.get(
+    "/{domain}/health",
+    summary="How the jobs of a source ended lately",
+    response_model_exclude={"reasons"},
+)
+def get_source_health(
+    domain: str = Path(),
+    days: int = Query(default=7, ge=1, le=14, description="How far back a job counts"),
+) -> SourceHealthItem:
+    return ctx.jobs.source_health(days, domain)[0]
 
 
 @router.get(
