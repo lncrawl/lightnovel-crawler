@@ -1,5 +1,4 @@
 from collections.abc import Callable
-import gc
 import logging
 from threading import Event, Lock, Thread, current_thread
 import time
@@ -68,8 +67,6 @@ class JobScheduler:
                     logger.warning(f"Worker {t.name!r} did not stop within {_STOP_TIMEOUT}s")
             self._threads.clear()
             logger.info("Scheduler stopped")
-            n_report = gc.collect()
-            logger.info(f"GC report: {n_report}")
 
     @property
     def paused(self) -> bool:
