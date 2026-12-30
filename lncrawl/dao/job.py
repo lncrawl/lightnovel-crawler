@@ -163,9 +163,15 @@ class Job(BaseTable, table=True):
 
         if self.type == JobType.ARTIFACT:
             format = self.extra.get("format") or "Artifact"
+            volume = self.extra.get("volume")
+            if volume is not None:
+                return f"{novel_title}Volume {volume} - {format}"
             return f"{novel_title}{format}"
 
         if self.type == JobType.ARTIFACT_BATCH:
+            volumes = self.extra.get("volume_serials")
+            if volumes:
+                novel_title += f"{len(volumes)} volumes - "
             formats = self.extra.get("formats") or []
             if len(formats) <= 2:
                 return f"{novel_title}{', '.join(formats)}"

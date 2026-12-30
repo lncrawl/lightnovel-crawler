@@ -1,4 +1,6 @@
-from pydantic import BaseModel, Field, HttpUrl
+from typing import Self
+
+from pydantic import BaseModel, Field, HttpUrl, model_validator
 
 from ...dao import LanguageCode, OutputFormat
 
@@ -34,6 +36,26 @@ class MakeArtifactsRequest(BaseModel):
         description="Volume serial number to build a single-volume artifact; "
         "omit to build the whole novel",
     )
+    volumes: list[int] | None = Field(
+        default=None,
+        min_length=1,
+        description="Build a separate artifact for each selected volume serial number",
+    )
+    all_volumes: bool = Field(
+        default=False,
+        description="Build a separate artifact for each volume with downloaded chapters",
+    )
+
+    reuse_completed: bool = Field(
+        default=True,
+        description="For all_volumes, reuse a completed request when its saved inputs and files are unchanged",
+    )
+
+    @model_validator(mode="after")
+    def validate_volume_scope(self) -> Self:
+        if sum((self.volume is not None, self.volumes is not None, self.all_volumes)) > 1:
+            raise ValueError("Choose only one of volume, volumes, or all_volumes")
+        return self
 
 
 class TranslateNovelsRequest(BaseModel):

@@ -1,8 +1,14 @@
-from fastapi import APIRouter, Body, Path, Query, Security
+from tempfile import SpooledTemporaryFile
+from zipfile import ZIP_STORED, ZipFile
+
+from fastapi import APIRouter, Body, HTTPException, Path, Query, Security
+from fastapi.responses import StreamingResponse
+from starlette.background import BackgroundTask
 
 from ...context import ctx
 from ...dao import Job, JobPriority, JobStatus, JobType, User
 from ...exceptions import ServerErrors
+from ...services.binder.volume_export import completed_files, file_signature
 from ..models import (
     FetchChaptersRequest,
     FetchImagesRequest,
@@ -106,6 +112,55 @@ def get_job(
     job_id: str = Path(),
 ) -> Job:
     return ctx.jobs.get(job_id)
+
+
+@router.get(
+    "/{job_id}/volume-artifacts.zip", summary="Download completed volume artifacts as one ZIP"
+)
+def download_volume_artifacts(
+    user: User = Security(ensure_user),
+    job_id: str = Path(),
+) -> StreamingResponse:
+    ctx.jobs.verify_access(user, job_id)
+    job = ctx.jobs.get(job_id)
+    paths = completed_files(job)
+    if paths is None:
+        raise HTTPException(409, "The volume export is incomplete or a file changed")
+    signatures = {file: file_signature(file) for file, _ in paths}
+    archive = SpooledTemporaryFile(max_size=8 * 1024 * 1024, mode="w+b")  # noqa: SIM115 - streamed; closed below
+    try:
+        with ZipFile(archive, "w", compression=ZIP_STORED) as output:
+            for file, name in paths:
+                output.write(file, name)
+        if any(file_signature(file) != signature for file, signature in signatures.items()):
+            raise HTTPException(409, "A volume file changed while preparing the ZIP")
+        archive.seek(0)
+    except BaseException:
+        archive.close()
+        raise
+
+    def chunks():
+        try:
+            while data := archive.read(1024 * 1024):
+                yield data
+        finally:
+            archive.close()
+
+    import re
+
+    title = re.sub(r"[^a-zA-Z0-9 ._-]", "", str(job.extra.get("novel_title") or "Novel"))[
+        :120
+    ].strip(" .")
+    filename = f"{title or 'Novel'} - Volumes.zip"
+    return StreamingResponse(
+        chunks(),
+        media_type="application/zip",
+        background=BackgroundTask(archive.close),
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @router.post("/{job_id}/cancel", summary="Cancel a job")
@@ -217,6 +272,9 @@ def make_artifacts(
         *formats,
         language=body.language,
         volume=body.volume,
+        volumes=body.volumes,
+        all_volumes=body.all_volumes,
+        reuse_completed=body.reuse_completed,
     )
 
 

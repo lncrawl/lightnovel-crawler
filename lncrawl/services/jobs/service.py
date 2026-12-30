@@ -24,6 +24,7 @@ from ...exceptions import ServerErrors
 from ...server.models import Paginated
 from ...utils.time_utils import current_timestamp
 from ...utils.url_tools import is_public
+from ..binder.volume_export import find_reusable, source_fingerprint
 from .utils import select_ancestors, select_descendants
 
 T = TypeVar("T")
@@ -622,8 +623,38 @@ class JobService:
         depends_on: str | None = None,
         language: LanguageCode | None = None,
         volume: int | None = None,
+        volumes: list[int] | None = None,
+        all_volumes: bool = False,
+        reuse_completed: bool = True,
         **data: Any,
     ) -> Job:
+        if sum((volume is not None, volumes is not None, all_volumes)) > 1:
+            raise ServerErrors.no_artifacts_to_create.with_extra(
+                "Choose only one of volume, volumes, or all_volumes"
+            )
+        if all_volumes or volumes is not None:
+            available = ctx.volumes.downloaded_serials(novel_id)
+            selected = available if all_volumes else sorted(set(volumes or []))
+            if not selected:
+                raise ServerErrors.no_artifacts_to_create.with_extra(
+                    "No volumes with downloaded chapters"
+                )
+            if set(selected) - set(available):
+                raise ServerErrors.no_artifacts_to_create.with_extra(
+                    "One or more selected volumes have no downloaded chapters"
+                )
+            # Store a snapshot so an interrupted request never expands to new volumes.
+            data["volume_serials"] = selected
+            if all_volumes and parent_id is None and depends_on is None:
+                signature = source_fingerprint(novel_id, language)
+                if signature:
+                    if reuse_completed:
+                        cached = find_reusable(
+                            user.id, novel_id, signature, selected, formats, language
+                        )
+                        if cached is not None:
+                            return cached
+                    data["volume_input_fingerprint"] = signature
         data.update(
             {
                 "novel_id": novel_id,

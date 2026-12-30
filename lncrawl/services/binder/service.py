@@ -13,6 +13,7 @@ from .calibre import convert_epub, is_calibre_available
 from .epub import make_epub
 from .json import make_json
 from .text import make_text
+from .volume_export import file_signature
 
 logger = logging.getLogger(__name__)
 
@@ -101,6 +102,11 @@ class BinderService:
             file = ctx.files.resolve(artifact.output_file)
             if file.is_file():
                 artifact.file_size = file.stat().st_size
+                if volume is not None:
+                    artifact.extra = {
+                        **artifact.extra,
+                        "volume_file_signature": file_signature(file),
+                    }
             with ctx.db.session() as sess:
                 sess.add(artifact)
                 sess.commit()
