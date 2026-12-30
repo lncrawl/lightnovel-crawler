@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.17.1] - 2026-12-30
 
 ### Added
 
@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **A book that takes Calibre too long is no longer converted five times over.** Every timeout sent it again, so one long PDF kept the converter busy for up to 50 minutes and then failed. It fails once now, and says why.
 - **The Disk Size Limit does not look through all files while the whole disk holds less than the limit.** Doing so after each start filled gigabytes of memory with file names.
+- **The web app recovers by itself after the server restarts.** It could show "Something went wrong", also after a reload, when a proxy in front of the server answered for it meanwhile.
 
 ## [4.17.0] - 2026-12-30
 
