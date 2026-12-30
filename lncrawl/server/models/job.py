@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, HttpUrl
 
-from ...dao import JobStatus, JobType, LanguageCode, OutputFormat
+from ...dao import JobPriority, JobStatus, JobType, LanguageCode, OutputFormat
 
 
 class JobBulkRequest(BaseModel):
@@ -10,6 +10,33 @@ class JobBulkRequest(BaseModel):
     domain: str | None = Field(default=None, description="Only the requests for this source")
     type: JobType | None = Field(default=None, description="Only the requests of this type")
     status: JobStatus | None = Field(default=None, description="Only the requests in this status")
+
+
+class JobPriorityRequest(BaseModel):
+    priority: JobPriority = Field(description="The priority to give the request")
+
+
+class QueueGroup(BaseModel):
+    """The requests of one user, one source or one type."""
+
+    key: str = Field(description="User id, source domain, or number of the job type")
+    label: str = Field(description="Name to show for it")
+    detail: str | None = Field(default=None, description="More to tell it by, such as an email")
+    open: int = Field(default=0, description="Requests that are not finished")
+    failed: int = Field(default=0, description="Requests that failed lately and were not retried")
+
+
+class QueueStatus(BaseModel):
+    running: bool = Field(description="True if the scheduler is started")
+    paused: bool = Field(description="True if the runners take no new job")
+    held: int = Field(description="Jobs the runners hold right now")
+    pending: int = Field(default=0, description="Requests waiting for a runner")
+    active: int = Field(default=0, description="Requests that have started")
+    failed: int = Field(default=0, description="Requests that failed lately and were not retried")
+    hours: int = Field(description="How far back a failure counts as lately")
+    by_user: list[QueueGroup] = Field(default=[])
+    by_domain: list[QueueGroup] = Field(default=[])
+    by_type: list[QueueGroup] = Field(default=[])
 
 
 class FetchNovelsRequest(BaseModel):

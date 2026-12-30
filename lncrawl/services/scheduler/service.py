@@ -52,6 +52,7 @@ class JobScheduler:
         with self._state_lock:
             if self.running:
                 return
+            JobRunner.pause(False)  # a pause is for one run, so that a restart ends it
             self._signal = Event()
             for i in range(ctx.config.scheduler.runner_concurrency):
                 self._thread(run_jobs, ctx.config.scheduler.runner_cooldown, f"JobRunner-{i}")
@@ -75,6 +76,24 @@ class JobScheduler:
             logger.info("Scheduler stopped")
             n_report = gc.collect()
             logger.info(f"GC report: {n_report}")
+
+    @property
+    def paused(self) -> bool:
+        """Whether the runners finish what they hold and take nothing new."""
+        return JobRunner.is_paused()
+
+    @property
+    def held(self) -> int:
+        """How many jobs the runners hold right now."""
+        return JobRunner.held()
+
+    def pause(self) -> None:
+        JobRunner.pause(True)
+        logger.info("Scheduler paused")
+
+    def resume(self) -> None:
+        JobRunner.pause(False)
+        logger.info("Scheduler resumed")
 
     def stop_job(self, job_id: str):
         JobRunner.cancel(job_id)

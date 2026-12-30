@@ -21,7 +21,7 @@ from ...dao import (
     UserRole,
 )
 from ...exceptions import ServerErrors
-from ...server.models import Paginated
+from ...server.models import Paginated, QueueGroup, QueueStatus
 from ...utils.time_utils import current_timestamp
 from ...utils.url_tools import is_public
 from .utils import select_ancestors, select_descendants
@@ -779,16 +779,8 @@ class JobService:
 
         At most `_BULK_LIMIT` at a time, the oldest first. Returns how many were deleted.
         """
-        conditions: list[Any] = [
-            sq.col(Job.parent_job_id).is_(None),
-            sq.col(Job.is_done).is_(True),
-        ]
-        if user_id is not None:
-            conditions.append(Job.user_id == user_id)
-        if domain is not None:
-            conditions.append(Job.domain == domain)
-        if job_type is not None:
-            conditions.append(Job.type == job_type)
+        conditions = self._requests_of(user_id, domain, job_type)
+        conditions.append(sq.col(Job.is_done).is_(True))
         if status is not None:
             conditions.append(Job.status == status)
 
@@ -802,6 +794,22 @@ class JobService:
         for job_id in job_ids:
             self.delete(job_id)
         return len(job_ids)
+
+    @staticmethod
+    def _requests_of(
+        user_id: str | None,
+        domain: str | None,
+        job_type: JobType | None,
+    ) -> builtins.list[Any]:
+        """Conditions for the requests of a user, a source and a type. None matches any."""
+        conditions: list[Any] = [sq.col(Job.parent_job_id).is_(None)]
+        if user_id is not None:
+            conditions.append(Job.user_id == user_id)
+        if domain is not None:
+            conditions.append(Job.domain == domain)
+        if job_type is not None:
+            conditions.append(Job.type == job_type)
+        return conditions
 
     # -------------------------------------------------------------------------
     #                              CANCEL Jobs
@@ -823,6 +831,169 @@ class JobService:
                 status=JobStatus.CANCELED,
             )
             sess.commit()
+
+    def cancel_many(
+        self,
+        *,
+        user_id: str | None = None,
+        domain: str | None = None,
+        job_type: JobType | None = None,
+    ) -> int:
+        """Cancel the unfinished requests that match, at most `_BULK_LIMIT` at a time."""
+        conditions = self._requests_of(user_id, domain, job_type)
+        conditions.append(sq.col(Job.is_done).is_(False))
+        with ctx.db.session() as sess:
+            job_ids = sess.exec(
+                sq.select(Job.id)
+                .where(*conditions)
+                .order_by(sq.asc(Job.created_at))
+                .limit(_BULK_LIMIT)
+            ).all()
+        for job_id in job_ids:
+            # In this order, or a worker that picks the job up in between is never told to stop
+            self.cancel(job_id, "admin")
+            ctx.scheduler.stop_job(job_id)
+        return len(job_ids)
+
+    # -------------------------------------------------------------------------
+    #                           Retry and reorder
+    # -------------------------------------------------------------------------
+
+    @staticmethod
+    def _failed_lately(hours: int) -> builtins.list[Any]:
+        """Conditions for what failed in the last *hours* and was not tried again since."""
+        return [
+            Job.status == JobStatus.FAILED,
+            sq.col(Job.finished_at) > current_timestamp() - hours * 3600 * 1000,
+            Job.extra["retried_as"].as_string().is_(None),
+        ]
+
+    def retry_failed(
+        self,
+        *,
+        user_id: str | None = None,
+        domain: str | None = None,
+        job_type: JobType | None = None,
+        hours: int = 24,
+    ) -> int:
+        """Make the failed requests that match again, each for the user who made it.
+
+        The limit of a tier on open requests does not hold them back, as an administrator
+        asked for them. A request notes the one that replaced it, and is not taken twice.
+        """
+        conditions = [*self._requests_of(user_id, domain, job_type), *self._failed_lately(hours)]
+        with ctx.db.session() as sess:
+            rows = sess.exec(
+                sq.select(Job, User)
+                .join(User, sq.col(User.id) == sq.col(Job.user_id))
+                .where(*conditions)
+                .order_by(sq.asc(Job.created_at))
+                .limit(_BULK_LIMIT)
+            ).all()
+
+        for job, user in rows:
+            data = {
+                key: value
+                for key, value in job.extra.items()
+                # What the old request did is not what the new one has done
+                if key not in ("email_sent", "retried_as")
+            }
+            if "search_results" in data:
+                data["search_results"] = []
+            created = self._create(
+                user=user,
+                data=data,
+                type=job.type,
+                depends_on=job.depends_on,
+                unlimited=True,
+            )
+            self.update_extra(job.id, {"retried_as": created.id})
+        return len(rows)
+
+    def set_priority(self, job_id: str, priority: JobPriority) -> Job:
+        """Give a request and everything under it another priority."""
+        with ctx.db.session() as sess:
+            sess.exec(
+                sq.update(Job)
+                .where(sq.col(Job.id).in_(select_descendants(job_id, True)))
+                .where(sq.col(Job.is_done).is_(False))
+                .values(priority=priority, updated_at=Job.updated_at)
+            )
+            sess.commit()
+        return self.get(job_id)
+
+    # -------------------------------------------------------------------------
+    #                               Overview
+    # -------------------------------------------------------------------------
+
+    def summary(self, hours: int = 24, limit: int = 20) -> QueueStatus:
+        """What waits and what failed lately, as a whole and by user, source and type."""
+        is_request = sq.col(Job.parent_job_id).is_(None)
+        is_open = sq.col(Job.is_done).is_(False)
+        failed_lately = sq.and_(*self._failed_lately(hours))
+
+        def count(condition: Any) -> Any:
+            return sq.func.coalesce(sq.func.sum(sq.case((condition, 1), else_=0)), 0)
+
+        opened, failed = count(is_open), count(failed_lately)
+
+        def groups(column: Any) -> builtins.list[tuple[Any, int, int]]:
+            rows = sess.exec(
+                sq.select(column, opened, failed)
+                .where(is_request, sq.or_(is_open, failed_lately), sq.col(column).is_not(None))
+                .group_by(column)
+                .order_by(sq.desc(opened), sq.desc(failed))
+                .limit(limit)
+            ).all()
+            return [(key, int(a), int(b)) for key, a, b in rows]
+
+        with ctx.db.session() as sess:
+            pending, active, total_failed = sess.exec(
+                sq.select(
+                    count(sq.and_(is_open, Job.status == JobStatus.PENDING)),
+                    count(sq.and_(is_open, Job.status != JobStatus.PENDING)),
+                    failed,
+                ).where(is_request, sq.or_(is_open, failed_lately))
+            ).one()
+            by_user = groups(Job.user_id)
+            by_domain = groups(Job.domain)
+            by_type = groups(Job.type)
+            users = sess.exec(
+                sq.select(User.id, User.name, User.email).where(
+                    sq.col(User.id).in_([key for key, _, _ in by_user])
+                )
+            ).all()
+
+        names = {id: (name or email, email) for id, name, email in users}
+        return QueueStatus(
+            running=ctx.scheduler.running,
+            paused=ctx.scheduler.paused,
+            held=ctx.scheduler.held,
+            pending=int(pending),
+            active=int(active),
+            failed=int(total_failed),
+            hours=hours,
+            by_user=[
+                QueueGroup(
+                    key=key,
+                    label=names.get(key, (key, None))[0],
+                    detail=names.get(key, (key, None))[1],
+                    open=a,
+                    failed=b,
+                )
+                for key, a, b in by_user
+            ],
+            by_domain=[QueueGroup(key=key, label=key, open=a, failed=b) for key, a, b in by_domain],
+            by_type=[
+                QueueGroup(
+                    key=str(int(key)),
+                    label=JobType(key).name.replace("_", " ").title(),
+                    open=a,
+                    failed=b,
+                )
+                for key, a, b in by_type
+            ],
+        )
 
     # -------------------------------------------------------------------------
     #                            Internal Methods
@@ -892,10 +1063,16 @@ class JobService:
         parent_id: str | None = None,
         depends_on: str | None = None,
         error: str | None = None,
+        unlimited: bool = False,
     ) -> Job:
         with ctx.db.session() as sess:
+            priority: int | None = None
             if parent_id is None:
-                self._ensure_user_access_limit(sess, user)
+                if not unlimited:
+                    self._ensure_user_access_limit(sess, user)
+            else:
+                # Not the one of the tier: an administrator may have given the request another
+                priority = sess.exec(sq.select(Job.priority).where(Job.id == parent_id)).first()
 
             job = Job(
                 type=type,
@@ -903,7 +1080,7 @@ class JobService:
                 user_id=user.id,
                 depends_on=depends_on,
                 parent_job_id=parent_id,
-                priority=ctx.tier.job_priority(user),
+                priority=ctx.tier.job_priority(user) if priority is None else JobPriority(priority),
                 domain=self._resolve_domain(type, data),
             )
             sess.add(job)
