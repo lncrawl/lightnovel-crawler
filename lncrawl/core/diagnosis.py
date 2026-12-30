@@ -111,10 +111,9 @@ def describe(error: BaseException, *, url: str = "", no_browser: str = "") -> st
 def is_over_limit(error: BaseException) -> bool:
     """Whether the site refused for how much it was asked, so that later is worth a try.
 
-    A site can also say so in a page that only its definition understands. The hook then raises
-    an error with a true `over_limit`.
+    A hook raises the same error where the site says so in a page that only its definition reads.
     """
-    return blocking_layer(error) is Layer.BEHAVIOURAL or getattr(error, "over_limit", False) is True
+    return blocking_layer(error) is Layer.BEHAVIOURAL
 
 
 def diagnosis_extra(error: BaseException) -> dict[str, Any]:

@@ -132,8 +132,6 @@ class BaseHandler(ABC):
             # membership, so the message is the explanation.
             return self._set_failure(str(e) or unexpected_message(e), e)
         except Exception as e:
-            if self._is_over_limit(e):
-                return self._hold_off(e)
             action = self.job.type.name.lower().replace("_", " ")
             return self._set_failure(unexpected_message(e, action), e)
 
