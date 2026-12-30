@@ -1,9 +1,11 @@
 from collections.abc import Callable
 import hashlib
+import json
 import types
 from typing import Any
 
 from scraper import extract_base, extract_host
+import yaml
 
 from lncrawl.context import ctx
 from lncrawl.core import Chapter, Crawler, Novel, PageSoup
@@ -63,7 +65,9 @@ def run_crawler_test(
         meta("chapters", f"{len(novel.chapters)}")
 
         section("Novel Data")
-        emit(novel.to_yaml(indent=4, sort_keys=False))
+        # Through JSON, because YAML refuses the text of a tag, which is a kind of `str`
+        data = json.loads(json.dumps(novel.to_dict()))
+        emit(yaml.safe_dump(data, indent=4, sort_keys=False, allow_unicode=True))
         divider()
 
     def show_chapter(chapter: Chapter):
