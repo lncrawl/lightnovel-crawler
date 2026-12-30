@@ -335,7 +335,7 @@ class AppConfig(_Section):
 
     @property
     def github_token(self) -> Annotated[str, Sensitive]:
-        """Github Token.
+        """GitHub Token.
 
         Lets the app open pull requests for sources. Create one at
         github.com/settings/personal-access-tokens.
@@ -402,9 +402,9 @@ class TranslatorConfig(_Section):
 
     @property
     def request_timeout(self) -> int:
-        """Translator Request Timeout (seconds).
+        """Request Timeout.
 
-        Longest wait for one translation. A chapter can take minutes on a slow engine. Default:
+        Seconds to wait for one translation. A chapter can take minutes on a slow engine. Default:
         `900`.
         """
         return int(self._get("request_timeout", 900))
@@ -422,7 +422,7 @@ class CalibreConfig(_Section):
 
     @property
     def command(self) -> str:
-        """Ebook Convert Command.
+        """Local Command.
 
         Name or full path of the local Calibre program that converts books. Default:
         `ebook-convert`.
@@ -435,7 +435,7 @@ class CalibreConfig(_Section):
 
     @property
     def api_enabled(self) -> bool:
-        """Enable Calibre API Service.
+        """Enable API.
 
         Convert books with an `ebook-convert-api` service first, so that Calibre need not be
         installed here. Off by default.
@@ -448,7 +448,7 @@ class CalibreConfig(_Section):
 
     @property
     def api_url(self) -> str:
-        """Calibre API URL.
+        """API URL.
 
         Address of that service, such as `http://calibre-api:8000` in Docker Compose. Default:
         `http://localhost:8182`.
@@ -461,7 +461,7 @@ class CalibreConfig(_Section):
 
     @property
     def api_fallback_to_local(self) -> bool:
-        """Fallback to Local on API Failure.
+        """Local Fallback.
 
         Convert with the local Calibre when the service fails. On by default.
         """
@@ -498,7 +498,7 @@ class DatabaseConfig(_Section):
 
     @property
     def pool_size(self) -> int:
-        """Connection Pool Size.
+        """Pool Size.
 
         Connections kept open. More can help under load. Default: `10`.
         """
@@ -510,7 +510,7 @@ class DatabaseConfig(_Section):
 
     @property
     def pool_timeout(self) -> int:
-        """Pool Connection Timeout.
+        """Pool Timeout.
 
         Seconds to wait for a free connection. Default: `30`.
         """
@@ -522,7 +522,7 @@ class DatabaseConfig(_Section):
 
     @property
     def pool_recycle(self) -> int:
-        """Pool Recycle Interval.
+        """Pool Recycle.
 
         Seconds after which a connection is replaced, before the database drops it. Default:
         `3600`.
@@ -535,7 +535,7 @@ class DatabaseConfig(_Section):
 
     @property
     def connect_timeout(self) -> int:
-        """Database Connect Timeout.
+        """Connect Timeout.
 
         Seconds to wait when connecting to the database. Default: `10`.
         """
@@ -598,7 +598,7 @@ class CrawlerConfig(_Section):
 
     @property
     def ignore_images(self) -> bool:
-        """Ignore Images When Crawling.
+        """Ignore Images.
 
         Download chapters without their pictures. Off by default.
         """
@@ -610,7 +610,7 @@ class CrawlerConfig(_Section):
 
     @property
     def auto_artifacts(self) -> bool:
-        """Auto Create Artifacts.
+        """Auto Artifacts.
 
         Make an e-book when a full download, an update or a full translation finishes, for every
         user. On by default.
@@ -623,7 +623,7 @@ class CrawlerConfig(_Section):
 
     @property
     def fetch_search_results(self) -> bool:
-        """Fetch Novels Found By Search.
+        """Fetch Search Results.
 
         Also fetch every novel that a search by title finds. One search can add hundreds to the
         Novels page. Off by default.
@@ -636,7 +636,7 @@ class CrawlerConfig(_Section):
 
     @property
     def generic_fallback(self) -> bool:
-        """Guess Unsupported Sites.
+        """Unsupported Sites.
 
         Try to read a link of a site that has no crawler. The book **can miss chapters**, so check
         the result. Off by default.
@@ -649,7 +649,7 @@ class CrawlerConfig(_Section):
 
     @property
     def use_archive(self) -> bool:
-        """Read From The Web Archive.
+        """Web Archive.
 
         Read pages from the Wayback Machine, which can rescue a novel from a dead site. The first
         visit to **every** site then gets an old copy. Off by default.
@@ -662,7 +662,7 @@ class CrawlerConfig(_Section):
 
     @property
     def archive_max_age(self) -> float:
-        """Web Archive Maximum Age.
+        """Archive Max Age.
 
         Oldest copy to accept, in seconds. `0` accepts any age. Default: `0`.
         """
@@ -674,7 +674,7 @@ class CrawlerConfig(_Section):
 
     @property
     def max_sessions_per_exit(self) -> int:
-        """Concurrent Requests Per Site.
+        """Requests Per Site.
 
         Requests to one site at a time from one address. More is faster, but gets blocked sooner.
         Default: `2`.
@@ -687,7 +687,7 @@ class CrawlerConfig(_Section):
 
     @property
     def max_attempts(self) -> int:
-        """Attempts Per Request.
+        """Max Attempts.
 
         Tries for one page before giving up. Default: `5`.
         """
@@ -716,7 +716,7 @@ class CrawlerConfig(_Section):
 
     @property
     def impersonate(self) -> str:
-        """Browser Fingerprint.
+        """Fingerprint.
 
         Browser that requests look like, such as `chrome` or `firefox`. Blank lets the crawler
         choose, which is best while a browser solves challenges.
@@ -729,7 +729,7 @@ class CrawlerConfig(_Section):
 
     @property
     def allow_private_addresses(self) -> bool:
-        """Allow Crawling This Machine And Its Network.
+        """Allow Local Network.
 
         Lets **every user** read `localhost` and your network through the crawler. Turn on only if
         you are the only user, or if your VPN or DNS gives sites private addresses. Off by
@@ -764,7 +764,7 @@ class BrowserConfig(_Section):
 
     @property
     def browser_driver(self) -> str:
-        """Challenge Solver Browser.
+        """Browser.
 
         `chrome`, `firefox`, or `auto` for the installed one, Chrome first. If one site refuses
         you, try the other. Default: `auto`.
@@ -777,7 +777,7 @@ class BrowserConfig(_Section):
 
     @property
     def browser_mode(self) -> str:
-        """Challenge Solver Window.
+        """Browser Window.
 
         `auto` starts hidden and opens a window only if that fails, `headless` never opens one,
         `headed` always does. Default: `auto`.
@@ -790,7 +790,7 @@ class BrowserConfig(_Section):
 
     @property
     def browser_tick(self) -> bool:
-        """Tick The Box Of A Challenge.
+        """Tick Challenge Box.
 
         Let the hidden browser press the "Verify you are human" box. Chrome only. On by default.
         """
@@ -802,7 +802,7 @@ class BrowserConfig(_Section):
 
     @property
     def solver_url(self) -> str:
-        """Challenge Solver Service.
+        """Solver Service.
 
         Address of an lncrawl-solver or FlareSolverr that answers challenges in place of the
         browser here, such as `http://solver:8191`. It must reach sites from the same IP address
@@ -822,7 +822,7 @@ class BrowserConfig(_Section):
 
     @property
     def solver_token(self) -> Annotated[str, Sensitive]:
-        """Challenge Solver Service Token.
+        """Solver Token.
 
         Only if the service was started with one.
         """
@@ -834,7 +834,7 @@ class BrowserConfig(_Section):
 
     @property
     def solve_timeout(self) -> float:
-        """Challenge Solve Timeout.
+        """Solve Timeout.
 
         Seconds the browser may spend on one challenge. Default: `90`.
         """
@@ -866,7 +866,7 @@ class ProxyConfig(_Section):
 
     @property
     def allow_fallback_on_proxy_miss(self) -> bool:
-        """Use a Direct Connection Alongside the Proxies.
+        """Direct Connection.
 
         Also use this machine's own address, which goes **ahead of** Tor and datacenter proxies.
         Turn off to keep every request on the proxies. On by default.
@@ -879,7 +879,7 @@ class ProxyConfig(_Section):
 
     @property
     def max_rotations(self) -> int:
-        """Addresses Per Request.
+        """Max Addresses.
 
         Addresses that one page may be tried from. More can spend the whole proxy pool on one
         page. Default: `2`.
@@ -942,7 +942,7 @@ class SchedulerConfig(_Section):
 
     @property
     def runner_reset_interval(self) -> int:
-        """Runner Reset Interval.
+        """Runner Timeout.
 
         Seconds after which a job that is still running counts as stuck and is stopped. Default:
         `14400`.
@@ -988,7 +988,7 @@ class ServerConfig(_Section):
 
     @property
     def base_url(self) -> str:
-        """Server Base URL.
+        """Base URL.
 
         Address where users reach the app, used for the links in emails. Default:
         `http://localhost:8181`.
@@ -1014,7 +1014,7 @@ class ServerConfig(_Section):
 
     @property
     def token_expiry(self) -> int:
-        """JWT Token Expiry.
+        """Token Expiry.
 
         Minutes a sign-in stays valid. Default: `10080`, one week.
         """
@@ -1026,7 +1026,7 @@ class ServerConfig(_Section):
 
     @property
     def session_max_lifetime(self) -> int:
-        """Maximum Session Lifetime.
+        """Session Lifetime.
 
         Minutes after which a user has to sign in again, however active. `0` means never. Default:
         `43200`, 30 days.
@@ -1058,7 +1058,7 @@ class MailConfig(_Section):
 
     @property
     def smtp_enabled(self) -> bool:
-        """Enable SMTP Sending.
+        """Enable SMTP.
 
         Send emails, such as password resets, invitations and job notifications. When off, they
         are skipped. Off by default.
@@ -1119,7 +1119,7 @@ class MailConfig(_Section):
 
     @property
     def smtp_sender(self) -> str:
-        """SMTP Sender Address.
+        """SMTP Sender.
 
         The From address, such as `no-reply@example.com`. Some providers accept only their own.
         """
@@ -1143,7 +1143,7 @@ class MailConfig(_Section):
 
     @property
     def imap_enabled(self) -> bool:
-        """Enable IMAP Inbox Listener.
+        """Enable IMAP.
 
         Watch an inbox, and send an invitation to every sender without an account. Needs the
         username and password below. Off by default.
@@ -1237,7 +1237,7 @@ class PythonLanguageServerConfig(_Section):
 
     @property
     def enabled(self) -> bool:
-        """LSP Server Enabled.
+        """Enable LSP.
 
         Code help for Python crawlers in the source editor. Needs the `lsp` extra. Off by default.
         """
@@ -1249,7 +1249,7 @@ class PythonLanguageServerConfig(_Section):
 
     @property
     def host(self) -> str:
-        """LSP Server Host.
+        """Host.
 
         Address to listen on in `tcp` mode. `0.0.0.0` lets other machines in. Default:
         `127.0.0.1`.
@@ -1262,7 +1262,7 @@ class PythonLanguageServerConfig(_Section):
 
     @property
     def port(self) -> int:
-        """LSP Server Port.
+        """Port.
 
         `0` picks a free one. Default: `0`.
         """
@@ -1274,7 +1274,7 @@ class PythonLanguageServerConfig(_Section):
 
     @property
     def max_sessions(self) -> int:
-        """LSP Max Simultaneous Sessions.
+        """Max Sessions.
 
         Editors served at once. Each starts a process. Default: `3`.
         """
@@ -1286,7 +1286,7 @@ class PythonLanguageServerConfig(_Section):
 
     @property
     def idle_timeout(self) -> int:
-        """LSP Idle Timeout (seconds).
+        """Idle Timeout.
 
         Seconds until an unused session is closed. Default: `1800`.
         """

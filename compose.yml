@@ -70,7 +70,8 @@ services:
     profiles: ["solver"]
     restart: unless-stopped
     ports:
-      - "127.0.0.1:6080:6080"
+      - "6080:6080"
+      - "8191:8191"
     environment:
       TZ: ${TZ:-UTC}
       SOLVER_WINDOW: ${SOLVER_WINDOW:-0}

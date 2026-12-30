@@ -149,7 +149,7 @@ class ScraperService:
                 # Written straight into config.json or the environment, past the setter
                 logger.warning("The solver service address in the settings is not a web address")
                 self._no_browser = (
-                    "Challenge Solver Service is not a web address."
+                    "Solver Service is not a web address."
                     " Correct it in the browser settings, or clear it to use a browser installed here."
                 )
                 return None
@@ -183,7 +183,7 @@ class ScraperService:
             if wanted == "chrome":
                 logger.info("No Chrome executable found; challenges will not be solved")
                 self._no_browser = (
-                    "Challenge Solver Browser is set to chrome, and Chrome is not installed."
+                    "Browser is set to chrome, and Chrome is not installed."
                     " Install it and restart lncrawl, or choose auto in the browser settings."
                 )
                 return None
@@ -198,7 +198,7 @@ class ScraperService:
             logger.info("The websockets package is missing; challenges will not be solved")
             if wanted == "firefox":
                 self._no_browser = (
-                    "Challenge Solver Browser is set to firefox, and the Python package websockets"
+                    "Browser is set to firefox, and the Python package websockets"
                     " that Firefox needs is missing. Install it and restart lncrawl, or choose auto"
                     " in the browser settings."
                 )
@@ -212,7 +212,7 @@ class ScraperService:
         logger.info("No browser executable found; challenges will not be solved")
         if wanted == "firefox":
             self._no_browser = (
-                "Challenge Solver Browser is set to firefox, and Firefox is not installed."
+                "Browser is set to firefox, and Firefox is not installed."
                 " Install it and restart lncrawl, or choose auto in the browser settings."
             )
         else:

@@ -9,10 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - **A request shows how far an e-book is while it is being made**, such as `pdf: Rendered 151 of 754 files`. It stood at 0% until the file was ready. For the formats made by Calibre through its API this needs `ebook-convert-api` 0.4.0 or newer.
+- **The settings page has a search box.** It finds a setting in every panel by its name, its description or its key in `config.json`.
 
 ### Changed
 
-- **The backend settings are easier to read.** The browser, proxy and scheduler settings have sections of their own instead of being among the crawler settings, related settings are next to each other, and every description is one to three short sentences. Nothing you have set changes, and `lncrawl config` still has them under `crawler`.
+- **The backend settings are easier to read.** The browser, proxy and scheduler settings have sections of their own instead of being among the crawler settings, related settings are next to each other, and names and descriptions are short. **Challenge Solver Service**, for example, is now **Solver Service** in the browser settings. Nothing you have set changes, and `lncrawl config` still has them under `crawler`.
 
 ### Fixed
 

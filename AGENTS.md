@@ -183,11 +183,12 @@ Recipes: **`output-and-translation` skill**.
 
 [lncrawl/config.py](lncrawl/config.py): typed config — `_Section` subclasses exposing
 `@property` getter/setter pairs over a JSON-persisted store; property docstrings surface in
-the admin settings UI, so keep them to one or two short sentences and explain the rest in a
-comment. The page keeps the order of definition. `browser`, `proxy` and `scheduler` are sections
-of their own but are saved under `crawler`, so a key must be unique across the four. Secrets are marked
-`Annotated[..., Sensitive]` and redacted in the admin API. Data dir: `LNCRAWL_DATA_PATH` env
-var, else the platform app dir; `DATABASE_URL` and `LNCRAWL_CONFIG` override DB and config
+the admin settings UI. Give the first line, the name, two or three words and leave out what the
+section already says. Keep the rest to one or two short sentences, and explain more in a comment.
+The page keeps the order of definition. `browser`, `proxy` and `scheduler` are sections of
+their own but are saved under `crawler`, so a key must be unique across the four. Secrets are
+marked `Annotated[..., Sensitive]` and redacted in the admin API. Data dir: `LNCRAWL_DATA_PATH`
+env var, else the platform app dir; `DATABASE_URL` and `LNCRAWL_CONFIG` override DB and config
 file; `.env` is auto-loaded.
 
 ## Conventions
