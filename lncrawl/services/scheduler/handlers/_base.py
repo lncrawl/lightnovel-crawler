@@ -8,7 +8,7 @@ from typing import Any
 from scraper import extract_host, failure_kind
 
 from ....context import ctx
-from ....core.diagnosis import describe, diagnosis_extra, is_over_limit
+from ....core.diagnosis import describe, diagnosis_extra, over_limit
 from ....dao import Job, JobStatus
 from ....exceptions import AbortedException, LNException, ScraperErrorGroup
 from ....utils.error_tools import full_traceback, unexpected_message
@@ -96,7 +96,7 @@ class BaseHandler(ABC):
     def _set_failure(
         self,
         error: str = "",
-        err_source: Exception | None = None,
+        err_source: BaseException | None = None,
         **extra: Any,
     ) -> bool:
         if err_source is not None:
@@ -124,26 +124,27 @@ class BaseHandler(ABC):
         except HandlerException as e:
             return self._set_failure(e.message, e)
         except ScraperErrorGroup as e:
-            if self._is_over_limit(e):
-                return self._hold_off(e)
+            if limit := self._limit_behind(e):
+                return self._hold_off(limit)
             return self._set_diagnosed(e)
         except LNException as e:
             # Raised on purpose and worded for a reader, such as a chapter that needs a
             # membership, so the message is the explanation.
             return self._set_failure(str(e) or unexpected_message(e), e)
         except Exception as e:
+            if limit := self._limit_behind(e):
+                return self._hold_off(limit)
             action = self.job.type.name.lower().replace("_", " ")
             return self._set_failure(unexpected_message(e, action), e)
 
-    def _is_over_limit(self, error: Exception) -> bool:
-        """Whether the source of this job was asked too much, and not another host with its images."""
+    def _limit_behind(self, error: Exception) -> BaseException | None:
+        """The refusal of the source of this job for asking too much, not of a host of its images."""
         domain = self.job.domain
-        if not domain or not is_over_limit(error):
-            return False
-        host = extract_host(getattr(error, "url", "") or "")
-        return not host or host == domain or host.endswith(f".{domain}")
+        limit = over_limit(error) if domain else None
+        host = extract_host(getattr(limit, "url", "") or "")
+        return limit if not host or host == domain or host.endswith(f".{domain}") else None
 
-    def _hold_off(self, error: Exception | None = None) -> bool:
+    def _hold_off(self, error: BaseException | None = None) -> bool:
         """Leave the job until its source may be asked again, or fail it where that is no use.
 
         A job that is left is picked up again like one that a restart interrupted.

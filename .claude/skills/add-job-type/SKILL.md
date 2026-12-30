@@ -69,9 +69,10 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
   `runner_cooldown`, or until a claim is released (`_idle_until`). The artifact worker sees only `JobType.ARTIFACT`; general runners
   see everything else.
 - A source whose site says it was asked too much is paused (`ctx.pauses`, in memory): a scraper error of
-  the behavioural layer on its own host, which a hook raises too. The lengths are ours, never
-  the site's `Retry-After`. Jobs for which `JobService.can_wait` is true stay open and are left out
-  by `_pending`; the others are claimed only to fail with the reason. A new type that hits a source
+  the behavioural layer on its own host, or an error with one behind it (`over_limit` in
+  `core/diagnosis.py`). A hook raises the same error. The lengths are ours, never the site's
+  `Retry-After`. Jobs for which `JobService.can_wait` is true stay open and are left out by
+  `_pending`; the others are claimed only to fail with the reason. A new type that hits a source
   and may wait goes into `_PATIENT_JOB_TYPES`.
 - Cancel = set the claim's `Event` (in-memory) + mark the job and its descendants CANCELED in
   DB (`ctx.jobs.cancel`). `reset_stale` re-signals claims older than the configured max age.
