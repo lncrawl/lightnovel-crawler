@@ -3,10 +3,10 @@ revision = 5
 requires-python = ">=3.11.5"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
-    "python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy'",
+    "python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
     "python_full_version < '3.14' and platform_python_implementation == 'PyPy'",
 ]
 
@@ -1025,7 +1025,7 @@ requires-dist = [
     { name = "imap-tools", specifier = ">=1.10.0" },
     { name = "jinja2", specifier = ">=3.1.0" },
     { name = "lncrawl-scraper", extras = ["all"], specifier = ">=1.18.0,<2" },
-    { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.6,<1" },
+    { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.6.2,<1" },
     { name = "lncrawl-translator", specifier = ">=0.4.2" },
     { name = "lxml", specifier = ">=5.4.0,<7.0.0" },
     { name = "pillow", specifier = ">=10.0.0" },
@@ -1088,7 +1088,7 @@ all = [
 
 [[package]]
 name = "lncrawl-sourcelib"
-version = "0.6.1"
+version = "0.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1100,9 +1100,9 @@ dependencies = [
     { name = "regex" },
     { name = "soupsieve" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d4/1f/8b19eb1c45dcbb77d2c4fa87a77259dd399d5597b42a79a335fccfdf642e/lncrawl_sourcelib-0.6.1.tar.gz", hash = "sha256:30ea911e8e96420e8a8bbf59b6715bc79c874d6c3b907ba239d4fda107ce6bf7", size = 347819, upload-time = "2026-12-29T15:39:31.757Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3e/af/80c20272bba30054b5466b16f49ceb64052ef4488e6190813963b637cee2/lncrawl_sourcelib-0.6.2.tar.gz", hash = "sha256:69ba4b6d41b71d082cb66c917a9440dc6b524185ddce26370d9bdc5406dcee0e", size = 349495, upload-time = "2026-12-30T02:29:07.201Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/49/30bb1b8ac8197c0ddecf76efee875a5cf6b7180208d298a8cf0cdd828469/lncrawl_sourcelib-0.6.1-py3-none-any.whl", hash = "sha256:cf03339f5a30e94463498720e63ce09c2b8bdefd2c40ed61a3e6156e1c067780", size = 126253, upload-time = "2026-12-29T15:39:30.632Z" },
+    { url = "https://files.pythonhosted.org/packages/de/90/83dc6b6ffc7ab20ec0119f6d3d5b3150fe633065b3e9c3a9e470758f9fc3/lncrawl_sourcelib-0.6.2-py3-none-any.whl", hash = "sha256:4779581f6fe225610d17de57eb56da28b879124db86f021a1fc7f08ce3d32900", size = 127205, upload-time = "2026-12-30T02:29:05.887Z" },
 ]
 
 [package.optional-dependencies]
