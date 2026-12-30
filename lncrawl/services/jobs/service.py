@@ -810,7 +810,7 @@ class JobService:
         if limit is not None:
             active = self._get_active_job_count(sess, user.id)
             if active >= limit:
-                raise ServerErrors.job_limit_reached.with_extra(active)
+                raise ctx.tier.job_limit_reached(user, active)
 
         search_limit = ctx.tier.max_active_search_jobs(user)
         if search_limit is not None:
@@ -823,7 +823,7 @@ class JobService:
                 ],
             )
             if active >= search_limit:
-                raise ServerErrors.search_job_limit_reached.with_extra(active)
+                raise ctx.tier.search_job_limit_reached(user, active)
 
     def _resolve_domain(self, type: JobType, data: dict) -> str | None:
         """Resolve the single source domain for throttled crawl jobs (else None)."""

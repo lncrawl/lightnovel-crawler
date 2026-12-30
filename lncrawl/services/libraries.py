@@ -166,7 +166,7 @@ class LibraryService:
                     .where(Library.user_id == user.id)
                 )
                 if count and count >= limit:
-                    raise ServerErrors.library_limit_reached
+                    raise ctx.tier.library_limit_reached(user, count)
 
             library = Library(
                 user_id=user.id,
@@ -349,8 +349,9 @@ class LibraryService:
                 raise ServerErrors.no_such_novel
 
             limit = ctx.tier.max_novels_per_library(user)
-            if limit is not None and library.extra.get("novel_count", 0) >= limit:
-                raise ServerErrors.novel_limit_reached
+            count = library.extra.get("novel_count", 0)
+            if limit is not None and count >= limit:
+                raise ctx.tier.novel_limit_reached(user, count)
 
             existing = sess.scalar(
                 sq.select(LibraryNovel).where(

@@ -44,11 +44,11 @@ def _ensure_replay_allowed(user: User, job: Job) -> None:
         if not ctx.tier.translation_enabled(user):
             raise ServerErrors.tier_not_allowed
         if job.type in _BATCH_TRANSLATIONS and not ctx.tier.batch_translation_enabled(user):
-            raise ServerErrors.tier_not_allowed
+            raise ctx.tier.batch_translation_refused(user)
     elif job.type in (JobType.ARTIFACT, JobType.ARTIFACT_BATCH):
         formats = job.extra.get("formats") or [job.extra.get("format")]
         if not ctx.tier.enabled_formats(user).issuperset(formats):
-            raise ServerErrors.tier_not_allowed
+            raise ctx.tier.formats_refused(user, formats)
     elif job.type == JobType.FULL_NOVEL_BATCH and not ctx.tier.full_novel_batch_allowed(user):
         raise ServerErrors.full_novel_not_allowed
 
@@ -256,7 +256,7 @@ def translate_novels(
         raise ServerErrors.no_novels_to_download
     # Full-novel translation and multi-novel batches fan out into many chapters.
     if (body.full or len(novel_ids) > 1) and not ctx.tier.batch_translation_enabled(user):
-        raise ServerErrors.tier_not_allowed
+        raise ctx.tier.batch_translation_refused(user)
     if len(novel_ids) == 1:
         return ctx.jobs.translate_novel(user, novel_ids[0], body.language, full=body.full)
     return ctx.jobs.translate_many_novels(user, *novel_ids, language=body.language, full=body.full)
@@ -276,7 +276,7 @@ def translate_volumes(
         raise ServerErrors.no_volumes_to_download
     # Any volume translation fans out into every chapter it contains.
     if not ctx.tier.batch_translation_enabled(user):
-        raise ServerErrors.tier_not_allowed
+        raise ctx.tier.batch_translation_refused(user)
     if len(volume_ids) == 1:
         return ctx.jobs.translate_volume(user, volume_ids[0], body.language)
     return ctx.jobs.translate_many_volumes(user, *volume_ids, language=body.language)
@@ -295,7 +295,7 @@ def translate_chapters(
     if not chapters:
         raise ServerErrors.no_chapters_to_download
     if len(chapters) > 1 and not ctx.tier.batch_translation_enabled(user):
-        raise ServerErrors.tier_not_allowed
+        raise ctx.tier.batch_translation_refused(user)
     if len(chapters) == 1:
         return ctx.jobs.translate_chapter(user, chapters[0], body.language)
     return ctx.jobs.translate_many_chapters(user, *chapters, language=body.language)

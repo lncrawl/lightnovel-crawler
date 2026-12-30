@@ -22,10 +22,18 @@ E = TypeVar("E", bound=BaseException)
 class ServerError(HTTPException, LNException):
     def __init__(self, _status=400, *args, **kwargs) -> None:
         self.extra: str | None = None
+        self.upgrade: dict[str, int] | None = None
         super().__init__(_status, *args, **kwargs)
 
     def with_extra(self, extra: Any) -> "ServerError":
         self.extra = str(extra).strip()
+        return self
+
+    def with_upgrade(self, tier: int, needs: int) -> "ServerError":
+        """Say that a higher tier would not have met this: the one the user has, and the
+        lowest one that is enough. The web app offers the upgrade when it reads this.
+        """
+        self.upgrade = {"tier": int(tier), "needs": int(needs)}
         return self
 
     def __str__(self) -> str:
@@ -47,13 +55,16 @@ class ServerError(HTTPException, LNException):
         return f"{self}\n{stack}".strip()
 
     def to_response(self):
+        content: dict[str, Any] = {
+            "error": self.detail,
+            "detail": self.extra,
+        }
+        if self.upgrade:
+            content["upgrade"] = self.upgrade
         return JSONResponse(
             status_code=self.status_code,
             headers=self.headers,
-            content={
-                "error": self.detail,
-                "detail": self.extra,
-            },
+            content=content,
         )
 
 

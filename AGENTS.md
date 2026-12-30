@@ -72,11 +72,15 @@ each other the same way).
   — every quota/permission check goes through `ctx.tier.<check>(user)`; limits are per-tier
   class dicts where `None` means unlimited. A user has the higher of `tier`, which an
   administrator gave, and `sponsor_tier` (`tier_of`), so never read `user.tier` for a limit.
-  The numbers of `UserTier` are not its order: compare with `rank`. **`ctx.sponsors`**
-  (`SponsorService`, [services/sponsors.py](lncrawl/services/sponsors.py)) — a user connects a
-  GitHub account by signing in to the OAuth app of the `sponsor` settings, and a thread reads
-  the sponsors of the account there with an owner's token and writes `sponsor_tier`. It never
-  touches `tier`, and changes nothing when GitHub does not answer. **`ctx.github_login`**
+  The numbers of `UserTier` are not its order: compare with `rank`. A refusal for the tier is
+  built there too (`job_limit_reached`, `formats_refused`, ...) and not raised from
+  `ServerErrors` directly: it carries `upgrade: {tier, needs}`, the lowest tier that would
+  allow it, which the web app reads from any response to open its upgrade dialog.
+  **`ctx.sponsors`** (`SponsorService`, [services/sponsors.py](lncrawl/services/sponsors.py))
+  — a user connects a GitHub account by signing in to the OAuth app of the `sponsor`
+  settings, and a thread reads the sponsors of the account there with an owner's token and
+  writes `sponsor_tier`. It never touches `tier`, and changes nothing when GitHub does not
+  answer. **`ctx.github_login`**
   (`GithubLoginService`, [services/github_login.py](lncrawl/services/github_login.py)) — the
   login with GitHub, by the same OAuth app. It finds the user a GitHub account is connected
   to, or the one with the same email address when both sides have confirmed it, and never

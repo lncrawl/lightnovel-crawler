@@ -1,6 +1,10 @@
+from collections.abc import Callable, Iterable
+from typing import Any
+
 from ..context import ctx
 from ..dao import User
 from ..enums import JobPriority, OutputFormat, UserTier
+from ..exceptions import ServerError, ServerErrors
 
 _BASIC_FORMATS = frozenset(
     [
@@ -141,3 +145,54 @@ class AccessManager:
 
     def search_can_fetch_novel_metadata(self, user: User) -> bool:
         return ctx.config.crawler.fetch_search_results
+
+    # ------------------------------------------------------------------ #
+    # What to raise when a check above says no. Each names the lowest tier that would
+    # have been enough, if there is one, so that the web app can offer it.
+    # ------------------------------------------------------------------ #
+
+    def job_limit_reached(self, user: User, active: int) -> ServerError:
+        error = ServerErrors.job_limit_reached.with_extra(active)
+        return self._with_upgrade(user, error, lambda t: _fits(self._MAX_ACTIVE_JOBS[t], active))
+
+    def search_job_limit_reached(self, user: User, active: int) -> ServerError:
+        error = ServerErrors.search_job_limit_reached.with_extra(active)
+        return self._with_upgrade(
+            user, error, lambda t: _fits(self._MAX_ACTIVE_SEARCH_JOBS[t], active)
+        )
+
+    def library_limit_reached(self, user: User, count: int) -> ServerError:
+        error = ServerErrors.library_limit_reached.with_extra(count)
+        return self._with_upgrade(user, error, lambda t: _fits(self._MAX_LIBRARIES[t], count))
+
+    def novel_limit_reached(self, user: User, count: int) -> ServerError:
+        error = ServerErrors.novel_limit_reached.with_extra(count)
+        return self._with_upgrade(
+            user, error, lambda t: _fits(self._MAX_NOVELS_PER_LIBRARY[t], count)
+        )
+
+    def batch_translation_refused(self, user: User) -> ServerError:
+        error = ServerErrors.tier_not_allowed.with_extra("Translating many chapters at once")
+        return self._with_upgrade(user, error, lambda t: self._BATCH_TRANSLATION_ENABLED[t])
+
+    def formats_refused(self, user: User, formats: Iterable[Any]) -> ServerError:
+        wanted = set(formats)
+        error = ServerErrors.tier_not_allowed.with_extra("This e-book format")
+        return self._with_upgrade(user, error, lambda t: self._ENABLED_FORMATS[t] >= wanted)
+
+    def _with_upgrade(
+        self,
+        user: User,
+        error: ServerError,
+        enough: Callable[[UserTier], bool],
+    ) -> ServerError:
+        have = self.tier_of(user)
+        for tier in sorted(UserTier, key=lambda t: t.rank):
+            if tier.rank > have.rank and enough(tier):
+                return error.with_upgrade(have, tier)
+        return error
+
+
+def _fits(limit: int | None, count: int) -> bool:
+    """Whether one more is allowed where there are *count* and at most *limit*."""
+    return limit is None or count < limit
