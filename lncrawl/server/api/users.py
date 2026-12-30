@@ -2,7 +2,7 @@ from fastapi import APIRouter, Body, Path, Query, Response, Security
 from fastapi.security import HTTPAuthorizationCredentials
 
 from ...context import ctx
-from ...dao import User
+from ...dao import User, UserTier
 from ...exceptions import ServerErrors
 from ..models import CreateRequest, Paginated, UpdateRequest, UserActivityStats
 from ..security import bearer_auth, ensure_user, keep_signed_in
@@ -19,6 +19,12 @@ def list_users(
     referrer: str | None = Query(None),
     is_verified: bool | None = Query(None),
     is_active: bool | None = Query(None),
+    tier: UserTier | None = Query(
+        None, description="The tier a user has, with what a sponsorship gives"
+    ),
+    is_sponsor: bool | None = Query(
+        None, description="Whether a sponsorship gives the user a tier"
+    ),
 ) -> Paginated[User]:
     return ctx.users.list(
         offset,
@@ -27,6 +33,8 @@ def list_users(
         referrer=referrer,
         is_verified=is_verified,
         is_active=is_active,
+        tier=tier,
+        is_sponsor=is_sponsor,
     )
 
 

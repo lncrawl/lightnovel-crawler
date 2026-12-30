@@ -332,7 +332,14 @@ class UserService:
         is_verified: bool | None = None,
         is_active: bool | None = None,
         referrer: str | None = None,
+        tier: UserTier | None = None,
+        is_sponsor: bool | None = None,
     ) -> Paginated[User]:
+        """Users, oldest first.
+
+        *tier* is the tier a user has, the higher of the administrator's and the
+        sponsorship's. *is_sponsor* tells those a sponsorship gives a tier from the rest.
+        """
         with ctx.db.session() as sess:
             stmt = sq.select(User)
             cnt = sq.select(sq.func.count()).select_from(User)
@@ -358,6 +365,22 @@ class UserService:
                 conditions.append(sq.col(User.is_verified).is_(is_verified))
             if is_active is not None:
                 conditions.append(sq.col(User.is_active).is_(is_active))
+            if tier is not None:
+                # The numbers are not the order, so "not higher" is a list of tiers
+                not_higher = [t for t in UserTier if t.rank <= tier.rank]
+                given, sponsored = sq.col(User.tier), sq.col(User.sponsor_tier)
+                conditions.append(
+                    sq.or_(
+                        sq.and_(
+                            given == tier,
+                            sq.or_(sponsored.is_(None), sponsored.in_(not_higher)),
+                        ),
+                        sq.and_(sponsored == tier, given.in_(not_higher)),
+                    )
+                )
+            if is_sponsor is not None:
+                sponsored = sq.col(User.sponsor_tier)
+                conditions.append(sponsored.is_not(None) if is_sponsor else sponsored.is_(None))
 
             if conditions:
                 cnt = cnt.where(*conditions)
