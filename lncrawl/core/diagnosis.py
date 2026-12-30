@@ -108,12 +108,21 @@ def describe(error: BaseException, *, url: str = "", no_browser: str = "") -> st
     return "\n".join(parts)
 
 
-def is_over_limit(error: BaseException) -> bool:
-    """Whether the site refused for how much it was asked, so that later is worth a try.
+def over_limit(error: BaseException) -> BaseException | None:
+    """The refusal in *error* or behind it that is for how much the site was asked, if any.
 
     A hook raises the same error where the site says so in a page that only its definition reads.
+    A definition that knows several addresses for a page has the refusal of each as the cause of
+    its own error.
     """
-    return blocking_layer(error) is Layer.BEHAVIOURAL
+    layer = blocking_layer(error)
+    if layer is not None:
+        return error if layer is Layer.BEHAVIOURAL else None
+    if isinstance(error, BaseExceptionGroup):
+        causes = error.exceptions
+    else:
+        causes = (error.__cause__,) if error.__cause__ else ()
+    return next((found for cause in causes if (found := over_limit(cause))), None)
 
 
 def diagnosis_extra(error: BaseException) -> dict[str, Any]:
