@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Basic is now Reader, Premium is Bookworm and VIP is Sage, each with the limits it had. Collector and Scholar are new, in between.
+- **Updated** `lncrawl-scraper` to 1.19.0, or newer. A page that a browser opened without finding the element its source waits for now says what the page did hold.
 
 ### Fixed
 
