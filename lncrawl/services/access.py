@@ -6,24 +6,29 @@ from ..dao import User
 from ..enums import JobPriority, OutputFormat, UserTier
 from ..exceptions import ServerError, ServerErrors
 
+# What Calibre converts starts at BOOKWORM, so nothing here may need it.
 _BASIC_FORMATS = frozenset(
     [
         OutputFormat.json,
         OutputFormat.epub,
     ]
 )
-_COMMON_FORMATS = frozenset(
+# Only what is light to convert. PDF takes about six times the CPU and four times the memory
+# of these, and DOCX is next: on a long novel it needs up to twice their memory.
+_LIGHT_FORMATS = frozenset(
     [
         OutputFormat.json,
         OutputFormat.epub,
         OutputFormat.text,
-        OutputFormat.mobi,
-        OutputFormat.docx,
-        OutputFormat.fb2,
         OutputFormat.azw3,
-        OutputFormat.lit,
-        OutputFormat.pdb,
+        OutputFormat.kepub,
         OutputFormat.tcr,
+        OutputFormat.pdb,
+        OutputFormat.lit,
+        OutputFormat.lrf,
+        OutputFormat.pmlz,
+        OutputFormat.snb,
+        OutputFormat.htmlz,
     ]
 )
 _ALL_FORMATS = frozenset(OutputFormat)
@@ -96,7 +101,7 @@ class AccessManager:
     }
     _ENABLED_FORMATS = {
         UserTier.READER: _BASIC_FORMATS,
-        UserTier.BOOKWORM: _COMMON_FORMATS,
+        UserTier.BOOKWORM: _LIGHT_FORMATS,
         UserTier.COLLECTOR: _ALL_FORMATS,
         UserTier.SCHOLAR: _ALL_FORMATS,
         UserTier.SAGE: _ALL_FORMATS,
@@ -116,6 +121,12 @@ class AccessManager:
 
     def enabled_formats(self, user: User) -> frozenset[OutputFormat]:
         return self._ENABLED_FORMATS[self.tier_of(user)]
+
+    def format_needs(self, user: User, format: OutputFormat) -> UserTier | None:
+        """The lowest tier that has *format*, or nothing when the tier of *user* has it."""
+        if format in self.enabled_formats(user):
+            return None
+        return self._lowest_tier(user, lambda t: format in self._ENABLED_FORMATS[t])
 
     def full_novel_batch_allowed(self, user: User) -> bool:
         return self._FULL_NOVEL_BATCH_ALLOWED[self.tier_of(user)]
@@ -186,11 +197,18 @@ class AccessManager:
         error: ServerError,
         enough: Callable[[UserTier], bool],
     ) -> ServerError:
+        needs = self._lowest_tier(user, enough)
+        if needs is None:
+            return error
+        return error.with_upgrade(self.tier_of(user), needs)
+
+    def _lowest_tier(self, user: User, enough: Callable[[UserTier], bool]) -> UserTier | None:
+        """The lowest tier above the one of *user* that is *enough*, if there is one."""
         have = self.tier_of(user)
         for tier in sorted(UserTier, key=lambda t: t.rank):
             if tier.rank > have.rank and enough(tier):
-                return error.with_upgrade(have, tier)
-        return error
+                return tier
+        return None
 
 
 def _fits(limit: int | None, count: int) -> bool:

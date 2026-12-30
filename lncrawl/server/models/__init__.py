@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from .activity import UserActivityStats
     from .announcement import AnnouncementCreateRequest, AnnouncementUpdateRequest
+    from .artifact import FormatAccess
     from .config import ConfigProperty, ConfigSection, ConfigUpdateRequest
     from .crawler import (
         BrowserLogin,
@@ -109,6 +110,8 @@ __all__ = [
     # announcement
     "AnnouncementCreateRequest",
     "AnnouncementUpdateRequest",
+    # artifact
+    "FormatAccess",
     # app config
     "ConfigProperty",
     "ConfigSection",
@@ -213,6 +216,7 @@ _LAZY: dict[str, str] = {
     "UserActivityStats": ".activity",
     "AnnouncementCreateRequest": ".announcement",
     "AnnouncementUpdateRequest": ".announcement",
+    "FormatAccess": ".artifact",
     "ConfigProperty": ".config",
     "ConfigSection": ".config",
     "ConfigUpdateRequest": ".config",

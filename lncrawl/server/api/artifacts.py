@@ -2,7 +2,7 @@ from fastapi import APIRouter, Path, Query, Security
 
 from ...context import ctx
 from ...dao import Artifact, LanguageCode, OutputFormat, User
-from ..models import Paginated
+from ..models import FormatAccess, Paginated
 from ..security import ensure_user
 
 # The root router
@@ -41,6 +41,18 @@ def get_enabled_formats(
     user: User = Security(ensure_user),
 ) -> list[OutputFormat]:
     return sorted(ctx.tier.enabled_formats(user))
+
+
+@router.get("/formats", summary="Returns all formats, and the tier to have for those not enabled")
+def get_formats(
+    user: User = Security(ensure_user),
+) -> list[FormatAccess]:
+    # A format that this server cannot make is not offered for a higher tier
+    formats = ctx.tier.enabled_formats(user) | ctx.binder.available_formats
+    return [
+        FormatAccess(format=format, needs=ctx.tier.format_needs(user, format))
+        for format in sorted(formats)
+    ]
 
 
 @router.get(

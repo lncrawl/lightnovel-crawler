@@ -207,6 +207,8 @@ def make_artifacts(
 ) -> Job:
     formats = list(set(body.formats) & ctx.tier.enabled_formats(user))
     if len(formats) == 0:
+        if body.formats:
+            raise ctx.tier.formats_refused(user, body.formats)
         raise ServerErrors.no_artifacts_to_create
     if body.volume is not None:
         # validate the volume exists for this novel (raises if not found)

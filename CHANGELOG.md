@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A sponsorship on GitHub gives a tier on the server**, by its monthly amount and for as long as it lasts. Users connect their GitHub account on the Account page. A tier given by an administrator stays as it is. It is off until the new **Sponsorship** settings are filled in.
 - **Users can sign in with GitHub** once the OAuth app of the **Sponsorship** settings is filled in. It finds the user by the connected GitHub account, or by an email address that is verified both here and on GitHub. It does not create accounts.
 - **Reaching a limit of a tier shows the tier that lifts it**, with its monthly amount and a link to become a sponsor, on servers where a sponsorship gives a tier.
+- **Make Artifact lists every e-book format** that the server can make. The ones above the tier of the user are marked, and a click on one offers the upgrade.
 - **The Users page can be filtered by tier and by sponsorship**, and marks each user whose sponsorship gives them a tier.
 - **The source editor has more tools for writing and repairing a definition.** **Fields** shows what each field found, **Page** tries selectors, **Search** tries the search, **Bases** finds the template that reads a site, **Merged** adds what comes from the base, and **Health** tells what stands between the server and the site.
 - **A finished request can be deleted** by the user who made it and by an administrator. An administrator can also delete all that match the filters of the Requests page, 500 at a time.
@@ -26,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **The server no longer cleans up on its own.** An administrator starts the cleanup on the Storage page, which lists what each part would take now and how it went last. It never touches the files of a novel, and now really deletes deactivated accounts. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone, so a server that relied on the limit has to be looked after there.
 - **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP, each with the limits it had.
+- **DOCX files start at the Collector tier**, as PDF files do. These two take the most CPU and memory to make. Bookworm, which was Premium, had DOCX before.
 - **Updated** `lncrawl-scraper` to 1.19.0 and `lncrawl-sourcelib` to 0.6.4, or newer. A page without the element its source waits for now says what it did hold.
 
 ### Fixed
