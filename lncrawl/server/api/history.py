@@ -51,6 +51,21 @@ def mark_as_unread_from(
     return ctx.history.remove_from(user.id, chapter_id)
 
 
+@router.delete("/novel/{novel_id}", summary="Forget what the current user has read of a novel")
+def remove_novel_from_history(
+    user: User = Security(ensure_user),
+    novel_id: str = Path(),
+) -> bool:
+    return ctx.history.remove_novel(user.id, novel_id)
+
+
+@router.delete("", summary="Forget everything the current user has read. Returns how many novels")
+def clear_read_history(
+    user: User = Security(ensure_user),
+) -> int:
+    return ctx.history.clear(user.id)
+
+
 @router.get("/by-novel", summary="Return history by novel id")
 def get_read_history_by_novels(
     user: User = Security(ensure_user),
