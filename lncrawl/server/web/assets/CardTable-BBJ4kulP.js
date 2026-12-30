@@ -1,1 +1,0 @@
-import{$ as e,xt as t}from"./vendor-antd-CCHtjK8q.js";import{h as n}from"./vendor-react-Cfhj485X.js";var r={card:`_card_90h0h_1`},i=n(),a=({title:n,extra:a,children:o})=>i.jsx(e,{title:n,extra:a,className:r.card,styles:{body:{padding:0,overflow:`hidden`}},children:i.jsx(t,{theme:{components:{Table:{headerBorderRadius:0}}},children:o})});export{a as t};

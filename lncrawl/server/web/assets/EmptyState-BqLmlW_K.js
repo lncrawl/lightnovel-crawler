@@ -1,0 +1,1 @@
+import{R as e,mt as t}from"./vendor-antd-CCHtjK8q.js";import{h as n}from"./vendor-react-Cfhj485X.js";var r=n(),i=({description:n,children:i})=>r.jsx(e,{align:`center`,justify:`center`,style:{padding:`48px 16px`},children:r.jsx(t,{image:t.PRESENTED_IMAGE_SIMPLE,description:n,children:i})});export{i as t};

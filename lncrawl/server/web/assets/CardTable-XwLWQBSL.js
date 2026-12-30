@@ -1,0 +1,1 @@
+import{t}from"./SectionCard-BSefa7DU.js";import{xt as e}from"./vendor-antd-CCHtjK8q.js";import{h as n}from"./vendor-react-Cfhj485X.js";var r={card:`_card_1v1q9_1`},i=n(),a=({icon:n,title:a,extra:o,children:s})=>i.jsx(t,{icon:n,title:a,extra:o,className:r.card,bodyStyle:{padding:0},children:i.jsx(e,{theme:{components:{Table:{headerBorderRadius:0}}},children:s})});export{a as t};

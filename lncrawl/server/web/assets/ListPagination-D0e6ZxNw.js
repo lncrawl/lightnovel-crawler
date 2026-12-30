@@ -1,0 +1,1 @@
+import{C as e}from"./vendor-antd-CCHtjK8q.js";import{h as t}from"./vendor-react-Cfhj485X.js";var n=t(),r=t=>n.jsx(e,{align:`center`,hideOnSinglePage:!0,showSizeChanger:!1,...t,style:{marginTop:8,...t.style}});export{r as t};
