@@ -1,6 +1,15 @@
 from pydantic import BaseModel, Field, HttpUrl
 
-from ...dao import LanguageCode, OutputFormat
+from ...dao import JobStatus, JobType, LanguageCode, OutputFormat
+
+
+class JobBulkRequest(BaseModel):
+    """Which requests an action is for. A field left out matches any."""
+
+    user_id: str | None = Field(default=None, description="Only the requests of this user")
+    domain: str | None = Field(default=None, description="Only the requests for this source")
+    type: JobType | None = Field(default=None, description="Only the requests of this type")
+    status: JobStatus | None = Field(default=None, description="Only the requests in this status")
 
 
 class FetchNovelsRequest(BaseModel):

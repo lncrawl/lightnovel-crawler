@@ -7,6 +7,7 @@ from ...utils.proxy_tools import ProxyExit
 from ..models import (
     ConfigSection,
     ConfigUpdateRequest,
+    JobBulkRequest,
     ProxyItem,
     SourceRelease,
 )
@@ -78,6 +79,19 @@ def patch_configs(
     body: list[ConfigUpdateRequest] = Body(...),
 ) -> None:
     ctx.admin.update_config(body)
+
+
+@router.post(
+    "/jobs/delete",
+    summary="Delete the finished requests that match. Returns how many, at most 500 at a time",
+)
+def delete_jobs(body: JobBulkRequest = Body()) -> int:
+    return ctx.jobs.delete_many(
+        user_id=body.user_id,
+        domain=body.domain,
+        job_type=body.type,
+        status=body.status,
+    )
 
 
 ActivityDataType = Literal[

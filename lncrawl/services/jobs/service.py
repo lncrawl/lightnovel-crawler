@@ -45,6 +45,9 @@ _DOMAIN_JOB_TYPES = frozenset(
 # How long after a job for one chapter ended the reader gets that job rather than a new one.
 _RETRY_AFTER = 5 * 60 * 1000
 
+# Requests that one action of an administrator on many of them takes at a time.
+_BULK_LIMIT = 500
+
 
 class JobService:
     # -------------------------------------------------------------------------
@@ -763,6 +766,42 @@ class JobService:
             sess.exec(sq.delete(Job).where(sq.col(Job.id).in_(sa_deps)))
 
             sess.commit()
+
+    def delete_many(
+        self,
+        *,
+        user_id: str | None = None,
+        domain: str | None = None,
+        job_type: JobType | None = None,
+        status: JobStatus | None = None,
+    ) -> int:
+        """Delete the finished requests that match, with everything under them.
+
+        At most `_BULK_LIMIT` at a time, the oldest first. Returns how many were deleted.
+        """
+        conditions: list[Any] = [
+            sq.col(Job.parent_job_id).is_(None),
+            sq.col(Job.is_done).is_(True),
+        ]
+        if user_id is not None:
+            conditions.append(Job.user_id == user_id)
+        if domain is not None:
+            conditions.append(Job.domain == domain)
+        if job_type is not None:
+            conditions.append(Job.type == job_type)
+        if status is not None:
+            conditions.append(Job.status == status)
+
+        with ctx.db.session() as sess:
+            job_ids = sess.exec(
+                sq.select(Job.id)
+                .where(*conditions)
+                .order_by(sq.asc(Job.created_at))
+                .limit(_BULK_LIMIT)
+            ).all()
+        for job_id in job_ids:
+            self.delete(job_id)
+        return len(job_ids)
 
     # -------------------------------------------------------------------------
     #                              CANCEL Jobs

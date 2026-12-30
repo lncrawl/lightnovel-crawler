@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Reaching a limit of a tier offers the tier that lifts it.** When a sponsorship gives a tier on the server, the web app opens a dialog with the tier needed and its monthly amount, a link to become a sponsor, and a button that looks for a new sponsorship at once. This covers the limits on jobs, searches, libraries and novels in a library, whole-novel translation and locked output formats. On any other server the message is shown as before.
 - **The Users page can be filtered by tier and by sponsorship**, and marks each user whose sponsorship gives them a tier. The tier is the one a user has, the higher of the administrator's and the sponsorship's. `GET /api/users` takes `tier` and `is_sponsor` for it.
 - **The source editor has more tools for writing and repairing a definition**, in tabs next to the test. **Fields** shows what each field found in a novel and the line to change. **Page** lists the selectors of any page, tries one and inserts it. **Search** tries the search of the definition. **Bases** finds the template that reads a site. **Merged** shows a definition with everything it gets from its base. **Health** tells what stands between the server and the site.
+- **A finished request can be deleted.** Its page has a Delete button for the user who made it and for an administrator. An administrator can also delete all finished requests that match the filters of the Requests page, 500 at a time, through `POST /api/admin/jobs/delete`.
 
 ### Changed
 
