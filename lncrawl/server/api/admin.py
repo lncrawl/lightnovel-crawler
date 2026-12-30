@@ -182,6 +182,11 @@ def measure_storage() -> bool:
     return ctx.storage.measure()
 
 
+@router.post("/storage/measure/stop", summary="Stop the measurement, and keep the last one")
+def stop_measure_storage() -> bool:
+    return ctx.storage.stop_measure()
+
+
 @router.get("/storage/cleanup", summary="What the cleanup does, and how much it would take now")
 def list_cleanup() -> list[StorageCleanup]:
     return ctx.storage.cleanup()

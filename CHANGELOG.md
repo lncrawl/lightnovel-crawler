@@ -8,34 +8,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **A sponsorship on GitHub gives a tier on the server.** A user connects a GitHub account on the Account page, and gets the tier of the monthly amount for as long as the sponsorship lasts. A tier given by an administrator stays as it is. It is off until the new **Sponsorship** settings are filled in: a GitHub OAuth app, and a token of an owner of the sponsored account.
-- **Users can sign in with GitHub.** The Login page has a button for it once the OAuth app of the **Sponsorship** settings is filled in. It signs in the user who connected that GitHub account on the Account page, or the one with the same email address when it is verified both here and on GitHub. It does not create accounts.
-- **Reaching a limit of a tier offers the tier that lifts it.** When a sponsorship gives a tier on the server, the web app opens a dialog with the tier needed and its monthly amount, a link to become a sponsor, and a button that looks for a new sponsorship at once. This covers the limits on jobs, searches, libraries and novels in a library, whole-novel translation and locked output formats. On any other server the message is shown as before.
-- **The Users page can be filtered by tier and by sponsorship**, and marks each user whose sponsorship gives them a tier. The tier is the one a user has, the higher of the administrator's and the sponsorship's. `GET /api/users` takes `tier` and `is_sponsor` for it.
-- **The source editor has more tools for writing and repairing a definition**, in tabs next to the test. **Fields** shows what each field found in a novel and the line to change. **Page** lists the selectors of any page, tries one and inserts it. **Search** tries the search of the definition. **Bases** finds the template that reads a site. **Merged** shows a definition with everything it gets from its base. **Health** tells what stands between the server and the site.
-- **A finished request can be deleted.** Its page has a Delete button for the user who made it and for an administrator. An administrator can also delete all finished requests that match the filters of the Requests page, 500 at a time, through `POST /api/admin/jobs/delete`.
-- **Administrators have a Queue page.** It pauses the runners, which then finish what they hold and take nothing new, so that a restart cuts no job short. It lists the open requests by user, by source and by type, and cancels them, retries the ones that failed in the last day, or deletes the finished ones, 500 at a time. A retry is made for the user who made the request. The page of a request lets an administrator change its priority.
-- **Administrators have a Storage page.** It shows how full the disk is and how much space is left, and how much the e-book files of each user take. Measure now adds up the novel folders in a process of its own, so that crawls do not slow it down, and shows how many are done. It then lists the 100 largest novels, split into chapters, images and e-book files. The e-book files or the images of a novel can be deleted from there; the novel stays readable, and both can be made again. A folder that a deleted novel left behind can be deleted too.
-- **Administrators have a Source Health page.** It lists how many jobs of each source succeeded and failed in the last day, week or two weeks, the worst first, and shows the common errors of each. Canceled jobs and searches of all sources do not count. A source can be turned off there, or on its own page, for this server only. New requests for it are refused with the reason the administrator gave, and it stays off through updates and restarts until it is turned on again.
-- **The page of a source shows how well it works.** Everybody sees how many of its jobs failed and succeeded in the last day, week or two weeks, and when one last failed. Administrators also see the errors.
-- **A user can remove novels from their reading history.** Each novel on the History page has a remove button, and Clear history forgets all of them. The chapters count as unread again. The numbers at the top of the page stay, as they count visits and not what was read.
+- **A sponsorship on GitHub gives a tier on the server**, by its monthly amount and for as long as it lasts. Users connect their GitHub account on the Account page. A tier given by an administrator stays as it is. It is off until the new **Sponsorship** settings are filled in.
+- **Users can sign in with GitHub** once the OAuth app of the **Sponsorship** settings is filled in. It finds the user by the connected GitHub account, or by an email address that is verified both here and on GitHub. It does not create accounts.
+- **Reaching a limit of a tier shows the tier that lifts it**, with its monthly amount and a link to become a sponsor, on servers where a sponsorship gives a tier.
+- **The Users page can be filtered by tier and by sponsorship**, and marks each user whose sponsorship gives them a tier.
+- **The source editor has more tools for writing and repairing a definition.** **Fields** shows what each field found, **Page** tries selectors, **Search** tries the search, **Bases** finds the template that reads a site, **Merged** adds what comes from the base, and **Health** tells what stands between the server and the site.
+- **A finished request can be deleted** by the user who made it and by an administrator. An administrator can also delete all that match the filters of the Requests page, 500 at a time.
+- **Administrators have a Queue page.** It pauses the runners, so that a restart cuts no job short, and cancels, retries or deletes requests by user, source or type. The priority of a request can be changed on its own page.
+- **Administrators have a Storage page.** It shows the space on the disk, the e-book files of each user and the 100 largest novels, with the numbers so far while it measures. The e-book files or the images of a novel can be deleted there, and both can be made again. Folders that deleted novels left behind can be deleted too.
+- **Administrators have a Source Health page.** It lists how many jobs of each source succeeded and failed, the worst first, with the common errors. A source can be turned off there for this server only, and stays off through updates until it is turned on again.
+- **The page of a source shows how well it works**: how many of its jobs failed and succeeded lately, and when one last failed.
+- **A user can remove novels from their reading history**, one by one or all at once. The chapters count as unread again.
 
 ### Changed
 
-- **The server no longer cleans up on its own.** The Storage page has a Cleanup tab that lists each thing the cleanup does and how much it would take now: folders that belong to no novel, old requests and their steps, stuck requests, old activity, the oldest reading history, expired invitations and deactivated accounts. An administrator starts one of them or all, and the files of a novel are never touched. Deactivated accounts are now really deleted, which the automatic cleanup failed to do. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone. A server that used the limit to keep its disk from filling up has to be looked after on the Storage page instead.
-- **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Basic is now Reader, Premium is Bookworm and VIP is Sage, each with the limits it had. Collector and Scholar are new, in between.
-- **Updated** `lncrawl-scraper` to 1.19.0, or newer. A page that a browser opened without finding the element its source waits for now says what the page did hold.
-- **Updated** `lncrawl-sourcelib` to 0.6.4, or newer. **Fields** in the source editor reads its sample chapters as a download does, so a chapter that can only be read after its novel now fails there too.
+- **The server no longer cleans up on its own.** An administrator starts the cleanup on the Storage page, which lists what each part would take now and how it went last. It never touches the files of a novel, and now really deletes deactivated accounts. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone, so a server that relied on the limit has to be looked after there.
+- **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP, each with the limits it had.
+- **Updated** `lncrawl-scraper` to 1.19.0 and `lncrawl-sourcelib` to 0.6.4, or newer. A page without the element its source waits for now says what it did hold.
 
 ### Fixed
 
-- **Every command starts faster, and much faster with a database on `localhost`.** On Windows each connection to PostgreSQL or MySQL at `localhost` waited two seconds for an address where nothing listens, which made five seconds of every start. The start also no longer loads the migration scripts when the database is up to date, nor the web server in a terminal.
-- **The chapters of a volume open at once on the novel page.** With many novels on the server the list took seconds to load.
+- **Every command starts faster**, by about five seconds on Windows with a PostgreSQL or MySQL database on `localhost`.
+- **The chapters of a volume open at once on the novel page**, also with many novels on the server.
 - **Deleting a novel with many files no longer takes minutes while the server crawls.**
-- **A MySQL or MariaDB database works again.** The server could not create one, and stopped while bringing an existing one up to date.
+- **A MySQL or MariaDB database works again.** It could neither be created nor brought up to date.
 - **A SQLite database from an early 4.x version opens again.** The start failed with `near ":param_1": syntax error`.
-- **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` on novelight.net, skynovels.net, renovels.org and others until the novel was refreshed by hand. The chapter list is now read again when that happens.
-- **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`, also for a source that works.
+- **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` until the novel was refreshed by hand.
+- **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`.
 - **A new source written on Windows is saved with the same line endings as the others.**
 
 ## [4.17.1] - 2026-12-30

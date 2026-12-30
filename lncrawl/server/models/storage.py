@@ -35,6 +35,7 @@ class StorageMeasure(BaseModel):
 class StorageProgress(BaseModel):
     done: int = Field(description="How many novel folders are measured")
     total: int = Field(description="How many there are")
+    measure: StorageMeasure = Field(description="What the measured ones add up to")
 
 
 CleanupKey = Literal[
@@ -62,7 +63,7 @@ class StorageCleanup(BaseModel):
     count: int = Field(description="How many records it would take now")
     last_run: StorageCleanupRun | None = Field(
         default=None,
-        description="How it went last, None when it did not run since the server started",
+        description="How it went last, None before the first time",
     )
 
 

@@ -22,11 +22,13 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from multiprocessing.connection import Connection
+    from threading import Event
 
 Send = Callable[[Any], None]
 
 _KINDS = ("chapters", "images", "artifacts")
-_PROGRESS_INTERVAL = 0.5
+_REPORT_INTERVAL = 0.5
+_STOP_INTERVAL = 0.2
 
 
 @dataclass
@@ -42,13 +44,10 @@ class FolderSize:
 
 
 @dataclass
-class Progress:
-    done: int
-    total: int
-
-
-@dataclass
 class Measured:
+    """What the first *count* of *total* folders add up to."""
+
+    total: int
     count: int = 0
     size: FolderSize = field(default_factory=FolderSize)
     largest: list[FolderSize] = field(default_factory=list)
@@ -60,7 +59,7 @@ class _Failure:
 
 
 class Stopped(Exception):
-    """The process was ended from outside, such as by the server when it stops."""
+    """The process was ended before it was done, on request or by the server when it stops."""
 
 
 # ------------------------------------------------------------
@@ -68,8 +67,10 @@ class Stopped(Exception):
 # ------------------------------------------------------------
 
 
-def run_apart(work: Callable[..., None], *args: Any) -> Iterator[Any]:
+def run_apart(work: Callable[..., None], *args: Any, stop: Event | None = None) -> Iterator[Any]:
     """Run `work(send, *args)` in a new process, and yield what it sends until it ends.
+
+    Setting *stop* ends the process, and raises `Stopped` here.
 
     *work* must be a function of a module that is quick to import, such as this one.
     """
@@ -85,9 +86,13 @@ def run_apart(work: Callable[..., None], *args: Any) -> Iterator[Any]:
         # The other end is then open in the new process only, so its end is noticed here
         sender.close()
         while True:
+            if stop and stop.is_set():
+                raise Stopped("on request")
             try:
+                if not receiver.poll(_STOP_INTERVAL):
+                    continue
                 message = receiver.recv()
-            except EOFError:
+            except (EOFError, BrokenPipeError):  # the second is from `poll` on Windows
                 break
             if isinstance(message, _Failure):
                 raise RuntimeError(f"{work.__name__} failed\n{message.details}")
@@ -99,8 +104,9 @@ def run_apart(work: Callable[..., None], *args: Any) -> Iterator[Any]:
         sender.close()
         receiver.close()
         if process.pid is not None:
-            process.terminate()
-            process.join()
+            # Killed, as one that waits for a slow disk may not end when it is only asked to.
+            process.kill()
+            process.join(5)
 
 
 def _run(sender: Connection, work: Callable[..., None], args: tuple[Any, ...]) -> None:
@@ -127,7 +133,7 @@ def remove_folders(_: Send, folders: list[str]) -> None:
 
 
 def measure_folders(send: Send, root: str, keep: int) -> None:
-    """Add up the novel folders in *root*. Sends `Progress` at times, and `Measured` at the end.
+    """Add up the novel folders in *root*. Sends a `Measured` now and then, the last with all.
 
     *keep* is how many of the largest folders to tell about.
     """
@@ -136,28 +142,28 @@ def measure_folders(send: Send, root: str, keep: int) -> None:
         with os.scandir(root) as entries:
             folders = [entry for entry in entries if entry.is_dir(follow_symlinks=False)]
 
-    send(Progress(0, len(folders)))
-    sent_at = time.monotonic()
-    items: list[FolderSize] = []
-    for folder in folders:
-        items.append(_novel_size(folder))
-        if time.monotonic() - sent_at >= _PROGRESS_INTERVAL:
-            send(Progress(len(items), len(folders)))
-            sent_at = time.monotonic()
+    measured = Measured(total=len(folders))
+    unsent: list[FolderSize] = []
 
-    send(
-        Measured(
-            count=len(items),
-            size=FolderSize(
-                chapters=sum(item.chapters for item in items),
-                images=sum(item.images for item in items),
-                artifacts=sum(item.artifacts for item in items),
-                other=sum(item.other for item in items),
-                total=sum(item.total for item in items),
-            ),
-            largest=heapq.nlargest(keep, items, key=lambda item: item.total),
-        )
-    )
+    def report() -> None:
+        # Of the largest so far and the new ones, so that no report goes through all again
+        largest = [*measured.largest, *unsent]
+        measured.largest = heapq.nlargest(keep, largest, key=lambda item: item.total)
+        unsent.clear()
+        send(measured)
+
+    report()
+    sent_at = time.monotonic()
+    for folder in folders:
+        item = _novel_size(folder)
+        unsent.append(item)
+        measured.count += 1
+        for kind in (*_KINDS, "other", "total"):
+            setattr(measured.size, kind, getattr(measured.size, kind) + getattr(item, kind))
+        if time.monotonic() - sent_at >= _REPORT_INTERVAL:
+            report()
+            sent_at = time.monotonic()
+    report()
 
 
 def _novel_size(folder: os.DirEntry[str]) -> FolderSize:

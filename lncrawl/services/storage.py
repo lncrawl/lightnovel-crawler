@@ -4,8 +4,10 @@ import logging
 import os
 from pathlib import Path
 import shutil
-from threading import Lock, Thread
+from threading import Event, Lock, Thread
+from typing import TypeVar
 
+from pydantic import TypeAdapter
 import sqlmodel as sq
 
 from ..context import ctx
@@ -20,7 +22,7 @@ from ..server.models.storage import (
     StorageProgress,
     StorageUser,
 )
-from ..utils.folder_worker import Measured, Progress, Stopped, measure_folders, run_apart
+from ..utils.folder_worker import Measured, Stopped, measure_folders, run_apart
 from ..utils.time_utils import current_timestamp
 from .scrubber import TASKS, CleanupTask
 
@@ -29,6 +31,24 @@ logger = logging.getLogger(__name__)
 _LARGEST = 100
 _TOP_USERS = 20
 _DELETE_AT_ONCE = 100
+
+# Kept in the data folder, so that a restart does not lose them
+_MEASURE_FILE = "storage-measure.json"
+_CLEANUP_FILE = "storage-cleanup.json"
+_MEASURE = TypeAdapter(StorageMeasure)
+_CLEANUP = TypeAdapter(dict[str, StorageCleanupRun])
+
+T = TypeVar("T")
+
+
+def _load(name: str, kind: TypeAdapter[T]) -> T | None:
+    try:
+        return kind.validate_json(ctx.files.resolve(name).read_bytes())
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError):
+        logger.warning(f"Could not read {name}", exc_info=True)
+        return None
 
 
 def _folder_names(root: Path) -> list[str]:
@@ -41,11 +61,14 @@ def _folder_names(root: Path) -> list[str]:
 class StorageService:
     def __init__(self) -> None:
         self._lock = Lock()
+        self._file_lock = Lock()
         self._measuring = False
         self._cleaning = False
-        self._measure: StorageMeasure | None = None
+        self._stop = Event()  # for the measurement
+        self._threads: dict[str, Thread] = {}
+        self._measure = _load(_MEASURE_FILE, _MEASURE)
         self._progress: StorageProgress | None = None
-        self._cleaned: dict[str, StorageCleanupRun] = {}
+        self._cleaned = _load(_CLEANUP_FILE, _CLEANUP) or {}
 
     # ------------------------------------------------------------
     # Numbers
@@ -97,7 +120,17 @@ class StorageService:
         It looks at every file, which takes a while on a big folder. A process of its own does
         that, and a thread waits for it.
         """
-        return self._start("_measuring", self._run_measure, "StorageMeasure")
+        return self._start("_measuring", self._run_measure, "StorageMeasure", self._stop)
+
+    def stop_measure(self) -> bool:
+        """Stop the measurement that is going on, and keep the last one. Tells whether it did."""
+        with self._lock:
+            if not self._measuring:
+                return False
+            self._stop.set()
+        # It ends in a moment, and whoever asked then sees that it did
+        self._threads["_measuring"].join(5)
+        return True
 
     def cleanup(self) -> list[StorageCleanup]:
         """What the cleanup does, how much it would take now, and how each part went last."""
@@ -129,13 +162,11 @@ class StorageService:
             self._cleaned[task.key] = StorageCleanupRun(
                 at=current_timestamp(), count=count, failed=failed
             )
+            self._save(_CLEANUP_FILE, lambda: _CLEANUP.dump_json(self._cleaned))
 
-    def _start(self, flag: str, run: Callable[[], None], name: str) -> bool:
-        with self._lock:
-            if getattr(self, flag):
-                return False
-            setattr(self, flag, True)
-
+    def _start(
+        self, flag: str, run: Callable[[], None], name: str, stop: Event | None = None
+    ) -> bool:
         def work() -> None:
             try:
                 run()
@@ -146,21 +177,33 @@ class StorageService:
             finally:
                 setattr(self, flag, False)
 
-        Thread(target=work, name=name, daemon=True).start()
+        with self._lock:
+            if getattr(self, flag):
+                return False
+            setattr(self, flag, True)
+            if stop:
+                stop.clear()
+            thread = self._threads[flag] = Thread(target=work, name=name, daemon=True)
+            thread.start()
         return True
 
     def _run_measure(self) -> None:
-        measured = Measured()
         try:
             root = str(ctx.files.resolve("novels"))
-            for message in run_apart(measure_folders, root, _LARGEST):
-                if isinstance(message, Progress):
-                    self._progress = StorageProgress(done=message.done, total=message.total)
-                elif isinstance(message, Measured):
-                    measured = message
+            measure = self._measure
+            for measured in run_apart(measure_folders, root, _LARGEST, stop=self._stop):
+                measure = self._describe(measured)
+                self._progress = StorageProgress(
+                    done=measured.count, total=measured.total, measure=measure
+                )
+            # Only now, so that the last one is kept when this one does not get to its end
+            self._measure = measure
         finally:
             self._progress = None
+        self._save_measure()
+        logger.info(f"Measured {measure.novels if measure else 0} novel folders")
 
+    def _describe(self, measured: Measured) -> StorageMeasure:
         largest = [StorageNovel(**asdict(item)) for item in measured.largest]
         with ctx.db.session() as sess:
             titles = dict(
@@ -173,7 +216,7 @@ class StorageService:
         for item in largest:
             item.title = titles.get(item.id)
 
-        self._measure = StorageMeasure(
+        return StorageMeasure(
             measured_at=current_timestamp(),
             novels=measured.count,
             chapters=measured.size.chapters,
@@ -183,7 +226,19 @@ class StorageService:
             total=measured.size.total,
             largest=largest,
         )
-        logger.info(f"Measured {measured.count} novel folders")
+
+    def _save_measure(self) -> None:
+        measure = self._measure
+        if measure:
+            self._save(_MEASURE_FILE, lambda: _MEASURE.dump_json(self._measure or measure))
+
+    def _save(self, name: str, content: Callable[[], bytes]) -> None:
+        with self._file_lock:
+            try:
+                # Made here, so that the last one to save has the latest
+                ctx.files.save(name, content())
+            except OSError:  # it is still there until the server stops
+                logger.warning(f"Could not save {name}", exc_info=True)
 
     # ------------------------------------------------------------
     # Freeing space
@@ -197,6 +252,7 @@ class StorageService:
             sess.exec(sq.delete(Artifact).where(sq.col(Artifact.novel_id) == novel_id))
             sess.commit()
         self._forget(novel_id, "artifacts")
+        self._save_measure()
         return len(ids)
 
     def delete_images(self, novel_id: str) -> int:
@@ -216,6 +272,7 @@ class StorageService:
             )
             sess.commit()
         self._forget(novel_id, "images")
+        self._save_measure()
         return len(ids)
 
     def stray_folders(self) -> list[str]:
@@ -270,6 +327,7 @@ class StorageService:
             sess.commit()
         for name in gone:
             self._forget_folder(name)
+        self._save_measure()
         return len(gone)
 
     def _forget_folder(self, name: str) -> None:
