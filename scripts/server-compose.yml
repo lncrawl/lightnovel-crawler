@@ -40,6 +40,78 @@ services:
           cpus: "2.0"
           memory: "2G"
 
+  calibre-api:
+    image: ghcr.io/lncrawl/ebook-convert-api:latest
+    restart: unless-stopped
+    environment:
+      MAX_UPLOAD_MB: "100"
+      MAX_CONCURRENT_JOBS: "1"
+      CONVERSION_TIMEOUT_SECONDS: "600"
+    ports:
+      - "0.0.0.0:23459:8000"
+    memswap_limit: 4G
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: "1.25G"
+    labels:
+      - autoheal=true
+    healthcheck:
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - |
+          import sys, urllib.request;
+          r = urllib.request.urlopen('http://localhost:8000/health', timeout=10);
+          sys.exit(0 if r.status==200 else 1)
+
+  tor-pool:
+    image: ghcr.io/lncrawl/tor-pool:latest
+    restart: unless-stopped
+    environment:
+      POOL_SIZE: "7"
+      MIN_READY: "1"
+      AUTH_DISABLED: "true"
+      PIN_EXIT_RELAY: "true"
+      SESSION_PORT_BASE: "19600"
+      ALLOWED_HOSTS: "${TOR_POOL_ALLOWED_HOSTS:-}"
+    ports:
+      - "0.0.0.0:23458:8080"
+    volumes:
+      - tordata:/var/lib/tor
+    labels:
+      - autoheal=true
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: "512M"
+
+  solver:
+    image: ghcr.io/lncrawl/solver:latest
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+    labels:
+      - autoheal=true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: "1.25G"
+
   server:
     image: ghcr.io/lncrawl/lightnovel-crawler:latest
     ports:
@@ -78,80 +150,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "2.5"
+          cpus: "3.0"
           memory: "4.5G"
-
-  calibre-api:
-    image: ghcr.io/lncrawl/ebook-convert-api:latest
-    restart: unless-stopped
-    environment:
-      MAX_UPLOAD_MB: "100"
-      MAX_CONCURRENT_JOBS: "1"
-      CONVERSION_TIMEOUT_SECONDS: "600"
-    ports:
-      - "0.0.0.0:23459:8000"
-    memswap_limit: 4G
-    deploy:
-      resources:
-        limits:
-          cpus: "1.5"
-          memory: "1.5G"
-    labels:
-      - autoheal=true
-    healthcheck:
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
-      test:
-        - CMD
-        - /app/.venv/bin/python
-        - -c
-        - |
-          import sys, urllib.request;
-          r = urllib.request.urlopen('http://localhost:8000/health', timeout=10);
-          sys.exit(0 if r.status==200 else 1)
-
-  tor-pool:
-    image: ghcr.io/lncrawl/tor-pool:latest
-    restart: unless-stopped
-    environment:
-      POOL_SIZE: "10"
-      MIN_READY: "1"
-      AUTH_DISABLED: "true"
-      PIN_EXIT_RELAY: "true"
-      SESSION_PORT_BASE: "19600"
-      ALLOWED_HOSTS: "${TOR_POOL_ALLOWED_HOSTS:-}"
-    ports:
-      - "0.0.0.0:23458:8080"
-    volumes:
-      - tordata:/var/lib/tor
-    labels:
-      - autoheal=true
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 120s
-    deploy:
-      resources:
-        limits:
-          cpus: "1.0"
-          memory: "512M"
-
-  solver:
-    image: ghcr.io/lncrawl/solver:latest
-    restart: unless-stopped
-    environment:
-      - TZ=${TZ:-UTC}
-    labels:
-      - autoheal=true
-    deploy:
-      resources:
-        limits:
-          cpus: "1.5"
-          memory: "1.25G"
 
 volumes:
   tordata:
