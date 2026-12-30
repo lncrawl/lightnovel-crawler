@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` until the novel was refreshed by hand.
 - **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`.
 - **A new source written on Windows is saved with the same line endings as the others.**
+- **The file name of an e-book has one space between words.** A title with a dash or a colon, such as `Re: Zero`, gave two or three.
 
 ## [4.17.1] - 2026-12-30
 
