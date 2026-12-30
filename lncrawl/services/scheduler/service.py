@@ -31,7 +31,7 @@ def run_artifact_maker(signal: Event):
 
 
 def reset_runner(signal: Event):
-    JobRunner.reset_stale(ctx.config.crawler.runner_reset_interval)
+    JobRunner.reset_stale(ctx.config.scheduler.runner_reset_interval)
 
 
 class JobScheduler:
@@ -53,11 +53,11 @@ class JobScheduler:
             if self.running:
                 return
             self._signal = Event()
-            for i in range(ctx.config.crawler.runner_concurrency):
-                self._thread(run_jobs, ctx.config.crawler.runner_cooldown, f"JobRunner-{i}")
-            self._thread(run_scrubber, ctx.config.crawler.scrubber_cooldown, "Scrubber")
-            self._thread(run_artifact_maker, ctx.config.crawler.runner_cooldown, "ArtifactMaker")
-            self._thread(reset_runner, ctx.config.crawler.runner_reset_interval, "RunnerReset")
+            for i in range(ctx.config.scheduler.runner_concurrency):
+                self._thread(run_jobs, ctx.config.scheduler.runner_cooldown, f"JobRunner-{i}")
+            self._thread(run_scrubber, ctx.config.scheduler.scrubber_cooldown, "Scrubber")
+            self._thread(run_artifact_maker, ctx.config.scheduler.runner_cooldown, "ArtifactMaker")
+            self._thread(reset_runner, ctx.config.scheduler.runner_reset_interval, "RunnerReset")
             logger.info("Scheduler started")
 
     def stop(self):

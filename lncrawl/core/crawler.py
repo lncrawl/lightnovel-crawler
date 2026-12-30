@@ -64,7 +64,7 @@ class Crawler(ABC):
         if not cls.request_rate_limit:
             return 1
         rate = math.ceil(cls.request_rate_limit)
-        return max(1, min(rate, ctx.config.crawler.runner_concurrency))
+        return max(1, min(rate, ctx.config.scheduler.runner_concurrency))
 
     @classmethod
     def max_workers(cls) -> int:

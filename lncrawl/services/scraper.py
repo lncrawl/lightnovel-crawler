@@ -67,14 +67,14 @@ class ScraperService:
     # ------------------------------------------------------------------------- #
 
     def _exits(self) -> list[ExitSpec]:
-        """Hand `crawler.proxies` to the scraper as its exit list."""
+        """Hand `proxy.proxies` to the scraper as its exit list."""
         from scraper import ExitKind, ExitSpec, TorPoolSpec
 
-        if not ctx.config.crawler.enable_proxy:
+        if not ctx.config.proxy.enable_proxy:
             return []
 
         exits: list[ExitSpec] = []
-        for proxy in ctx.config.crawler.proxies:
+        for proxy in ctx.config.proxy.proxies:
             if not proxy.enabled:
                 continue
             if proxy.kind is ProxyKind.torpool:
@@ -95,7 +95,7 @@ class ScraperService:
                     )
                 )
 
-        if exits and ctx.config.crawler.allow_fallback_on_proxy_miss:
+        if exits and ctx.config.proxy.allow_fallback_on_proxy_miss:
             exits.append(ExitSpec(url="", kind=ExitKind.DIRECT, label="direct"))
         return exits
 
@@ -132,36 +132,36 @@ class ScraperService:
 
     def _build_solver(self) -> BrowserSolver | None:
         self._no_browser = ""
-        if not ctx.config.crawler.can_use_browser:
+        if not ctx.config.browser.can_use_browser:
             logger.info("Browser crawling is disabled in the configuration")
-            self._no_browser = "Browser Crawling is off. Turn it on in the crawler settings."
+            self._no_browser = "Browser Crawling is off. Turn it on in the browser settings."
             return None
 
         # A service that was named is used, whatever is installed here. Somebody chose it, and
         # in the image the browser here is one that does not tick a box.
-        address = ctx.config.crawler.solver_url
+        address = ctx.config.browser.solver_url
         if address:
             from scraper import FlareSolverrSolver
 
             try:
-                return FlareSolverrSolver(address, token=ctx.config.crawler.solver_token)
+                return FlareSolverrSolver(address, token=ctx.config.browser.solver_token)
             except ValueError:
                 # Written straight into config.json or the environment, past the setter
                 logger.warning("The solver service address in the settings is not a web address")
                 self._no_browser = (
                     "Challenge Solver Service is not a web address."
-                    " Correct it in the crawler settings, or clear it to use a browser installed here."
+                    " Correct it in the browser settings, or clear it to use a browser installed here."
                 )
                 return None
 
         # Normalised: an unrecognised value here would silently mean "firefox"
-        wanted = (ctx.config.crawler.browser_driver or "").strip().lower()
+        wanted = (ctx.config.browser.browser_driver or "").strip().lower()
         if wanted not in ("auto", "firefox", "chrome"):
             logger.warning("Unknown browser_driver %r; using auto", wanted)
             wanted = "auto"
         # Normalised for the same reason: the scraper rejects an unknown mode outright,
         # and a value written straight into config.json never passed the setter
-        mode = (ctx.config.crawler.browser_mode or "").strip().lower()
+        mode = (ctx.config.browser.browser_mode or "").strip().lower()
         if mode not in BROWSER_MODES:
             logger.warning("Unknown browser_mode %r; using auto", mode)
             mode = "auto"
@@ -178,13 +178,13 @@ class ScraperService:
                     mode=mode,
                     args=["--test-type"],
                     # Only the hidden browser. A window that opens for a person is left to them.
-                    tick=ctx.config.crawler.browser_tick,
+                    tick=ctx.config.browser.browser_tick,
                 )
             if wanted == "chrome":
                 logger.info("No Chrome executable found; challenges will not be solved")
                 self._no_browser = (
                     "Challenge Solver Browser is set to chrome, and Chrome is not installed."
-                    " Install it and restart lncrawl, or choose auto in the crawler settings."
+                    " Install it and restart lncrawl, or choose auto in the browser settings."
                 )
                 return None
 
@@ -200,7 +200,7 @@ class ScraperService:
                 self._no_browser = (
                     "Challenge Solver Browser is set to firefox, and the Python package websockets"
                     " that Firefox needs is missing. Install it and restart lncrawl, or choose auto"
-                    " in the crawler settings."
+                    " in the browser settings."
                 )
             else:
                 self._no_browser = (
@@ -213,7 +213,7 @@ class ScraperService:
         if wanted == "firefox":
             self._no_browser = (
                 "Challenge Solver Browser is set to firefox, and Firefox is not installed."
-                " Install it and restart lncrawl, or choose auto in the crawler settings."
+                " Install it and restart lncrawl, or choose auto in the browser settings."
             )
         else:
             self._no_browser = (
@@ -235,8 +235,8 @@ class ScraperService:
             "guard_topic": False,
             "max_sessions_per_exit": crawler.max_sessions_per_exit,
             "max_attempts": crawler.max_attempts,
-            "max_rotations": crawler.max_rotations,
-            "solve_timeout": crawler.solve_timeout,
+            "max_rotations": ctx.config.proxy.max_rotations,
+            "solve_timeout": ctx.config.browser.solve_timeout,
             "archive": crawler.use_archive,
             "archive_max_age": crawler.archive_max_age,
             # The addresses come from whoever is using the app: a novel URL, a link on a
@@ -588,7 +588,7 @@ class ScraperService:
         """
         from scraper import ExitKind, Layer
 
-        configured = ctx.config.crawler.proxies
+        configured = ctx.config.proxy.proxies
         live = {item.name: item for item in self.state.exits.status()}
 
         out: list[dict[str, Any]] = []
@@ -609,8 +609,8 @@ class ScraperService:
         Rebuilds the shared state, because the exit list is read once when the pool is
         built — an operator who just added an address expects the next request to use it.
         """
-        merged = proxy_tools.merge_secrets(submitted, ctx.config.crawler.proxies)
-        ctx.config.crawler.proxies = merged
+        merged = proxy_tools.merge_secrets(submitted, ctx.config.proxy.proxies)
+        ctx.config.proxy.proxies = merged
         ctx.config.save()
         self.invalidate()
         return self.proxies()

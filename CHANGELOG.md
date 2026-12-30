@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **A request shows how far an e-book is while it is being made**, such as `pdf: Rendered 151 of 754 files`. It stood at 0% until the file was ready. For the formats made by Calibre through its API this needs `ebook-convert-api` 0.4.0 or newer.
 
+### Changed
+
+- **The backend settings are easier to read.** The browser, proxy and scheduler settings have sections of their own instead of being among the crawler settings, related settings are next to each other, and every description is one to three short sentences. Nothing you have set changes, and `lncrawl config` still has them under `crawler`.
+
 ### Fixed
 
 - **A book that takes Calibre too long is no longer converted five times over.** Every timeout sent it again, so one long PDF kept the converter busy for up to 50 minutes and then failed. It fails once now, and says why.

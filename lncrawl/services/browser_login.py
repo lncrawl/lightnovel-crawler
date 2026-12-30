@@ -59,7 +59,7 @@ class BrowserLoginService:
 
     def hosts(self) -> list[str]:
         """The sites that can be signed in to this way. None without a screen and a browser."""
-        if not ctx.config.crawler.can_use_browser or not has_display() or not pick_chromium():
+        if not ctx.config.browser.can_use_browser or not has_display() or not pick_chromium():
             return []
         hosts = {extract_host(item.domain) for item in ctx.sources.list(can_login=True)}
         return sorted(host for host in hosts if self._page(host))
@@ -72,7 +72,7 @@ class BrowserLoginService:
     def start(self, user_id: str, host: str, username: str = "") -> BrowserLogin:
         """Open the window. *username* says what the login is for, where the site has several."""
         host = extract_host(host.strip())
-        page = self._page(host) if ctx.config.crawler.can_use_browser else None
+        page = self._page(host) if ctx.config.browser.can_use_browser else None
         if page is None:
             raise ServerErrors.invalid_input.with_extra(f"{host} has no sign-in with a browser")
         if username:

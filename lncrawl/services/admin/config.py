@@ -102,7 +102,8 @@ def _get_masked_value(value: Any) -> Any:
 
 
 def _get_properties(section: _Section) -> Iterable[ConfigProperty]:
-    for name in dir(section):
+    # Not dir(), which sorts by name. The page shows them in the order they are defined.
+    for name in vars(type(section)):
         if name.startswith("_"):
             continue
         attr = getattr(type(section), name, None)
@@ -125,7 +126,7 @@ def _get_properties(section: _Section) -> Iterable[ConfigProperty]:
 
 
 def _get_sections() -> Iterable[ConfigSection]:
-    for name in dir(ctx.config):
+    for name in vars(type(ctx.config)):
         if name.startswith("_"):
             continue
         attr = getattr(type(ctx.config), name, None)

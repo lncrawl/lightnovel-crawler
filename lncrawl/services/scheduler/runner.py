@@ -58,7 +58,7 @@ class JobRunner:
                     _release(job.id)
 
             # take a rest before continuing
-            signal.wait(ctx.config.crawler.runner_cooldown)
+            signal.wait(ctx.config.scheduler.runner_cooldown)
 
     @staticmethod
     def _claim_next(signal: Event, artifact: bool) -> tuple[Job, Event] | None:
@@ -77,7 +77,7 @@ class JobRunner:
                     busy_domains=JobRunner._saturated_domains(),
                 )
                 if not job:
-                    _idle_until[artifact] = time.monotonic() + ctx.config.crawler.runner_cooldown
+                    _idle_until[artifact] = time.monotonic() + ctx.config.scheduler.runner_cooldown
                     return None
 
                 # if it is an internal job, cancel it if it is part of a finished job

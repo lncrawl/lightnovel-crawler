@@ -58,7 +58,7 @@ _REMEDY = {
         " not a setting here"
     ),
     Stance.LEASE: (
-        "only a better address helps, such as a proxy or a tor-pool set up in the crawler settings"
+        "only a better address helps, such as a proxy or a tor-pool added under Proxies in the settings"
     ),
     Stance.ACCUMULATE: (
         "a slower rate limit for this source helps. Changing address does not, because"

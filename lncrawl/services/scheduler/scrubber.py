@@ -38,7 +38,7 @@ class Scrubber:
 
     def free_disk_space(self):
         # Check if disk size limit is set
-        size_limit = ctx.config.crawler.disk_size_limit
+        size_limit = ctx.config.scheduler.disk_size_limit
         if size_limit <= 0:
             return
 

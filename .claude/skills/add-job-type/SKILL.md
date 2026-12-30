@@ -6,7 +6,7 @@ description: Add or modify a background job type in lncrawl — JobType enum, Jo
 # Adding a job type
 
 Job execution: `JobScheduler` (services/scheduler/service.py) spawns daemon worker threads —
-N general runners (count from `ctx.config.crawler.runner_concurrency`), one dedicated
+N general runners (count from `ctx.config.scheduler.runner_concurrency`), one dedicated
 **artifact-only** worker, one `Scrubber` loop, and one stale-job reset loop. `JobRunner`
 (runner.py) claims jobs; handlers in `scheduler/handlers/` execute them.
 
