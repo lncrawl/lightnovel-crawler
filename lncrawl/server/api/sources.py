@@ -1,5 +1,3 @@
-import asyncio
-from collections.abc import AsyncGenerator
 from typing import Any
 
 from fastapi import APIRouter, Body, Path, Query, Security
@@ -10,8 +8,19 @@ from ...context import ctx
 from ...dao import ActivityType, User
 from ...exceptions import ServerErrors
 from ...services.sources.local import check_spec, draft_source, spec_schema
+from ...services.sources.workbench import (
+    describe_page,
+    merged_text,
+    select_on_page,
+    try_search,
+    try_source,
+)
 from ..models import (
     CrawlerTestRequest,
+    PageDigest,
+    PageMatches,
+    PageRequest,
+    PageSelectRequest,
     PRCreateRequest,
     PRResponse,
     SourceContent,
@@ -21,8 +30,12 @@ from ..models import (
     SourceItem,
     SourceProblem,
     SourceRelease,
+    SourceSearchRequest,
+    SourceTrial,
+    SourceTrialRequest,
 )
 from ..security import ensure_admin, ensure_user
+from ..slow import slow_json
 
 router = APIRouter()
 
@@ -71,15 +84,31 @@ async def create_source_draft(req: SourceDraftRequest = Body(...)) -> StreamingR
     if not validate_url(req.url):
         raise ServerErrors.invalid_url
 
-    async def respond() -> AsyncGenerator[str, None]:
-        # It can take longer than a proxy waits for a silent response, and JSON may start with
-        # any amount of whitespace.
-        task = asyncio.create_task(asyncio.to_thread(draft_source, req.url))
-        while not (await asyncio.wait([task], timeout=10))[0]:
-            yield " "
-        yield task.result().model_dump_json()
+    return slow_json(draft_source, req.url, req.again)
 
-    return StreamingResponse(respond(), media_type="application/json")
+
+@router.post(
+    "s/page",
+    summary="Describe the structure of a page, to write a definition for it (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=PageDigest,
+)
+async def describe_source_page(req: PageRequest = Body(...)) -> StreamingResponse:
+    if not validate_url(req.url):
+        raise ServerErrors.invalid_url
+    return slow_json(describe_page, req.url, req.render)
+
+
+@router.post(
+    "s/page/select",
+    summary="Try a CSS selector on a page (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=PageMatches,
+)
+async def select_on_source_page(req: PageSelectRequest = Body(...)) -> StreamingResponse:
+    if not validate_url(req.url):
+        raise ServerErrors.invalid_url
+    return slow_json(select_on_page, req.url, req.selector, req.attr, req.render)
 
 
 @router.get(
@@ -120,6 +149,52 @@ def check_source(
     req: SourceContent = Body(...),
 ) -> list[SourceProblem]:
     return check_spec(domain, req.content)
+
+
+@router.post(
+    "/{domain}/merged",
+    summary="Get a definition with everything it takes from its bases",
+)
+def merge_source(
+    domain: str = Path(),
+    req: SourceContent = Body(...),
+) -> SourceContent:
+    return SourceContent(content=merged_text(req.content, domain=domain))
+
+
+@router.post(
+    "/{domain}/trial",
+    summary="Read a novel with a definition, and report each field (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=SourceTrial,
+)
+async def try_source_definition(
+    domain: str = Path(),
+    req: SourceTrialRequest = Body(...),
+) -> StreamingResponse:
+    if not validate_url(req.url):
+        raise ServerErrors.invalid_url
+    return slow_json(
+        try_source,
+        req.content,
+        req.url,
+        domain=domain,
+        sample=req.sample,
+        toc_pages=req.toc_pages,
+    )
+
+
+@router.post(
+    "/{domain}/search",
+    summary="Search a site with a definition (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=SourceTrial,
+)
+async def search_with_source(
+    domain: str = Path(),
+    req: SourceSearchRequest = Body(...),
+) -> StreamingResponse:
+    return slow_json(try_search, req.content, req.query, domain=domain)
 
 
 @router.put(

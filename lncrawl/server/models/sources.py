@@ -142,6 +142,7 @@ class SourceProblem(BaseModel):
 
 class SourceDraftRequest(BaseModel):
     url: str = Field(..., description="Address of a novel on the site")
+    again: bool = Field(default=False, description="Try a site that already has a source too")
 
 
 class DraftAttempt(BaseModel):
@@ -161,6 +162,130 @@ class SourceDraft(BaseModel):
     known: bool = Field(default=False, description="True if the site already has a source")
     error: str | None = Field(default=None, description="Why the site could not be read")
     attempts: list[DraftAttempt] = Field(default=[], description="How each base did")
+
+
+class PageRequest(BaseModel):
+    url: str = Field(..., description="Address of any page of a site")
+    render: bool = Field(default=False, description="Run the scripts of the page first")
+
+
+class PageSelectRequest(PageRequest):
+    selector: str = Field(..., description="CSS selector to try", min_length=1, max_length=1000)
+    attr: str = Field(default="", description="Attribute to read in place of the text")
+
+
+class PageMatch(BaseModel):
+    tag: str = Field(..., description="Name of the element")
+    text: str = Field(default="", description="Its text, or the attribute asked for")
+
+
+class PageMatches(BaseModel):
+    total: int = Field(default=0, description="Elements that the selector matches")
+    matches: list[PageMatch] = Field(default=[], description="The first of them")
+    error: str | None = Field(default=None, description="Why it could not be tried")
+
+
+class PageGroup(BaseModel):
+    selector: str = Field(..., description="Selects every row")
+    rows: int = Field(default=0, description="How many there are")
+    link_selector: str = Field(default="", description="The link in a row. Empty if it is the row")
+    sample_text: str = Field(default="", description="Text of the first link")
+    sample_href: str = Field(default="", description="Address of the first link")
+    attributes: list[str] = Field(default=[], description="Other attributes of the link")
+
+
+class PageScript(BaseModel):
+    selector: str
+    bytes: int = 0
+    keys: list[str] = Field(default=[], description="Keys at the top of its JSON")
+    row_keys: list[str] = Field(default=[], description="Keys of a row, if it is a list")
+    note: str = ""
+
+
+class PageHeading(BaseModel):
+    selector: str
+    text: str
+
+
+class PageCover(BaseModel):
+    selector: str
+    attr: str = Field(default="", description="Attributes that hold an address")
+    value: str = ""
+
+
+class PagePager(BaseModel):
+    selector: str
+    numeric: int = Field(default=0, description="Links that are a number")
+    highest: int | None = Field(default=None, description="The largest of those numbers")
+    next_text: str = Field(default="", description="Text of a link to the next page")
+    hint: str = Field(default="", description="How a definition could use it")
+
+
+class PageDigest(BaseModel):
+    """What a page offers to somebody who writes a definition for it."""
+
+    url: str = Field(..., description="Where the page answered")
+    bytes: int = 0
+    lang: str = ""
+    title: str = ""
+    meta: dict[str, str] = Field(default={}, description="Metadata, which is read by default")
+    json_ld: list[str] = Field(default=[], description="Keys of its linked data")
+    data_scripts: list[PageScript] = []
+    headings: list[PageHeading] = []
+    covers: list[PageCover] = []
+    groups: list[PageGroup] = Field(default=[], description="What repeats, the longest first")
+    pagination: list[PagePager] = []
+    error: str | None = Field(default=None, description="Why the page could not be read")
+
+
+class SourceTrialRequest(SourceContent):
+    url: str = Field(..., description="Novel to read")
+    sample: int = Field(default=3, ge=1, le=10, description="Chapters to download")
+    toc_pages: int | None = Field(
+        default=None, ge=1, description="Pages of the chapter list to read. All if left out"
+    )
+
+
+class SourceSearchRequest(SourceContent):
+    query: str = Field(..., description="What to search for", min_length=1, max_length=200)
+    url: str = Field(default="", description="For a base, a novel of the site to search")
+
+
+class TrialFinding(BaseModel):
+    """What one field of a definition found."""
+
+    field: str = Field(..., description="Dotted path of the field")
+    ok: bool = Field(..., description="Whether it found anything")
+    required: bool = Field(default=True, description="Whether a novel can do without it")
+    detail: str = ""
+    preview: str = Field(default="", description="The start of what it found")
+    line: int | None = Field(default=None, description="Line of the edited document, if it has one")
+
+
+class TrialChapter(BaseModel):
+    id: int
+    ok: bool = False
+    title: str = ""
+    url: str = ""
+    characters: int = 0
+    preview: str = ""
+    error: str = ""
+
+
+class SourceTrial(BaseModel):
+    """What a definition made of one novel or one search, field by field."""
+
+    ok: bool = False
+    url: str = ""
+    query: str | None = None
+    findings: list[TrialFinding] = []
+    warnings: list[str] = []
+    skipped: dict[str, int] = Field(default={}, description="Rows that were left out, by stage")
+    truncated: list[str] = Field(default=[], description="Stages that stopped at a limit")
+    chapters: int = 0
+    volumes: int = 0
+    sampled: list[TrialChapter] = []
+    error: str | None = None
 
 
 class PRCreateRequest(BaseModel):

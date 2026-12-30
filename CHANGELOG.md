@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **The source editor has more tools for writing and repairing a definition**, in tabs next to the test. **Fields** shows what each field found in a novel and the line to change. **Page** lists the selectors of any page, tries one and inserts it. **Search** tries the search of the definition. **Bases** finds the template that reads a site. **Merged** shows a definition with everything it gets from its base. **Health** tells what stands between the server and the site.
+
+### Fixed
+
+- **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`, also for a source that works.
+- **A new source written on Windows is saved with the same line endings as the others.**
+
 ## [4.17.1] - 2026-12-30
 
 ### Added

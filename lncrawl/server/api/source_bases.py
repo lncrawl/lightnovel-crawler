@@ -1,9 +1,12 @@
 from fastapi import APIRouter, Body, Path, Security
 from fastapi.responses import StreamingResponse
+from scraper import validate_url
 
 from ...context import ctx
 from ...dao import User
+from ...exceptions import ServerErrors
 from ...services.sources.bases import base_code, check_base, get_base, list_bases
+from ...services.sources.workbench import merged_text, try_search, try_source
 from ..models import (
     CrawlerTestRequest,
     PRCreateRequest,
@@ -11,8 +14,12 @@ from ..models import (
     SourceBase,
     SourceContent,
     SourceProblem,
+    SourceSearchRequest,
+    SourceTrial,
+    SourceTrialRequest,
 )
 from ..security import ensure_admin, ensure_user
+from ..slow import slow_json
 
 router = APIRouter()
 
@@ -50,6 +57,49 @@ def check_source_base(
     req: SourceContent = Body(...),
 ) -> list[SourceProblem]:
     return check_base(name, req.content)
+
+
+@router.post(
+    "/{name}/merged",
+    summary="Get a base with everything it takes from the ones it extends",
+)
+def merge_source_base(
+    name: str = Path(),
+    req: SourceContent = Body(...),
+) -> SourceContent:
+    return SourceContent(content=merged_text(req.content, base=name))
+
+
+@router.post(
+    "/{name}/trial",
+    summary="Read a novel of a site that extends this base, and report each field (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=SourceTrial,
+)
+async def try_source_base(
+    name: str = Path(),
+    req: SourceTrialRequest = Body(...),
+) -> StreamingResponse:
+    if not validate_url(req.url):
+        raise ServerErrors.invalid_url
+    return slow_json(
+        try_source, req.content, req.url, base=name, sample=req.sample, toc_pages=req.toc_pages
+    )
+
+
+@router.post(
+    "/{name}/search",
+    summary="Search a site that extends this base (Admin only)",
+    dependencies=[Security(ensure_admin)],
+    response_model=SourceTrial,
+)
+async def search_with_source_base(
+    name: str = Path(),
+    req: SourceSearchRequest = Body(...),
+) -> StreamingResponse:
+    if not validate_url(req.url):
+        raise ServerErrors.invalid_url
+    return slow_json(try_search, req.content, req.query, base=name, url=req.url)
 
 
 @router.put(

@@ -31,6 +31,7 @@ __all__ = [
     "get_base",
     "list_bases",
     "open_repository",
+    "open_with_base",
     "prune_bases",
     "refuse_early",
     "remove_base",
@@ -318,8 +319,12 @@ def check_base(name: str, content: str) -> list[SourceProblem]:
     return broken
 
 
-def crawler_with_base(name: str, url: str, content: str) -> type[Crawler]:
-    """The crawler of the site at *url*, as it would be if *content* were the base called *name*."""
+def open_with_base(name: str, url: str, content: str) -> tuple[Any, Path]:
+    """The definitions as they would be if *content* were the base called *name*.
+
+    With the definition of the site at *url*, which has to extend that base and be readable. Raises
+    a RuntimeError worded for whoever edits the base when it does not.
+    """
     from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
 
     file = base_file(name)
@@ -335,7 +340,13 @@ def crawler_with_base(name: str, url: str, content: str) -> type[Crawler]:
         raise RuntimeError("\n".join(f"line {p.line}: {p}" if p.line else str(p) for p in problems))
     if file not in repository.used:
         raise RuntimeError(f"{host} does not extend {file}. Use a novel from a site that does")
-    return build_crawler(repository.read(path), root, host, path)
+    return repository, path
+
+
+def crawler_with_base(name: str, url: str, content: str) -> type[Crawler]:
+    """The crawler of the site at *url*, as it would be if *content* were the base called *name*."""
+    repository, path = open_with_base(name, url, content)
+    return build_crawler(repository.read(path), spec_root(), path.stem, path)
 
 
 # ------------------------------------------------------------------ #

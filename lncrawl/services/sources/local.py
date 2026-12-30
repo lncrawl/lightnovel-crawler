@@ -91,10 +91,11 @@ def _bases() -> dict[str, dict[str, list[str]]]:
     return found
 
 
-def draft_source(url: str) -> SourceDraft:
+def draft_source(url: str, again: bool = False) -> SourceDraft:
     """A definition for the site at *url*, which should be one of its novels.
 
-    Always gives something to start from: when no base reads the site, a blank definition.
+    Always gives something to start from: when no base reads the site, a blank definition. A site
+    that has a source is only tried when *again* is true, such as one that was rebuilt.
     """
     from sourcelib.net.scraper import ScraperFetcher, describe_failure  # type: ignore
     from sourcelib.tools.draft import blank, draft  # type: ignore[import-not-found]
@@ -102,7 +103,7 @@ def draft_source(url: str) -> SourceDraft:
     ctx.sources.ensure_load()
     root = spec_root()
     host = Path(spec_file(extract_host(url))).stem
-    if host in ctx.sources.sources:
+    if host in ctx.sources.sources and not again:
         return SourceDraft(host=host, url=url, known=True)
 
     try:
@@ -113,7 +114,7 @@ def draft_source(url: str) -> SourceDraft:
         reason = "; ".join(describe_failure(e, url))
         return SourceDraft(host=host, url=url, text=blank(url), error=reason)
 
-    if result.host in ctx.sources.sources:
+    if result.host in ctx.sources.sources and not again:
         return SourceDraft(host=result.host, url=result.url, known=True)
     return SourceDraft.model_validate(result.to_dict())
 

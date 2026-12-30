@@ -152,6 +152,12 @@ serves its hosts ahead of anything else, without a reload. No sync touches that 
 dropped once the same text is published. New sources are always definitions, and pull requests for them go
 to `lncrawl/sources`, so the server's GitHub token needs write access to both repositories.
 
+`workbench.py` runs the tools of `sourcelib` for the source editor. They read bases from the published
+copies only, so it hands them a document that is merged already with the bases of this server, and finds the
+line of each finding again in the text being edited. They wait on the site, so their routes answer through
+`slow_json` (`server/slow.py`), which keeps a proxy from closing the connection. It sends the status first,
+so a tool puts what went wrong in `error` and does not raise it.
+
 ### Persistence
 
 SQLModel/SQLAlchemy; models in [lncrawl/dao/](lncrawl/dao/) (all extend `BaseTable`: UUID id,
