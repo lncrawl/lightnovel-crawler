@@ -1,7 +1,7 @@
 from tempfile import SpooledTemporaryFile
 from zipfile import ZIP_STORED, ZipFile
 
-from fastapi import APIRouter, Body, HTTPException, Path, Query, Security
+from fastapi import APIRouter, Body, Path, Query, Security
 from fastapi.responses import StreamingResponse
 from starlette.background import BackgroundTask
 
@@ -125,15 +125,20 @@ def download_volume_artifacts(
     job = ctx.jobs.get(job_id)
     paths = completed_files(job)
     if paths is None:
-        raise HTTPException(409, "The volume export is incomplete or a file changed")
-    signatures = {file: file_signature(file) for file, _ in paths}
+        raise ServerErrors.volume_export_changed
     archive = SpooledTemporaryFile(max_size=8 * 1024 * 1024, mode="w+b")  # noqa: SIM115 - streamed; closed below
     try:
         with ZipFile(archive, "w", compression=ZIP_STORED) as output:
-            for file, name in paths:
-                output.write(file, name)
-        if any(file_signature(file) != signature for file, signature in signatures.items()):
-            raise HTTPException(409, "A volume file changed while preparing the ZIP")
+            for file, name, signature in paths:
+                # Check against the original validation, not a fresh baseline.
+                if file_signature(file) != signature:
+                    raise ServerErrors.volume_export_changed
+                try:
+                    output.write(file, name)
+                except (FileNotFoundError, NotADirectoryError, IsADirectoryError) as exc:
+                    raise ServerErrors.volume_export_changed from exc
+        if any(file_signature(file) != signature for file, _, signature in paths):
+            raise ServerErrors.volume_export_changed
         archive.seek(0)
     except BaseException:
         archive.close()

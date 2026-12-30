@@ -1,4 +1,5 @@
 from io import BytesIO
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
@@ -15,8 +16,8 @@ from sqlmodel import Session, SQLModel, create_engine, select
 from lncrawl.context import ctx
 from lncrawl.dao import Artifact, Chapter, JobStatus, Novel, User, Volume
 from lncrawl.enums import JobPriority, OutputFormat
-from lncrawl.exceptions import ServerErrors
-from lncrawl.server.api.jobs import router
+from lncrawl.exceptions import ServerErrors, get_exception_handlers
+from lncrawl.server.api.jobs import completed_files, router
 from lncrawl.server.models.job import MakeArtifactsRequest
 from lncrawl.server.security import ensure_user
 from lncrawl.services.binder.service import BinderService
@@ -109,7 +110,7 @@ class VolumeArtifactTests(unittest.TestCase):
                         chapter.content_file, f"<p>Synthetic marker {chapter_serial}</p>"
                     )
             session.commit()
-        app = FastAPI()
+        app = FastAPI(exception_handlers=get_exception_handlers())
         app.include_router(router, prefix="/api/job")
         app.dependency_overrides[ensure_user] = lambda: self.user
         self.client = TestClient(app)
@@ -175,6 +176,59 @@ class VolumeArtifactTests(unittest.TestCase):
                 )
         ctx.files.resolve(artifacts[0].output_file).unlink()
         self.assertEqual(self.client.get(url).status_code, 409)
+
+    def completed_volume_export(self):
+        job = self.request(all_volumes=True)
+        self.assertTrue(ArtifactBatchHandler(job).process())
+        for child in ctx.jobs.get_children(job.id):
+            self.assertTrue(ArtifactHandler(child).process())
+        return job
+
+    def test_zip_rejects_replacement_after_validation(self):
+        job = self.completed_volume_export()
+
+        def validate_then_replace(*args, **kwargs):
+            files = completed_files(*args, **kwargs)
+            assert files is not None
+            path = files[0][0]
+            before = path.stat()
+            data = path.read_bytes()
+            replacement = path.with_suffix(".replacement")
+            replacement.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+            os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
+            replacement.replace(path)
+            return files
+
+        with patch("lncrawl.server.api.jobs.completed_files", side_effect=validate_then_replace):
+            response = self.client.get(f"/api/job/{job.id}/volume-artifacts.zip")
+        self.assertEqual(response.status_code, 409)
+
+    def test_zip_rejects_deletion_during_archive_write(self):
+        job = self.completed_volume_export()
+        original_write = ZipFile.write
+
+        def delete_then_write(archive, file, name):
+            Path(file).unlink()
+            return original_write(archive, file, name)
+
+        with patch.object(ZipFile, "write", delete_then_write):
+            response = self.client.get(f"/api/job/{job.id}/volume-artifacts.zip")
+        self.assertEqual(response.status_code, 409)
+
+    def test_zip_rejects_replacement_during_archive_write(self):
+        job = self.completed_volume_export()
+        original_write = ZipFile.write
+
+        def write_then_replace(archive, file, name):
+            original_write(archive, file, name)
+            path = Path(file)
+            before = path.stat()
+            path.write_bytes(b"changed")
+            os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
+
+        with patch.object(ZipFile, "write", write_then_replace):
+            response = self.client.get(f"/api/job/{job.id}/volume-artifacts.zip")
+        self.assertEqual(response.status_code, 409)
 
     def test_reuses_only_unchanged_complete_all_volume_requests(self):
         first = self.request(all_volumes=True)

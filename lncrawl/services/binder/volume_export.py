@@ -27,7 +27,7 @@ from ...dao import (
 def file_signature(path: Path) -> list[int] | None:
     try:
         info = path.stat()
-    except FileNotFoundError:
+    except (FileNotFoundError, NotADirectoryError):
         return None
     if not S_ISREG(info.st_mode):
         return None
@@ -115,8 +115,10 @@ def source_fingerprint(novel_id: str, language: str | None) -> str | None:
         return None
 
 
-def completed_files(job: Job, *, require_signatures: bool = False) -> list[tuple[Path, str]] | None:
-    """Return exact requested artifacts, excluding dependency-only EPUBs."""
+def completed_files(
+    job: Job, *, require_signatures: bool = False
+) -> list[tuple[Path, str, list[int]]] | None:
+    """Return exact requested artifacts with the signatures validated here."""
     volumes = job.extra.get("volume_serials")
     formats = job.extra.get("formats")
     if (
@@ -162,10 +164,10 @@ def completed_files(job: Job, *, require_signatures: bool = False) -> list[tuple
                 or key in paths
             ):
                 return None
-            paths[key] = (path, artifact.file_name)
+            paths[key] = (path, artifact.file_name, signature)
     except OSError:
         return None
-    if paths.keys() != expected or len({name.casefold() for _, name in paths.values()}) != len(
+    if paths.keys() != expected or len({name.casefold() for _, name, _ in paths.values()}) != len(
         expected
     ):
         return None
