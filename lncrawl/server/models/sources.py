@@ -173,7 +173,8 @@ class SourceContent(BaseModel):
 
 class SourceProblem(BaseModel):
     line: int | None = Field(
-        default=None, description="Line it is on, or None if the document has none for it"
+        default=None,
+        description="Line it is on, or None if the document has none for it",
     )
     field: str = Field(default="", description="Dotted path of the field")
     message: str = Field(..., description="What is wrong")

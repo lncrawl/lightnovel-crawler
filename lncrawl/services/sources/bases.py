@@ -71,9 +71,10 @@ def refuse_early(content: str) -> list[SourceProblem]:
     try:
         for token in yaml.scan(content):
             if isinstance(token, yaml.AliasToken):
+                mark = token.start_mark
                 return [
                     SourceProblem(
-                        line=token.start_mark.line + 1,
+                        line=mark.line + 1 if mark else None,
                         message="YAML aliases are not supported here",
                     )
                 ]
