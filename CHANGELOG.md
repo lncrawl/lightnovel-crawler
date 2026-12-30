@@ -4,34 +4,32 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.17.0] - 2026-12-30
 
 ### Added
 
-- **The hidden browser ticks the "Verify you are human" box of a challenge.** Sites show that box to visitors from a server, a VPN or a proxy, and until now only a person at a window could pass it. Chrome only. Turn it off with **Tick The Box Of A Challenge** in the crawler settings.
-- **Sites that challenge every browser are asked once more under the crawler's own name.** Some let in a program that says what it is. The name is `lncrawl`, and **Crawler Name** in the crawler settings changes it or turns this off.
-- **A solver service can answer challenges in place of a browser installed beside the app.** **Challenge Solver Service** in the crawler settings, or `SOLVER_URL`, names a [lncrawl-solver](https://github.com/lncrawl/solver) or any service that speaks FlareSolverr's interface. The Docker image has no Chrome, so it could not tick the box of a challenge, and through the solver it does. `compose.yml` has a `solver` service for it, started with `--profile solver`.
+- **The hidden browser ticks the "Verify you are human" box**, which sites show to visitors from a server, a VPN or a proxy. Chrome only. **Tick The Box Of A Challenge** in the crawler settings turns it off.
+- **Sites that challenge every browser are asked once more under the name `lncrawl`**, because some let in a program that says what it is. **Crawler Name** in the crawler settings changes the name or turns this off.
+- **A solver service can answer challenges**, for example for the Docker image, which has no Chrome. Set **Challenge Solver Service** in the crawler settings, or `SOLVER_URL`, to a [lncrawl-solver](https://github.com/lncrawl/solver) or anything with FlareSolverr's interface. `compose.yml` has one, started with `--profile solver`.
+- **The Crawlers page shows which version of the sources is in use**, and when it was updated.
 
 ### Changed
 
-- **The oldest request is finished first again**, as before 4.16.0. Sharing the runners equally made every long request finish late.
-- **Updating the sources takes seconds, not minutes.** A new release of [lncrawl/sources](https://github.com/lncrawl/sources) is downloaded as one archive, where each changed file was a request of its own. It is also read as one file, because opening hundreds of them could take minutes while crawls were running. When the server starts, it no longer waits for this: the sources it has are used until the new ones are in.
-- **The app no longer has a source index of its own.** It asks `lncrawl/sources` for the latest release. Python crawlers in the `sources` folder inside the installed app are not loaded any more. Those in the data folder still are.
-- **The Crawlers page shows which version of the sources is in use**, and when it was updated. An update names that version too, in place of a long number.
-- **The list of supported sites moved** from `SOURCES.md` to [lncrawl.github.io/sources](https://lncrawl.github.io/sources/).
+- **The oldest request is finished first again**, as before 4.16.0.
+- **Updating the sources takes seconds, not minutes**, also while crawls are running. The server no longer waits for it when it starts.
+- **Sources now come only from [lncrawl/sources](https://github.com/lncrawl/sources)**, and the list of supported sites is at [lncrawl.github.io/sources](https://lncrawl.github.io/sources/). Python crawlers in the `sources` folder inside the installed app are not loaded any more. Those in the data folder still are.
+- **`/health` no longer returns `users` and `jobs`**, because counting them for every healthcheck was slow.
 
 ### Fixed
 
-- **Downloads no longer slow down when thousands of chapters are waiting.** Since 4.16.0, picking the next one could take seconds on SQLite.
-- **PostgreSQL no longer keeps a processor busy to pick the next job.** It compiled that query anew each time, which took longer than running it, and every idle worker asked on its own.
-- **Deleting old jobs no longer reads every artifact for each of them.**
-- **The pages of requests and jobs open faster on a big database.** To show ten rows, they read through thousands of jobs that belong to other requests.
-- **The Disk Size Limit no longer reads through all files every half hour.** On a big library that took minutes and filled gigabytes of memory with file names. The files are measured again only when the limit could be reached, and once a day.
-- **`/health` no longer counts every job and user.** The Docker healthcheck asks every 30 seconds. Its answer has no `users` and `jobs` any more.
-- **The job list can be asked for unfinished jobs.** `is_done=false` returned the finished ones.
-- **A request canceled just as it starts stays canceled.** It was shown as running, and could go on downloading.
-- **A synopsis no longer shows pictures.** They were adverts and donation banners for the most part, and were never downloaded, so they often showed as an empty box.
-- **A picture that a site repeats in every chapter no longer fills the disk.** Every chapter downloaded and kept its own copy, also in the books. Now they share one.
+- **Downloads no longer slow down when thousands of chapters are waiting**, and PostgreSQL no longer keeps a processor busy to pick the next job.
+- **The pages of requests and jobs open faster on a big database**, and deleting old jobs is faster too.
+- **The Disk Size Limit no longer reads through all files every half hour.** On a big library that took minutes and gigabytes of memory.
+- **A picture that a site repeats in every chapter is kept only once**, on the disk and in the books.
+- **A synopsis no longer shows pictures**, which were mostly adverts and empty boxes.
+- **A request canceled just as it starts stays canceled.**
+- **A source saved while the sources are updating is used at once.** The published one could stay in use until the next reload.
+- **`is_done=false` lists the unfinished jobs** in the API. It returned the finished ones.
 
 ## [4.16.0] - 2026-12-28
 
