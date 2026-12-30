@@ -25,6 +25,7 @@ from ..models import (
     PRResponse,
     SourceContent,
     SourceDiagnosis,
+    SourceDisableRequest,
     SourceDraft,
     SourceDraftRequest,
     SourceItem,
@@ -218,6 +219,27 @@ def remove_local_source(domain: str = Path()) -> SourceItem | None:
     return ctx.sources.remove_local(domain)
 
 
+@router.put(
+    "/{domain}/disabled",
+    summary="Turn a source off on this server (Admin only)",
+    dependencies=[Security(ensure_admin)],
+)
+def disable_source(
+    domain: str = Path(),
+    req: SourceDisableRequest = Body(...),
+) -> SourceItem:
+    return ctx.sources.disable(domain, req.reason)
+
+
+@router.delete(
+    "/{domain}/disabled",
+    summary="Turn a source on again that was turned off on this server (Admin only)",
+    dependencies=[Security(ensure_admin)],
+)
+def enable_source(domain: str = Path()) -> SourceItem:
+    return ctx.sources.enable(domain)
+
+
 @router.get(
     "/{domain}/pr",
     summary="Create a GitHub PR with an edited source crawler",
@@ -247,6 +269,8 @@ async def test_source(
     req: CrawlerTestRequest = Body(...),
     user: User = Security(ensure_user),
 ) -> StreamingResponse:
+    if not user.is_admin:
+        ctx.sources.get_domain(f"https://{domain}/")  # refuses one that is turned off
     if not user.is_admin and ctx.github.get_source_code(domain) != req.content:
         return StreamingResponse(
             "<!> Modified source code can only be executed by administrators."

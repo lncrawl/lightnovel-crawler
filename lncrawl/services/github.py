@@ -31,7 +31,12 @@ class GitHubService:
         self._proposals = Attempts(_PROPOSALS_PER_HOUR, 3600)
 
     def get_source_code(self, domain: str) -> str:
-        crawler = ctx.sources.get_crawler(domain)
+        ctx.sources.ensure_load()
+        # One that is turned off here can still be read, to repair it.
+        source = ctx.sources.known_source(domain)
+        crawler = (
+            ctx.sources.crawlers[source.crawler_id] if source else ctx.sources.get_crawler(domain)
+        )
         crawler_file = getattr(crawler, "__file__", None)
         if not crawler_file:
             raise ServerErrors.no_such_file.with_extra("crawler.__file__")
@@ -42,7 +47,7 @@ class GitHubService:
 
     def fetch_source_pr(self, domain: str) -> PRResponse:
         ctx.sources.ensure_load()
-        source = ctx.sources.sources.get(domain)
+        source = ctx.sources.known_source(domain)
         in_specs = source is None or source.tier == SPEC
         branch = _source_branch(domain)
         with GithubClient.for_specs() if in_specs else GithubClient() as gh:

@@ -33,7 +33,13 @@ from .helper import (
     create_source_item,
     remove_downloaded,
 )
-from .local import load_local, remove_local, save_local
+from .local import (
+    load_disabled_here,
+    load_local,
+    remove_local,
+    save_disabled_here,
+    save_local,
+)
 from .matching import match_base
 from .spec_sync import load_dates, load_disabled, load_release, sync_specs, unpack_specs
 from .spec_tier import available, load_specs
@@ -257,9 +263,12 @@ class Sources:
         for crawler in load_local():
             self.add_local(crawler)
 
-        # last, because a site that anything above reads is not turned off here
+        # after those, because a site that anything above reads is not turned off by this
         self.load_disabled()
         self.load_dates()
+
+        # last, because an administrator turned these off whoever reads them
+        self.turn_off_here()
 
     def load_user_crawlers(self, *files: Path) -> None:
         """Load the Python files in the user's folder, for the hosts left over.
@@ -299,6 +308,22 @@ class Sources:
                 return
             if host not in self.sources:
                 self.disabled[host] = create_disabled_item(host, reason)
+
+    def turn_off_here(self) -> None:
+        """Refuse the hosts that an administrator turned off on this server."""
+        for host, reason in load_disabled_here().items():
+            item = self.sources.get(host)
+            if item is not None:
+                self._turn_off(item, reason)
+
+    def _turn_off(self, item: SourceItem, reason: str) -> SourceItem:
+        off = item.model_copy(
+            update={"is_disabled": True, "disabled_here": True, "disable_reason": reason}
+        )
+        # In this order, so that nobody finds the host in neither and takes it for an unknown site
+        self.disabled[item.domain] = off
+        self.sources.pop(item.domain, None)
+        return off
 
     def load_dates(self) -> None:
         """Say when each definition last changed. Its file only tells when it was downloaded."""
@@ -361,19 +386,60 @@ class Sources:
         host = extract_host(f"https://{domain}/")
         # A reload that began before this would take over without it.
         with self._sync_lock:
-            for crawler in save_local(host, content, self.sources.get(host)):
+            for crawler in save_local(host, content, self.known_source(host)):
                 self.add_local(crawler)
                 self._index(*(self.sources[extract_host(url)] for url in crawler.base_url))
+            # A repair does not turn it on again
+            self.turn_off_here()
         return self.get_source(host)
 
     def remove_local(self, domain: str) -> SourceItem | None:
         """Go back to the published source for *domain*. None if nothing is published."""
         self.ensure_load()
         host = extract_host(f"https://{domain}/")
-        if not remove_local(host, self.sources.get(host)):
+        if not remove_local(host, self.known_source(host)):
             raise ServerErrors.not_found.with_extra(f"{host} has no local source")
         self.reload()
-        return self.sources.get(host)
+        return self.known_source(host)
+
+    def disable(self, domain: str, reason: str) -> SourceItem:
+        """Refuse *domain* on this server until `enable`, and tell users the *reason*."""
+        self.ensure_load()
+        host = extract_host(f"https://{domain}/")
+        # A reload that began before this would take over without it.
+        with self._sync_lock:
+            item = self.known_source(host)
+            if item is None:
+                raise ServerErrors.no_crawler.with_extra(
+                    self.disabled[host].disable_reason if host in self.disabled else domain
+                )
+            save_disabled_here({**load_disabled_here(), host: reason})
+            return self._turn_off(item, reason)
+
+    def enable(self, domain: str) -> SourceItem:
+        """Read *domain* again, after `disable`."""
+        self.ensure_load()
+        host = extract_host(f"https://{domain}/")
+        with self._sync_lock:
+            hosts = load_disabled_here()
+            if hosts.pop(host, None) is not None:
+                save_disabled_here(hosts)
+            item = self.disabled.get(host)
+            if item is not None and item.disabled_here:
+                self.sources[host] = item.model_copy(
+                    update={"is_disabled": False, "disabled_here": False, "disable_reason": None}
+                )
+                self.disabled.pop(host, None)
+        return self.get_source(host)
+
+    def known_source(self, domain: str) -> SourceItem | None:
+        """The source that reads *domain*, also while an administrator has it turned off.
+
+        None for a site that nothing reads, such as one that is turned off for everybody.
+        """
+        host = extract_host(f"https://{domain}/")
+        item = self.sources.get(host) or self.disabled.get(host)
+        return item if item is not None and (item.disabled_here or not item.is_disabled) else None
 
     def save_base(self, name: str, content: str) -> SourceBase:
         """Read every site that extends the base called *name* with *content* from now on."""

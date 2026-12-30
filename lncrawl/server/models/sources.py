@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, computed_field
+from pydantic import BaseModel, Field, computed_field, field_validator
 
 from ...core.tiers import LEGACY
 from ...utils.github import GithubClient
@@ -64,6 +64,9 @@ class SourceItem(_CommonSourceInfo):
     total_novels: int = Field(default=0, description="Total number of novels")
     is_disabled: bool = Field(default=False, description="True if the source is disabled")
     disable_reason: str | None = Field(default=None, description="Reason for disabling")
+    disabled_here: bool = Field(
+        default=False, description="True if an administrator turned it off on this server only"
+    )
     # Apart from `version`, which stored chapters are compared with and which every new copy of
     # the definitions changes.
     updated_at: int | None = Field(
@@ -82,6 +85,46 @@ class SourceItem(_CommonSourceInfo):
 
     def __hash__(self) -> int:
         return hash(self.domain)
+
+
+class SourceDisableRequest(BaseModel):
+    reason: str = Field(
+        ...,
+        description="Why, in words for the users who ask for a novel from it",
+        min_length=1,
+        max_length=300,
+    )
+
+    @field_validator("reason", mode="before")
+    @classmethod
+    def _one_line(cls, value: object) -> object:
+        return " ".join(value.split()) if isinstance(value, str) else value
+
+
+class SourceHealthItem(BaseModel):
+    """How the jobs of one source ended lately, without searches of all sources."""
+
+    domain: str = Field(..., description="Domain name")
+    success: int = Field(default=0, description="Jobs that succeeded")
+    failed: int = Field(default=0, description="Jobs that failed")
+    last_failed_at: int | None = Field(default=None, description="UNIX timestamp (ms)")
+    reasons: dict[str, int] = Field(
+        default={}, description="What crawls ran into since the server started, by reason"
+    )
+    is_known: bool = Field(default=False, description="False if no source reads the site")
+    is_local: bool = Field(default=False, description="True if the source is kept on this server")
+    is_disabled: bool = Field(default=False, description="True if the source is disabled")
+    disabled_here: bool = Field(
+        default=False, description="True if an administrator turned it off on this server only"
+    )
+    disable_reason: str | None = Field(default=None, description="Reason for disabling")
+
+
+class SourceFailure(BaseModel):
+    message: str = Field(..., description="The error, with addresses left out")
+    count: int = Field(..., description="How many jobs failed with it")
+    last_at: int = Field(..., description="When it last happened, UNIX timestamp (ms)")
+    job_id: str = Field(..., description="One of those jobs")
 
 
 class SourceRelease(BaseModel):

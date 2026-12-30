@@ -13,6 +13,8 @@ from ..models import (
     JobPriorityRequest,
     ProxyItem,
     QueueStatus,
+    SourceFailure,
+    SourceHealthItem,
     SourceRelease,
     StorageCleanup,
     StorageOverview,
@@ -153,6 +155,21 @@ def delete_jobs(body: JobBulkRequest = Body()) -> int:
         job_type=body.type,
         status=body.status,
     )
+
+
+@router.get("/source-health", summary="How the jobs of each source ended lately, the worst first")
+def source_health(
+    days: int = Query(default=7, ge=1, le=14, description="How far back a job counts"),
+) -> list[SourceHealthItem]:
+    return ctx.jobs.source_health(days)
+
+
+@router.get("/source-health/{domain}/errors", summary="The most common errors of a source")
+def source_errors(
+    domain: str = Path(),
+    days: int = Query(default=7, ge=1, le=14, description="How far back a job counts"),
+) -> list[SourceFailure]:
+    return ctx.jobs.source_errors(domain, days)
 
 
 @router.get("/storage", summary="Disk use, and the last measurement of the novel folders")

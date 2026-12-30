@@ -153,7 +153,9 @@ its structure when none reads it. Neither is ever registered as a source.
 **New sources are not written here.** They are definitions in `lncrawl/sources`, and the skills for
 adding and fixing them are in that repository (`make setup` clones it to `../sources`). Its `disabled/`
 folder also records the sites that are turned off and why, which `load_disabled` reads. **A rebuilt
-site needs a parser fix instead.**
+site needs a parser fix instead.** An administrator can turn off a source for one server: `Sources.disable`
+keeps that in `local_edits/disabled.json`, which `_load_tiers` applies last. Such an item has
+`disabled_here`, and stays editable: look it up with `known_source`, not in `sources`.
 
 `spec_sync.py` keeps the latest release of that repository in `APP_DIR/sources-v2` and `spec_tier.py`
 turns each file into a `Crawler`. A check asks for `VERSION`, the tag of the release, and a new one is
