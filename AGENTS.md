@@ -140,10 +140,11 @@ turns each file into a `Crawler`. A check asks for `VERSION`, the tag of the rel
 downloaded as one archive: never a request for each file, which took minutes. A reload reads
 `bundle.json`, which the sync writes next to the files with the text of all of them: opening hundreds of
 files, or a statement for each search key, takes minutes while crawls keep Python busy. So an edit by
-hand in that folder is not read, and is undone after a restart. The sync is all or nothing, and leaves a sibling checkout (`make setup` clones one) or `LNCRAWL_SPECS_PATH` alone. What is merged there reaches users only with a release of
+hand in that folder is not read, and is undone after a restart. A server uses the sources on disk while it looks for newer ones at its start, and a command waits for both (`wait_for_sync`), because it can end before the download does. The sync is all or nothing, and leaves a sibling checkout (`make setup` clones one) or `LNCRAWL_SPECS_PATH` alone. What is merged there reaches users only with a release of
 that repository. Release builds carry the published archive as
 `lncrawl/specs.zip` (`make fetch-specs`, git-ignored), which is unpacked once where nothing has been
-downloaded yet, so a new install works offline.
+downloaded yet, so a new install works offline. [CONTRIBUTING.md](.github/CONTRIBUTING.md) shows this flow
+as a chart. Change `res/diagrams/source-update-flow.html` with it, and take the picture again.
 
 What an administrator adds or edits on a server is kept in `APP_DIR/sources-local` by `local.py` and
 serves its hosts ahead of anything else, without a reload. No sync touches that folder, and a file in it is

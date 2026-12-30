@@ -241,6 +241,7 @@ class __AppContext__:
         log_level: int | str | None = None,
         config_file: Path | None = None,
         sync_remote_index=True,
+        wait_for_sync=True,
     ):
         if self.__ready:
             return
@@ -250,7 +251,7 @@ class __AppContext__:
         self.db.bootstrap()
         self.users.setup_admin()
         self.secrets.setup_secret()
-        self.sources.load(sync_remote_index)
+        self.sources.load(sync_remote_index, wait_for_sync)
 
 
 ctx = __AppContext__()

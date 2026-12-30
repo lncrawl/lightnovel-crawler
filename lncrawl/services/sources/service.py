@@ -113,7 +113,12 @@ class Sources:
         # same thread can fail.
         self._loaded.wait()
 
-    def load(self, sync_remote=True):
+    def load(self, sync_remote=True, wait_for_sync=True):
+        """Read the sources in the background. `ensure_load` waits until they can be used.
+
+        Without *wait_for_sync*, those on this machine are used while newer ones are looked for. That
+        is for a server. A command can end before the download does, and would never get any.
+        """
         self._signal = Event()
         self._store = FTSStore()
         self._sync_lock = EventLock()
@@ -127,6 +132,8 @@ class Sources:
                 if sync_remote:
                     remove_downloaded()
                 self.reload()
+                if not wait_for_sync and self._is_installed():
+                    loaded.set()
 
                 # check online sources update
                 if sync_remote:
@@ -136,6 +143,14 @@ class Sources:
 
         self._loaded = loaded
         Thread(target=loader, daemon=True).start()
+
+    def _is_installed(self) -> bool:
+        """Whether this machine has a whole release to work with, or a checkout."""
+        root = ctx.config.crawler.spec_sources
+        if root is None:
+            return False
+        # The tag is written last, so a first download that was cut short has none.
+        return root != ctx.config.crawler.synced_specs or load_release(root) is not None
 
     def try_update(self) -> None:
         """Update if possible. The sources already loaded are good enough when it is not."""
@@ -344,9 +359,11 @@ class Sources:
         self.ensure_load()
         # Not `get_domain`: a turned-off site may be given a source here that works.
         host = extract_host(f"https://{domain}/")
-        for crawler in save_local(host, content, self.sources.get(host)):
-            self.add_local(crawler)
-            self._index(*(self.sources[extract_host(url)] for url in crawler.base_url))
+        # A reload that began before this would take over without it.
+        with self._sync_lock:
+            for crawler in save_local(host, content, self.sources.get(host)):
+                self.add_local(crawler)
+                self._index(*(self.sources[extract_host(url)] for url in crawler.base_url))
         return self.get_source(host)
 
     def remove_local(self, domain: str) -> SourceItem | None:

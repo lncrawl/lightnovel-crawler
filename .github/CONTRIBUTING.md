@@ -83,6 +83,13 @@ uv run python -m lncrawl crawl "https://example.com/novel/some-book" --first 3 -
 The app never updates the checkout. Run `git pull` in it when you want the latest sources. Set
 `LNCRAWL_SPECS_PATH` if your checkout is somewhere else.
 
+### How it reaches users
+
+A merged source reaches nobody until `lncrawl/sources` makes a release. Every app then finds it at its next
+start, or when an admin presses **Update**:
+
+[![How a source update reaches the app, from the release to the reload](../res/diagrams/source-update-flow.png)](../res/diagrams/source-update-flow.png)
+
 ---
 
 ## Opening a PR

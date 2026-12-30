@@ -50,7 +50,7 @@ def _find_web_file(path: str) -> Path | None:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     try:
-        ctx.setup()
+        ctx.setup(wait_for_sync=False)
         ctx.mail.start()
         ctx.scheduler.start()
         ctx.recommendations.warmup()

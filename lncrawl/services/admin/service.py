@@ -7,7 +7,7 @@ from .config import list_config_sections, update_config
 class AdminService:
     def soft_restart(self):
         ctx.destroy()
-        ctx.setup()
+        ctx.setup(wait_for_sync=False)
         ctx.sources.ensure_load()
         ctx.scheduler.start()
         ctx.mail.start()

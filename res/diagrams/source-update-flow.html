@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- The source of source-update-flow.png. After a change, take a screenshot of it again, 1420 x 1530 at twice the scale:
+     chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1420,1530 --screenshot=source-update-flow.png source-update-flow.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How a source update reaches the app</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1420px; height: 1530px; background: #f7f8fa; color: #1d2733; font: 17px/1.4 "Segoe UI", sans-serif; position: relative; }
+  h1 { position: absolute; left: 40px; top: 28px; font-size: 32px; font-weight: 650; }
+  .sub { position: absolute; left: 40px; top: 74px; color: #56636f; }
+  .head { position: absolute; font-size: 15px; font-weight: 650; color: #56636f; }
+  .box { position: absolute; background: #fff; border: 1.5px solid #b9c4cf; border-radius: 8px; padding: 11px 16px; display: flex; flex-direction: column; justify-content: center; }
+  .box b { font-size: 18px; font-weight: 650; }
+  .box span { color: #44515d; font-size: 16px; }
+  .pub { background: #eef2f6; }
+  .ask { background: #fff6e0; border-color: #d9a42b; align-items: center; text-align: center; border-radius: 34px; }
+  .end { background: #f1f3f5; border-style: dashed; }
+  .stop { background: #fdeeec; border-color: #d1796d; }
+  .done { background: #e6f5ec; border-color: #4a9d6c; }
+  .time { position: absolute; right: 14px; top: 10px; color: #1c5fa8; font-size: 15px; font-weight: 650; }
+  .lab { position: absolute; font-size: 15px; font-weight: 650; color: #35424e; background: #f7f8fa; padding: 0 6px; }
+  .blue { color: #1c5fa8; }
+  svg { position: absolute; left: 0; top: 0; }
+  path { fill: none; stroke: #5f6d7a; stroke-width: 2; }
+  path.b { stroke: #1c5fa8; stroke-width: 2.5; }
+  .foot { position: absolute; left: 40px; right: 40px; top: 1452px; color: #56636f; font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>How a source update reaches the app</h1>
+<p class="sub">Times were measured in December 2026, with no crawls running.</p>
+
+<svg width="1420" height="1530">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#5f6d7a;stroke:none"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#1c5fa8;stroke:none"/></marker>
+  </defs>
+  <path d="M380 190H428" marker-end="url(#a)"/>
+  <path d="M790 190H838" marker-end="url(#a)"/>
+  <!-- triggers to the check -->
+  <path d="M340 410V440H1190V410"/>
+  <path d="M770 410V478" marker-end="url(#a)"/>
+  <!-- main column -->
+  <path d="M770 550V583" marker-end="url(#a)"/>
+  <path d="M770 653V698" marker-end="url(#a)"/>
+  <path d="M770 770V803" marker-end="url(#a)"/>
+  <path d="M770 885V918" marker-end="url(#a)"/>
+  <path d="M770 988V1033" marker-end="url(#a)"/>
+  <path d="M770 1135V1168" marker-end="url(#a)"/>
+  <path d="M770 1320V1353" marker-end="url(#a)"/>
+  <!-- side exits -->
+  <path d="M1010 619H1078" marker-end="url(#a)"/>
+  <path d="M1010 954H1078" marker-end="url(#a)"/>
+  <path d="M1350 619H1385V1245H1013" marker-end="url(#a)"/>
+  <!-- disk first -->
+  <path class="b" d="M120 410V1245H527" marker-end="url(#ab)"/>
+</svg>
+
+<div class="head" style="left:40px;top:118px">Publishing, in lncrawl/sources</div>
+<div class="box pub" style="left:40px;top:145px;width:340px;height:90px"><b>A release is tagged</b><span>Merging alone reaches nobody</span></div>
+<div class="box pub" style="left:430px;top:145px;width:360px;height:90px"><b>The Publish workflow packs it</b><span>Every file is listed with its digest</span></div>
+<div class="box pub" style="left:840px;top:145px;width:510px;height:90px"><b>GitHub Pages serves two files</b><span>VERSION holds the tag, and sources.zip holds everything</span></div>
+
+<div class="head" style="left:40px;top:268px">What makes the app look for an update</div>
+<div class="box" style="left:40px;top:295px;width:380px;height:115px"><b>The app starts</b><span>A new install first unpacks the copy that its build carries, if it has one</span></div>
+<div class="box" style="left:580px;top:295px;width:380px;height:115px"><b>An admin presses Update</b><span>Always checks</span></div>
+<div class="box" style="left:1000px;top:295px;width:380px;height:115px"><b>Someone opens a source's code</b><span>Only if the last check was over 60 seconds ago</span></div>
+
+<div class="box" style="left:530px;top:480px;width:480px;height:70px"><i class="time" style="font-style:normal">0.2 to 0.7 s</i><b>Get VERSION</b><span>A few bytes</span></div>
+<div class="box ask" style="left:530px;top:585px;width:480px;height:68px"><b>Same tag, and the files are intact?</b></div>
+<div class="lab" style="left:1020px;top:592px">Yes</div>
+<div class="lab" style="left:780px;top:664px">No</div>
+<div class="box end" style="left:1080px;top:572px;width:270px;height:94px"><b>Nothing to download</b><span>Done, unless an admin pressed Update</span></div>
+
+<div class="box" style="left:530px;top:700px;width:480px;height:70px"><i class="time" style="font-style:normal">1.1 to 2.0 s</i><b>Download sources.zip</b><span>One request for everything</span></div>
+<div class="box" style="left:530px;top:805px;width:480px;height:80px"><b>Find what changed</b><span>Unpack only files whose digest differs from the disk</span></div>
+<div class="box ask" style="left:530px;top:920px;width:480px;height:68px"><b>Every unpacked file matches its digest?</b></div>
+<div class="lab" style="left:1020px;top:927px">No</div>
+<div class="lab" style="left:780px;top:999px">Yes</div>
+<div class="box stop" style="left:1080px;top:907px;width:270px;height:94px"><b>Stop</b><span>Nothing is written, and the current sources stay</span></div>
+
+<div class="box" style="left:530px;top:1035px;width:480px;height:100px"><b>Write to disk, VERSION last</b><span>Changed files, manifest, bundle.json, VERSION. If it is cut short, the next check does it again.</span></div>
+<div class="box" style="left:530px;top:1170px;width:480px;height:150px"><i class="time" style="font-style:normal">0.2 s</i><b>Reload every source</b><span>Read bundle.json, parse the YAML and merge the bases, add Python crawlers from the user's folder, put local edits on top, fill the search index</span></div>
+<div class="lab" style="left:1100px;top:1210px">After an Update press</div>
+<div class="box done" style="left:530px;top:1355px;width:480px;height:75px"><b>Switch to the new list in one step</b><span>Until then, everything uses the old one</span></div>
+
+<div class="lab blue" style="left:135px;top:1040px;width:340px;padding:4px 0;background:none">At a start, the sources on disk are loaded first. A server uses them right away and looks for an update meanwhile. A command waits for both.</div>
+
+<p class="foot">With a checkout of lncrawl/sources in use, no update is looked for: the files there are read as they are. Without internet, the app keeps the sources it has.</p>
+</body>
+</html>

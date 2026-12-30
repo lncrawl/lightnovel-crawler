@@ -67,7 +67,7 @@ class LocalServer:
     def _serve(self) -> None:
         import uvicorn
 
-        ctx.setup(log_level=2)
+        ctx.setup(log_level=2, wait_for_sync=False)
 
         from ..app import app
         from .middleware import OwnWindowOnly
