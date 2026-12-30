@@ -315,9 +315,17 @@ def _write(path: Path, content: bytes) -> None:
 def _forget_hooks(target: Path) -> None:
     """Let the next crawl import the new hooks. One hook imports another through `hooks.*`."""
     root = target.resolve()
+    stale: list[str] = []
     for name, module in list(sys.modules.items()):
         if name != "hooks" and not name.startswith("hooks."):
             continue
-        places = [getattr(module, "__file__", None), *getattr(module, "__path__", [])]
+        try:
+            # a namespace package's path looks its parent up in sys.modules when read
+            places = [getattr(module, "__file__", None), *getattr(module, "__path__", [])]
+        except KeyError:
+            stale.append(name)
+            continue
         if any(place and Path(place).resolve().is_relative_to(root) for place in places):
-            del sys.modules[name]
+            stale.append(name)
+    for name in stale:
+        sys.modules.pop(name, None)
