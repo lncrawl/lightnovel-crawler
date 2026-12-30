@@ -49,6 +49,13 @@ _DOMAIN_JOB_TYPES = frozenset(
     }
 )
 
+# Those that wait in the queue while their source is paused. The others have somebody waiting for
+# the answer, or are one of hundreds in a search, so they fail with the reason instead.
+_PATIENT_JOB_TYPES = frozenset({JobType.FULL_NOVEL, JobType.FETCH_MISSING, JobType.FETCH_LATEST})
+
+# These too, but only as a part of another job.
+_PATIENT_PART_TYPES = frozenset({JobType.CHAPTER, JobType.IMAGE})
+
 # How long after a job for one chapter ended the reader gets that job rather than a new one.
 _RETRY_AFTER = 5 * 60 * 1000
 
@@ -1055,6 +1062,9 @@ class JobService:
                 item.disable_reason = source.disable_reason
         for item in items.values():
             item.reasons = tally.get(item.domain, {})
+            left = ctx.pauses.left(item.domain)
+            if left:
+                item.paused_until = current_timestamp() + round(left * 1000)
 
         def badness(item: SourceHealthItem) -> tuple[bool, float, int]:
             total = item.success + item.failed
@@ -1226,12 +1236,13 @@ class JobService:
         held_ids: Iterable[str] = (),
         busy_users: Iterable[str] = (),
         busy_domains: Iterable[str] = (),
+        paused_domains: Iterable[str] = (),
     ) -> Job | None:
         """The job to run next, or None.
 
         The highest priority goes first. Of the low one, a user with nothing running goes before
         *busy_users*. Then the oldest, so that long requests finish one after the other and not
-        all late.
+        all late. Of *paused_domains* only a job that cannot wait is taken, to be refused.
 
         Every runner waits for this query, so it has to stay fast with thousands of open jobs
         among many more that are finished.
@@ -1288,8 +1299,31 @@ class JobService:
             )
             .limit(1)
         )
+        paused = list(paused_domains)
+        if paused:
+            is_patient = sq.or_(
+                sq.col(Job.type).in_(_PATIENT_JOB_TYPES),
+                sq.and_(
+                    sq.col(Job.type).in_(_PATIENT_PART_TYPES),
+                    sq.col(Job.parent_job_id).is_not(None),
+                ),
+            )
+            stmt = stmt.where(
+                sq.or_(
+                    sq.col(Job.domain).is_(None),
+                    sq.col(Job.domain).not_in(paused),
+                    sq.not_(is_patient),
+                )
+            )
         with ctx.db.session() as sess:
             return sess.exec(stmt).first()
+
+    @staticmethod
+    def can_wait(job: Job) -> bool:
+        """Whether the job stays in the queue while its source is paused, as `_pending` sees it."""
+        return job.type in _PATIENT_JOB_TYPES or (
+            job.type in _PATIENT_PART_TYPES and job.parent_job_id is not None
+        )
 
     def _update(self, sess: Session, job_id: str, **values) -> None:
         sess.exec(

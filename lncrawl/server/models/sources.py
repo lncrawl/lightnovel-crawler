@@ -118,6 +118,10 @@ class SourceHealthItem(BaseModel):
         default=False, description="True if an administrator turned it off on this server only"
     )
     disable_reason: str | None = Field(default=None, description="Reason for disabling")
+    paused_until: int | None = Field(
+        default=None,
+        description="Until when the source is left alone after it was asked too much, UNIX timestamp (ms)",
+    )
 
 
 class SourceFailure(BaseModel):

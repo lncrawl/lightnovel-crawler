@@ -43,6 +43,12 @@ class __AppContext__:
         return SourceHealth()
 
     @cached_property
+    def pauses(self):
+        from .services.pauses import SourcePauses
+
+        return SourcePauses()
+
+    @cached_property
     def logger(self):
         from .services.logger import Logger
 
