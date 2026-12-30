@@ -72,6 +72,10 @@ each other the same way).
   `destroy()` guard if it holds threads/connections/files; add a `setup()` call only for
   boot-time initialization; server-start background work goes in the FastAPI lifespan
   instead.
+- **Work that goes through many files runs in a process of its own**, with `run_apart`
+  ([utils/folder_worker.py](lncrawl/utils/folder_worker.py)). In a thread each file waits for the
+  crawls to hand Python's lock back, 5 to 16 ms instead of microseconds. Delete a folder with
+  `ctx.files.remove_folders`, not `shutil.rmtree`. That module imports only the standard library.
 - Notable services: **`ctx.tier`** (`AccessManager`, [services/access.py](lncrawl/services/access.py))
   — every quota/permission check goes through `ctx.tier.<check>(user)`; limits are per-tier
   class dicts where `None` means unlimited. A user has the higher of `tier`, which an

@@ -1,5 +1,5 @@
 from collections.abc import Callable
-import heapq
+from dataclasses import asdict
 import logging
 import os
 from pathlib import Path
@@ -17,66 +17,18 @@ from ..server.models.storage import (
     StorageMeasure,
     StorageNovel,
     StorageOverview,
+    StorageProgress,
     StorageUser,
 )
+from ..utils.folder_worker import Measured, Progress, Stopped, measure_folders, run_apart
 from ..utils.time_utils import current_timestamp
 from .scrubber import TASKS, CleanupTask
 
 logger = logging.getLogger(__name__)
 
-_KINDS = ("chapters", "images", "artifacts")
 _LARGEST = 100
 _TOP_USERS = 20
-
-
-def _tree_size(folder: str, seen: set[tuple[int, int]], links: bool = False) -> int:
-    """Bytes of the files under *folder*. A file with several names counts once per *seen*.
-
-    *links* tells that the folder may hold such files.
-    """
-    total = 0
-    stack = [folder]
-    while stack:
-        try:
-            with os.scandir(stack.pop()) as entries:
-                for entry in entries:
-                    if entry.is_dir(follow_symlinks=False):
-                        stack.append(entry.path)
-                        continue
-                    # Chapters that show the same picture share one file (`ChapterImageService.reuse`).
-                    # On Windows a folder listing does not tell, so each file is asked.
-                    if links and os.name == "nt":
-                        stat = os.stat(entry.path, follow_symlinks=False)
-                    else:
-                        stat = entry.stat(follow_symlinks=False)
-                    if stat.st_nlink > 1 and stat.st_ino:
-                        key = (stat.st_dev, stat.st_ino)
-                        if key in seen:
-                            continue
-                        seen.add(key)
-                    total += stat.st_size
-        except OSError:
-            logger.debug(f"Could not read {folder}", exc_info=True)
-    return total
-
-
-def _novel_size(folder: os.DirEntry[str]) -> StorageNovel:
-    item = StorageNovel(id=folder.name)
-    seen: set[tuple[int, int]] = set()
-    try:
-        with os.scandir(folder.path) as entries:
-            for entry in entries:
-                if not entry.is_dir(follow_symlinks=False):
-                    item.other += entry.stat(follow_symlinks=False).st_size
-                elif entry.name in _KINDS:
-                    size = _tree_size(entry.path, seen, links=entry.name == "images")
-                    setattr(item, entry.name, size)
-                else:
-                    item.other += _tree_size(entry.path, seen)
-    except OSError:
-        logger.debug(f"Could not read {folder.path}", exc_info=True)
-    item.total = item.chapters + item.images + item.artifacts + item.other
-    return item
+_DELETE_AT_ONCE = 100
 
 
 def _folder_names(root: Path) -> list[str]:
@@ -92,6 +44,7 @@ class StorageService:
         self._measuring = False
         self._cleaning = False
         self._measure: StorageMeasure | None = None
+        self._progress: StorageProgress | None = None
         self._cleaned: dict[str, StorageCleanupRun] = {}
 
     # ------------------------------------------------------------
@@ -133,6 +86,7 @@ class StorageService:
                 for user, made, size in rows
             ],
             measuring=self._measuring,
+            progress=self._progress,
             cleaning=self._cleaning,
             measure=self._measure,
         )
@@ -140,7 +94,8 @@ class StorageService:
     def measure(self) -> bool:
         """Start to measure the novel folders, unless that is going on. Tells whether it started.
 
-        It looks at every file, which takes minutes on a big folder, so it has a thread.
+        It looks at every file, which takes a while on a big folder. A process of its own does
+        that, and a thread waits for it.
         """
         return self._start("_measuring", self._run_measure, "StorageMeasure")
 
@@ -184,6 +139,8 @@ class StorageService:
         def work() -> None:
             try:
                 run()
+            except Stopped as e:
+                logger.warning(f"{name} was stopped: {e}")
             except Exception:
                 logger.error(f"{name} failed", exc_info=True)
             finally:
@@ -193,15 +150,18 @@ class StorageService:
         return True
 
     def _run_measure(self) -> None:
-        root = ctx.files.resolve("novels")
-        items: list[StorageNovel] = []
-        if root.is_dir():
-            with os.scandir(root) as entries:
-                for entry in entries:
-                    if entry.is_dir(follow_symlinks=False):
-                        items.append(_novel_size(entry))
+        measured = Measured()
+        try:
+            root = str(ctx.files.resolve("novels"))
+            for message in run_apart(measure_folders, root, _LARGEST):
+                if isinstance(message, Progress):
+                    self._progress = StorageProgress(done=message.done, total=message.total)
+                elif isinstance(message, Measured):
+                    measured = message
+        finally:
+            self._progress = None
 
-        largest = heapq.nlargest(_LARGEST, items, key=lambda item: item.total)
+        largest = [StorageNovel(**asdict(item)) for item in measured.largest]
         with ctx.db.session() as sess:
             titles = dict(
                 sess.exec(
@@ -215,15 +175,15 @@ class StorageService:
 
         self._measure = StorageMeasure(
             measured_at=current_timestamp(),
-            novels=len(items),
-            chapters=sum(item.chapters for item in items),
-            images=sum(item.images for item in items),
-            artifacts=sum(item.artifacts for item in items),
-            other=sum(item.other for item in items),
-            total=sum(item.total for item in items),
+            novels=measured.count,
+            chapters=measured.size.chapters,
+            images=measured.size.images,
+            artifacts=measured.size.artifacts,
+            other=measured.size.other,
+            total=measured.size.total,
             largest=largest,
         )
-        logger.info(f"Measured {len(items)} novel folders")
+        logger.info(f"Measured {measured.count} novel folders")
 
     # ------------------------------------------------------------
     # Freeing space
@@ -231,8 +191,7 @@ class StorageService:
 
     def delete_artifacts(self, novel_id: str) -> int:
         """Delete the e-book files of a novel. Returns how many were recorded."""
-        folder = self._folder(novel_id, "artifacts")
-        shutil.rmtree(folder, ignore_errors=True)
+        ctx.files.remove_folders(self._folder(novel_id, "artifacts"))
         with ctx.db.session() as sess:
             ids = sess.exec(sq.select(Artifact.id).where(Artifact.novel_id == novel_id)).all()
             sess.exec(sq.delete(Artifact).where(sq.col(Artifact.novel_id) == novel_id))
@@ -245,8 +204,7 @@ class StorageService:
 
         Their rows stay, so the pictures are known and can be fetched again.
         """
-        folder = self._folder(novel_id, "images")
-        shutil.rmtree(folder, ignore_errors=True)
+        ctx.files.remove_folders(self._folder(novel_id, "images"))
         with ctx.db.session() as sess:
             ids = sess.exec(
                 sq.select(ChapterImage.id).where(ChapterImage.novel_id == novel_id)
@@ -272,13 +230,14 @@ class StorageService:
 
     def delete_stray_folders(self) -> int:
         """Delete every folder that belongs to no novel. Returns how many are gone."""
+        names = self.stray_folders()
         deleted = 0
-        for name in self.stray_folders():
+        for start in range(0, len(names), _DELETE_AT_ONCE):
+            group = names[start : start + _DELETE_AT_ONCE]
             try:
-                self._delete_folder(name)
-                deleted += 1
-            except Exception:  # such as a file that is open on Windows
-                logger.warning(f"Could not delete the folder {name}", exc_info=True)
+                deleted += self._delete_folders(group)
+            except Exception:  # the others can still go
+                logger.warning(f"Could not delete {len(group)} folders", exc_info=True)
         return deleted
 
     def delete_folder(self, name: str) -> None:
@@ -286,24 +245,37 @@ class StorageService:
         # Compared with what is there, since the name comes from a request
         if name not in _folder_names(ctx.files.resolve("novels")):
             raise ServerErrors.no_such_file
-        self._delete_folder(name)
-
-    def _delete_folder(self, name: str) -> None:
         with ctx.db.session() as sess:
             if sess.get(Novel, name):
                 raise ServerErrors.forbidden.with_extra("The folder belongs to a novel")
-
-        folder = ctx.files.resolve("novels") / name
-        shutil.rmtree(folder, ignore_errors=True)
-        if folder.exists():
+        if not self._delete_folders([name]):
             raise ServerErrors.server_error.with_extra("Some files could not be deleted")
-        with ctx.db.session() as sess:
-            sess.exec(sq.delete(Artifact).where(sq.col(Artifact.novel_id) == name))
-            sess.commit()
 
+    def _delete_folders(self, names: list[str]) -> int:
+        """Delete those of the folders that belong to no novel. Returns how many are gone."""
+        with ctx.db.session() as sess:
+            owned = set(sess.exec(sq.select(Novel.id).where(sq.col(Novel.id).in_(names))).all())
+        root = ctx.files.resolve("novels")
+        folders = {name: root / name for name in names if name not in owned}
+        ctx.files.remove_folders(*folders.values())
+
+        gone: list[str] = []
+        for name, folder in folders.items():
+            if folder.exists():  # such as one with a file that is open on Windows
+                logger.warning(f"Could not delete the folder {name}")
+            else:
+                gone.append(name)
+        with ctx.db.session() as sess:
+            sess.exec(sq.delete(Artifact).where(sq.col(Artifact.novel_id).in_(gone)))
+            sess.commit()
+        for name in gone:
+            self._forget_folder(name)
+        return len(gone)
+
+    def _forget_folder(self, name: str) -> None:
         measure = self._measure
         if measure and any(item.id == name for item in measure.largest):
-            for kind in (*_KINDS, "other"):
+            for kind in ("chapters", "images", "artifacts", "other"):
                 self._forget(name, kind)
             measure.largest = [item for item in measure.largest if item.id != name]
             measure.novels -= 1

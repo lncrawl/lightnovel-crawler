@@ -32,6 +32,11 @@ class StorageMeasure(BaseModel):
     largest: list[StorageNovel] = Field(description="The novels that take the most space")
 
 
+class StorageProgress(BaseModel):
+    done: int = Field(description="How many novel folders are measured")
+    total: int = Field(description="How many there are")
+
+
 CleanupKey = Literal[
     "folders",
     "requests",
@@ -69,6 +74,10 @@ class StorageOverview(BaseModel):
     artifact_size: int = Field(description="Bytes of the recorded e-book files")
     by_user: list[StorageUser] = Field(description="The users whose e-book files take the most")
     measuring: bool = Field(description="Whether the novel folders are being measured now")
+    progress: StorageProgress | None = Field(
+        default=None,
+        description="How far the measurement that is going on has come",
+    )
     cleaning: bool = Field(description="Whether a cleanup is running now")
     measure: StorageMeasure | None = Field(
         default=None,

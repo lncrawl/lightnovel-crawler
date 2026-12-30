@@ -84,6 +84,7 @@ if TYPE_CHECKING:
         StorageMeasure,
         StorageNovel,
         StorageOverview,
+        StorageProgress,
         StorageUser,
     )
     from .user import (
@@ -200,6 +201,7 @@ __all__ = [
     "StorageMeasure",
     "StorageNovel",
     "StorageOverview",
+    "StorageProgress",
     "StorageUser",
 ]
 
@@ -278,6 +280,7 @@ _LAZY: dict[str, str] = {
     "StorageMeasure": ".storage",
     "StorageNovel": ".storage",
     "StorageOverview": ".storage",
+    "StorageProgress": ".storage",
     "StorageUser": ".storage",
     "CreateRequest": ".user",
     "ForgotPasswordRequest": ".user",
