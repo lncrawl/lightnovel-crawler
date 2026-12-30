@@ -39,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`.
 - **A new source written on Windows is saved with the same line endings as the others.**
 - **The file name of an e-book has one space between words.** A title with a dash or a colon, such as `Re: Zero`, gave two or three.
+- **A user who is made an administrator can use the admin pages at once.** They answered `Forbidden` until the login was renewed.
 
 ## [4.17.1] - 2026-12-30
 
