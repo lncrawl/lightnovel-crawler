@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - **A book that takes Calibre too long is no longer converted five times over.** Every timeout sent it again, so one long PDF kept the converter busy for up to 50 minutes and then failed. It fails once now, and says why.
+- **The Disk Size Limit does not look through all files while the whole disk holds less than the limit.** Doing so after each start filled gigabytes of memory with file names.
 
 ## [4.17.0] - 2026-12-30
 

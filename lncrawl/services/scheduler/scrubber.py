@@ -76,16 +76,19 @@ class Scrubber:
     def may_exceed(self, size_limit: int) -> bool:
         """Whether the data folder could be over the limit, told without looking at its files.
 
-        It can not have grown by more than its disk did, unless something else on that disk
-        shrank meanwhile. The folder is measured once a day for that case.
+        It is not while its whole disk holds less than that. And it can not have grown by more
+        than its disk did, unless something else on that disk shrank meanwhile. The folder is
+        measured once a day for that case.
         """
+        disk_used_now = shutil.disk_usage(ctx.config.app.app_dir).used
+        if disk_used_now < size_limit:
+            return False
         if not Scrubber._measured:
             return True
         size, disk_used, measured_at = Scrubber._measured
         if time.monotonic() - measured_at > _day / 1000:
             return True
-        grown = shutil.disk_usage(ctx.config.app.app_dir).used - disk_used
-        return size + max(0, grown) >= size_limit
+        return size + max(0, disk_used_now - disk_used) >= size_limit
 
     def delete_artifacts(self, current_size: int, size_limit: int) -> None:
         now = current_timestamp()
