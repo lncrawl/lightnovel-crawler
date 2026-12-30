@@ -54,7 +54,7 @@ services:
       resources:
         limits:
           cpus: "2.0"
-          memory: "1.25G"
+          memory: "1.5G"
     labels:
       - autoheal=true
     healthcheck:
@@ -110,7 +110,7 @@ services:
       resources:
         limits:
           cpus: "1.5"
-          memory: "1.25G"
+          memory: "1.5G"
 
   server:
     image: ghcr.io/lncrawl/lightnovel-crawler:latest
@@ -151,7 +151,7 @@ services:
       resources:
         limits:
           cpus: "3.0"
-          memory: "4.5G"
+          memory: "4G"
 
 volumes:
   tordata:
