@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The server no longer cleans up on its own.** The Storage page has a Cleanup tab that lists each thing the cleanup does and how much it would take now: folders that belong to no novel, old requests and their steps, stuck requests, old activity, the oldest reading history, expired invitations and deactivated accounts. An administrator starts one of them or all, and the files of a novel are never touched. Deactivated accounts are now really deleted, which the automatic cleanup failed to do. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone. A server that used the limit to keep its disk from filling up has to be looked after on the Storage page instead.
 - **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Basic is now Reader, Premium is Bookworm and VIP is Sage, each with the limits it had. Collector and Scholar are new, in between.
 - **Updated** `lncrawl-scraper` to 1.19.0, or newer. A page that a browser opened without finding the element its source waits for now says what the page did hold.
+- **Updated** `lncrawl-sourcelib` to 0.6.4, or newer. **Fields** in the source editor reads its sample chapters as a download does, so a chapter that can only be read after its novel now fails there too.
 
 ### Fixed
 
