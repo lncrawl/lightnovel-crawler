@@ -123,8 +123,9 @@ each other the same way).
 ### Job scheduler
 
 [lncrawl/services/scheduler/](lncrawl/services/scheduler/) — `JobScheduler` spawns daemon
-worker threads: general job runners, a dedicated artifact-only worker, a `Scrubber` cleanup
-loop, and a stale-job reset loop. `JobRunner._claim_next()` does find-and-claim under a
+worker threads: general job runners, a dedicated artifact-only worker, and a stale-job reset
+loop. Old records are deleted only when an administrator starts the cleanup on the Storage page
+(`services/scrubber.py`). `JobRunner._claim_next()` does find-and-claim under a
 module-level `EventLock` (fairness: free users take turns, of the same priority the oldest job
 goes first, and a source domain never runs more than its `max_jobs()`);
 `run_job()` executes outside the lock, dispatching to the first matching handler in

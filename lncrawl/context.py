@@ -157,6 +157,12 @@ class __AppContext__:
         return ArtifactService()
 
     @cached_property
+    def storage(self):
+        from .services.storage import StorageService
+
+        return StorageService()
+
+    @cached_property
     def jobs(self):
         from .services.jobs.service import JobService
 

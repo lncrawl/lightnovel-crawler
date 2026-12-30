@@ -74,6 +74,15 @@ if TYPE_CHECKING:
         SponsorInfo,
         SponsorStep,
     )
+    from .storage import (
+        CleanupKey,
+        StorageCleanup,
+        StorageCleanupRun,
+        StorageMeasure,
+        StorageNovel,
+        StorageOverview,
+        StorageUser,
+    )
     from .user import (
         CreateRequest,
         ForgotPasswordRequest,
@@ -178,6 +187,14 @@ __all__ = [
     # history
     "ContinueReadingResponse",
     "ReadHistoryNovel",
+    # storage
+    "CleanupKey",
+    "StorageCleanup",
+    "StorageCleanupRun",
+    "StorageMeasure",
+    "StorageNovel",
+    "StorageOverview",
+    "StorageUser",
 ]
 
 # name -> submodule holding it (relative to this package)
@@ -246,6 +263,13 @@ _LAZY: dict[str, str] = {
     "GithubSignIn": ".sponsor",
     "SponsorInfo": ".sponsor",
     "SponsorStep": ".sponsor",
+    "CleanupKey": ".storage",
+    "StorageCleanup": ".storage",
+    "StorageCleanupRun": ".storage",
+    "StorageMeasure": ".storage",
+    "StorageNovel": ".storage",
+    "StorageOverview": ".storage",
+    "StorageUser": ".storage",
     "CreateRequest": ".user",
     "ForgotPasswordRequest": ".user",
     "LoginRequest": ".user",

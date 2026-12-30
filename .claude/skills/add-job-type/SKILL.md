@@ -7,7 +7,7 @@ description: Add or modify a background job type in lncrawl — JobType enum, Jo
 
 Job execution: `JobScheduler` (services/scheduler/service.py) spawns daemon worker threads —
 N general runners (count from `ctx.config.scheduler.runner_concurrency`), one dedicated
-**artifact-only** worker, one `Scrubber` loop, and one stale-job reset loop. `JobRunner`
+**artifact-only** worker, and one stale-job reset loop. `JobRunner`
 (runner.py) claims jobs; handlers in `scheduler/handlers/` execute them.
 
 ## The recipe, end to end
@@ -72,8 +72,9 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
   DB (`ctx.jobs.cancel`). `reset_stale` re-signals claims older than the configured max age.
 - Progress (`done/failed/total`) rolls up ancestor chains via recursive CTEs
   (`services/jobs/utils.py`); a parent auto-completes when `done == total`.
-- The `Scrubber` deletes old jobs/tokens/users/activities on its own loop — check it before
-  assuming rows persist forever.
+- The `Scrubber` (`services/scrubber.py`) deletes old jobs, tokens and activities, only when an
+  administrator starts the cleanup on the Storage page. Nothing deletes them by itself, so a
+  query over jobs has to stay fast on a table that keeps growing.
 
 ## New email notification (only for a new email *type*)
 

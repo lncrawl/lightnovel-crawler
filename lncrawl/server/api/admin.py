@@ -6,6 +6,7 @@ from ...context import ctx
 from ...dao import Job
 from ...utils.proxy_tools import ProxyExit
 from ..models import (
+    CleanupKey,
     ConfigSection,
     ConfigUpdateRequest,
     JobBulkRequest,
@@ -13,6 +14,8 @@ from ..models import (
     ProxyItem,
     QueueStatus,
     SourceRelease,
+    StorageCleanup,
+    StorageOverview,
 )
 from ..models.activity import (
     DailyActiveUsers,
@@ -150,6 +153,50 @@ def delete_jobs(body: JobBulkRequest = Body()) -> int:
         job_type=body.type,
         status=body.status,
     )
+
+
+@router.get("/storage", summary="Disk use, and the last measurement of the novel folders")
+def storage() -> StorageOverview:
+    return ctx.storage.overview()
+
+
+@router.post("/storage/measure", summary="Start to measure the novel folders, in the background")
+def measure_storage() -> bool:
+    return ctx.storage.measure()
+
+
+@router.get("/storage/cleanup", summary="What the cleanup does, and how much it would take now")
+def list_cleanup() -> list[StorageCleanup]:
+    return ctx.storage.cleanup()
+
+
+@router.post("/storage/scrub", summary="Start the cleanup, or one task of it, in the background")
+def scrub_storage(
+    task: CleanupKey | None = Query(default=None, description="Only this task, all when left out"),
+) -> bool:
+    return ctx.storage.scrub(task)
+
+
+@router.delete(
+    "/storage/novel/{novel_id}/artifacts",
+    summary="Delete the e-book files of a novel. Returns how many",
+)
+def delete_novel_artifacts(novel_id: str = Path()) -> int:
+    return ctx.storage.delete_artifacts(novel_id)
+
+
+@router.delete(
+    "/storage/novel/{novel_id}/images",
+    summary="Delete the picture files of a novel, which can be fetched again. Returns how many",
+)
+def delete_novel_images(novel_id: str = Path()) -> int:
+    return ctx.storage.delete_images(novel_id)
+
+
+@router.delete("/storage/folder/{name}", summary="Delete a novel folder that belongs to no novel")
+def delete_stray_folder(name: str = Path()) -> bool:
+    ctx.storage.delete_folder(name)
+    return True
 
 
 ActivityDataType = Literal[

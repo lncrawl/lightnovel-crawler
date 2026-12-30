@@ -288,6 +288,12 @@ class ReadHistoryService:
                 item.sqlmodel_update(_columns(new, last_serial))
                 sess.add(item)
 
+    def over_total(self) -> int:
+        """How many novels are remembered beyond the total the server keeps."""
+        with ctx.db.session() as sess:
+            total = sess.exec(sq.select(sq.func.count()).select_from(ReadProgress)).one()
+        return max(0, total - _MAX_TOTAL)
+
     def prune_total(self) -> int:
         """Forget the novels read longest ago, beyond the total the server keeps."""
         with ctx.db.session() as sess:
