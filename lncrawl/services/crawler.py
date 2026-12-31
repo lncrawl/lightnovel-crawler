@@ -8,6 +8,7 @@ from threading import Event
 from pydantic import HttpUrl
 from scraper import extract_host
 from sourcelib.models import Chapter as CrawlerChapter, SearchResult
+import sqlmodel as sq
 
 from ..context import ctx
 from ..core import Crawler
@@ -245,7 +246,7 @@ class CrawlerService:
                 chapter = self._list_again(user_id, chapter, crawler, signal)
                 model = _as_crawler_chapter(chapter)
                 crawler.download_chapter(model)
-            crawler.format_chapter(model)
+            crawler.format_chapter(model, chapter.id)
 
             # The text is stored under the number of the chapter, which a refresh of the novel may
             # have changed since, and must not change until all of this is saved.
@@ -263,9 +264,13 @@ class CrawlerService:
                 language = ctx.translator.detect_language(body)
                 language = _normalize_language(language)
                 if language and novel.language != language:
-                    novel.language = language
+                    # Only this column, as the novel may have been refreshed since it was loaded
                     with ctx.db.session() as sess:
-                        sess.merge(novel)
+                        sess.exec(
+                            sq.update(Novel)
+                            .where(sq.col(Novel.id) == novel.id)
+                            .values(language=language)
+                        )
                         sess.commit()
 
                 # save chapter images

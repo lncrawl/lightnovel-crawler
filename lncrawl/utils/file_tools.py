@@ -1,13 +1,16 @@
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager, suppress
 import os
 from pathlib import Path
 import shutil
 import tempfile
-
-from slugify import slugify
+import threading
+import time
+from typing import TypeVar
 
 from .platforms import Platform
+
+T = TypeVar("T")
 
 
 @contextmanager
@@ -32,6 +35,40 @@ def atomic_write(path: str | Path, mode: str = "wb") -> Iterator:
     except BaseException:
         with suppress(OSError):
             os.unlink(tmp_name)
+        raise
+
+
+def when_free(use: Callable[[], T]) -> T:
+    """Run *use* on a file, again for a second while Windows refuses it.
+
+    It does for a moment when another command, started at the same time, has the file open.
+    """
+    for wait in (0.01, 0.02, 0.04, 0.08, 0.15, 0.3, 0.4):
+        try:
+            return use()
+        except PermissionError:
+            time.sleep(wait)
+    return use()
+
+
+def write_if_changed(file: Path, text: str) -> None:
+    """Make *text* the content of *file*, for commands that may do so at the same time.
+
+    A file that holds it already is left alone, so it can be read-only then.
+    """
+    if file.is_file() and text == when_free(
+        lambda: file.read_text(encoding="utf-8", errors="replace")
+    ):
+        return
+    file.parent.mkdir(parents=True, exist_ok=True)
+    # Not `atomic_write`, whose file only the user who runs the app can read
+    tmp = file.with_name(f"{file.name}.tmp{os.getpid()}-{threading.get_ident()}")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        when_free(lambda: os.replace(tmp, file))
+    except OSError:
+        with suppress(OSError):
+            tmp.unlink(missing_ok=True)
         raise
 
 
@@ -79,6 +116,9 @@ _WINDOWS_RESERVED = {
 
 
 def safe_filename(name: str) -> str:
+    # Not at the top, as every command loads this module for its settings
+    from slugify import slugify
+
     name = slugify(
         name,
         max_length=255,

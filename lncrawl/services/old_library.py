@@ -15,7 +15,6 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
-import hashlib
 import json
 import logging
 import math
@@ -28,6 +27,7 @@ from pydantic import HttpUrl
 from scraper import extract_host
 
 from ..context import ctx
+from ..core.crawler import picture_id
 from ..dao import Chapter, ChapterImage, Novel, Volume
 from ..utils.safe_html import safe_html
 from ..utils.text_tools import format_title, normalize
@@ -287,8 +287,7 @@ def _move_images(
         old = f'"images/{name}"'
         if not isinstance(url, str) or old not in body:
             continue
-        # The same id that `Crawler._extract_images` gives a picture.
-        image_id = hashlib.md5(str([chapter.url, url]).encode()).hexdigest()
+        image_id = picture_id(chapter.id, url)
         body = body.replace(old, f'"images/{image_id}.jpg"').replace(
             f'alt="{name}"', f'alt="{image_id}"'
         )

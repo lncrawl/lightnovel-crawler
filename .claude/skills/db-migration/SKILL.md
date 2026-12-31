@@ -36,7 +36,8 @@ apply on the server via the script, but on SQLite degrade to additive (the old c
 data is not migrated). To carry data over there too, share the conversion between the script and
 `_bootstrap_sqlite`, as `migrations/read_history.py` does. Watch for a column that is NOT NULL
 without a `server_default`: once it is gone from the model it still lingers in an old SQLite
-file, and every insert into that table fails. Drop it in `_bootstrap_sqlite` as well.
+file, and every insert into that table fails. Drop it in `_bootstrap_sqlite` as well. What is added
+there runs only when the fingerprint changes, so add a line to `parts` in `_schema_fingerprint`.
 
 ## DAO model conventions
 
@@ -81,6 +82,11 @@ file, and every insert into that table fails. Drop it in `_bootstrap_sqlite` as 
 - SQLite is the default (`sqlite.db` in the data dir); `DATABASE_URL` switches to
   Postgres/MySQL. `env.py` enables `render_as_batch` only on SQLite (table-rebuild for
   ALTER/DROP support) — write normal Alembic ops and let batch mode handle it.
+- SQLite follows foreign keys (`_keep_links` in `services/db.py`), except in `env.py`, where a table
+  that batch mode drops would take the rows of others along. A SQLite database keeps the `ondelete`
+  it was made with: changing the rule of a column in the model does not reach it, so a delete can be
+  refused there. Rows that older versions left behind can point at nothing, so a conversion on SQLite
+  joins the tables that it refers to.
 - Index changes go inside `with op.batch_alter_table(...)`, also a plain `create_index`.
 - MySQL: a JSON column takes a default only as an expression (`sa.text("('{}')")`), a
   `VARCHAR` needs a length (`AutoString()` has one), and `alter_column` makes a column

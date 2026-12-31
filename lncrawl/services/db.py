@@ -6,6 +6,7 @@ import sys
 import time
 from typing import Any
 
+from sqlalchemy import event
 from sqlalchemy.engine import make_url
 import sqlmodel as sa
 
@@ -83,6 +84,14 @@ def _log_failure(what: str, error: Exception) -> None:
         logger.error(f"{what}.", exc_info=error)
     else:
         logger.error(f"{what}: {_first_line(error)} (-l shows more)")
+
+
+def _keep_links(connection: Any, _record: Any) -> None:
+    """Make SQLite follow the links between the tables, which it does not on a new connection.
+
+    Without it a deleted novel leaves its chapters behind, and a deleted user their libraries.
+    """
+    connection.execute("PRAGMA foreign_keys=ON")
 
 
 class DB:
@@ -261,6 +270,7 @@ class DB:
         backup = self._backup_database()
         try:
             self._convert_read_history()
+            self._index_read_history()
             self._sync_sqlite_schema()
             self._normalize_enum_values()
         except Exception as e:
@@ -284,9 +294,26 @@ class DB:
             tables = sa.inspect(conn).get_table_names()
             if "read_history" not in tables or "read_progress" in tables:
                 return
+            # Python begins a transaction only before the first row, so a start that was cut here
+            # left the new table empty, and the next one took it as done.
+            conn.exec_driver_sql("BEGIN")
             SQLModel.metadata.tables["read_progress"].create(conn)
             total = convert_read_history(conn)
         logger.info(f"Converted the reading history of {total} novel(s).")
+
+    def _index_read_history(self) -> None:
+        """Keep the old reading history from slowing down the deletion of a novel.
+
+        SQLite looks for each deleted chapter in every table that points at one. This one can
+        hold a row for each chapter that was ever read, and deleting a novel took a minute.
+        """
+        with self.engine.begin() as conn:
+            if "read_history" in sa.inspect(conn).get_table_names():
+                for column in ("chapter_id", "volume_id"):
+                    conn.exec_driver_sql(
+                        f"CREATE INDEX IF NOT EXISTS ix_read_history_{column}"
+                        f" ON read_history ({column})"
+                    )
 
     def _normalize_enum_values(self) -> None:
         """Rewrite legacy enum rows that stored the member name as an integer.
@@ -365,7 +392,8 @@ class DB:
         """
         import hashlib
 
-        parts = []
+        # What `_bootstrap_sqlite` does beyond the models. A new line here makes it run again.
+        parts = ["index read_history"]
         for table in sorted(SQLModel.metadata.tables.values(), key=lambda t: t.name):
             cols = ",".join(sorted(f"{c.name}:{c.type}" for c in table.columns))
             indexes = ",".join(sorted(str(i.name) for i in table.indexes))
@@ -514,6 +542,8 @@ class DB:
         engine = sa.create_engine(self._reachable(db_url), **kwargs)
         if ctx.logger.is_debug:
             engine.logger = logger
+        if engine.dialect.name == "sqlite":
+            event.listen(engine, "connect", _keep_links)
 
         return engine
 

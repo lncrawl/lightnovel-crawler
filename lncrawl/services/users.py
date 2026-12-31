@@ -14,7 +14,7 @@ import sqlmodel as sq
 
 from ..config import DEFAULT_ADMIN_PASSWORD
 from ..context import ctx
-from ..dao import NotificationItem, User, UserRole, UserTier, UserToken
+from ..dao import Announcement, NotificationItem, User, UserRole, UserTier, UserToken
 from ..exceptions import ServerError, ServerErrors
 from ..server.models import (
     CreateRequest,
@@ -507,6 +507,11 @@ class UserService:
         with ctx.db.session() as sess:
             user = sess.get(User, user_id)
             if user:
+                sess.exec(
+                    sq.update(Announcement)
+                    .where(sq.col(Announcement.created_by) == user_id)
+                    .values(created_by=None)
+                )
                 sess.delete(user)
                 sess.commit()
 

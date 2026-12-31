@@ -1,9 +1,16 @@
 from difflib import SequenceMatcher
+from functools import lru_cache
 from typing import Any
 
 from ....context import ctx
 from ....enums import JobType
 from ._base import AbortedException, BatchHandler, HandlerException
+
+
+@lru_cache(maxsize=10_000)
+def _likeness(title: str, query: str) -> float:
+    """Kept, as each source that answers sorts what all of them have found."""
+    return -SequenceMatcher(a=title, b=query).ratio()
 
 
 class SearchSourceHandler(BatchHandler):
@@ -88,7 +95,7 @@ class SearchSourceHandler(BatchHandler):
                 current[item["url"]] = item
 
             combined = list(current.values())
-            combined.sort(key=lambda x: -SequenceMatcher(a=x["title"], b=query).ratio())
+            combined.sort(key=lambda x: _likeness(x["title"], query))
 
             extra["search_results"] = combined
 

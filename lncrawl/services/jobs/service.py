@@ -1359,6 +1359,14 @@ class JobService:
             .values(**values)
         )
 
+    def _lock(self, sess: Session, job_id: str) -> None:
+        """Let no other thread write to the job until the transaction of *sess* ends.
+
+        It sets a column to the value that it has. SQLite has no `SELECT ... FOR UPDATE`, but an
+        update holds the row, or there the whole file, in every database.
+        """
+        self._update(sess, job_id, error=Job.error)
+
     def _update_up(
         self,
         sess: Session,
@@ -1499,7 +1507,10 @@ class JobService:
         job_id: str,
         updates: dict | Callable[[dict], None] | None,
     ) -> dict:
-        current = sess.scalar(sq.select(Job.extra).where(Job.id == job_id))
+        self._lock(sess, job_id)
+        current = sess.scalar(
+            sq.select(Job.extra).where(Job.id == job_id),
+        )
 
         extra = dict(current or {})
         if callable(updates):

@@ -14,10 +14,11 @@ from typing import (
     get_type_hints,
 )
 
-from ...config import Hidden, Sensitive, _deserialize, _Section, _serialize
 from ...context import ctx
 from ...exceptions import ServerErrors
 from ...server.models import ConfigProperty, ConfigSection
+from ...utils.settings_store import Hidden, Section, Sensitive
+from ...utils.settings_values import deserialize, serialize
 
 
 def _unwrap_return_type(annotation: Any) -> Any:
@@ -101,7 +102,7 @@ def _get_masked_value(value: Any) -> Any:
     return mask
 
 
-def _get_properties(section: _Section) -> Iterable[ConfigProperty]:
+def _get_properties(section: Section) -> Iterable[ConfigProperty]:
     # Not dir(), which sorts by name. The page shows them in the order they are defined.
     for name in vars(type(section)):
         if name.startswith("_"):
@@ -111,7 +112,7 @@ def _get_properties(section: _Section) -> Iterable[ConfigProperty]:
             value_kind, is_sensitive, is_hidden = _get_value_kind(attr)
             if is_hidden:
                 continue
-            value = _serialize(getattr(section, name))
+            value = serialize(getattr(section, name))
             display, description = _parse_property_doc(attr.fget.__doc__, name)
             if is_sensitive:
                 value = _get_masked_value(value)
@@ -132,7 +133,7 @@ def _get_sections() -> Iterable[ConfigSection]:
         attr = getattr(type(ctx.config), name, None)
         if isinstance(attr, cached_property):
             value = getattr(ctx.config, name)
-            if isinstance(value, _Section):
+            if isinstance(value, Section):
                 properties = list(_get_properties(value))
                 display, description = _parse_property_doc(attr.__doc__, name)
                 yield ConfigSection(
@@ -152,7 +153,7 @@ def update_config(section_key: str, property_key: str, value: Any, dry_run: bool
     section = getattr(ctx.config, section_key)
     current_value = getattr(section, property_key)
     try:
-        new_value = _deserialize(value, type(current_value))
+        new_value = deserialize(value, type(current_value))
     except (ValueError, TypeError) as e:
         raise ServerErrors.invalid_input.with_extra(f"{property_key}: {e}") from e
     if current_value == new_value:

@@ -1,168 +1,40 @@
+"""The settings of the app: their names, what they do, and their defaults.
+
+Only definitions are here. `utils/settings_store.py` reads and saves them, and
+`utils/settings_values.py` checks a value.
+"""
+
 from __future__ import annotations
 
-from collections.abc import Callable
-from datetime import datetime
-from decimal import Decimal
 from functools import cached_property
-import json
-import logging
 import os
 from pathlib import Path
-import time
-from typing import Annotated, Any, TypeVar, cast
+from typing import Annotated, Any
 
 import dotenv
 
 from . import profiles
 from .utils import proxy_tools
 from .utils.proxy_tools import ProxyExit
-
-T = TypeVar("T")
-
-logger = logging.getLogger(__name__)
+from .utils.settings_store import Hidden, Section, Sensitive, SettingsStore
+from .utils.settings_values import at_least, one_of, web_address
 
 ROOT_DIR = Path(__file__).parent.absolute()
 DEFAULT_ADMIN_USERNAME = "admin"
 DEFAULT_ADMIN_PASSWORD = "admin"
 
 
-class Sensitive:
-    """Use with `typing.Annotated` on config property return types.
+class Config(SettingsStore):
+    """Every section of the settings, in the order of the settings page."""
 
-    Properties marked this way are listed in the admin API with `sensitive=True`.
-    """
-
-
-class Hidden:
-    """Use with `typing.Annotated` on config property return types.
-
-    Properties marked this way are left out of the admin settings list. For a value the
-    generic widgets cannot edit — anything structured — which would otherwise be offered
-    as a JSON text area and needs a screen of its own instead.
-    """
-
-
-# ------------------------------------------------------------------ #
-#                            Utilitites                              #
-# ------------------------------------------------------------------ #
-def _serialize(obj: object) -> Any:
-    if isinstance(obj, (str, int, float, bool, type(None))):
-        return obj
-    if isinstance(obj, (list, tuple, set)):
-        return [_serialize(x) for x in obj]
-    if isinstance(obj, dict):
-        return {k: _serialize(v) for k, v in obj.items()}
-    if isinstance(obj, datetime):
-        return obj.isoformat()
-    if isinstance(obj, Decimal):
-        return float(obj)
-    return str(obj)  # fallback for unknown types
-
-
-_BOOLEANS = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
-
-
-def _deserialize(val: Any, typ: type[T]) -> T:
-    if val is None:
-        return cast(T, None)
-    if typ is bool and isinstance(val, str):
-        # From the command line. Any text at all would count as true.
-        if val.strip().lower() not in _BOOLEANS:
-            raise ValueError(f"{val!r} is neither true nor false")
-        return cast(T, _BOOLEANS[val.strip().lower()])
-    if typ in (str, int, float, bool):
-        return typ(val)  # type: ignore
-    if typ == Decimal:
-        return cast(T, Decimal(val))
-    if typ == datetime:
-        return cast(T, datetime.fromisoformat(val))
-    if typ in (list, tuple, set):
-        seq = json.loads(val) if isinstance(val, str) else val
-        return cast(T, typ(seq))  # type: ignore
-    if typ is dict:
-        return cast(T, json.loads(val) if isinstance(val, str) else val)
-    return cast(T, val)
-
-
-def _traverse(obj: object) -> None:
-    for name in dir(obj):
-        if name.startswith("_"):
-            continue
-        attr = getattr(type(obj), name, None)
-        if isinstance(attr, property) and attr.fset:
-            value = getattr(obj, name)
-            setattr(obj, name, value)
-        elif isinstance(attr, cached_property):
-            value = getattr(obj, name)
-            if isinstance(value, _Section):
-                _traverse(value)
-
-
-def _merge(target: dict, source: dict) -> None:
-    """Merge source into target, overriding existing values."""
-    for key, value in source.items():
-        if isinstance(target.get(key), dict) and isinstance(value, dict):
-            _merge(target[key], value)
-        else:
-            target[key] = value
-
-
-_N = TypeVar("_N", int, float)
-
-
-def _at_least(name: str, value: _N, minimum: _N) -> _N:
-    """Reject a number below *minimum* at the setter.
-
-    The admin UI renders a plain number field from the return annotation, so nothing
-    upstream stops a zero or a negative arriving. These values reach the scraper's own
-    validation, which raises while a crawler is being constructed — after the setting
-    is already saved, and for every source at once.
-    """
-    if value is None or value < minimum:
-        raise ValueError(f"{name} must be at least {minimum}")
-    return value
-
-
-def _one_of(name: str, value: str, allowed: tuple[str, ...]) -> str:
-    """Reject a string outside *allowed* at the setter.
-
-    Same reason as `_at_least`: the admin UI renders a free text field from a `str`
-    annotation, so a typo is only caught wherever the value is finally read.
-    """
-    chosen = (value or "").strip().lower()
-    if chosen not in allowed:
-        raise ValueError(f"{name} must be one of: {', '.join(allowed)}")
-    return chosen
-
-
-def _update(target: dict, source: dict) -> dict:
-    """Update target with source, returning deprecated values."""
-    deprecated = {}
-    for key, value in source.items():
-        if key in target:
-            if isinstance(target[key], dict) and isinstance(value, dict):
-                inner = _update(target[key], value)
-                if inner:
-                    deprecated[key] = inner
-            elif type(value) is type(target[key]):
-                target[key] = value
-            else:
-                deprecated[key] = value
-        else:
-            deprecated[key] = value
-    return deprecated
-
-
-# ------------------------------------------------------------------ #
-#                             Root Config                            #
-# ------------------------------------------------------------------ #
-class Config:
     def __init__(self) -> None:
         dotenv.load_dotenv()
-        self.config_file: Path | None = None
-        self._data: dict[str, Any] = {}
-        _traverse(self)
-        self._defaults = self._data.copy()
+        super().__init__()
+
+    def load(self, file: Path | None = None) -> None:
+        """Read *file*, or else the one that `LNCRAWL_CONFIG` names, or else that of the profile."""
+        named = os.getenv("LNCRAWL_CONFIG")
+        self.open(file or (Path(named) if named else profiles.current() / "config.json"))
 
     @cached_property
     def app(self):
@@ -219,107 +91,11 @@ class Config:
         """Database Settings."""
         return DatabaseConfig(self)
 
-    # -------------------------------------------------------------- #
-
-    def load(self, file: Path | None = None) -> None:
-        """
-        Loads configurations from given file, env var or default config.
-
-        - Loads from param `file` if provided
-        - Loads from `LNCRAWL_CONFIG` env var if available
-        - Loads from default config file otherwise
-
-        Raises `SettingsProblem` when the file cannot be read. With the default settings the app
-        would go on with another database, and look as if the library was gone.
-        """
-        env_file = os.getenv("LNCRAWL_CONFIG")
-        if not file and env_file:
-            file = Path(env_file)
-
-        file = file or profiles.current() / "config.json"
-        if file == self.config_file:
-            return
-
-        if file.is_file():
-            try:
-                # Some editors on Windows put a mark at the start of the file
-                source = json.loads(file.read_text(encoding="utf-8-sig"))
-                assert isinstance(source, dict)
-
-                self.config_file = None
-                self._data = self._defaults.copy()
-                old_deprecated = source.pop("__deprecated__", {})
-                new_deprecated = _update(self._data, source)
-                _merge(new_deprecated, old_deprecated)
-
-                if new_deprecated:
-                    self._data["__deprecated__"] = new_deprecated
-            except Exception as e:
-                from .exceptions import SettingsProblem
-
-                logger.debug("Failed to load the settings", exc_info=True)
-                raise SettingsProblem(
-                    f"The settings file '{file}' cannot be read: {str(e) or 'it holds no settings'}."
-                ) from e
-
-        self.config_file = file
-        logger.info(f"Config file: {file}")
-
-        self.save()
-
-    def save(self) -> None:
-        if not self.config_file:
-            return
-        self.config_file.parent.mkdir(parents=True, exist_ok=True)
-        tid = time.thread_time_ns() % 1000
-        tmp = self.config_file.with_suffix(f".json.tmp{tid}")
-        content = json.dumps(self._data, indent=2, ensure_ascii=False)
-        tmp.write_text(content, encoding="utf-8")
-        os.replace(tmp, self.config_file)
-
-    # -------------------------------------------------------------- #
-
-    def get(self, section: str, key: str, default: T | Callable[[], T] | None = None) -> Any:
-        sub: dict = self._data.setdefault(section, {})
-        if key not in sub:
-            if callable(default):
-                sub[key] = default()
-            elif default is not None:
-                sub[key] = default
-            else:
-                raise ValueError(f"{section}.{key} is not set")
-        return _deserialize(sub[key], type(sub[key]))
-
-    def set(self, section: str, key: str, value: Any) -> None:
-        sub: dict = self._data.setdefault(section, {})
-        if sub.get(key) is not None:
-            value = _deserialize(value, type(sub[key]))
-        sub[key] = _serialize(value)
-        self.save()
-
 
 # ------------------------------------------------------------------ #
-#                            Section Base                            #
+#                            App Section                             #
 # ------------------------------------------------------------------ #
-class _Section:
-    section: str
-
-    def __init__(self, parent: Config) -> None:
-        self.root = parent
-        if not self.section:
-            raise ValueError(f"section is not defined for {self}")
-
-    def _get(self, key: str, default: T | Callable[[], Any]) -> T:
-        return self.root.get(self.section, key, default)
-
-    def _set(self, key: str, value: Any) -> None:
-        self.root.set(self.section, key, value)
-
-
-# ------------------------------------------------------------------ #
-#                             App Section                            #
-# ------------------------------------------------------------------ #
-class AppConfig(_Section):
+class AppConfig(Section):
     section = "app"
     name = "Lightnovel Crawler"
 
@@ -370,184 +146,67 @@ class AppConfig(_Section):
 
 
 # ------------------------------------------------------------------ #
-#                         Translator Section                         #
+#                           Server Section                           #
 # ------------------------------------------------------------------ #
-class TranslatorConfig(_Section):
-    section = "translator"
-
-    @cached_property
-    def config_file(self) -> str:
-        """Translator Config File.
-
-        Path of the embedded translator's YAML config (providers, API keys, engines,
-        routing). Managed through the translator dashboard; the file is created on
-        first change. Default lives in the app data directory.
-        """
-        return str(profiles.current() / "translator.yml")
+class ServerConfig(Section):
+    section = "server"
 
     @property
-    def enabled(self) -> bool:
-        """Enable Translation.
+    def base_url(self) -> str:
+        """Base URL.
 
-        When off, nobody can start a translation and the reader shows only the original. The
-        translator dashboard stays available. On by default.
+        Address where users reach the app, used for the links in emails. Default:
+        `http://localhost:8181`.
         """
-        return self._get("enabled", True)
+        return self._get("base_url", "http://localhost:8181").strip("/")
 
-    @enabled.setter
-    def enabled(self, v: bool) -> None:
-        self._set("enabled", bool(v))
+    @base_url.setter
+    def base_url(self, v: str) -> None:
+        self._set("base_url", v)
 
     @property
-    def request_timeout(self) -> int:
-        """Request Timeout.
+    def token_secret(self) -> Annotated[str, Sensitive, Hidden]:
+        """JWT Token Secret.
 
-        Seconds to wait for one translation. A chapter can take minutes on a slow engine. Default:
-        `900`.
+        The key that signed login sessions before 4.16.0. It is copied to the database at the
+        first start, and has no effect after that.
         """
-        return int(self._get("request_timeout", 900))
+        return self._get("token_secret", "")
 
-    @request_timeout.setter
-    def request_timeout(self, v: int) -> None:
-        self._set("request_timeout", int(v))
-
-
-# ------------------------------------------------------------------ #
-#                          Calibre Section                           #
-# ------------------------------------------------------------------ #
-class CalibreConfig(_Section):
-    section = "calibre"
+    @token_secret.setter
+    def token_secret(self, v: str) -> None:
+        self._set("token_secret", v)
 
     @property
-    def command(self) -> str:
-        """Local Command.
+    def token_expiry(self) -> int:
+        """Token Expiry.
 
-        Name or full path of the local Calibre program that converts books. Default:
-        `ebook-convert`.
+        Minutes a sign-in stays valid. Default: `10080`, one week.
         """
-        return self._get("command", "ebook-convert")
+        return self._get("token_expiry_minutes", lambda: 7 * 24 * 60)
 
-    @command.setter
-    def command(self, v: str) -> None:
-        self._set("command", v)
+    @token_expiry.setter
+    def token_expiry(self, v: int) -> None:
+        self._set("token_expiry_minutes", v)
 
     @property
-    def api_enabled(self) -> bool:
-        """Enable API.
+    def session_max_lifetime(self) -> int:
+        """Session Lifetime.
 
-        Convert books with an `ebook-convert-api` service first, so that Calibre need not be
-        installed here. Off by default.
+        Minutes after which a user has to sign in again, however active. `0` means never. Default:
+        `43200`, 30 days.
         """
-        return self._get("api_enabled", False)
+        return self._get("session_max_lifetime_minutes", lambda: 30 * 24 * 60)
 
-    @api_enabled.setter
-    def api_enabled(self, v: bool) -> None:
-        self._set("api_enabled", v)
-
-    @property
-    def api_url(self) -> str:
-        """API URL.
-
-        Address of that service, such as `http://calibre-api:8000` in Docker Compose. Default:
-        `http://localhost:8182`.
-        """
-        return self._get("api_url", "http://localhost:8182").rstrip("/")
-
-    @api_url.setter
-    def api_url(self, v: str) -> None:
-        self._set("api_url", v)
-
-    @property
-    def api_fallback_to_local(self) -> bool:
-        """Local Fallback.
-
-        Convert with the local Calibre when the service fails. On by default.
-        """
-        return self._get("api_fallback_to_local", True)
-
-    @api_fallback_to_local.setter
-    def api_fallback_to_local(self, v: bool) -> None:
-        self._set("api_fallback_to_local", v)
+    @session_max_lifetime.setter
+    def session_max_lifetime(self, v: int) -> None:
+        self._set("session_max_lifetime_minutes", v)
 
 
 # ------------------------------------------------------------------ #
-#                          Database Section                          #
+#                          Crawler Section                           #
 # ------------------------------------------------------------------ #
-class DatabaseConfig(_Section):
-    section = "database"
-
-    def __url(self) -> str:
-        env_url = os.getenv("DATABASE_URL")
-        sqlite_url = f"sqlite:///{(profiles.current() / 'sqlite.db').resolve().as_posix()}"
-        return env_url or sqlite_url
-
-    @property
-    def url(self) -> Annotated[str, Sensitive]:
-        """Database URL.
-
-        Where the data is stored, such as `postgresql+psycopg://user:password@host:5432/lncrawl`.
-        Default: `DATABASE_URL`, or an SQLite file in the data folder.
-        """
-        return self._get("url", self.__url)
-
-    @url.setter
-    def url(self, v: str) -> None:
-        self._set("url", v)
-
-    @property
-    def pool_size(self) -> int:
-        """Pool Size.
-
-        Connections kept open. More can help under load. Default: `10`.
-        """
-        return self._get("pool_size", 10)
-
-    @pool_size.setter
-    def pool_size(self, v: int) -> None:
-        self._set("pool_size", v)
-
-    @property
-    def pool_timeout(self) -> int:
-        """Pool Timeout.
-
-        Seconds to wait for a free connection. Default: `30`.
-        """
-        return self._get("pool_timeout", 30)
-
-    @pool_timeout.setter
-    def pool_timeout(self, v: int) -> None:
-        self._set("pool_timeout", v)
-
-    @property
-    def pool_recycle(self) -> int:
-        """Pool Recycle.
-
-        Seconds after which a connection is replaced, before the database drops it. Default:
-        `3600`.
-        """
-        return self._get("pool_recycle", 3600)
-
-    @pool_recycle.setter
-    def pool_recycle(self, v: int) -> None:
-        self._set("pool_recycle", v)
-
-    @property
-    def connect_timeout(self) -> int:
-        """Connect Timeout.
-
-        Seconds to wait when connecting to the database. Default: `10`.
-        """
-        return self._get("connect_timeout", 10)
-
-    @connect_timeout.setter
-    def connect_timeout(self, v: int) -> None:
-        self._set("connect_timeout", v)
-
-
-# ------------------------------------------------------------------ #
-#                           Crawler Section                          #
-# ------------------------------------------------------------------ #
-class CrawlerConfig(_Section):
+class CrawlerConfig(Section):
     section = "crawler"
 
     @cached_property
@@ -659,7 +318,7 @@ class CrawlerConfig(_Section):
 
     @archive_max_age.setter
     def archive_max_age(self, v: float) -> None:
-        self._set("archive_max_age", _at_least("archive_max_age", v, 0.0))
+        self._set("archive_max_age", at_least("archive_max_age", v, 0.0))
 
     @property
     def max_sessions_per_exit(self) -> int:
@@ -672,7 +331,7 @@ class CrawlerConfig(_Section):
 
     @max_sessions_per_exit.setter
     def max_sessions_per_exit(self, v: int) -> None:
-        self._set("max_sessions_per_exit", _at_least("max_sessions_per_exit", v, 1))
+        self._set("max_sessions_per_exit", at_least("max_sessions_per_exit", v, 1))
 
     @property
     def max_attempts(self) -> int:
@@ -684,7 +343,7 @@ class CrawlerConfig(_Section):
 
     @max_attempts.setter
     def max_attempts(self, v: int) -> None:
-        self._set("max_attempts", _at_least("max_attempts", v, 1))
+        self._set("max_attempts", at_least("max_attempts", v, 1))
 
     @property
     def app_name(self) -> str:
@@ -736,7 +395,7 @@ class CrawlerConfig(_Section):
 # ------------------------------------------------------------------ #
 # This section and the two after it are saved under `crawler`, where their settings were
 # before they had sections of their own. Another name would lose what people have set.
-class BrowserConfig(_Section):
+class BrowserConfig(Section):
     section = "crawler"
 
     @property
@@ -762,7 +421,7 @@ class BrowserConfig(_Section):
 
     @browser_driver.setter
     def browser_driver(self, v: str) -> None:
-        self._set("browser_driver", _one_of("browser_driver", v, ("auto", "firefox", "chrome")))
+        self._set("browser_driver", one_of("browser_driver", v, ("auto", "firefox", "chrome")))
 
     @property
     def browser_mode(self) -> str:
@@ -775,7 +434,7 @@ class BrowserConfig(_Section):
 
     @browser_mode.setter
     def browser_mode(self, v: str) -> None:
-        self._set("browser_mode", _one_of("browser_mode", v, ("auto", "headed", "headless")))
+        self._set("browser_mode", one_of("browser_mode", v, ("auto", "headed", "headless")))
 
     @property
     def browser_tick(self) -> bool:
@@ -801,13 +460,7 @@ class BrowserConfig(_Section):
 
     @solver_url.setter
     def solver_url(self, v: str) -> None:
-        from urllib.parse import urlsplit
-
-        address = (v or "").strip()
-        parts = urlsplit(address)
-        if address and (parts.scheme not in ("http", "https") or not parts.hostname):
-            raise ValueError("solver_url must start with http:// or https://, or be blank")
-        self._set("solver_url", address)
+        self._set("solver_url", web_address("solver_url", v))
 
     @property
     def solver_token(self) -> Annotated[str, Sensitive]:
@@ -831,13 +484,13 @@ class BrowserConfig(_Section):
 
     @solve_timeout.setter
     def solve_timeout(self, v: float) -> None:
-        self._set("solve_timeout", _at_least("solve_timeout", v, 1.0))
+        self._set("solve_timeout", at_least("solve_timeout", v, 1.0))
 
 
 # ------------------------------------------------------------------ #
 #                           Proxy Section                            #
 # ------------------------------------------------------------------ #
-class ProxyConfig(_Section):
+class ProxyConfig(Section):
     section = "crawler"
 
     @property
@@ -877,7 +530,7 @@ class ProxyConfig(_Section):
 
     @max_rotations.setter
     def max_rotations(self, v: int) -> None:
-        self._set("max_rotations", _at_least("max_rotations", v, 0))
+        self._set("max_rotations", at_least("max_rotations", v, 0))
 
     @property
     def proxies(self) -> Annotated[list[ProxyExit], Hidden]:
@@ -902,7 +555,7 @@ class ProxyConfig(_Section):
 # ------------------------------------------------------------------ #
 #                         Scheduler Section                          #
 # ------------------------------------------------------------------ #
-class SchedulerConfig(_Section):
+class SchedulerConfig(Section):
     section = "crawler"
 
     @property
@@ -915,7 +568,7 @@ class SchedulerConfig(_Section):
 
     @runner_concurrency.setter
     def runner_concurrency(self, v: int) -> None:
-        self._set("runner_concurrency", _at_least("runner_concurrency", v, 1))
+        self._set("runner_concurrency", at_least("runner_concurrency", v, 1))
 
     @property
     def runner_cooldown(self) -> int:
@@ -944,67 +597,110 @@ class SchedulerConfig(_Section):
 
 
 # ------------------------------------------------------------------ #
-#                           Server Section                           #
+#                         Translator Section                         #
 # ------------------------------------------------------------------ #
-class ServerConfig(_Section):
-    section = "server"
+class TranslatorConfig(Section):
+    section = "translator"
+
+    @cached_property
+    def config_file(self) -> str:
+        """Translator Config File.
+
+        Path of the embedded translator's YAML config (providers, API keys, engines,
+        routing). Managed through the translator dashboard; the file is created on
+        first change. Default lives in the app data directory.
+        """
+        return str(profiles.current() / "translator.yml")
 
     @property
-    def base_url(self) -> str:
-        """Base URL.
+    def enabled(self) -> bool:
+        """Enable Translation.
 
-        Address where users reach the app, used for the links in emails. Default:
-        `http://localhost:8181`.
+        When off, nobody can start a translation and the reader shows only the original. The
+        translator dashboard stays available. On by default.
         """
-        return self._get("base_url", "http://localhost:8181").strip("/")
+        return self._get("enabled", True)
 
-    @base_url.setter
-    def base_url(self, v: str) -> None:
-        self._set("base_url", v)
+    @enabled.setter
+    def enabled(self, v: bool) -> None:
+        self._set("enabled", bool(v))
 
     @property
-    def token_secret(self) -> Annotated[str, Sensitive, Hidden]:
-        """JWT Token Secret.
+    def request_timeout(self) -> int:
+        """Request Timeout.
 
-        The key that signed login sessions before 4.16.0. It is copied to the database at the
-        first start, and has no effect after that.
+        Seconds to wait for one translation. A chapter can take minutes on a slow engine. Default:
+        `900`.
         """
-        return self._get("token_secret", "")
+        return int(self._get("request_timeout", 900))
 
-    @token_secret.setter
-    def token_secret(self, v: str) -> None:
-        self._set("token_secret", v)
+    @request_timeout.setter
+    def request_timeout(self, v: int) -> None:
+        self._set("request_timeout", int(v))
+
+
+# ------------------------------------------------------------------ #
+#                          Calibre Section                           #
+# ------------------------------------------------------------------ #
+class CalibreConfig(Section):
+    section = "calibre"
 
     @property
-    def token_expiry(self) -> int:
-        """Token Expiry.
+    def command(self) -> str:
+        """Local Command.
 
-        Minutes a sign-in stays valid. Default: `10080`, one week.
+        Name or full path of the local Calibre program that converts books. Default:
+        `ebook-convert`.
         """
-        return self._get("token_expiry_minutes", lambda: 7 * 24 * 60)
+        return self._get("command", "ebook-convert")
 
-    @token_expiry.setter
-    def token_expiry(self, v: int) -> None:
-        self._set("token_expiry_minutes", v)
+    @command.setter
+    def command(self, v: str) -> None:
+        self._set("command", v)
 
     @property
-    def session_max_lifetime(self) -> int:
-        """Session Lifetime.
+    def api_enabled(self) -> bool:
+        """Enable API.
 
-        Minutes after which a user has to sign in again, however active. `0` means never. Default:
-        `43200`, 30 days.
+        Convert books with an `ebook-convert-api` service first, so that Calibre need not be
+        installed here. Off by default.
         """
-        return self._get("session_max_lifetime_minutes", lambda: 30 * 24 * 60)
+        return self._get("api_enabled", False)
 
-    @session_max_lifetime.setter
-    def session_max_lifetime(self, v: int) -> None:
-        self._set("session_max_lifetime_minutes", v)
+    @api_enabled.setter
+    def api_enabled(self, v: bool) -> None:
+        self._set("api_enabled", v)
+
+    @property
+    def api_url(self) -> str:
+        """API URL.
+
+        Address of that service, such as `http://calibre-api:8000` in Docker Compose. Default:
+        `http://localhost:8182`.
+        """
+        return self._get("api_url", "http://localhost:8182").rstrip("/")
+
+    @api_url.setter
+    def api_url(self, v: str) -> None:
+        self._set("api_url", v)
+
+    @property
+    def api_fallback_to_local(self) -> bool:
+        """Local Fallback.
+
+        Convert with the local Calibre when the service fails. On by default.
+        """
+        return self._get("api_fallback_to_local", True)
+
+    @api_fallback_to_local.setter
+    def api_fallback_to_local(self, v: bool) -> None:
+        self._set("api_fallback_to_local", v)
 
 
 # ------------------------------------------------------------------ #
 #                            Mail Section                            #
 # ------------------------------------------------------------------ #
-class MailConfig(_Section):
+class MailConfig(Section):
     section = "mail"
 
     @property
@@ -1181,7 +877,7 @@ class MailConfig(_Section):
 # ------------------------------------------------------------------ #
 #                          Sponsor Section                           #
 # ------------------------------------------------------------------ #
-class SponsorConfig(_Section):
+class SponsorConfig(Section):
     """What ties a tier to a sponsorship on GitHub.
 
     It is on once the three secrets are set. A user proves which GitHub account is theirs
@@ -1259,7 +955,7 @@ class SponsorConfig(_Section):
 
     @bookworm_amount.setter
     def bookworm_amount(self, v: int) -> None:
-        self._set("bookworm_amount", _at_least("bookworm_amount", v, 1))
+        self._set("bookworm_amount", at_least("bookworm_amount", v, 1))
 
     @property
     def collector_amount(self) -> int:
@@ -1271,7 +967,7 @@ class SponsorConfig(_Section):
 
     @collector_amount.setter
     def collector_amount(self, v: int) -> None:
-        self._set("collector_amount", _at_least("collector_amount", v, 1))
+        self._set("collector_amount", at_least("collector_amount", v, 1))
 
     @property
     def scholar_amount(self) -> int:
@@ -1283,7 +979,7 @@ class SponsorConfig(_Section):
 
     @scholar_amount.setter
     def scholar_amount(self, v: int) -> None:
-        self._set("scholar_amount", _at_least("scholar_amount", v, 1))
+        self._set("scholar_amount", at_least("scholar_amount", v, 1))
 
     @property
     def sage_amount(self) -> int:
@@ -1295,4 +991,78 @@ class SponsorConfig(_Section):
 
     @sage_amount.setter
     def sage_amount(self, v: int) -> None:
-        self._set("sage_amount", _at_least("sage_amount", v, 1))
+        self._set("sage_amount", at_least("sage_amount", v, 1))
+
+
+# ------------------------------------------------------------------ #
+#                          Database Section                          #
+# ------------------------------------------------------------------ #
+class DatabaseConfig(Section):
+    section = "database"
+
+    def __url(self) -> str:
+        env_url = os.getenv("DATABASE_URL")
+        sqlite_url = f"sqlite:///{(profiles.current() / 'sqlite.db').resolve().as_posix()}"
+        return env_url or sqlite_url
+
+    @property
+    def url(self) -> Annotated[str, Sensitive]:
+        """Database URL.
+
+        Where the data is stored, such as `postgresql+psycopg://user:password@host:5432/lncrawl`.
+        Default: `DATABASE_URL`, or an SQLite file in the data folder.
+        """
+        return self._get("url", self.__url)
+
+    @url.setter
+    def url(self, v: str) -> None:
+        self._set("url", v)
+
+    @property
+    def pool_size(self) -> int:
+        """Pool Size.
+
+        Connections kept open. More can help under load. Default: `10`.
+        """
+        return self._get("pool_size", 10)
+
+    @pool_size.setter
+    def pool_size(self, v: int) -> None:
+        self._set("pool_size", v)
+
+    @property
+    def pool_timeout(self) -> int:
+        """Pool Timeout.
+
+        Seconds to wait for a free connection. Default: `30`.
+        """
+        return self._get("pool_timeout", 30)
+
+    @pool_timeout.setter
+    def pool_timeout(self, v: int) -> None:
+        self._set("pool_timeout", v)
+
+    @property
+    def pool_recycle(self) -> int:
+        """Pool Recycle.
+
+        Seconds after which a connection is replaced, before the database drops it. Default:
+        `3600`.
+        """
+        return self._get("pool_recycle", 3600)
+
+    @pool_recycle.setter
+    def pool_recycle(self, v: int) -> None:
+        self._set("pool_recycle", v)
+
+    @property
+    def connect_timeout(self) -> int:
+        """Connect Timeout.
+
+        Seconds to wait when connecting to the database. Default: `10`.
+        """
+        return self._get("connect_timeout", 10)
+
+    @connect_timeout.setter
+    def connect_timeout(self, v: int) -> None:
+        self._set("connect_timeout", v)

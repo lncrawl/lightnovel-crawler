@@ -99,17 +99,16 @@ class ChapterImageService:
                         for id in to_insert
                     ],
                 )
+                sess.commit()
+                # Before the old ones go: one of them can be the same picture under another id
+                self.reuse(*(x for x in self.list(chapter_id=chapter.id) if x.id in wk))
 
             if to_delete:
                 sess.exec(sq.delete(ChapterImage).where(sq.col(ChapterImage.id).in_(to_delete)))
                 for id in to_delete:
                     file = existing[id].image_file
                     ctx.files.resolve(file).unlink(True)
-
-            sess.commit()
-
-        if to_insert:
-            self.reuse(*self.list(chapter_id=chapter.id))
+                sess.commit()
 
     def reuse(self, *images: ChapterImage) -> None:
         """Give each of *images*, all of one novel, the file of the same picture in another chapter.

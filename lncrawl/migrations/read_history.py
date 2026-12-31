@@ -9,6 +9,7 @@ def convert_read_history(conn: sa.Connection) -> int:
     """Fill `read_progress`, a row for each novel, from `read_history`, a row for each chapter.
 
     The server does this in a migration script and SQLite when it starts, as it runs no scripts.
+    There a user or a novel can be gone and have left rows behind, which have no place here.
     """
     users = conn.scalars(
         sa.text("SELECT id FROM users WHERE id IN (SELECT user_id FROM read_history)")
@@ -19,7 +20,8 @@ def convert_read_history(conn: sa.Connection) -> int:
         for novel_id, read_at, serial in conn.execute(
             sa.text(
                 "SELECT c.novel_id, h.created_at, c.serial FROM read_history h"
-                " JOIN chapters c ON c.id = h.chapter_id WHERE h.user_id = :user_id"
+                " JOIN chapters c ON c.id = h.chapter_id"
+                " JOIN novels n ON n.id = c.novel_id WHERE h.user_id = :user_id"
             ),
             {"user_id": user_id},
         ):

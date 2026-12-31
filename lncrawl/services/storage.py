@@ -24,7 +24,7 @@ from ..server.models.storage import (
 )
 from ..utils.folder_worker import Measured, Stopped, measure_folders, run_apart
 from ..utils.time_utils import current_timestamp
-from .scrubber import TASKS, CleanupTask
+from .scrubber import CleanupTask, cleanup_tasks
 
 logger = logging.getLogger(__name__)
 
@@ -142,12 +142,12 @@ class StorageService:
                 count=task.count(),
                 last_run=self._cleaned.get(task.key),
             )
-            for task in TASKS
+            for task in cleanup_tasks()
         ]
 
     def scrub(self, key: str | None = None) -> bool:
         """Start one task of the cleanup, or all, unless one is going on. Tells whether it started."""
-        tasks = [task for task in TASKS if key is None or task.key == key]
+        tasks = [task for task in cleanup_tasks() if key is None or task.key == key]
         return self._start("_cleaning", lambda: self._run_scrub(tasks), "StorageCleanup")
 
     def _run_scrub(self, tasks: list[CleanupTask]) -> None:

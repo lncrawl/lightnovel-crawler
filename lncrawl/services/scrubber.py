@@ -8,7 +8,7 @@ from typing import Any
 import sqlmodel as sq
 
 from ..context import ctx
-from ..dao import Job, JobStatus, User, UserActivity, UserToken
+from ..dao import Job, JobStatus, SQLModel, User, UserActivity, UserToken
 from ..utils.time_utils import current_timestamp
 
 logger = logging.getLogger(__name__)
@@ -87,9 +87,51 @@ def _deactivated_accounts() -> list[Any]:
     ]
 
 
+def _broken_links(table: Any) -> tuple[list[Any], dict[str, Any]]:
+    """What matches the rows of *table* that point at a row that is gone.
+
+    First of the links that take their row along, then by column of those that are only cleared.
+    """
+    delete: list[Any] = []
+    clear: dict[str, Any] = {}
+    for link in table.foreign_keys:
+        column = link.parent
+        there = sq.select(link.column.table.alias().c[link.column.name])
+        broken = sq.and_(column.is_not(None), column.not_in(there))
+        if link.ondelete == "CASCADE":
+            delete.append(broken)
+        else:
+            clear[column.name] = broken
+    return delete, clear
+
+
 # ------------------------------------------------------------
 # The tasks that take more than one statement
 # ------------------------------------------------------------
+
+
+def _count_leftovers() -> int:
+    total = 0
+    with ctx.db.session() as sess:
+        for table in SQLModel.metadata.sorted_tables:
+            delete, clear = _broken_links(table)
+            broken = sq.or_(sq.false(), *delete, *clear.values())
+            total += sess.exec(sq.select(sq.func.count()).select_from(table).where(broken)).one()
+    return total
+
+
+def _delete_leftovers() -> int:
+    # Counted before, as a row that is deleted takes along what belongs to it
+    total = _count_leftovers()
+    with ctx.db.session() as sess:
+        for table in SQLModel.metadata.sorted_tables:
+            delete, clear = _broken_links(table)
+            if delete:
+                sess.exec(sq.delete(table).where(sq.or_(*delete)))
+            for column, broken in clear.items():
+                sess.exec(sq.update(table).where(broken).values({column: None}))
+        sess.commit()
+    return total
 
 
 def _delete_requests() -> int:
@@ -114,7 +156,7 @@ def _delete_accounts() -> int:
             ctx.users.remove(user_id)
             deleted += 1
         except Exception:
-            # Such as one who wrote an announcement, which the database does not let go
+            # The next ones can still be deleted
             logger.warning(f"Could not delete the account {user_id}", exc_info=True)
     return deleted
 
@@ -183,3 +225,17 @@ TASKS = [
         run=_delete_accounts,
     ),
 ]
+
+_LEFTOVERS = CleanupTask(
+    key="leftovers",
+    title="Leftover records",
+    description="Chapters, libraries and other records that an older version left behind when "
+    "their novel or user was deleted.",
+    count=_count_leftovers,
+    run=_delete_leftovers,
+)
+
+
+def cleanup_tasks() -> list[CleanupTask]:
+    """What can be cleaned up here. Only SQLite ever left records behind."""
+    return [*TASKS, _LEFTOVERS] if ctx.db.engine.dialect.name == "sqlite" else TASKS

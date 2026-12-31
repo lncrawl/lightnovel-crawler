@@ -25,6 +25,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Pictures that a chapter names by a relative address are no longer missing**, as on alvilda-tl.com. A chapter that is in the library already has to be downloaded again.
 - **The icons of many more sites are shown.** They are fetched the way chapter pictures are, and found on the home page where the usual address has none.
 - **Reaching the limit of novels in a library says so**, and so does a translator without quota. Before, both ended in a server error.
+- **Deleting a novel or a user deletes all that belongs to them**, also with SQLite, the standard database. **Leftover records** in the cleanup on the Storage page removes what was left behind until now.
+- **A novel with pictures can be added again after it was deleted**, or with a second address. Before, its chapters failed.
+- **A user who wrote an announcement can be deleted.**
+- **A search of all sources no longer loses results** when several sources answer at once.
+- **A novel that is refreshed while its chapters download keeps the new title, cover and chapter count.**
+- **Commands that start at the same time no longer crash on Windows**, and a settings file that cannot be written is named.
+- **The reading history survives an update that is interrupted.**
 
 ### Removed
 

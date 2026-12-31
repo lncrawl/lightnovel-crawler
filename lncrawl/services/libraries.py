@@ -6,6 +6,11 @@ from ..exceptions import ServerErrors
 from ..server.models import LibraryItem, Paginated
 
 
+def _has_owner():
+    # SQLite failed to cleanup the libraries of a deleted user
+    return sq.col(Library.user_id).in_(sq.select(User.id))
+
+
 class LibraryService:
     def __init__(self) -> None:
         pass
@@ -21,7 +26,7 @@ class LibraryService:
 
     def _get_library(self, sess: sq.Session, library_id: str) -> Library:
         library = sess.get(Library, library_id)
-        if not library:
+        if not library or not sess.get(User, library.user_id):  # see `_has_owner`
             raise ServerErrors.no_such_library
         return library
 
@@ -46,8 +51,8 @@ class LibraryService:
         user_id: str | None = None,
     ) -> Paginated[Library]:
         with ctx.db.session() as sess:
-            stmt = sq.select(Library)
-            cnt = sq.select(sq.func.count()).select_from(Library)
+            stmt = sq.select(Library).where(_has_owner())
+            cnt = sq.select(sq.func.count()).select_from(Library).where(_has_owner())
 
             if user_id:
                 stmt = stmt.where(Library.user_id == user_id)
@@ -91,6 +96,7 @@ class LibraryService:
             where = [
                 LibraryFavorite.user_id == user_id,
                 sq.col(Library.is_public).is_(True),
+                _has_owner(),
             ]
             if query:
                 where.append(sq.col(Library.name).ilike(f"%{query.lower()}%"))
@@ -133,7 +139,7 @@ class LibraryService:
         user_id: str | None = None,
     ) -> list[LibraryItem]:
         with ctx.db.session() as sess:
-            stmt = sq.select(Library)
+            stmt = sq.select(Library).where(_has_owner())
             if user_id:
                 stmt = stmt.where(Library.user_id == user_id)
             stmt = stmt.order_by(sq.desc(Library.updated_at))

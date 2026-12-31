@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["Crawler"]
+__all__ = ["Crawler", "picture_id"]
 
 #: How the interpreter words a `{chapter.<name>}` that the chapter it was given has no value for.
 _MISSING_CHAPTER_VALUE = re.compile(r"\{chapter\.([\w.]+)\} has no value")
@@ -59,6 +59,15 @@ _FOUND_NOTHING = {
 #: How the field of an error starts that is about the address of the novel, which a definition
 #: reads such a value from.
 _FROM_ADDRESS = "vars."
+
+
+def picture_id(chapter_id: str, url: str) -> str:
+    """The id of the picture at *url* in a chapter, which its file is named after.
+
+    *chapter_id* is that of the chapter in the database. Two novels can have a chapter with one
+    address, as the same novel does under `/x` and `/x/`, and an id belongs to a single chapter.
+    """
+    return hashlib.md5(str([chapter_id, url]).encode()).hexdigest()
 
 
 class Crawler:
@@ -399,7 +408,11 @@ class Crawler:
 
             chapter.volume = novel.volumes[vol_index].id
 
-    def format_chapter(self, chapter: Chapter) -> None:
+    def format_chapter(self, chapter: Chapter, chapter_id: str = "") -> None:
+        """Clean the text of *chapter* and name its pictures.
+
+        *chapter_id* is that of the chapter in the database, and empty where it is not stored.
+        """
         if not chapter.title:
             raise LNException("Chapter title is missing")
 
@@ -408,9 +421,9 @@ class Crawler:
         # formats text is kept: no script, no event handler, no form.
         chapter.body = safe_html(chapter.body).strip()
         chapter.success = bool(chapter.body)
-        self._extract_images(chapter)
+        self._extract_images(chapter, chapter_id)
 
-    def _extract_images(self, chapter: Chapter) -> None:
+    def _extract_images(self, chapter: Chapter, chapter_id: str) -> None:
         if ctx.config.crawler.ignore_images or not chapter.body:
             return
 
@@ -423,8 +436,7 @@ class Crawler:
             if not full_url.startswith("http"):
                 continue
 
-            id_text = str([chapter.url, full_url])
-            image_id = hashlib.md5(id_text.encode()).hexdigest()
+            image_id = picture_id(chapter_id, full_url)
             img.attrs = {"src": f"images/{image_id}.jpg", "alt": image_id}
             chapter.images[image_id] = full_url
 

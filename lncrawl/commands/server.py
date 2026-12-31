@@ -31,11 +31,14 @@ def server(
             use_colors=os.getenv("NO_COLOR") != "1",
         )
     else:
-        from ..server.app import app as server
-
         # The app does it as it starts, but a failure there is a traceback in the log of
         # uvicorn. Here it ends the command with its reason.
         ctx.setup(wait_for_sync=False)
+
+        # Not before: it takes the folder of the files as it is imported, and after a failure
+        # the user can choose another profile.
+        from ..server.app import app as server
+
         uvicorn.run(
             server,
             port=port,

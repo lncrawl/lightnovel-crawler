@@ -91,22 +91,66 @@ def use(folder: Path) -> None:
 def add(folder: Path) -> None:
     """Make *folder* a profile, or take the one that it holds, and use it."""
     folder = full_path(folder)
-    settings = folder / "config.json"
-    if folder not in listed() and not settings.is_file():
-        if any(folder.is_relative_to(x) for x in listed()):
-            raise _problem(f"'{folder}' is inside another profile. Choose a folder elsewhere.")
+    folders = listed()
+    if folder in folders:
+        if not is_there(folder):
+            raise _problem(f"'{folder}' is not there. Is it on a drive that is not connected?")
+    else:
         try:
-            folder.mkdir(parents=True, exist_ok=True)
-            if any(x.name.lower() not in _NOT_FILES for x in folder.iterdir()):
-                raise _problem(
-                    f"'{folder}' is not empty. Choose an empty folder, or one that holds a profile."
-                )
-            # Named here, or `DATABASE_URL` would lead to the database of the other profile
-            url = f"sqlite:///{(folder / 'sqlite.db').as_posix()}"
-            _write(settings, _as_json({"database": {"url": url}}))
+            if (folder / "config.json").is_file():
+                _take(folder)
+            else:
+                _make(folder, folders)
         except OSError as e:
             raise _problem(f"'{folder}' cannot be used: {e.strerror or e}.") from e
     use(folder)
+
+
+def _make(folder: Path, others: list[Path]) -> None:
+    """Make an empty *folder* a new profile."""
+    if any(folder.is_relative_to(x) for x in others):
+        raise _problem(f"'{folder}' is inside another profile. Choose a folder elsewhere.")
+    folder.mkdir(parents=True, exist_ok=True)
+    if any(x.name.lower() not in _NOT_FILES for x in folder.iterdir()):
+        raise _problem(
+            f"'{folder}' is not empty. Choose an empty folder, or one that holds a profile."
+        )
+    # Named here, or `DATABASE_URL` would lead to the database of the other profile
+    _write(folder / "config.json", _as_json({"database": {"url": _own_database(folder)}}))
+
+
+def _take(folder: Path) -> None:
+    """Check that the settings in *folder* are of a profile, and lead to its own library.
+
+    They name the database by its whole path. In a copy of a profile that is still the library
+    of the original, and in one that was moved it leads nowhere.
+    """
+    import json
+
+    file = folder / "config.json"
+    try:
+        settings = json.loads(file.read_text(encoding="utf-8-sig"))
+    except ValueError:
+        settings = None
+    if not isinstance(settings, dict):
+        settings = {}
+    database = settings.get("database")
+    if not isinstance(database, dict):
+        # Many programs have a file of this name, and the next start would write over it
+        raise _problem(f"'{file}' is not the settings file of a profile. Choose another folder.")
+
+    kind, _, path = str(database.get("url") or "").partition(":///")
+    if kind != "sqlite" or not (folder / "sqlite.db").is_file():
+        return
+    named = Path(path)
+    of_another = named.parent != folder and (named.parent / "config.json").is_file()
+    if named.name == "sqlite.db" and (of_another or not named.exists()):
+        database["url"] = _own_database(folder)
+        _write(file, _as_json(settings))
+
+
+def _own_database(folder: Path) -> str:
+    return f"sqlite:///{(folder / 'sqlite.db').as_posix()}"
 
 
 def remove(folder: Path) -> None:
