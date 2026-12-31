@@ -1,14 +1,25 @@
 from collections.abc import Callable
+from dataclasses import asdict
 import json
 from typing import Any
 
 from scraper import extract_base
+from sourcelib.models import Chapter, Novel
 import yaml
 
 from lncrawl.context import ctx
-from lncrawl.core import Chapter, Crawler, Novel, PageSoup
+from lncrawl.core import Crawler, PageSoup
 from lncrawl.services.sources.bases import crawler_with_base
 from lncrawl.services.sources.spec_tier import parse_spec
+
+
+def _without_empty(value: Any) -> Any:
+    if isinstance(value, dict):
+        value = {k: _without_empty(v) for k, v in value.items()}
+        return {k: v for k, v in value.items() if v not in (None, "", [], {})}
+    if isinstance(value, list):
+        return [_without_empty(v) for v in value]
+    return value
 
 
 def run_crawler_test(
@@ -42,13 +53,15 @@ def run_crawler_test(
         meta("manga", str(novel.is_manga))
         meta("MTL", str(novel.is_mtl))
         meta("tags", ", ".join(novel.tags))
-        meta("extras", str(novel.get_extras()))
+        meta("status", novel.status or "")
+        meta("alternative titles", ", ".join(novel.alt_titles))
+        meta("translators", ", ".join(novel.translators))
         meta("volumes", f"{len(novel.volumes)}")
         meta("chapters", f"{len(novel.chapters)}")
 
         section("Novel Data")
         # Through JSON, because YAML refuses the text of a tag, which is a kind of `str`
-        data = json.loads(json.dumps(novel.to_dict()))
+        data = json.loads(json.dumps(_without_empty(asdict(novel)), default=str))
         emit(yaml.safe_dump(data, indent=4, sort_keys=False, allow_unicode=True))
         divider()
 
@@ -56,7 +69,7 @@ def run_crawler_test(
         meta("title", repr(chapter.title))
         meta("volume", repr(chapter.volume))
         meta("images", repr(chapter.images))
-        meta("extras", str(chapter.get_extras()))
+        meta("extras", str(chapter.extras))
 
         section(f"Chapter {chapter.id}")
         emit(PageSoup.create(chapter.body).find("body").prettify(True))
@@ -87,13 +100,11 @@ def run_crawler_test(
             rate_limit=constructor.request_rate_limit,
         ),
     )
-    crawler.initialize()
     meta("origin", origin)
 
     step("Reading novel info")
-    novel = Novel(url=url)
     meta("url", url)
-    crawler.read_novel(novel)
+    novel = crawler.read_novel(url)
     crawler.format_novel(novel)
     show_novel(novel)
 

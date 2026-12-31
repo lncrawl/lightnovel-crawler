@@ -1,4 +1,5 @@
 from concurrent.futures import TimeoutError as FutureTimeout
+from dataclasses import dataclass
 from difflib import SequenceMatcher
 import logging
 from threading import Event
@@ -11,10 +12,19 @@ from slugify import slugify
 from ...context import ctx
 
 if TYPE_CHECKING:
-    from ...core import CombinedSearchResult, SearchResult
+    from sourcelib.models import SearchResult
+
     from ...server.models import SourceItem
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass
+class CombinedSearchResult:
+    """What several sources have under one title."""
+
+    title: str
+    novels: list["SearchResult"]
 
 
 def prompt_query() -> str:
@@ -33,9 +43,9 @@ def perform_search(
     limit: int,
     concurrency: int,
     timeout: float,
-) -> list["CombinedSearchResult"]:
+) -> list[CombinedSearchResult]:
     """Perform the actual search across sources."""
-    from ...core import CombinedSearchResult, TaskManager
+    from ...core import TaskManager
 
     signal = Event()
     taskman = TaskManager(concurrency, signal=signal)
@@ -82,10 +92,8 @@ def perform_search(
     # Combine the search results
     combined: dict[str, list[SearchResult]] = {}
     for item in records:
-        if not (item and isinstance(item.title, str)):
-            continue
-        item.title = str(item.title).strip()
-        item.info = str(item.info).strip()
+        item.title = item.title.strip()
+        item.info = item.info.strip()
         key = slugify(item.title)
         if len(key) <= 2:
             continue
@@ -96,14 +104,9 @@ def perform_search(
 
     # Process combined search results
     results: list[CombinedSearchResult] = []
-    for key, value in combined.items():
-        value.sort(key=lambda x: x.url)
-        combined = CombinedSearchResult(
-            id=key,
-            novels=value,
-            title=value[0].title,
-        )
-        results.append(combined)
+    for novels in combined.values():
+        novels.sort(key=lambda x: x.url)
+        results.append(CombinedSearchResult(title=novels[0].title, novels=novels))
 
     # slugify makes a hyphen of a straight apostrophe, but not of a curly one
     def slug(text: str) -> str:
@@ -126,8 +129,6 @@ def search_job(
     source: "SourceItem", query: str, signal: Event, timeout: float
 ) -> list["SearchResult"] | None:
     """The results of one source, or None if it failed"""
-    from ...core import SearchResult
-
     url = source.url
     try:
         # A stalled request holds a worker, and the exit, for as long as its own timeout.
@@ -135,7 +136,7 @@ def search_job(
         original_signal = crawler.scraper.signal
         crawler.scraper.signal = signal
         try:
-            results = [SearchResult(**item) for item in crawler.search(query)]
+            results = crawler.search(query)
         finally:
             crawler.scraper.signal = original_signal
             crawler.close()

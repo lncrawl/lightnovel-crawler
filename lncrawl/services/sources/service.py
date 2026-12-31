@@ -34,7 +34,7 @@ from .local import (
 )
 from .matching import match_base
 from .spec_sync import load_dates, load_disabled, load_release, sync_specs, unpack_specs
-from .spec_tier import available, load_specs
+from .spec_tier import load_specs
 from .tester import run_crawler_test
 
 logger = logging.getLogger(__name__)
@@ -193,8 +193,6 @@ class Sources:
         if ctx.config.crawler.spec_sources not in (None, target) or (target / ".git").exists():
             # A checkout is in use, and it is the contributor's to update.
             return False
-        if not available():
-            return False
         if not ignore_cache and time.monotonic() - self._last_spec_sync < SPEC_SYNC_INTERVAL:
             return False
         try:
@@ -262,7 +260,7 @@ class Sources:
     def load_specs(self):
         """Register the published definitions.
 
-        Silent when the definitions directory or the interpreter is absent.
+        Silent when there is no definitions directory.
         """
         for crawler in load_specs(ctx.config.crawler.spec_sources).values():
             if self._signal.is_set():
@@ -514,14 +512,13 @@ class Sources:
     def init_crawler(
         self,
         url: str,
-        parser: str | None = None,
         timeout: float | None = None,
         probe: bool = False,
     ) -> Crawler:
         domain = self.get_domain(url)
         source = self.find_source(domain)
         if source is None:
-            return self._init_unknown(url, domain, parser, timeout, probe)
+            return self._init_unknown(url, domain, timeout, probe)
 
         cid = source.crawler_id
         constructor = self.crawlers[cid]
@@ -531,10 +528,8 @@ class Sources:
         open_session = ctx.scraper.probe if probe else ctx.scraper.open
         crawler = constructor(
             origin=source.url,
-            parser=parser,
             scraper=open_session(
                 source.url,
-                parser=parser,
                 rate_limit=constructor.request_rate_limit,
                 timeout=timeout,
             ),
@@ -543,7 +538,6 @@ class Sources:
         if not crawler.language:
             crawler.language = source.language
 
-        crawler.initialize()
         return crawler
 
     def _match(self, url: str, domain: str) -> type[Crawler] | None:
@@ -563,7 +557,6 @@ class Sources:
         self,
         url: str,
         domain: str,
-        parser: str | None,
         timeout: float | None,
         probe: bool,
     ) -> Crawler:
@@ -582,18 +575,14 @@ class Sources:
             ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
             constructor = GenericCrawler
         open_session = ctx.scraper.probe if probe else ctx.scraper.open
-        crawler = constructor(
+        return constructor(
             origin=origin,
-            parser=parser,
             scraper=open_session(
                 origin,
-                parser=parser,
                 rate_limit=constructor.request_rate_limit,
                 timeout=timeout,
             ),
         )
-        crawler.initialize()
-        return crawler
 
     async def test_source(self, url: str, content: str, base: str | None = None):
         # A definition runs no code of its own, but it decides which addresses this server asks

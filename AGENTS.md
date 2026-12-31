@@ -152,7 +152,9 @@ stored is still in every library, stamped `legacy` or not at all, so
 [core/tiers.py](lncrawl/core/tiers.py) never compares its version with that of a definition: that
 would download whole libraries again.
 In [lncrawl/core/](lncrawl/core/), `Crawler` is abstract. `SpecCrawler` runs a definition, and
-`GenericCrawler` guesses.
+`GenericCrawler` guesses. Both give the models of `sourcelib`, and the app has none of its own. Their `extras`
+stay apart from the fields: a definition can have an `id` of its own there, which `{chapter.id}` means, while
+`Chapter.id` is only the number of the chapter.
 **A source never drives a browser**: the scraper escalates to one on its own evidence, and a
 page whose HTML is not its content is fetched with `self.scraper.render_soup(url, wait_for=…)`
 — preferring an API the site's own front-end calls when one exists, but rendering rather than
@@ -181,7 +183,7 @@ as a chart. Change `res/diagrams/source-update-flow.html` with it, and take the 
 What an administrator adds or edits on a server is kept in `APP_DIR/sources-local` by `local.py` and
 serves its hosts ahead of anything else, without a reload. No sync touches that folder, and a file in it is
 dropped once the same text is published. New sources are always definitions, and pull requests for them go
-to `lncrawl/sources`, so the server's GitHub token needs write access to both repositories.
+to `lncrawl/sources`, so the server's GitHub token needs write access to that repository.
 
 `workbench.py` runs the tools of `sourcelib` for the source editor. They read bases from the published
 copies only, so it hands them a document that is merged already with the bases of this server, and finds the

@@ -1,9 +1,10 @@
 import builtins
+from collections import Counter
 
+from sourcelib.models import Chapter as CrawlerChapter, Volume as CrawlerVolume
 import sqlmodel as sq
 
 from ..context import ctx
-from ..core import Volume as CrawlerVolume
 from ..dao import LanguageCode, User, UserRole, Volume, VolumeTranslation
 from ..exceptions import ServerErrors
 
@@ -115,9 +116,15 @@ class VolumeService:
             volume.title = translation.volume_title
         return volume
 
-    def sync(self, novel_id: str, volumes: builtins.list[CrawlerVolume]):
+    def sync(
+        self,
+        novel_id: str,
+        volumes: builtins.list[CrawlerVolume],
+        chapters: builtins.list[CrawlerChapter],
+    ):
         with ctx.db.session() as sess:
             wanted = {v.id: v for v in volumes}
+            counts = Counter(c.volume for c in chapters)
             existing = {
                 v.serial: v
                 for v in sess.exec(sq.select(Volume).where(Volume.novel_id == novel_id)).all()
@@ -137,8 +144,8 @@ class VolumeService:
                             serial=s,
                             novel_id=novel_id,
                             title=wanted[s].title,
-                            extra=wanted[s].get_extras(),
-                            chapter_count=wanted[s].chapters,
+                            extra=wanted[s].extras,
+                            chapter_count=counts[s],
                         ).model_dump()
                         for s in to_insert
                     ],
@@ -153,8 +160,8 @@ class VolumeService:
                             serial=s,
                             novel_id=novel_id,
                             title=wanted[s].title,
-                            extra=wanted[s].get_extras(),
-                            chapter_count=wanted[s].chapters,
+                            extra=wanted[s].extras,
+                            chapter_count=counts[s],
                         ).model_dump(exclude={"created_at"})
                         for s in to_update
                     ],

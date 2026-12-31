@@ -1,4 +1,4 @@
-"""Crawler core: base classes and shared models.
+"""Crawler core: the base class of the crawlers, and what they run on.
 
 Submodules are imported lazily via ``__getattr__`` so that ``import
 lncrawl.core`` only pays for what is actually used. The ``TYPE_CHECKING``
@@ -10,9 +10,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from scraper import PageSoup, Scraper
 
-    from .cleaner import TextCleaner
     from .crawler import Crawler
-    from .models import Chapter, CombinedSearchResult, Novel, SearchResult, Volume
     from .taskman import TaskManager
 
 __all__ = [
@@ -20,25 +18,13 @@ __all__ = [
     "PageSoup",
     "Scraper",
     "TaskManager",
-    "TextCleaner",
-    "Novel",
-    "Volume",
-    "Chapter",
-    "SearchResult",
-    "CombinedSearchResult",
 ]
 
 # name -> submodule (relative to this package, or "scraper" for the external one)
 _LAZY: dict[str, str] = {
     "PageSoup": "scraper",
     "Scraper": "scraper",
-    "TextCleaner": ".cleaner",
     "Crawler": ".crawler",
-    "Chapter": ".models",
-    "CombinedSearchResult": ".models",
-    "Novel": ".models",
-    "SearchResult": ".models",
-    "Volume": ".models",
     "TaskManager": ".taskman",
 }
 

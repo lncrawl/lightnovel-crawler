@@ -1,7 +1,7 @@
 from difflib import SequenceMatcher
+from typing import Any
 
 from ....context import ctx
-from ....core import SearchResult
 from ....enums import JobType
 from ._base import AbortedException, BatchHandler, HandlerException
 
@@ -37,18 +37,18 @@ class SearchSourceHandler(BatchHandler):
                 raise AbortedException()
             ctx.jobs.fetch_many_novels(
                 self.user,
-                *(item.url for item in results),
+                *(item["url"] for item in results),
                 full=False,
                 parent_id=self.job.id,
             )
 
-    def _get_search_results(self, query: str, domain: str) -> list[SearchResult]:
+    def _get_search_results(self, query: str, domain: str) -> list[dict[str, Any]]:
         existing = self.job.extra.get("search_results")
         if existing:
-            return [SearchResult(**item) for item in self.job.extra["search_results"]]
+            return existing
 
         # get search results
-        results = ctx.crawler.search_novel(
+        found = ctx.crawler.search_novel(
             user_id=self.user.id,
             query=query,
             domain=domain,
@@ -58,12 +58,18 @@ class SearchSourceHandler(BatchHandler):
             # runner while nothing else starts. A source searched by name is worth the wait.
             probe=self.job.parent_job_id is not None,
         )
-        if not results:
+        if not found:
             return []
 
-        self._set_extra(
-            search_results=[result.to_dict() for result in results],
-        )
+        results = [
+            {
+                "title": r.title,
+                "url": r.url,
+                "info": r.info,
+            }
+            for r in found
+        ]
+        self._set_extra(search_results=results)
         if self.signal.is_set():
             raise AbortedException()
 
@@ -71,7 +77,7 @@ class SearchSourceHandler(BatchHandler):
         self._aggregate_results(query, results)
         return results
 
-    def _aggregate_results(self, query: str, results: list[SearchResult]) -> None:
+    def _aggregate_results(self, query: str, results: list[dict[str, Any]]) -> None:
         root = ctx.jobs.get_root(self.job.id)
         if not root or root.id == self.job.id:
             return

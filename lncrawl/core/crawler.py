@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Iterable
 import hashlib
 import math
 import os
@@ -10,18 +9,17 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic.networks import HttpUrl
 from scraper import extract_base
+from sourcelib.models import Chapter, Novel, SearchResult, Volume
 
 from ..context import ctx
 from ..exceptions import LNException
 from ..utils.file_tools import atomic_write
 from ..utils.safe_html import safe_html
 from ..utils.text_tools import format_title, normalize
-from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import LEGACY
 
 if TYPE_CHECKING:
-    from requests import Response
-    from scraper import Diagnosis, Scraper
+    from scraper import Scraper
 
 
 class Crawler(ABC):
@@ -37,10 +35,7 @@ class Crawler(ABC):
     request_rate_limit: float = 3.0
 
     chapters_per_volume = 100
-    auto_generate_cover = True
 
-    is_disabled = False
-    disable_reason = ""
     version = 0
 
     # Stamped on what this crawler stores, beside its version. See core/tiers.py.
@@ -85,7 +80,6 @@ class Crawler(ABC):
     # ------------------------------------------------------------------------- #
     def __init__(
         self,
-        parser: str | None = None,
         origin: str | None = None,
         *,
         scraper: Scraper | None = None,
@@ -95,8 +89,6 @@ class Crawler(ABC):
 
         Args:
         - origin (str): The origin URL of the source.
-        - parser (Optional[str], optional): Desirable features of the parser. This can be the name of a specific parser
-            ("lxml", "lxml-xml", "html.parser", or "html5lib") or it may be the type of markup to be used ("html", "html5", "xml").
         - scraper (Optional[Scraper]): The session to crawl with. Supplied by
             `SourceService`; omitted, one is opened here. Either way it shares the
             process-wide state, so the pacing clock, the held address, the identity and
@@ -107,33 +99,14 @@ class Crawler(ABC):
         if not origin or origin not in self.base_url:
             origin = self.base_url[0]
 
-        from .cleaner import TextCleaner
         from .taskman import TaskManager
 
-        self.cleaner = TextCleaner()
         self.taskman = TaskManager(workers=self.max_workers())
 
         self.scraper = scraper or ctx.scraper.open(
             origin,
-            parser=parser,
             rate_limit=self.request_rate_limit,
         )
-        # Attached here rather than passed to `open`, because the session is often
-        # opened by `SourceService` and handed in already built.
-        self.scraper.check_response = self.check_response
-
-    @property
-    def parser(self) -> str:
-        """Which parser this crawler's soups are built with.
-
-        A property so a source assigning `self.parser` in `initialize()` reaches the
-        session that builds the soup, which is where the choice is read.
-        """
-        return self.scraper.parser
-
-    @parser.setter
-    def parser(self, value: str) -> None:
-        self.scraper.parser = value
 
     def close(self) -> None:
         self.scraper.close()
@@ -143,44 +116,20 @@ class Crawler(ABC):
     # Methods to implement in crawler
     # ------------------------------------------------------------------------- #
 
-    def initialize(self) -> None:  # noqa: B027
-        """Prepare the session before anything is fetched. Does nothing unless overridden."""
-
-    def check_response(self, response: Response, body: str) -> Diagnosis | None:
-        """Read a response the scraper accepted, and overrule it if it is a refusal.
-
-        Override where a source answers `200` to something it is actually refusing —
-        a JSON API returning `{"success": false, "message": ...}`, a page that renders
-        an apology at the right status. Nothing can detect that generically: on the
-        wire it is indistinguishable from content, and the difference lives in a schema
-        only this source knows.
-
-        Worth overriding even though the source could simply raise, because raising
-        happens after the retrieval is over. Returning a `Diagnosis` puts the refusal
-        *inside* the loop, where the layer is attributed, the address is blamed, and
-        the scraper rotates or escalates on its own — so a per-address quota moves to
-        the next exit instead of spending every one of them unrecorded.
-
-        Return `None` to accept the response. Called only for responses the scraper
-        found nothing wrong with, so there is no need to re-check for a block.
-        """
-        return None
-
     def login(self, username_or_email: str, password_or_token: str) -> None:  # noqa: B027
         """Sign in to the source. Does nothing unless overridden."""
 
-    def search(self, query: str) -> Iterable[SearchResult]:
-        """Search the source with the given query and yield SearchResult objects"""
+    def search(self, query: str) -> list[SearchResult]:
         raise NotImplementedError()
 
     @abstractmethod
-    def read_novel(self, novel: Novel) -> None:
-        """Scrape the novel details from the source using novel.url"""
+    def read_novel(self, url: str) -> Novel:
+        """The novel at *url*, with its volumes and chapters."""
         raise NotImplementedError()
 
     @abstractmethod
     def download_chapter(self, chapter: Chapter) -> None:
-        """Download the chapter from the source and set the body of chapter object."""
+        """Set the body of *chapter*."""
         raise NotImplementedError()
 
     # ------------------------------------------------------------------------- #
@@ -257,14 +206,12 @@ class Crawler(ABC):
                 self.download_image(cover_url, cover_file)
             ctx.logger.debug(f"Cover saved: {cover_url} -> {cover_file}")
             return
-        except Exception as e:
+        except Exception:
             if cover_url:
                 ctx.logger.warn(
                     f"Cover download failed: {cover_url} -> {cover_file}",
                     exc_info=ctx.logger.is_debug,
                 )
-            if not self.auto_generate_cover:
-                raise LNException("Failed to download cover") from e
 
         if cover_file.is_file():
             os.utime(cover_file)
@@ -281,12 +228,10 @@ class Crawler(ABC):
         if not novel.title:
             raise LNException("Novel title is missing")
 
-        crawler_version = getattr(self, "version", None)
-        novel.crawler_version = crawler_version
-
         novel.title = format_title(novel.title)
-        novel.author = ", ".join(filter(None, map(format_title, novel.author.split(","))))
-        novel.tags = list(filter(None, map(normalize, set(novel.tags or []))))
+        # Some sites give several names in one text.
+        novel.authors = list(filter(None, map(format_title, novel.author.split(","))))
+        novel.tags = list(filter(None, map(normalize, set(novel.tags))))
         novel.synopsis = safe_html(novel.synopsis, images=False).strip()
 
         total_volumes = len(novel.volumes)
@@ -299,23 +244,15 @@ class Crawler(ABC):
             total_volumes = math.ceil(total_chapters / self.chapters_per_volume)
             novel.volumes = [Volume(id=i + 1) for i in range(total_volumes)]
 
-        vol_id_map: dict[int, int] = {}
+        vol_id_map: dict[int | None, int] = {}
         for index, volume in enumerate(novel.volumes):
-            volume.crawler_version = crawler_version
             vol_id_map[volume.id] = index
             volume.id = index + 1
-            volume.chapters = 0
             volume.title = format_title(volume.title) or f"Volume {volume.id}"
 
-        unknown_volume = Volume(
-            id=total_volumes + 1,
-            title="Unknown",
-            crawler_version=crawler_version,
-            chapters=0,
-        )
+        unknown_volume = Volume(id=total_volumes + 1, title="Unknown")
 
         for index, chapter in enumerate(novel.chapters):
-            chapter.crawler_version = crawler_version
             chapter.id = index + 1
             chapter.url = HttpUrl(chapter.url).encoded_string()
             chapter.title = format_title(chapter.title) or f"Chapter {chapter.id}"
@@ -327,16 +264,11 @@ class Crawler(ABC):
             if vol_index == -1 and novel.volumes[-1] != unknown_volume:
                 novel.volumes.append(unknown_volume)
 
-            volume = novel.volumes[vol_index]
-            chapter.volume = volume.id
-            volume.chapters += 1
+            chapter.volume = novel.volumes[vol_index].id
 
     def format_chapter(self, chapter: Chapter) -> None:
         if not chapter.title:
             raise LNException("Chapter title is missing")
-
-        crawler_version = getattr(self, "version", None)
-        chapter.crawler_version = crawler_version
 
         chapter.title = format_title(chapter.title)
         # A site's markup is shown inside the app and its e-books, so only what
@@ -346,7 +278,6 @@ class Crawler(ABC):
         self._extract_images(chapter)
 
     def _extract_images(self, chapter: Chapter) -> None:
-        chapter.setdefault("images", {})
         if ctx.config.crawler.ignore_images or not chapter.body:
             return
 

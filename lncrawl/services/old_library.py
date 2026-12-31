@@ -12,27 +12,32 @@ Nothing here goes online, so a novel of a site that has closed since is brought 
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 import hashlib
 import json
 import logging
+import math
 from pathlib import Path
 import re
 import shutil
 from typing import Any
 
+from pydantic import HttpUrl
 from scraper import extract_host
 
 from ..context import ctx
-from ..core.crawler import Crawler
-from ..core.models import Chapter as CrawlerChapter, Novel as CrawlerNovel, Volume as CrawlerVolume
-from ..dao import Chapter, ChapterImage, Novel
+from ..dao import Chapter, ChapterImage, Novel, Volume
 from ..utils.safe_html import safe_html
+from ..utils.text_tools import format_title, normalize
 
 logger = logging.getLogger(__name__)
 
 META_FILE = "meta.json"
+
+# How many chapters go into a volume where meta.json names none.
+_CHAPTERS_PER_VOLUME = 100
 
 # What version 3 wrote in place of a chapter it could not download.
 _FAILED_BODY = "<p><i>Failed to download chapter body</i></p>"
@@ -56,13 +61,6 @@ class ImportResult:
     notes: list[str] = field(default_factory=list)
 
 
-class _Format:
-    """Stands in for a crawler in `Crawler.format_novel`, which reads these two and nothing else."""
-
-    version = None
-    chapters_per_volume = Crawler.chapters_per_volume
-
-
 def find_novel_folders(root: Path) -> list[Path]:
     """Every folder under *root* that holds a novel, and *root* itself if it is one."""
     return sorted({file.parent for file in root.rglob(META_FILE)})
@@ -72,49 +70,41 @@ def import_folder(folder: Path) -> ImportResult:
     """Bring in one novel folder. A novel that is here already only gets the text it lacks."""
     result = ImportResult(folder=folder)
     try:
-        saved = json.loads((folder / META_FILE).read_text(encoding="utf-8")).get("novel") or {}
-        model = _read_novel(saved)
+        meta = json.loads((folder / META_FILE).read_text(encoding="utf-8")).get("novel") or {}
+        meta = _read_novel(meta)
     except Exception as e:
         result.skipped = f"meta.json cannot be read: {e}"
         return result
-    result.title, result.url = model.title, model.url
-    if not model.url.startswith("http") or not model.title:
+    result.title, result.url = meta["title"], meta["url"]
+    if not meta["url"].startswith("http") or not meta["title"]:
         result.skipped = "meta.json has no address or title of a novel"
         return result
-    if not model.chapters:
+    if not meta["chapters"]:
         result.skipped = "meta.json lists no chapters"
         return result
 
-    # Version 3 numbered chapters as the source did, and these become 1, 2, 3 and so on.
-    old_ids = [chapter.id for chapter in sorted(model.chapters, key=lambda c: c.id)]
-    Crawler.format_novel(_Format(), model)  # type: ignore[arg-type]
-    old_id_of = {
-        chapter.id: old_id for chapter, old_id in zip(model.chapters, old_ids, strict=True)
-    }
-
-    novel = ctx.novels.find_by_url(model.url)
+    novel = ctx.novels.find_by_url(meta["url"])
     result.is_new = novel is None
     if novel is None:
-        novel = _create_novel(model)
+        novel = _create_novel(meta)
         ctx.tags.set_novel_tags(novel.id, novel.tags)
-        ctx.volumes.sync(novel.id, model.volumes)
-        ctx.chapters.sync(novel.id, model.chapters)
         ctx.recommendations.index_add(novel.id, novel.title)
         cover = folder / "cover.jpg"
         if cover.is_file():
             _copy(cover, ctx.files.resolve(novel.cover_file))
 
     files = _chapter_files(folder)
-    address_of = {chapter.id: chapter.url for chapter in model.chapters}
-    result.chapters = len(model.chapters)
+    listed = {chapter["serial"]: chapter for chapter in meta["chapters"]}
+    result.chapters = len(listed)
 
     with ctx.chapters.holding(novel.id):
         for chapter in ctx.chapters.list(novel_id=novel.id):
             # A novel that was refreshed since may count its chapters differently, so the number
             # is trusted only where the address is the same too.
-            if chapter.is_available or address_of.get(chapter.serial) != chapter.url:
+            old = listed.get(chapter.serial)
+            if chapter.is_available or not old or old["url"] != chapter.url:
                 continue
-            file = files.get(old_id_of.get(chapter.serial, -1))
+            file = files.get(old["old_id"])
             if not file:
                 continue
             try:
@@ -149,53 +139,116 @@ def import_library(root: Path) -> Iterator[ImportResult]:
             yield ImportResult(folder=folder, skipped=f"failed: {e}")
 
 
-def _read_novel(saved: dict[str, Any]) -> CrawlerNovel:
+def _read_novel(saved: dict[str, Any]) -> dict[str, Any]:
+    """What meta.json says of a novel, cleaned and numbered as this version stores it.
+
+    In plain values, and not in the models of the crawler: those change with `sourcelib`, and
+    what version 3 wrote does not.
+    """
     authors = saved.get("authors") or []
     if isinstance(authors, str):
         authors = [authors]
-    return CrawlerNovel(
-        url=str(saved.get("url") or "").strip(),
-        title=str(saved.get("title") or "").strip(),
-        cover_url=str(saved.get("cover_url") or ""),
-        author=", ".join(str(a).strip() for a in authors if a),
-        synopsis=safe_html(str(saved.get("synopsis") or ""), images=False),
-        tags=[str(tag) for tag in saved.get("tags") or []],
-        language=saved.get("language") or None,
-        is_rtl=bool(saved.get("is_rtl")),
-        volumes=[
-            CrawlerVolume(id=int(v["id"]), title=str(v.get("title") or ""))
-            for v in saved.get("volumes") or []
-        ],
-        chapters=[
-            CrawlerChapter(
-                id=int(c["id"]),
-                url=str(c.get("url") or ""),
-                title=str(c.get("title") or ""),
-                volume=c.get("volume"),
-            )
-            for c in saved.get("chapters") or []
-            if str(c.get("url") or "").startswith("http")
-        ],
-    )
+    # Some sites gave several names in one text.
+    names = ",".join(str(name) for name in authors if name).split(",")
+    tags = dict.fromkeys(str(tag) for tag in saved.get("tags") or [])
+
+    volumes = [
+        {"old_id": int(v["id"]), "title": format_title(v.get("title"))}
+        for v in saved.get("volumes") or []
+    ]
+    chapters = [
+        {
+            "old_id": int(c["id"]),
+            "url": HttpUrl(c["url"]).encoded_string(),
+            "title": format_title(c.get("title")),
+            "volume": c.get("volume"),
+        }
+        for c in saved.get("chapters") or []
+        if str(c.get("url") or "").startswith("http")
+    ]
+    _number(volumes, chapters)
+
+    return {
+        "url": str(saved.get("url") or "").strip(),
+        "title": format_title(saved.get("title") or ""),
+        "authors": ", ".join(filter(None, map(format_title, names))),
+        "cover_url": str(saved.get("cover_url") or ""),
+        "synopsis": safe_html(str(saved.get("synopsis") or ""), images=False).strip(),
+        "tags": list(filter(None, map(normalize, tags))),
+        "language": saved.get("language"),
+        "rtl": bool(saved.get("is_rtl")),
+        "volumes": volumes,
+        "chapters": chapters,
+    }
 
 
-def _create_novel(model: CrawlerNovel) -> Novel:
+def _number(volumes: list[dict[str, Any]], chapters: list[dict[str, Any]]) -> None:
+    """Count volumes and chapters as 1, 2, 3 and so on. Version 3 numbered them as the source did.
+
+    A chapter whose volume is not listed goes by its position, or else into an extra volume.
+    """
+    volumes.sort(key=lambda v: v["old_id"])
+    chapters.sort(key=lambda c: c["old_id"])
+    if not volumes:
+        count = math.ceil(len(chapters) / _CHAPTERS_PER_VOLUME)
+        volumes += [{"old_id": n, "title": ""} for n in range(1, count + 1)]
+    for serial, volume in enumerate(volumes, 1):
+        volume["serial"] = serial
+        volume["title"] = volume["title"] or f"Volume {serial}"
+
+    serial_of = {volume["old_id"]: volume["serial"] for volume in volumes}
+    extra = len(volumes) + 1
+    for index, chapter in enumerate(chapters):
+        by_position = 1 + index // _CHAPTERS_PER_VOLUME
+        chapter["serial"] = index + 1
+        chapter["title"] = chapter["title"] or f"Chapter {index + 1}"
+        chapter["volume"] = serial_of.get(chapter["volume"]) or serial_of.get(by_position, extra)
+    if any(chapter["volume"] == extra for chapter in chapters):
+        volumes.append({"serial": extra, "title": "Unknown"})
+
+
+def _create_novel(meta: dict[str, Any]) -> Novel:
+    """Store the novel with its volumes and chapters, all of it or nothing."""
+    language = meta["language"]
     novel = Novel(
-        url=model.url,
-        title=model.title,
-        domain=extract_host(model.url),
-        authors=model.author or None,
-        cover_url=model.cover_url or None,
-        synopsis=model.synopsis or None,
-        tags=model.tags,
-        rtl=bool(model.is_rtl),
+        url=meta["url"],
+        title=meta["title"],
+        domain=extract_host(meta["url"]),
+        authors=meta["authors"] or None,
+        cover_url=meta["cover_url"] or None,
+        synopsis=meta["synopsis"] or None,
+        tags=meta["tags"],
+        rtl=meta["rtl"],
         # The column holds a two-letter code, and version 3 let a source write anything.
-        language=model.language if model.language and len(model.language) == 2 else None,
-        volume_count=len(model.volumes),
-        chapter_count=len(model.chapters),
+        language=language if language and len(language) == 2 else None,
+        volume_count=len(meta["volumes"]),
+        chapter_count=len(meta["chapters"]),
     )
+    counts = Counter(chapter["volume"] for chapter in meta["chapters"])
+    volumes = {
+        volume["serial"]: Volume(
+            novel_id=novel.id,
+            serial=volume["serial"],
+            title=volume["title"],
+            chapter_count=counts[volume["serial"]],
+        )
+        for volume in meta["volumes"]
+    }
+    chapters = [
+        Chapter(
+            novel_id=novel.id,
+            volume_id=volumes[chapter["volume"]].id,
+            serial=chapter["serial"],
+            url=chapter["url"],
+            title=chapter["title"],
+        )
+        for chapter in meta["chapters"]
+    ]
     with ctx.db.session() as sess:
-        sess.add(novel)
+        # Each of them refers to the one before.
+        for rows in ([novel], volumes.values(), chapters):
+            sess.add_all(rows)
+            sess.flush()
         sess.commit()
         sess.refresh(novel)
     return novel

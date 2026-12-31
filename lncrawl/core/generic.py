@@ -19,9 +19,10 @@ from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 from scraper import PageSoup
+from sourcelib.models import Chapter, Novel
 
+from .cleaner import extract_contents
 from .crawler import Crawler
-from .models import Chapter, Novel
 
 logger = logging.getLogger(__name__)
 
@@ -101,40 +102,41 @@ class GenericCrawler(Crawler):
     # Rendering is a guess about a guess here, so it gets a short leash.
     render_timeout = 45
 
-    def __init__(self, parser=None, origin=None, *, scraper=None) -> None:
+    def __init__(self, origin=None, *, scraper=None) -> None:
         if origin:
             self.base_url = [origin]
-        super().__init__(parser=parser, origin=origin, scraper=scraper)
-        self.verdict: GenericVerdict | None = None
+        super().__init__(origin=origin, scraper=scraper)
 
     # ------------------------------------------------------------------ novel
 
-    def read_novel(self, novel: Novel) -> None:
-        soup = self.scraper.get_soup(self.absolute_url(novel.url))
-        verdict = self._chapters(soup, novel.url)
+    def read_novel(self, url: str) -> Novel:
+        soup = self.scraper.get_soup(self.absolute_url(url))
+        verdict = self._chapters(soup, url)
 
         if len(verdict.chapters) < self.min_chapters and self._can_render():
-            rendered = self._render(novel.url)
+            rendered = self._render(url)
             if rendered is not None:
-                found = self._chapters(rendered, novel.url)
+                found = self._chapters(rendered, url)
                 if len(found.chapters) >= len(verdict.chapters):
                     soup, verdict = rendered, found
 
+        novel = Novel(url=url)
         self._metadata(soup, novel)
-        for title, url in verdict.chapters:
-            novel.add_chapter(title=title, url=url)
-
-        self.verdict = verdict
-        novel.generic_verdict = verdict.summary()
+        novel.chapters = [
+            Chapter(id=index, title=title, url=address)
+            for index, (title, address) in enumerate(verdict.chapters, 1)
+        ]
+        novel.extras["generic_verdict"] = verdict.summary()
         if not verdict.chapters:
-            logger.warning("Generic crawler found no chapter list on %s", novel.url)
+            logger.warning("Generic crawler found no chapter list on %s", url)
         else:
             logger.warning(
                 "Generic crawler (no source for this site) — %s. Treat the result as "
                 "unverified: %s",
                 verdict.summary(),
-                novel.url,
+                url,
             )
+        return novel
 
     def _can_render(self) -> bool:
         return bool(getattr(self.scraper, "render_soup", None))
@@ -179,12 +181,10 @@ class GenericCrawler(Crawler):
             novel.synopsis = f"<p>{synopsis}</p>"
 
         link = soup.select_one("a[href*='/author/'], a[href*='/authors/'], a[rel=author]")
-        if link:
-            text = link.get_text(" ", strip=True)
-            if text and len(text) < 80:
-                novel.author = text
-        if not novel.author:
-            novel.author = meta("og:author", "author")
+        author = link.get_text(" ", strip=True) if link else ""
+        if not author or len(author) >= 80:
+            author = meta("og:author", "author")
+        novel.authors = [author]
 
     # --------------------------------------------------------------- chapters
 
@@ -455,7 +455,7 @@ class GenericCrawler(Crawler):
         if body is None:
             logger.warning("Generic crawler found no chapter text at %s", url)
             return
-        chapter.body = self.cleaner.extract_contents(body)
+        chapter.body = extract_contents(body)
 
     def find_body(self, soup: PageSoup) -> Any:
         """The densest run of prose on the page.

@@ -19,7 +19,7 @@ from ...context import ctx
 from ...core import Crawler
 from ...exceptions import ServerErrors
 from ...server.models import SourceBase, SourceProblem
-from .spec_tier import available, build_crawler
+from .spec_tier import build_crawler
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ def base_file(name: str) -> str:
 
 def spec_root() -> Path:
     root = ctx.config.crawler.spec_sources
-    if root is None or not available():
+    if root is None:
         raise ServerErrors.source_not_loaded.with_extra(
             "The declarative sources have not been downloaded yet"
         )

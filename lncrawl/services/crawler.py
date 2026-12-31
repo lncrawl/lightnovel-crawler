@@ -7,9 +7,10 @@ from threading import Event
 
 from pydantic import HttpUrl
 from scraper import extract_host
+from sourcelib.models import Chapter as CrawlerChapter, SearchResult
 
 from ..context import ctx
-from ..core import Chapter as CrawlerChapter, Crawler, Novel as CrawlerNovel, SearchResult
+from ..core import Crawler
 from ..core.tiers import is_current, is_stale, stamp
 from ..dao import Chapter, ChapterImage, Novel
 from ..enums import LanguageCode
@@ -47,9 +48,12 @@ def _as_crawler_chapter(chapter: Chapter) -> CrawlerChapter:
     if not url.host:
         raise ServerErrors.invalid_url
 
-    model = CrawlerChapter(url=str(url), id=chapter.serial, title=chapter.title)
-    model.update(chapter.extra)
-    return model
+    return CrawlerChapter(
+        id=chapter.serial,
+        url=str(url),
+        title=chapter.title,
+        extras=dict(chapter.extra),
+    )
 
 
 def _origin_of(crawler: Crawler) -> str:
@@ -122,13 +126,10 @@ class CrawlerService:
             logger.info(f"Using {_origin_of(crawler)} to crawl {novel_url}")
 
             # fetch novel metadata
-            model = CrawlerNovel(url=novel_url)
-            crawler.read_novel(model)
+            model = crawler.read_novel(novel_url)
             if not model.title:
                 raise ServerErrors.no_novel_title
             crawler.format_novel(model)
-            assert model.volumes is not None
-            assert model.chapters is not None
 
             # get or create novel object
             novel = ctx.novels.find_by_url(novel_url)
@@ -155,7 +156,6 @@ class CrawlerService:
             novel.mtl = model.is_mtl or crawler.has_mtl
             novel.synopsis = model.synopsis or novel.synopsis
             novel.tags = model.tags or novel.tags
-            novel.rtl = model.is_rtl or False
             novel.volume_count = len(model.volumes)
             novel.chapter_count = len(model.chapters)
 
@@ -167,8 +167,14 @@ class CrawlerService:
             novel.language = _normalize_language(language)
 
             # update novel extra
-            extra = dict(**novel.extra)
-            extra.update(model.get_extras())
+            extra = {
+                **novel.extra,
+                **model.extras,
+                # Also when empty, so that a refresh clears what is gone.
+                "status": model.status,
+                "alt_titles": model.alt_titles,
+                "translators": model.translators,
+            }
             novel.extra = stamp(extra, crawler.version, crawler.tier)
 
             # save updates
@@ -183,7 +189,7 @@ class CrawlerService:
             ctx.tags.set_novel_tags(novel.id, novel.tags)
 
             # add or update volumes
-            ctx.volumes.sync(novel.id, model.volumes)
+            ctx.volumes.sync(novel.id, model.volumes, model.chapters)
 
             # add or update chapters
             total = ctx.chapters.sync(novel.id, model.chapters)
@@ -266,8 +272,7 @@ class CrawlerService:
                 ctx.images.sync(chapter, model.images)
 
                 # set extras
-                extra = dict(**chapter.extra)
-                extra.update(model.get_extras())
+                extra = {**chapter.extra, **model.extras}
                 chapter.extra = stamp(extra, crawler.version, crawler.tier)
 
                 # update title and status
@@ -400,6 +405,6 @@ class CrawlerService:
         source = ctx.sources.get_source(domain)
         with self.prepare_crawler(user_id, source.url, signal, custom, probe) as crawler:
             logger.info(f"Using {_origin_of(crawler)} to search {domain}")
-            results = list(crawler.search(query))
+            results = crawler.search(query)
             results.sort(key=lambda x: -SequenceMatcher(a=x.title, b=query).ratio())
-            return list(results)
+            return results

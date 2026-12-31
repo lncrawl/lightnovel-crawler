@@ -7,11 +7,12 @@ import logging
 from threading import Lock, RLock
 from typing import Any, NamedTuple, TypeVar
 
+from sourcelib.models import Chapter as CrawlerChapter
 from sqlalchemy.dialects.postgresql import JSONB
 import sqlmodel as sq
 
 from ..context import ctx
-from ..core import Chapter as CrawlerChapter, PageSoup
+from ..core import PageSoup
 from ..dao import Chapter, Job, LanguageCode, User, Volume
 from ..dao.chapter import ChapterTranslation
 from ..exceptions import ServerErrors
@@ -444,7 +445,7 @@ class ChapterService:
                                 "serial": new,
                                 "url": wanted[new].url,
                                 "title": wanted[new].title,
-                                "extra": {**existing[old].extra, **wanted[new].get_extras()},
+                                "extra": {**existing[old].extra, **wanted[new].extras},
                                 "volume_id": vol_id_map.get(wanted[new].volume),
                                 "updated_at": now,
                             }
@@ -465,7 +466,7 @@ class ChapterService:
                         novel_id=novel_id,
                         url=wanted[serial].url,
                         title=wanted[serial].title,
-                        extra=wanted[serial].get_extras(),
+                        extra=wanted[serial].extras,
                         volume_id=vol_id_map.get(wanted[serial].volume),
                     )
                     for serial in wanted.keys() - matched.keys()

@@ -15,7 +15,7 @@ from scraper import extract_base
 
 from ...context import ctx
 from ...core import Crawler
-from .spec_tier import available, parse_spec
+from .spec_tier import parse_spec
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +28,7 @@ def match_base(url: str) -> type[Crawler] | None:
     Raises what the scraper raises when the page itself cannot be had.
     """
     root = ctx.config.crawler.spec_sources
-    if root is None or not available():
+    if root is None:
         return None
 
     from sourcelib.net.protocol import FetchError  # type: ignore[import-not-found]

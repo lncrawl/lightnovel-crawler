@@ -2,9 +2,6 @@
 
 What such a crawler does is in core/spec.py. This module decides which there are, and gives each
 one what the registry reads from a class.
-
-The import of the interpreter is lazy and optional on purpose: a missing one means no sources, not
-a broken application.
 """
 
 from __future__ import annotations
@@ -20,23 +17,7 @@ from .spec_sync import read_bundle
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["available", "load_specs", "parse_spec"]
-
-
-def available() -> bool:
-    """Whether the interpreter is installed."""
-    try:
-        import sourcelib  # type: ignore[import-not-found] # noqa: F401
-    except ImportError:
-        return False
-    return True
-
-
-def _requirement_hint() -> str:
-    return (
-        "the sources need lncrawl-sourcelib. Install it with: "
-        "pip install 'lncrawl-sourcelib[fetch]'"
-    )
+__all__ = ["load_specs", "parse_spec"]
 
 
 def build_crawler(
@@ -64,8 +45,6 @@ def build_crawler(
             "has_manga": spec.has_manga,
             "request_rate_limit": spec.rate_limit,
             "chapters_per_volume": spec.chapters_per_volume,
-            "is_disabled": bool(spec.disabled),
-            "disable_reason": spec.disabled or "",
             # Derived rather than declared, so a flag cannot drift from what resolves.
             "can_search": can["can_search"],
             "can_login": can["can_login"],
@@ -90,8 +69,6 @@ def parse_spec(
     """
     if root is None:
         raise RuntimeError("The declarative sources have not been downloaded yet")
-    if not available():
-        raise RuntimeError(_requirement_hint())
 
     from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
 
@@ -116,13 +93,9 @@ def _mtime(path: Path) -> int:
 def load_specs(root: Path | None) -> dict[str, type[Crawler]]:
     """Every servable spec under *root*, as host -> Crawler subclass.
 
-    Returns nothing at all when the interpreter is absent or the directory does not exist, so a
-    checkout without either behaves exactly as it does today.
+    Nothing at all when the directory does not exist.
     """
     if root is None or not Path(root).is_dir():
-        return {}
-    if not available():
-        logger.info(_requirement_hint())
         return {}
 
     from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
