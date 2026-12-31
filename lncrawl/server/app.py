@@ -99,15 +99,8 @@ app.add_middleware(
 
 app.add_middleware(StaticFilesGuard, prefix="/static")
 
-# After the ones above, so that it also covers what they answer themselves. Before
-# `/browse`, which answers with pages of another site and is left as it is.
+# After the ones above, so that it also covers what they answer themselves.
 app.add_middleware(SecurityHeaders)
-
-# Experimental Features
-if ctx.config.server.enable_browse_route:
-    from .middleware.browser import BrowserNavigation
-
-    app.add_middleware(BrowserNavigation, prefix="/browse")
 
 
 # Add APIs

@@ -1002,18 +1002,6 @@ class ServerConfig(_Section):
     def session_max_lifetime(self, v: int) -> None:
         self._set("session_max_lifetime_minutes", v)
 
-    @property
-    def enable_browse_route(self) -> bool:
-        """Enable Browse.
-
-        An experiment. **Not safe to use.**
-        """
-        return self._get("enable_browse_route", False)
-
-    @enable_browse_route.setter
-    def enable_browse_route(self, v: bool) -> None:
-        self._set("enable_browse_route", v)
-
 
 # ------------------------------------------------------------------ #
 #                            Mail Section                            #
