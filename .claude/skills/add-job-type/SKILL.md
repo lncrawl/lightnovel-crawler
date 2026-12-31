@@ -14,27 +14,23 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
 
 1. **Enum** — add a member to `JobType(IntEnum)` in `lncrawl/enums.py` (values are grouped by
    domain; pick a free integer near its siblings). Enums re-export automatically via
-   `dao/__init__.py`.
-2. **Postgres enum-sync migration** — required because enum columns are stored **by name**
-   and are native `ENUM` types on Postgres (SQLite stores VARCHAR, no DDL needed). Model it
-   on an existing `sync_*` migration in `migrations/versions/`: raw `op.execute` DDL guarded
-   by `op.get_context().dialect.name == 'postgresql'`, no-op otherwise. Alembic autogenerate
-   will NOT produce this.
-3. **JobService factory** — add a `def my_job(self, user, ..., *, parent_id=None,
+   `dao/__init__.py`. The database holds the number, so this needs no migration. Never give a
+   number to another member later.
+2. **JobService factory** — add a `def my_job(self, user, ..., *, parent_id=None,
    depends_on=None, **data) -> Job` method in `services/jobs/service.py` that funnels into
    `self._create(...)`. `_create` applies tier limits (`ctx.tier.max_active_jobs`), sets
    `priority=ctx.tier.job_priority(user)`, resolves `domain`, and rolls `total` up the
    ancestor chain. If the job hits one source domain and must respect the
    one-running-job-per-domain rule, add its type to `_DOMAIN_JOB_TYPES` and make sure the
    job data lets `_resolve_domain` work (`domain`/`url`/`novel_id`/`chapter_id`).
-4. **Handler** — create `services/scheduler/handlers/my_job.py`:
+3. **Handler** — create `services/scheduler/handlers/my_job.py`:
    - `BaseHandler` for a leaf job; `BatchHandler` when the job spawns child jobs.
    - Implement `can_activate(job)` (match on `job.type`) and `run()`.
    - Register it in `_HANDLER_REGISTRY` in `handlers/__init__.py` — **before**
      `FallbackHandler`, which must stay last (it fails any unmatched job).
-5. **`job_title`** — add a branch in `Job.job_title` (`dao/job.py`) so the UI/logs render a
+4. **`job_title`** — add a branch in `Job.job_title` (`dao/job.py`) so the UI/logs render a
    label.
-6. **API endpoint** (usually) — a `POST /api/job/create/<hyphenated-kind>` route in
+5. **API endpoint** (usually) — a `POST /api/job/create/<hyphenated-kind>` route in
    `server/api/jobs.py` with `Security(ensure_user)` and a Pydantic body model from
    `server/models/`, calling the JobService factory.
 

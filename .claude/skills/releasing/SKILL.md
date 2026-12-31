@@ -22,8 +22,10 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
 2. **sync-web** — reuses `web.yml` to pull the latest web build.
 3. **build-docker** — reuses `build-docker.yml` (multi-arch → ghcr.io, tagged `latest`, the
    SHA, and the VERSION).
-4. **create-release** — slices the matching version section out of `CHANGELOG.md` and creates
-   a **draft** GitHub release.
+4. **create-release** — slices the matching version section out of `CHANGELOG.md`, adds the
+   `## Contributors` (who had a pull request merged since the last release) and the link to the
+   full changelog, and creates a **draft** GitHub release. Don't write these two into
+   `CHANGELOG.md`. Who helped without a pull request is added to the draft by hand.
 5. **build-windows / build-mac / build-linux** — wheel + PyInstaller exe per OS (Windows also
    runs Inno Setup for the installer; macOS also builds the app bundle and `lncrawl.dmg` with
    `setup_pyi.py --dmg`; Linux also uploads the wheel); artifacts attach to the draft release.

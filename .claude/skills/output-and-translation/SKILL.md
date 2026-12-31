@@ -26,8 +26,8 @@ fallback. Options are built backend-agnostic as `(flag, value)` tuples and rende
 
 **Recipe — new output format**:
 1. Add the value to `OutputFormat` in `lncrawl/enums.py` (string enum; note name ≠ value is
-   allowed, e.g. `text` → `"txt"`). Enum changes need a Postgres enum-sync migration — see the
-   `db-migration` skill.
+   allowed, e.g. `text` → `"txt"`). The database holds the name in a `VARCHAR(5)`, so a longer
+   one needs a migration: see the `db-migration` skill.
 2. Register it in `archive_maker`. If Calibre supports the extension, point it at
    `convert_epub` (one line); otherwise write a builder following the contract (add to
    `requires_zip` if it emits a zip).

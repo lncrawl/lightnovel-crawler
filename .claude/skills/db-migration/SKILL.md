@@ -48,7 +48,7 @@ file, and every insert into that table fails. Drop it in `_bootstrap_sqlite` as 
   (correct numeric ordering on every dialect; reads return the enum member and tolerate legacy
   name strings). String-enum columns use `sa_type=sa.Enum(SomeEnum, native_enum=False)` →
   `VARCHAR` holding the member **name**. Because there is no native `ENUM` type, adding an enum
-  member needs **no migration at all** — no more `sync_*` revisions. Enums live in
+  member needs **no migration**, but for a long name in a string enum (step 4). Enums live in
   `lncrawl/enums.py` and are re-exported from `dao/__init__.py`, which also maintains the
   `models`/`tables` lists Alembic metadata uses.
 - Use `sa_type=sa.BigInteger` for large ints, `index=True` for queried fields, and a
@@ -68,7 +68,10 @@ file, and every insert into that table fails. Drop it in `_bootstrap_sqlite` as 
 4. **Adding a member to an existing enum needs no migration** — enum columns are plain
    `SMALLINT`/`VARCHAR` (see the enum bullet above), so new members just work. The legacy
    `sync_*` revisions and `2026_07_14_*_drop_native_enums` are the historical record of
-   removing the native types; don't add new enum-sync migrations.
+   removing the native types; don't add new enum-sync migrations. The exception is a member of
+   `UserRole` or `OutputFormat` whose name is longer than any before: the `VARCHAR` is as long
+   as the longest one (5 now), and Postgres and MySQL refuse more. Widen the column in a script.
+   `dev migrate verify` does not see this on SQLite.
 5. Verify: `uv run python -m lncrawl dev migrate verify` (upgrades to head + strict schema
    check — this is also the CI gate). Local apply/rollback/status:
    `dev migrate up` / `dev migrate down` / `dev migrate status`.

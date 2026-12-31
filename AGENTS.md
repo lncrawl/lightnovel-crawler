@@ -205,9 +205,9 @@ so a tool puts what went wrong in `error` and does not raise it.
 
 SQLModel/SQLAlchemy; models in [lncrawl/dao/](lncrawl/dao/) (all extend `BaseTable`: UUID id,
 UNIX-ms timestamps, JSON `extra`). Enums in [lncrawl/enums.py](lncrawl/enums.py),
-re-exported from `dao/__init__.py`, stored **by name** (native ENUM on Postgres → enum
-changes need a sync migration). SQLite by default, Postgres/MySQL via `DATABASE_URL`;
-Alembic migrations run automatically on startup via the `dev migrate` CLI machinery.
+re-exported from `dao/__init__.py`, stored as plain numbers (`IntEnum`) or names, never as a
+native ENUM, so a new member needs no migration as a rule. SQLite by default, Postgres/MySQL via
+`DATABASE_URL`; Alembic migrations run automatically on startup via the `dev migrate` CLI machinery.
 `ctx.db.bootstrap()` raises `DatabaseProblem` with a reason for the user. It creates a database that
 is missing, but never deletes one or puts a new one in its place.
 Recipe: **`db-migration` skill**.
