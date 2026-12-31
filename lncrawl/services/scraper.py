@@ -11,6 +11,7 @@ from scraper import BROWSER_MODES, extract_base, pick_chromium, pick_firefox
 from ..config import APP_DIR
 from ..context import ctx
 from ..utils import proxy_tools
+from ..utils.platforms import Platform
 from ..utils.proxy_tools import ProxyExit, ProxyKind
 
 if TYPE_CHECKING:
@@ -179,8 +180,7 @@ class ScraperService:
             self._no_browser = "Browser Crawling is off. Turn it on in the browser settings."
             return None
 
-        # A service that was named is used, whatever is installed here. Somebody chose it, and
-        # in the image the browser here is one that does not tick a box.
+        # A service that was named is used, whatever is installed here. Somebody chose it.
         address = ctx.config.browser.solver_url
         if address:
             from scraper import FlareSolverrSolver
@@ -195,6 +195,15 @@ class ScraperService:
                     " Correct it in the browser settings, or clear it to use a browser installed here."
                 )
                 return None
+
+        # The image has no browser, and one installed in a container is gone with its next update
+        if Platform.docker and not (pick_chromium() or pick_firefox()):
+            logger.info("No solver service is set; challenges will not be solved")
+            self._no_browser = (
+                "The Docker image has no browser. Start a solver service beside it, and enter its"
+                " address as Solver Service in the browser settings."
+            )
+            return None
 
         # Normalised: an unrecognised value here would silently mean "firefox"
         wanted = (ctx.config.browser.browser_driver or "").strip().lower()

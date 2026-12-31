@@ -11,7 +11,7 @@ services:
       - LNCRAWL_DATA_PATH=/data
       - DATABASE_URL=postgresql+psycopg://pguser:pgpass@postgres:5432/lncrawl
       - PROXY_URLS=torpool;http://tor-pool:8080;socks5h://tor-pool:9250;tp_auth_disabled
-      - SOLVER_URL=${SOLVER_URL:-}
+      - SOLVER_URL=${SOLVER_URL:-http://solver:8191}
       - TZ=${TZ:-UTC}
     volumes:
       - appdata:/data
@@ -19,6 +19,7 @@ services:
       - postgres
       - calibre-api
       - tor-pool
+      - solver
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -64,10 +65,9 @@ services:
       PIN_EXIT_RELAY: "true"
       SESSION_PORT_BASE: "19600"
 
-  # Optional: SOLVER_URL=http://solver:8191 docker compose --profile solver up -d
+  # The browser for sites that show a challenge. 8191: API, 6080: its window with SOLVER_WINDOW=1
   solver:
     image: ghcr.io/lncrawl/solver:latest
-    profiles: ["solver"]
     restart: unless-stopped
     ports:
       - "6080:6080"

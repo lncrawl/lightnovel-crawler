@@ -131,9 +131,7 @@ git push origin :v0.0.0-test
 
 Each architecture builds natively on its own runner — `linux/amd64` on `ubuntu-latest` and
 `linux/arm64` on `ubuntu-24.04-arm` — and a manifest is merged from the two digests afterwards.
-If the arm64 leg fails on its own, check that your fork can schedule ARM runners; the image
-also downloads Firefox per architecture at build time, so a Mozilla download failure fails only
-that leg.
+If the arm64 leg fails on its own, check that your fork can schedule ARM runners.
 
 ## Questions?
 

@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP, each with the limits it had.
 - **DOCX files start at the Collector tier**, as PDF files do. These two take the most CPU and memory to make. Bookworm, which was Premium, had DOCX before.
 - **Error messages are written anew.** They say what the site did, why the request ended and what could still help, with the names of the settings. The advice goes by what was tried: a site whose check the browser did not pass was said to need a browser. The terminal shows the same words.
+- **The Docker image has no browser of its own any more.** A solver service opens the sites with a browser challenge, and `compose.yml` starts one with the server. If you run only the server container, start a solver beside it as the README shows, or these sites fail. The image is about half as large.
 - **Updated** `lncrawl-scraper` to 1.22.1 and `lncrawl-sourcelib` to 0.6.7, or newer. A page without the element its source waits for now says what it did hold.
 
 ### Fixed

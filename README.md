@@ -111,23 +111,45 @@ pip install -U https://github.com/lncrawl/lightnovel-crawler/tarball/refs/heads/
 
 ### Docker
 
-This runs the server.
+This runs the server, and beside it a [solver](https://github.com/lncrawl/solver), which has the browser for sites that
+show a browser challenge. Save it as `compose.yml`:
+
+```yaml
+services:
+  server:
+    image: ghcr.io/lncrawl/lightnovel-crawler
+    container_name: lncrawl-server
+    command: -ll server
+    restart: unless-stopped
+    ports:
+      - "8181:8181"
+    volumes:
+      - ./lncrawl-data:/data
+    environment:
+      TZ: Europe/London
+      SOLVER_URL: http://solver:8191
+    depends_on:
+      - solver
+
+  solver:
+    image: ghcr.io/lncrawl/solver
+    restart: unless-stopped
+    environment:
+      TZ: Europe/London
+```
+
+Then start both:
 
 ```bash
-mkdir -p lncrawl-data
-docker run -d --name lncrawl-server \
-  -v ./lncrawl-data:/data \
-  -p 8181:8181 \
-  -e TZ=Europe/London \
-  ghcr.io/lncrawl/lightnovel-crawler -ll server
+docker compose up -d
 ```
 
 Open <http://localhost:8181> and log in as `admin` with the password `admin`. Change the password under
 **Settings > Account** before other people can reach the server.
 
-Set `TZ` to the time zone of the place your server connects from. Some sites compare the browser's clock with the
-location of its address and block a mismatch. In one test with three protected sites, one opened with the default
-UTC clock and all three opened with the right time zone.
+Set both `TZ` lines to the time zone of the place your server connects from. Some sites compare the browser's clock
+with the location of its address and block a mismatch. In one test with three protected sites, one opened with the
+default UTC clock and all three opened with the right time zone.
 
 ## Web app
 
@@ -183,8 +205,8 @@ lncrawl import "path/to/Lightnovels"
 
 ```text
 $ lncrawl -h
-Usage: lncrawl [OPTIONS] COMMAND [ARGS]...                                     
-                                                                                
+Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
+
 ╭─ Options ────────────────────────────────────────────────────────────────────╮
 │ --verbose             -l              Log levels: -l = warn, -ll = info,     │
 │                                       -lll = debug                           │
@@ -270,8 +292,8 @@ Many novel sites block automated requests. The app finds out what kind of block 
 
 - It starts with a plain request.
 - If the site objects to your address, it tries another one, provided you have added a proxy.
-- If the site shows a browser challenge, it opens Chrome or Firefox in the background and solves it there. The
-  result is saved and used for the rest of the novel.
+- If the site shows a browser challenge, it opens Chrome or Firefox in the background and solves it there. With
+  Docker the solver does this. The result is saved and used for the rest of the novel.
 - If the site limits the number of requests, it slows down.
 
 A challenge page or an empty page counts as a failure, so it does not end up in your book as a chapter.
