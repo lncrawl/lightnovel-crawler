@@ -76,6 +76,11 @@ services:
       TZ: UTC
       SOLVER_WINDOW: 1
       # SOLVER_VNC_PASSWORD:
+    # The graphics card, as Docker Desktop on Windows hands it over.
+    devices:
+      - /dev/dxg
+    volumes:
+      - /usr/lib/wsl:/usr/lib/wsl:ro
 
 volumes:
   pgdata:
