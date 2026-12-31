@@ -5,6 +5,7 @@ from threading import Event
 from typing import TYPE_CHECKING
 
 import questionary
+from rich.markup import escape
 from slugify import slugify
 
 from ...context import ctx
@@ -36,17 +37,23 @@ def perform_search(
     """Perform the actual search across sources."""
     from ...core import CombinedSearchResult, TaskManager
 
+    def job(source: "SourceItem") -> list["SearchResult"] | tuple[str, Exception]:
+        # Returned, because the task manager prints what is raised.
+        try:
+            return search_job(source, query, signal, timeout)
+        except Exception as e:
+            return source.url, e
+
     signal = Event()
     taskman = TaskManager(concurrency, signal=signal)
 
     logger.info(f'Searching {len(sources)} sources for "{query}"')
-    futures = [
-        taskman.submit_task(search_job, source, query, signal, timeout) for source in sources
-    ]
+    futures = [taskman.submit_task(job, source) for source in sources]
 
     # Wait for all tasks to finish with progress
     answered = 0
     records: list[SearchResult] = []
+    failures: list[tuple[str, Exception]] = []
     try:
         for result in taskman.resolve(
             futures,
@@ -56,7 +63,10 @@ def perform_search(
             timeout=timeout,
         ):
             answered += 1
-            records += result or []
+            if isinstance(result, tuple):
+                failures.append(result)
+            else:
+                records += result or []
     except KeyboardInterrupt:
         signal.set()
     except FutureTimeout:
@@ -69,6 +79,13 @@ def perform_search(
     finally:
         signal.set()
         taskman.shutdown()
+
+    if failures:
+        hint = "" if ctx.logger.is_warn else "; run `lncrawl -l search` to see why"
+        logger.warning(f"{len(failures)} of {len(sources)} sources failed{hint}")
+        if ctx.logger.is_warn:
+            for url, error in failures:
+                logger.warning(escape(f"{url}: {error!r}"))
 
     # Combine the search results
     combined: dict[str, list[SearchResult]] = {}
