@@ -96,13 +96,19 @@ def perform_search(
         )
         results.append(combined)
 
-    # Sort by relevance (number of sources, then similarity to query)
-    results.sort(
-        key=lambda x: (
-            -len(x.novels),
-            -SequenceMatcher(a=x.title, b=query).ratio(),
-        )
-    )
+    # slugify makes a hyphen of a straight apostrophe, but not of a curly one
+    def slug(text: str) -> str:
+        return slugify(text.replace("'", "").replace("’", ""))
+
+    wanted = slug(query)
+
+    def relevance(x: CombinedSearchResult) -> tuple[bool, float, int]:
+        """Contains the query from a word start, similarity to it, then number of sources"""
+        title = slug(x.title)
+        ratio = SequenceMatcher(a=title, b=wanted).ratio()
+        return f"-{wanted}" not in f"-{title}", -ratio, -len(x.novels)
+
+    results.sort(key=relevance)
 
     return results[:limit]
 
