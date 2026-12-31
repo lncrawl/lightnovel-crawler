@@ -129,7 +129,6 @@ def gather_data_files():
 def gather_excluded_modules():
     exclude = [
         "pip",
-        "wheel",
         "ujson",
         "altgraph",
         "macholib",
