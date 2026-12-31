@@ -31,7 +31,7 @@ ENV LNCRAWL_DATA_PATH=/data \
 # Firefox, from Mozilla
 RUN apt-get update -yq && \
     apt-get install -yq --no-install-recommends ca-certificates wget xz-utils tini \
-    libgtk-3-0 libdbus-glib-1-2 libasound2t64 libx11-xcb1 libxtst6 libxt6 libpci3 \
+    libgtk-3-0 libdbus-glib-1-2 libasound2t64 libx11-xcb1 libxtst6 libxt6 libpci3 libjemalloc2 \
     fonts-liberation fonts-dejavu && \
     case "$(dpkg --print-architecture)" in \
     amd64) MOZ_OS=linux64 ;; \
@@ -45,6 +45,12 @@ RUN apt-get update -yq && \
     fi && \
     apt-get purge -yq wget xz-utils && apt-get autoremove -yq && \
     rm -rf /var/lib/apt/lists/*
+
+# Gives memory back after a big job. What Linux and Python use without it keep most of it for good.
+RUN ln -s /usr/lib/*-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so.2
+ENV LD_PRELOAD=/usr/local/lib/libjemalloc.so.2 \
+    PYTHONMALLOC=malloc \
+    MALLOC_CONF=background_thread:true
 
 # Required for spoofing
 ENV TZ=UTC

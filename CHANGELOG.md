@@ -36,6 +36,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Every command starts faster**, by about five seconds on Windows with a PostgreSQL or MySQL database on `localhost`.
 - **The chapters of a volume open at once on the novel page**, also with many novels on the server.
 - **Searching the novels is several times faster on PostgreSQL.** The update adds the `pg_trgm` extension, so the database user must be allowed to create it. A search of one or two letters is as slow as before.
+- **An EPUB with many pictures no longer fills the memory of the server.** All its pictures were loaded at once, and the memory was not given back after the book was made.
+- **The Docker image gives memory back after a big job.** It uses `jemalloc` now, as Linux and Python by themselves kept much of it until a restart.
 - **Deleting a novel with many files no longer takes minutes while the server crawls.**
 - **A MySQL or MariaDB database works again.** It could neither be created nor brought up to date.
 - **A SQLite database from an early 4.x version opens again.** The start failed with `near ":param_1": syntax error`.

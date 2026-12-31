@@ -9,7 +9,7 @@ from ebooklib import epub  # type: ignore
 
 from ...assets.epub import epub_chapter_xhtml, epub_cover_xhtml, epub_style_css
 from ...context import ctx
-from ...dao import Artifact, Chapter, LanguageCode, Novel, Volume
+from ...dao import Artifact, Chapter, ChapterImage, LanguageCode, Novel, Volume
 from ...exceptions import AbortedException
 from ...utils.live_progress import Report, no_report
 from ...utils.safe_html import book_html
@@ -26,6 +26,17 @@ COVER_IMAGE_NAME = "cover.jpg"
 PROJECT_URL = "https://github.com/lncrawl/lightnovel-crawler"
 
 RE_WHITESPACE = re.compile(r"\s*\n\s*")
+
+
+class BookPicture(epub.EpubImage):
+    """A picture that is read only when it is written, as those of a comic can take gigabytes."""
+
+    def __init__(self, image: ChapterImage) -> None:
+        super().__init__(file_name=f"images/{image.id}.jpg", media_type="image/jpeg")
+        self._file = image.image_file
+
+    def get_content(self, default: str | bytes | None = None) -> bytes:
+        return ctx.files.load(self._file)
 
 
 def build_cover() -> epub.EpubHtml:
@@ -289,12 +300,7 @@ def make_epub(
     if signal.is_set():
         raise AbortedException()
     for image in pictures.images:
-        image_item = epub.EpubImage(
-            file_name=f"images/{image.id}.jpg",
-            media_type="image/jpeg",
-            content=ctx.files.load(image.image_file),
-        )
-        book.add_item(image_item)
+        book.add_item(BookPicture(image))
 
     # save file, where an error would otherwise only leave half a book behind
     epub.write_epub(str(tmp_file), book, {"raise_exceptions": True})
