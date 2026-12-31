@@ -1,5 +1,3 @@
-from io import BytesIO
-import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
@@ -17,13 +15,16 @@ from lncrawl.context import ctx
 from lncrawl.dao import Artifact, Chapter, JobStatus, Novel, User, Volume
 from lncrawl.enums import JobPriority, OutputFormat
 from lncrawl.exceptions import ServerErrors, get_exception_handlers
-from lncrawl.server.api.jobs import completed_files, router
+from lncrawl.server.api.jobs import router
 from lncrawl.server.models.job import MakeArtifactsRequest
 from lncrawl.server.security import ensure_user
+from lncrawl.services.artifacts import ArtifactService
 from lncrawl.services.binder.service import BinderService
 from lncrawl.services.chapters import ChapterService
 from lncrawl.services.file import FileService
 from lncrawl.services.jobs.service import JobService
+from lncrawl.services.mail import MailService
+from lncrawl.services.notifications.artifact_success import ArtifactSuccessMail
 from lncrawl.services.novels import NovelService
 from lncrawl.services.scheduler.handlers.artifact import ArtifactHandler
 from lncrawl.services.scheduler.handlers.artifact_batch import ArtifactBatchHandler
@@ -52,7 +53,10 @@ class VolumeArtifactTests(unittest.TestCase):
         context = patch.dict(
             ctx.__dict__,
             {
-                "config": SimpleNamespace(app=SimpleNamespace(app_dir=data)),
+                "config": SimpleNamespace(
+                    app=SimpleNamespace(app_dir=data),
+                    server=SimpleNamespace(base_url="https://example.invalid"),
+                ),
                 "db": SimpleNamespace(
                     session=lambda **kw: Session(engine, expire_on_commit=False, **kw)
                 ),
@@ -62,7 +66,12 @@ class VolumeArtifactTests(unittest.TestCase):
                 "novels": NovelService(),
                 "jobs": JobService(),
                 "binder": BinderService(),
-                "users": Mock(get=Mock(return_value=self.user)),
+                "users": Mock(
+                    get=Mock(return_value=self.user),
+                    generate_mail_token=Mock(return_value="fixture-token"),
+                ),
+                "artifacts": ArtifactService(),
+                "mail": MailService(),
                 "tier": tier,
                 "activity": Mock(),
                 "job_notifier": Mock(),
@@ -131,10 +140,13 @@ class VolumeArtifactTests(unittest.TestCase):
     def test_api_all_volumes_makes_distinct_local_epubs(self):
         job = self.request(all_volumes=True)
         self.assertEqual(job.extra["volume_serials"], [0, 2])
+        self.assertTrue(job.job_title.endswith("2 volumes - epub"))
         self.assertTrue(ArtifactBatchHandler(job).process())
         children = ctx.jobs.get_children(job.id)
         self.assertEqual({child.extra["volume"] for child in children}, {0, 2})
         self.assertEqual(len(children), 2)
+        for child in children:
+            self.assertTrue(child.job_title.endswith(f"Volume {child.extra['volume']} - epub"))
         for child in children:
             self.assertTrue(ArtifactHandler(child).process())
         updated = ctx.jobs.get(job.id)
@@ -159,119 +171,47 @@ class VolumeArtifactTests(unittest.TestCase):
                 identifiers.add(identity)
         self.assertEqual(len(identifiers), 2)
         self.assertFalse(any(artifact.volume is None for artifact in artifacts))
-        url = f"/api/job/{job.id}/volume-artifacts.zip"
-        response = self.client.get(url)
-        self.assertEqual(
-            response.status_code, 200, response.text if not response.is_success else ""
-        )
-        with ZipFile(BytesIO(response.content)) as archive:
-            self.assertIsNone(archive.testzip())
-            self.assertEqual(
-                set(archive.namelist()), {artifact.file_name for artifact in artifacts}
-            )
-            for artifact in artifacts:
-                self.assertEqual(
-                    archive.read(artifact.file_name),
-                    ctx.files.resolve(artifact.output_file).read_bytes(),
-                )
-        ctx.files.resolve(artifacts[0].output_file).unlink()
-        self.assertEqual(self.client.get(url).status_code, 409)
 
-    def completed_volume_export(self):
+    def test_volume_batch_success_mail_lists_child_artifacts_only(self):
+        # A separate whole-book artifact must not appear in the volume email.
+        whole = self.request()
+        self.assertTrue(ArtifactBatchHandler(whole).process())
+        for child in ctx.jobs.get_children(whole.id):
+            self.assertTrue(ArtifactHandler(child).process())
+
         job = self.request(all_volumes=True)
         self.assertTrue(ArtifactBatchHandler(job).process())
         for child in ctx.jobs.get_children(job.id):
             self.assertTrue(ArtifactHandler(child).process())
-        return job
+        completed = ctx.jobs.get(job.id)
+        self.assertEqual(completed.status, JobStatus.SUCCESS)
+        self.assertTrue(ArtifactSuccessMail.can_activate(completed))
+        files = ctx.artifacts.list_for_batch(completed)
+        self.assertEqual([item.volume for item in files], [0, 2])
 
-    def test_zip_rejects_replacement_after_validation(self):
-        job = self.completed_volume_export()
+        with patch.object(ctx.mail, "send") as send:
+            ArtifactSuccessMail().send(self.user, completed)
+            send.assert_called_once()
+            email, subject, body = send.call_args.args
+            self.assertEqual(email, self.user.email)
+            self.assertEqual(subject, self.novel.title)
+            for item in files:
+                self.assertIn(item.file_name, body)
+                self.assertIn(f"/static/{item.output_file}?token=fixture-token", body)
+            self.assertNotIn("Fixture.epub", body)
 
-        def validate_then_replace(*args, **kwargs):
-            files = completed_files(*args, **kwargs)
-            assert files is not None
-            path = files[0][0]
-            before = path.stat()
-            data = path.read_bytes()
-            replacement = path.with_suffix(".replacement")
-            replacement.write_bytes(bytes([data[0] ^ 1]) + data[1:])
-            os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
-            replacement.replace(path)
-            return files
+        # The old whole-book mail still uses the original scope.
+        with patch.object(ctx.mail, "send") as send:
+            ArtifactSuccessMail().send(self.user, ctx.jobs.get(whole.id))
+            self.assertIn("Fixture.epub", send.call_args.args[2])
+            self.assertNotIn("Fixture.Vol_000.epub", send.call_args.args[2])
 
-        with patch("lncrawl.server.api.jobs.completed_files", side_effect=validate_then_replace):
-            response = self.client.get(f"/api/job/{job.id}/volume-artifacts.zip")
-        self.assertEqual(response.status_code, 409)
-
-    def test_zip_rejects_deletion_during_archive_write(self):
-        job = self.completed_volume_export()
-        original_write = ZipFile.write
-
-        def delete_then_write(archive, file, name):
-            Path(file).unlink()
-            return original_write(archive, file, name)
-
-        with patch.object(ZipFile, "write", delete_then_write):
-            response = self.client.get(f"/api/job/{job.id}/volume-artifacts.zip")
-        self.assertEqual(response.status_code, 409)
-
-    def test_zip_rejects_replacement_during_archive_write(self):
-        job = self.completed_volume_export()
-        original_write = ZipFile.write
-
-        def write_then_replace(archive, file, name):
-            original_write(archive, file, name)
-            path = Path(file)
-            before = path.stat()
-            path.write_bytes(b"changed")
-            os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
-
-        with patch.object(ZipFile, "write", write_then_replace):
-            response = self.client.get(f"/api/job/{job.id}/volume-artifacts.zip")
-        self.assertEqual(response.status_code, 409)
-
-    def test_reuses_only_unchanged_complete_all_volume_requests(self):
+    def test_completed_volume_request_does_not_get_reused(self):
         first = self.request(all_volumes=True)
-        self.assertIn("volume_input_fingerprint", first.extra)
         self.assertTrue(ArtifactBatchHandler(first).process())
         for child in ctx.jobs.get_children(first.id):
             self.assertTrue(ArtifactHandler(child).process())
-        self.assertEqual(self.request(all_volumes=True).id, first.id)
-        # Another account cannot adopt the first account's completed job.
-        other = User(email="second@example.invalid", password="unused")
-        with ctx.db.session() as session:
-            session.add(other)
-            session.commit()
-        self.assertNotEqual(
-            ctx.jobs.make_many_artifacts(
-                other, self.novel.id, OutputFormat.epub, all_volumes=True
-            ).id,
-            first.id,
-        )
-        self.assertNotEqual(self.request(all_volumes=True, reuse_completed=False).id, first.id)
-        self.assertNotEqual(self.request(volumes=[0, 2]).id, first.id)
-        with ctx.db.session() as session:
-            artifacts = list(session.exec(select(Artifact)).all())
-        path = ctx.files.resolve(artifacts[0].output_file)
-        # Same-length replacement is not the cached artifact either.
-        original = path.read_bytes()
-        path.write_bytes(bytes([original[0] ^ 1]) + original[1:])
         self.assertNotEqual(self.request(all_volumes=True).id, first.id)
-        path.unlink()
-        self.assertNotEqual(self.request(all_volumes=True).id, first.id)
-        # Recreate from the now-current data. Changing even a chapter with the same
-        # title must invalidate the cache; a new request is not processed here.
-        second = self.request(all_volumes=True)
-        self.assertTrue(ArtifactBatchHandler(second).process())
-        for child in ctx.jobs.get_children(second.id):
-            self.assertTrue(ArtifactHandler(child).process())
-        self.assertEqual(self.request(all_volumes=True).id, second.id)
-        with ctx.db.session() as session:
-            chapter = session.exec(
-                select(Chapter).where(Chapter.novel_id == self.novel.id, Chapter.serial == 7)
-            ).one()
-        ctx.files.save_text(chapter.content_file, "<p>Changed content for chapter seven.</p>")
-        self.assertNotEqual(self.request(all_volumes=True).id, second.id)
 
     def test_legacy_and_conflicting_scope(self):
         whole = self.request()

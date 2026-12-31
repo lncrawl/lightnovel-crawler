@@ -3,7 +3,7 @@ import builtins
 import sqlmodel as sq
 
 from ..context import ctx
-from ..dao import Artifact, LanguageCode, OutputFormat, User, UserRole
+from ..dao import Artifact, Job, JobStatus, JobType, LanguageCode, OutputFormat, User, UserRole
 from ..exceptions import ServerErrors
 from ..server.models import Paginated
 
@@ -67,6 +67,24 @@ class ArtifactService:
                 limit=limit,
                 items=list(items),
             )
+
+    def list_for_batch(self, job: Job) -> builtins.list[Artifact]:
+        """Artifacts produced by the successful children of this batch."""
+        with ctx.db.session() as sess:
+            stmt = (
+                sq.select(Artifact)
+                .join(Job, sq.col(Artifact.job_id) == Job.id)
+                .where(
+                    Job.parent_job_id == job.id,
+                    Job.type == JobType.ARTIFACT,
+                    Job.status == JobStatus.SUCCESS,
+                    Job.user_id == job.user_id,
+                    Artifact.user_id == job.user_id,
+                    Artifact.novel_id == job.extra.get("novel_id"),
+                )
+                .order_by(sq.asc(Artifact.volume), sq.asc(Artifact.format))
+            )
+            return list(sess.exec(stmt).all())
 
     def get(self, artifact_id: str) -> Artifact:
         with ctx.db.session() as sess:

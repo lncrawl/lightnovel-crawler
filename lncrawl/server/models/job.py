@@ -46,11 +46,6 @@ class MakeArtifactsRequest(BaseModel):
         description="Build a separate artifact for each volume with downloaded chapters",
     )
 
-    reuse_completed: bool = Field(
-        default=True,
-        description="For all_volumes, reuse a completed request when its saved inputs and files are unchanged",
-    )
-
     @model_validator(mode="after")
     def validate_volume_scope(self) -> Self:
         if sum((self.volume is not None, self.volumes is not None, self.all_volumes)) > 1:

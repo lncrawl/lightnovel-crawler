@@ -16,7 +16,7 @@ from markupsafe import Markup
 
 from ..assets import emails
 from ..context import ctx
-from ..dao import Job, JobStatus, User
+from ..dao import Job, JobStatus, JobType, User
 from ..exceptions import ServerError, ServerErrors
 from ..utils.event_lock import EventLock
 from ..utils.file_tools import format_size
@@ -255,11 +255,14 @@ class MailService:
             return
 
         novel = ctx.novels.get(novel_id)
-        latest = ctx.artifacts.list_latest(
-            novel.id,
-            language=job.extra.get("language"),
-            volume=job.extra.get("volume"),
-        )
+        if job.type == JobType.ARTIFACT_BATCH and job.extra.get("volume_serials") is not None:
+            latest = ctx.artifacts.list_for_batch(job)
+        else:
+            latest = ctx.artifacts.list_latest(
+                novel.id,
+                language=job.extra.get("language"),
+                volume=job.extra.get("volume"),
+            )
 
         base_url = ctx.config.server.base_url
         job_url = f"{base_url}/job/{job.id}"

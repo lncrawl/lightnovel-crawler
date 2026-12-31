@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
+- **A request can create separate artifacts for all downloaded volumes or selected volumes.**
+
 - **A sponsorship on GitHub gives a tier on the server.** A user connects a GitHub account on the Account page, and gets the tier of the monthly amount for as long as the sponsorship lasts. A tier given by an administrator stays as it is. It is off until the new **Sponsorship** settings are filled in: a GitHub OAuth app, and a token of an owner of the sponsored account.
 - **Users can sign in with GitHub.** The Login page has a button for it once the OAuth app of the **Sponsorship** settings is filled in. It signs in the user who connected that GitHub account on the Account page, or the one with the same email address when it is verified both here and on GitHub. It does not create accounts.
 - **Reaching a limit of a tier offers the tier that lifts it.** When a sponsorship gives a tier on the server, the web app opens a dialog with the tier needed and its monthly amount, a link to become a sponsor, and a button that looks for a new sponsorship at once. This covers the limits on jobs, searches, libraries and novels in a library, whole-novel translation and locked output formats. On any other server the message is shown as before.

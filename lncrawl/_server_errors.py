@@ -272,10 +272,6 @@ class ServerErrors:
         status.HTTP_404_NOT_FOUND,
         "Artifact file not available",
     )
-    volume_export_changed = _se(
-        status.HTTP_409_CONFLICT,
-        "The volume export is incomplete or a file changed",
-    )
     no_novel_title = _se(
         status.HTTP_404_NOT_FOUND,
         "Novel has no title",
