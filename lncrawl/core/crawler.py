@@ -1,29 +1,79 @@
+"""What reads a site and prepares what was read for this application.
+
+How a site is read is the work of `sourcelib`, which knows nothing about this application. This
+module is where the two meet: it runs a definition, words what went wrong for a reader, and cleans
+and numbers what came of it. The models are those of `sourcelib`.
+"""
+
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from collections.abc import Iterator
+from contextlib import contextmanager
 import hashlib
+import logging
 import math
 import os
 from pathlib import Path
+import re
 from typing import TYPE_CHECKING, Any
+from urllib.parse import urljoin
 
 from pydantic.networks import HttpUrl
-from scraper import extract_base
 from sourcelib.models import Chapter, Novel, SearchResult, Volume
 
 from ..context import ctx
-from ..exceptions import LNException
+from ..exceptions import LNException, OutdatedChapter
 from ..utils.file_tools import atomic_write
 from ..utils.safe_html import safe_html
 from ..utils.text_tools import format_title, normalize
+from .diagnosis import answer_behind, blocking_layer
+from .login import BROWSER_LOGIN, CHECK_LOGIN, CREDENTIALS, LOGIN_FORM, BrowserLoginPage, LoginForm
 from .tiers import LEGACY
 
 if TYPE_CHECKING:
     from scraper import Scraper
 
+logger = logging.getLogger(__name__)
 
-class Crawler(ABC):
-    base_url: str | list[str]
+__all__ = ["Crawler"]
+
+#: How the interpreter words a `{chapter.<name>}` that the chapter it was given has no value for.
+_MISSING_CHAPTER_VALUE = re.compile(r"\{chapter\.([\w.]+)\} has no value")
+
+#: What it means for a reader that a definition found nothing for one of these fields.
+_FOUND_NOTHING = {
+    "novel.title": (
+        "No novel was found at this address. It may be the address of another page, or the site has"
+        " changed since this source was written."
+    ),
+    "toc.items": (
+        "No chapters were found at this address. It may not be the page of a novel, or the site has"
+        " changed since this source was written."
+    ),
+    "chapter.body": (
+        "No text was found on the page of this chapter. The site may have locked it, or has changed"
+        " since this source was written."
+    ),
+}
+
+#: How the field of an error starts that is about the address of the novel, which a definition
+#: reads such a value from.
+_FROM_ADDRESS = "vars."
+
+
+class Crawler:
+    """Reads one site: with its definition, or by the shape of its pages where it has none.
+
+    Every definition gets a subclass, because the address, the version and what a source can do are
+    read from the class before there is an instance. `build_crawler` in
+    services/sources/spec_tier.py makes them. What is set here is for a site without one.
+    """
+
+    #: The definition, and the folder it is from, which holds the hooks that it names.
+    spec: Any = None
+    root: Path | None = None
+
+    base_url: list[str] = []
 
     language = ""
     has_mtl = False
@@ -32,7 +82,8 @@ class Crawler(ABC):
     can_login = False
     can_search = False
 
-    request_rate_limit: float = 3.0
+    # Requests in a second. A site that nothing is known about is asked slowly.
+    request_rate_limit: float = 1.0
 
     chapters_per_volume = 100
 
@@ -42,7 +93,7 @@ class Crawler(ABC):
     tier = LEGACY
 
     # The novel being crawled, set before any stage runs. `download_chapter` receives only a
-    # chapter, so without this a source needing the novel's address has to re-fetch its page.
+    # chapter, and a definition can need the address of the novel for one.
     novel_url: str = ""
 
     @classmethod
@@ -75,99 +126,177 @@ class Crawler(ABC):
         """
         return max(1, ctx.config.crawler.max_sessions_per_exit) + 1
 
-    # ------------------------------------------------------------------------- #
-    # Constructor & Destructors
-    # ------------------------------------------------------------------------- #
-    def __init__(
-        self,
-        origin: str | None = None,
-        *,
-        scraper: Scraper | None = None,
-    ) -> None:
-        """
-        Creates a standalone Crawler instance.
-
-        Args:
-        - origin (str): The origin URL of the source.
-        - scraper (Optional[Scraper]): The session to crawl with. Supplied by
-            `SourceService`; omitted, one is opened here. Either way it shares the
-            process-wide state, so the pacing clock, the held address, the identity and
-            what has been learned describe the site rather than this object.
-        """
-        if isinstance(self.base_url, str):
-            self.base_url = [self.base_url]
-        if not origin or origin not in self.base_url:
-            origin = self.base_url[0]
-
+    def __init__(self, scraper: Scraper) -> None:
+        """*scraper* is the session to read with. Every session shares what is known of a site."""
         from .taskman import TaskManager
 
+        self.scraper = scraper
         self.taskman = TaskManager(workers=self.max_workers())
-
-        self.scraper = scraper or ctx.scraper.open(
-            origin,
-            rate_limit=self.request_rate_limit,
-        )
+        self._reader: Any | None = None
 
     def close(self) -> None:
         self.scraper.close()
         self.taskman.close()
 
+    @property
+    def reader(self) -> Any:
+        """What reads the site. One for every instance, because it holds the state of a crawl."""
+        if self._reader is None:
+            if self.spec is None:
+                from sourcelib.engine.guess import Guesser  # type: ignore
+                from sourcelib.net.scraper import UndescribedFetcher  # type: ignore
+
+                self._reader = Guesser(UndescribedFetcher(self.scraper))
+            else:
+                from sourcelib.engine.interpreter import Interpreter  # type: ignore
+                from sourcelib.net.scraper import ScraperFetcher  # type: ignore
+
+                self._reader = Interpreter.load(
+                    self.spec, ScraperFetcher(self.scraper), root=self.root
+                )
+        return self._reader
+
     # ------------------------------------------------------------------------- #
-    # Methods to implement in crawler
+    # Signing in
     # ------------------------------------------------------------------------- #
 
-    def login(self, username_or_email: str, password_or_token: str) -> None:  # noqa: B027
-        """Sign in to the source. Does nothing unless overridden."""
+    @classmethod
+    def browser_login(cls) -> BrowserLoginPage | None:
+        """How to sign in to this site with a browser, if its `login` hook says."""
+        declared = getattr(cls._login_hook(), BROWSER_LOGIN, None)
+        return BrowserLoginPage(**declared) if declared else None
+
+    @classmethod
+    def login_form(cls) -> LoginForm:
+        return LoginForm(**(getattr(cls._login_hook(), LOGIN_FORM, None) or {}))
+
+    @classmethod
+    def can_check_login(cls) -> bool:
+        return callable(getattr(cls._login_hook(), CHECK_LOGIN, None))
+
+    @classmethod
+    def _login_hook(cls) -> Any | None:
+        if cls.spec is None or cls.root is None:
+            return None
+
+        from sourcelib.engine.hooks import HookRegistry  # type: ignore
+
+        hooks = cls.spec.hooks
+        reference = hooks if isinstance(hooks, str) else (hooks or {}).get("login")
+        return HookRegistry(cls.root).load(reference) if reference else None
+
+    def login(self, username_or_email: str, password_or_token: str) -> None:
+        """Leave the login where the `login` hook of the definition finds it.
+
+        The interpreter runs that hook once, before the first request, and leaves it to the
+        application how a login reaches it. Here it is `ctx.state[CREDENTIALS]`.
+        """
+        self.reader.crawl.ctx.state[CREDENTIALS] = {
+            "username": username_or_email,
+            "password": password_or_token,
+        }
+
+    def check_login(self) -> None:
+        """Ask the site whether it takes the login that `login` was given.
+
+        Raises a ValueError with the reason when it does not. The `login` hook alone cannot say,
+        since it may do no more than look at the shape of a token.
+        """
+        getattr(self._login_hook(), CHECK_LOGIN)(self.reader.crawl.ctx)
+
+    # ------------------------------------------------------------------------- #
+    # Reading the site
+    # ------------------------------------------------------------------------- #
 
     def search(self, query: str) -> list[SearchResult]:
-        raise NotImplementedError()
+        with self._reasons("The search did not work"):
+            return self.reader.search(query)
 
-    @abstractmethod
     def read_novel(self, url: str) -> Novel:
         """The novel at *url*, with its volumes and chapters."""
-        raise NotImplementedError()
+        with self._reasons(
+            "This novel could not be read",
+            "This does not look like the address of a novel. It may be the address of one of its"
+            " chapters: open the page of the novel on the site, and use that address.",
+        ):
+            novel = self.reader.read_novel(url)
+        if self.spec is None:
+            from sourcelib.engine.guess import VERDICT  # type: ignore
 
-    @abstractmethod
+            logger.warning(f"No source for {url}, so this is a guess: {novel.extras[VERDICT]}")
+        return novel
+
     def download_chapter(self, chapter: Chapter) -> None:
         """Set the body of *chapter*."""
-        raise NotImplementedError()
+        from sourcelib.core.template import TemplateError  # type: ignore
+
+        # The interpreter needs the novel only for its address, so a bare stand-in is
+        # enough. Reading the novel again here would fetch its page once per chapter.
+        try:
+            with self._reasons(
+                "This chapter could not be read",
+                "This source cannot read the address that the novel was added with. Add the novel"
+                " again, with the address that it has on the site now.",
+            ):
+                self.reader.download_chapter(Novel(url=self.novel_url), chapter)
+        except TemplateError as e:
+            # The definition asks for `{chapter.<name>}`, which its chapter list gives, and this
+            # chapter came from another list. Whoever stored it can read the list again.
+            missing = _MISSING_CHAPTER_VALUE.match(str(e))
+            if not missing:
+                raise
+            raise OutdatedChapter(
+                "This chapter could not be read: the site does not list it any more, "
+                f"or lists it without its `{missing[1]}`"
+            ) from e
+
+    @contextmanager
+    def _reasons(self, failed: str, wrong_address: str = "") -> Iterator[None]:
+        """Pass on why something of the site could not be read, worded for a reader.
+
+        A hook raises a ValueError with the reason, such as an account that has no chapters left
+        for today. What the interpreter raises names a field of the definition. As any other error
+        both would be reported as a fault in the app.
+        """
+        from sourcelib.engine.report import CrawlError  # type: ignore
+        from sourcelib.net.protocol import FetchError  # type: ignore
+
+        answer: Exception | None = None
+        try:
+            yield
+        except ValueError as e:
+            if not self._is_from_hook(e):
+                raise
+            raise LNException(f"{failed}: {e}") from e
+        except FetchError as e:
+            # Every address that the definition knows for the page failed.
+            answer = answer_behind(e)
+            if answer is None:
+                raise
+        except CrawlError as e:
+            # One of them gave a page. Another that was refused is the reason all the same, and one
+            # that is not there is not.
+            answer = answer_behind(e)
+            if answer is None or blocking_layer(answer) is None:
+                if e.field.startswith(_FROM_ADDRESS) and wrong_address:
+                    raise LNException(wrong_address) from e
+                raise LNException(_FOUND_NOTHING.get(e.field) or f"{failed}: {e}") from e
+        if answer is not None:
+            # Out here, as the error it was found behind must not become its cause in turn.
+            raise answer
+
+    def _is_from_hook(self, error: ValueError) -> bool:
+        # A subclass, such as a JSONDecodeError, is something that the hook did not expect.
+        frame = error.__traceback__
+        if self.root is None or type(error) is not ValueError or not str(error) or frame is None:
+            return False
+        while frame.tb_next:
+            frame = frame.tb_next
+        return Path(frame.tb_frame.f_code.co_filename).resolve().is_relative_to(self.root.resolve())
 
     # ------------------------------------------------------------------------- #
-    # Utility methods that can be overriden
+    # Pictures
     # ------------------------------------------------------------------------- #
-
-    def absolute_url(self, any_url: Any, page_url: str | None = None) -> str:
-        url = str(any_url or "").strip().rstrip("/")
-        if not url:
-            return url
-
-        scheme = url.split(":")[0]
-        if scheme in ("http", "https"):
-            return url
-
-        base_url = extract_base(self.scraper.last_url).strip("/")
-        if url.startswith("//"):
-            scheme = base_url.split(":")[0]
-            return f"{scheme}:{url}"
-
-        if url.startswith("/"):
-            return base_url + url
-
-        if not page_url:
-            page_url = self.scraper.last_url
-
-        page_url = page_url.rstrip("/")
-
-        if url.startswith("."):
-            paths = page_url.split("/")
-            parts = url.split("/")
-            while parts and (parts[0] == ".." or parts[0] == "."):
-                parts = parts[1:]
-                if parts[0] == "..":
-                    paths = paths[:-1]
-            return "/".join(paths + parts)
-
-        return f"{page_url}/{url}"
 
     def download_image(self, url: str, output_file: Path) -> None:
         """Download an image from the source and save it to the target file."""
@@ -223,6 +352,10 @@ class Crawler(ABC):
         with atomic_write(cover_file) as tmp:
             img.save(tmp, "JPEG", optimized=True, comment=GENERATED_COVER_MARK)
         ctx.logger.debug(f"Cover generated: {cover_file}")
+
+    # ------------------------------------------------------------------------- #
+    # Preparing it for this application
+    # ------------------------------------------------------------------------- #
 
     def format_novel(self, novel: Novel) -> None:
         if not novel.title:
@@ -283,11 +416,10 @@ class Crawler(ABC):
 
         soup = self.scraper.make_soup(chapter.body)
         for img in soup.select("img[src]"):
-            src_url = img.get_attr("src")
-            if not src_url:
+            try:
+                full_url = urljoin(chapter.url, img.get_attr("src").strip())
+            except ValueError:
                 continue
-
-            full_url = self.absolute_url(src_url, page_url=chapter.url)
             if not full_url.startswith("http"):
                 continue
 

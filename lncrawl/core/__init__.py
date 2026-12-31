@@ -1,4 +1,4 @@
-"""Crawler core: the base class of the crawlers, and what they run on.
+"""Crawler core: what reads a site, and what it runs on.
 
 Submodules are imported lazily via ``__getattr__`` so that ``import
 lncrawl.core`` only pays for what is actually used. The ``TYPE_CHECKING``

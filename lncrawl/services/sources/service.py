@@ -527,12 +527,11 @@ class Sources:
         ctx.logger.debug(f"Creating crawler instance for {url}: {source.file_path}")
         open_session = ctx.scraper.probe if probe else ctx.scraper.open
         crawler = constructor(
-            origin=source.url,
-            scraper=open_session(
+            open_session(
                 source.url,
                 rate_limit=constructor.request_rate_limit,
                 timeout=timeout,
-            ),
+            )
         )
 
         if not crawler.language:
@@ -566,22 +565,19 @@ class Sources:
         registered as a source, and must never be mistaken for one that has been verified
         against the site.
         """
-        from ...core.generic import GenericCrawler
-
         origin = f"{urlsplit(url).scheme or 'https'}://{urlsplit(url).netloc}/"
         # A probe asks a single question, and trying the bases takes dozens.
         constructor = None if probe else self._match(url, domain)
         if constructor is None:
             ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
-            constructor = GenericCrawler
+            constructor = Crawler
         open_session = ctx.scraper.probe if probe else ctx.scraper.open
         return constructor(
-            origin=origin,
-            scraper=open_session(
+            open_session(
                 origin,
                 rate_limit=constructor.request_rate_limit,
                 timeout=timeout,
-            ),
+            )
         )
 
     async def test_source(self, url: str, content: str, base: str | None = None):

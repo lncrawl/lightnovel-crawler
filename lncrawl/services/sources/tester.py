@@ -94,12 +94,12 @@ def run_crawler_test(
 
     step("Initializing crawler")
     crawler = constructor(
-        origin=origin,
-        scraper=ctx.scraper.open(
+        ctx.scraper.open(
             origin,
             rate_limit=constructor.request_rate_limit,
-        ),
+        )
     )
+    crawler.novel_url = url
     meta("origin", origin)
 
     step("Reading novel info")

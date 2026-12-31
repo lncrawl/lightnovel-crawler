@@ -59,7 +59,7 @@ def _as_crawler_chapter(chapter: Chapter) -> CrawlerChapter:
 def _origin_of(crawler: Crawler) -> str:
     """What reads a site, for a log line: the file of its definition, if it has one."""
     file = getattr(crawler, "__file__", "")
-    return Path(file).name if file else type(crawler).__name__
+    return Path(file).name if file else "a guess"
 
 
 class CrawlerService:

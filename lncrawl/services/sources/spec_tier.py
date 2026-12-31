@@ -1,6 +1,6 @@
 """Finding the declarative specs and turning each into a crawler for its host.
 
-What such a crawler does is in core/spec.py. This module decides which there are, and gives each
+What such a crawler does is in core/crawler.py. This module decides which there are, and gives each
 one what the registry reads from a class.
 """
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from ...core import Crawler
-from ...core.spec import SpecCrawler
+from ...core.tiers import SPEC
 from .spec_sync import read_bundle
 
 logger = logging.getLogger(__name__)
@@ -23,7 +23,7 @@ __all__ = ["load_specs", "parse_spec"]
 def build_crawler(
     spec: Any, root: Path, host: str, path: Path, version: int | None = None
 ) -> type[Crawler]:
-    """The crawler of *host*: a SpecCrawler with what is known about it before it runs.
+    """The crawler of *host*, with what is known about it before it runs.
 
     *version* is the date of the file at *path*, where that is known already.
     """
@@ -32,9 +32,8 @@ def build_crawler(
     can = capabilities(spec, set(spec.hooks) if isinstance(spec.hooks, dict) else set())
     return type(
         f"Spec_{host.replace('.', '_').replace('-', '_')}",
-        (SpecCrawler,),
+        (Crawler,),
         {
-            "__module__": __name__,  # or it would be `abc`, where the metaclass is
             "spec": spec,
             "root": root,
             "base_url": [str(spec.base_url)],
@@ -55,6 +54,7 @@ def build_crawler(
             # and the value stamped on stored content is already normalised to a string in
             # core/tiers.py.
             "version": _mtime(path) if version is None else version,
+            "tier": SPEC,
         },
     )
 

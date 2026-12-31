@@ -22,7 +22,7 @@ from scraper.browser import has_display
 
 from ..context import ctx
 from ..core.diagnosis import explain
-from ..core.spec import BrowserLoginPage, SpecCrawler
+from ..core.login import BrowserLoginPage
 from ..exceptions import ServerErrors
 from ..server.models import BrowserLogin, LoginData
 
@@ -123,8 +123,7 @@ class BrowserLoginService:
 
     def _page(self, host: str) -> BrowserLoginPage | None:
         try:
-            crawler = ctx.sources.get_crawler(host)
-            return crawler.browser_login() if issubclass(crawler, SpecCrawler) else None
+            return ctx.sources.get_crawler(host).browser_login()
         except Exception:
             # One hook that does not load must not hide the other sites.
             logger.debug(f"No sign-in with a browser for {host}", exc_info=True)

@@ -23,7 +23,7 @@ __all__ = [
 SPEC = "spec"
 
 #: Anything else. The Python crawlers are gone, but what they stored is not, and it carries this
-#: name or none at all. `GenericCrawler` stamps it too.
+#: name or none at all. What is read from a site without a definition gets it too.
 LEGACY = "legacy"
 
 #: Where a stamp records what produced some stored content.

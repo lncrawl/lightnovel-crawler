@@ -23,7 +23,7 @@ from sqlmodel import Session, col, select
 
 from ..context import ctx
 from ..core.diagnosis import describe
-from ..core.spec import LoginForm, SpecCrawler
+from ..core.login import LoginForm
 from ..dao import Secret
 from ..exceptions import ServerError, ServerErrors
 from ..server.models import LoginChoice, LoginData, LoginSite, LoginTest, SiteLogin
@@ -248,7 +248,7 @@ class SiteLoginService:
         )
         crawler.scraper.signal = stop
         try:
-            if not isinstance(crawler, SpecCrawler) or not crawler.can_check_login():
+            if not crawler.can_check_login():
                 raise ServerErrors.invalid_input.with_extra(f"{host} has no test for a login")
             crawler.login(login.username, login.password)
             crawler.check_login()
@@ -328,8 +328,7 @@ class SiteLoginService:
         """What the site's login asks for, and whether it can be tested."""
         try:
             crawler = ctx.sources.get_crawler(host)
-            if issubclass(crawler, SpecCrawler):
-                return crawler.login_form(), crawler.can_check_login()
+            return crawler.login_form(), crawler.can_check_login()
         except Exception:
             # One hook that does not load must not hide the other sites.
             logger.warning(f"The login of {host} cannot be described", exc_info=True)
