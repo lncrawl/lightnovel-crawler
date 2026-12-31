@@ -220,7 +220,7 @@ class SiteLoginService:
         except Exception as e:
             logger.info(f"Could not test a login of {host}: {e}")
             if not _wants_person(e):
-                reason = describe(e, no_browser=ctx.scraper.no_browser)
+                reason = describe(e, advise=ctx.scraper.advice)
                 return LoginTest(works=False, message=f"The site could not be asked. {reason}")
             if passed:
                 message = "You passed the check, but the site asks for it again. Try again later."
@@ -391,6 +391,8 @@ class SiteLoginService:
 
 def _wants_person(error: Exception) -> bool:
     """Whether a site turned a request away with a check that only a person can pass."""
+    if getattr(error, "wants_person", ""):
+        return True
     layer = blocking_layer(error)
     return layer is not None and LAYERS[layer].stance is Stance.SOLVE
 

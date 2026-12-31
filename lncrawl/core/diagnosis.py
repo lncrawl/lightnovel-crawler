@@ -1,92 +1,97 @@
 """What a scraper failure means *here*, in terms an operator can act on.
 
-The scraper says what happened and what the binding detection layer reads. Neither
-sentence knows what this application can offer, so neither can finish the thought, and
-"what would help" is the only part of a diagnosis a person can act on. That is the split:
-:mod:`scraper.failure` owns the objective half, and every string below names something
-lncrawl actually has (a crawler setting, a proxy list, a browser toggle). A library
-asserting them would be wrong for the next consumer.
+The scraper says what happened, and what is left that could change it. Neither knows what this
+application can offer, so neither can finish the thought, and "what would help" is the only part
+of a diagnosis a person can act on. That is the split: :mod:`scraper.failure` owns the objective
+half, and every string below names something lncrawl actually has (a setting of the browser, a
+proxy list, the site logins). A library asserting them would be wrong for the next consumer.
 
-Two functions rather than one on purpose. :func:`describe` is prose for a person,
-:func:`diagnosis_extra` is fields for the API, and folding them together would leave the
-endpoint re-deriving structure by parsing an English sentence.
+Prose and fields are apart on purpose. :func:`describe` is for a person, and
+:func:`diagnosis_extra` for the API, which would otherwise re-derive structure by parsing an
+English sentence.
 """
 
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from scraper import (
     LAYERS,
     Layer,
-    Stance,
+    Remedy,
     blocking_layer,
     failure_kind,
     is_permanent,
-    reads,
+    remedies,
     status_code,
     status_note,
     summarise,
 )
-from scraper.failure import RENDER_FAILED, SOLVE_FAILED
+from scraper.browser import SolverUnavailable
+from scraper.failure import HTTP_ERROR, RENDER_FAILED, SOLVE_FAILED
 
-# Where lncrawl reads more into a status code than a library may. That a 404 means a
-# source's URL scheme has changed is true of a novel site and not of the web, so the
-# scraper states the code plainly and this replaces the whole sentence rather than
-# appending to it. Keyed off `status_note` rather than its text: if the scraper rephrases,
-# the override still lands, and lncrawl's wording is meant to win either way.
+from ..exceptions import LNException, ScraperErrorGroup
+
+# Where lncrawl reads more into a status code than a library may. The scraper states the code
+# plainly, and this replaces the whole sentence rather than appending to it. Keyed off
+# `status_note` rather than its text: if the scraper rephrases, the override still lands, and
+# lncrawl's wording is meant to win either way.
 _STATUS_INFERENCE = {
-    404: "The page is not there. This source's URLs have almost certainly changed.",
+    404: (
+        "The page is not there. The site has removed it, or has moved it to an address that this"
+        " source does not know yet."
+    ),
 }
 
-# What to do about a failure the layer model has nothing to say about, because the site
-# did not cause it. Keyed by kind rather than by stance for exactly that reason: our own
-# browser came back empty-handed, and no amount of knowing what the site reads helps.
+# What to do about a failure that no remedy is known for, because the site did not cause it.
 _ADVICE = {
     RENDER_FAILED: (
-        "Either the element this source waits for never appears, or the page needs longer"
-        " than the render timeout allows. A selector that matches the page shell rather"
-        " than its content is the usual cause."
+        "The site may have changed since this source was written, or this page is of another kind"
+        " than the source expects."
     ),
     SOLVE_FAILED: (
-        "Check that a browser is installed and able to open a window, and that the solve"
-        " timeout leaves it enough time. This is a problem on this machine, not the site"
-        " refusing us."
+        "The fault is in the browser where lncrawl runs, not in the site. Try again, and check the"
+        " browser settings if it happens again."
     ),
 }
 
 _REMEDY = {
-    Stance.SATISFY: (
-        "the way the scraper sends requests has to change. That is the scraper's own work,"
-        " not a setting here"
+    Remedy.BROWSER: "A browser may get past this, and this request was made without one.",
+    Remedy.PERSON: (
+        "A person may get past the check in a browser window. One opens when Browser Window is set"
+        " to auto in the browser settings and lncrawl runs on a computer with a screen."
     ),
-    Stance.LEASE: (
-        "only a better address helps, such as a proxy or a tor-pool added under Proxies in the settings"
+    Remedy.ADDRESS: (
+        "Another IP address may get past this. Add a proxy under Proxies in the settings, best a"
+        " residential or a mobile one."
     ),
-    Stance.ACCUMULATE: (
-        "a slower rate limit for this source helps. Changing address does not, because"
-        " that throws away the history the site is measuring"
+    Remedy.PAUSE: "Try again later.",
+    Remedy.ACCOUNT: (
+        "Only an account at the site opens this page. If the site is listed under Site Logins, save"
+        " your login there."
     ),
-    Stance.SOLVE: "a real browser clears this once per site",
-    Stance.AVOID: (
-        "there is nothing to get past, and the source should stop requesting whatever set it off"
-    ),
-    Stance.DELEGATE: (
-        "the only thing left is a paid per-request service, which lncrawl does not support."
-        " There is nothing to configure here, and this source is beyond what lncrawl can reach"
-    ),
-    Stance.REFUSE: (
-        "there is no way around it. This content needs valid credentials or a registered"
-        " signing key"
-    ),
+    Remedy.SIGNATURE: "No setting here changes that.",
+    Remedy.SERVICE: "If that does not help, lncrawl cannot read this site.",
 }
 
+_NO_REMEDY = (
+    "No setting here changes that. If the site opens in your own browser, please report this error."
+)
 
-def describe(error: BaseException, *, url: str = "", no_browser: str = "") -> str:
+
+#: Says what helps on this server, given a remedy and whether the browser that is set up here could
+#: not be used. Nothing where the words above will do. `ScraperService.advice` is the one there is.
+Advise = Callable[[Remedy, bool], str]
+
+
+def describe(error: BaseException, *, opening: str = "", advise: Advise | None = None) -> str:
     """One legible paragraph: what happened, what caused it, what would help.
 
-    *no_browser* is why this installation has no browser to use, and is said only where a
-    browser is what would have helped.
+    *opening* takes the place of the first sentence, and says when to try again if that is what
+    helps.
     """
-    parts = summarise(error, url=url)
+    parts = summarise(error)
+    if opening:
+        parts[0] = opening
 
     code = status_code(error)
     inference = _STATUS_INFERENCE.get(code) if code is not None else None
@@ -94,47 +99,85 @@ def describe(error: BaseException, *, url: str = "", no_browser: str = "") -> st
         note = status_note(code)
         parts = [inference if part == note else part for part in parts]
 
-    layer = blocking_layer(error)
-    facts = LAYERS.get(layer) if layer is not None else None
-    if facts is not None:
-        parts.append(f"It reads {reads(facts.trait)}, so {_REMEDY[facts.stance]}.")
-        if facts.stance is Stance.SOLVE and no_browser:
-            parts.append(no_browser)
-
-    advice = _ADVICE.get(failure_kind(error))
-    if advice:
-        parts.append(advice)
-
+    parts.extend(_advice(error, advise, bool(opening)))
     return "\n".join(parts)
+
+
+def _advice(error: BaseException, advise: Advise | None, time_is_said: bool) -> Iterator[str]:
+    left = remedies(error)
+    for remedy in left:
+        if remedy is Remedy.PAUSE and time_is_said:
+            continue
+        here = advise(remedy, isinstance(error, SolverUnavailable)) if advise else ""
+        yield here or _REMEDY[remedy]
+    if left:
+        return
+    if blocking_layer(error) is not None:
+        yield _NO_REMEDY
+    elif advice := _ADVICE.get(failure_kind(error)):
+        yield advice
+
+
+def explain(error: BaseException, *, advise: Advise | None = None) -> str:
+    """The words for a failure that somebody anticipated, and nothing for any other."""
+    if isinstance(error, ScraperErrorGroup):
+        return describe(error, advise=advise)
+    if isinstance(error, LNException):
+        from ..exceptions import ServerError
+
+        return error.plain() if isinstance(error, ServerError) else str(error)
+    return ""
 
 
 def over_limit(error: BaseException) -> BaseException | None:
     """The refusal in *error* or behind it that is for how much the site was asked, if any.
 
     A hook raises the same error where the site says so in a page that only its definition reads.
-    A definition that knows several addresses for a page has the refusal of each as the cause of
-    its own error.
     """
-    layer = blocking_layer(error)
-    if layer is not None:
-        return error if layer is Layer.BEHAVIOURAL else None
+    return next((e for e in _behind(error) if blocking_layer(e) is Layer.BEHAVIOURAL), None)
+
+
+def answer_behind(error: BaseException) -> Exception | None:
+    """What the site did, where *error* is only what a source definition made of it.
+
+    A definition that knows several addresses for a page has what became of each as the cause of
+    its own error. A refusal says the most of them, and a page that is not there the least: the
+    first address may be one that this novel never had.
+    """
+
+    def tells(answer: BaseException) -> tuple[bool, bool, bool]:
+        layer = blocking_layer(answer)
+        return layer is Layer.BEHAVIOURAL, layer is not None, failure_kind(answer) != HTTP_ERROR
+
+    found = [e for e in _behind(error) if isinstance(e, ScraperErrorGroup)]
+    return max(found, key=tells, default=None)
+
+
+def _behind(error: BaseException) -> Iterator[BaseException]:
+    """*error* and its causes, down to what has a layer, which is the answer of the site."""
+    yield error
+    if blocking_layer(error) is not None:
+        return
     if isinstance(error, BaseExceptionGroup):
         causes = error.exceptions
     else:
         causes = (error.__cause__,) if error.__cause__ else ()
-    return next((found for cause in causes if (found := over_limit(cause))), None)
+    for cause in causes:
+        yield from _behind(cause)
 
 
 def diagnosis_extra(error: BaseException) -> dict[str, Any]:
     """Structured fields for `Job.extra`, so nothing has to parse the prose."""
     layer = blocking_layer(error)
     facts = LAYERS.get(layer) if layer is not None else None
+    response = getattr(error, "response", None)
     return {
         "failure_kind": failure_kind(error),
         "failure_detail": getattr(error, "detail", "") or str(error),
-        "failure_url": getattr(error, "url", "") or "",
+        "failure_url": getattr(error, "url", "") or getattr(response, "url", "") or "",
         "status_code": status_code(error),
         "is_permanent": is_permanent(error),
+        "remedies": [remedy.value for remedy in remedies(error)],
         "blocking_layer": int(layer) if layer is not None else None,
         "blocking_layer_name": str(layer) if layer is not None else None,
         "reads": facts.trait.value if facts is not None else None,

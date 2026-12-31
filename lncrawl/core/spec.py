@@ -24,6 +24,7 @@ from typing import Any, NamedTuple
 
 from ..exceptions import LNException, OutdatedChapter
 from .crawler import Crawler
+from .diagnosis import answer_behind, blocking_layer
 from .models import Chapter, Novel, SearchResult, Volume
 from .tiers import SPEC
 
@@ -34,6 +35,26 @@ CREDENTIALS = "credentials"
 
 #: How the interpreter words a `{chapter.<name>}` that the chapter it was given has no value for.
 _MISSING_CHAPTER_VALUE = re.compile(r"\{chapter\.([\w.]+)\} has no value")
+
+#: What it means for a reader that a definition found nothing for one of these fields.
+_FOUND_NOTHING = {
+    "novel.title": (
+        "No novel was found at this address. It may be the address of another page, or the site has"
+        " changed since this source was written."
+    ),
+    "toc.items": (
+        "No chapters were found at this address. It may not be the page of a novel, or the site has"
+        " changed since this source was written."
+    ),
+    "chapter.body": (
+        "No text was found on the page of this chapter. The site may have locked it, or has changed"
+        " since this source was written."
+    ),
+}
+
+#: How the field of an error starts that is about the address of the novel, which a definition
+#: reads such a value from.
+_FROM_ADDRESS = "vars."
 
 # What the file of a `login` hook may have beside the hook, for this application. The hook alone
 # knows what it takes for a login. None of it is part of the format, which leaves how a login
@@ -156,10 +177,15 @@ class SpecCrawler(Crawler):
         getattr(self._login_hook(), _CHECK_LOGIN)(self.interpreter.crawl.ctx)
 
     def search(self, query: str) -> Iterable[SearchResult]:
-        return _search_results(self.interpreter.search(query))
+        with self._reasons("The search did not work"):
+            return _search_results(self.interpreter.search(query))
 
     def read_novel(self, novel: Novel) -> None:
-        with self._reasons("novel"):
+        with self._reasons(
+            "This novel could not be read",
+            "This does not look like the address of a novel. It may be the address of one of its"
+            " chapters: open the page of the novel on the site, and use that address.",
+        ):
             source = self.interpreter.read_novel(str(novel.url))
         to_novel(source, novel)
 
@@ -169,7 +195,11 @@ class SpecCrawler(Crawler):
         # The interpreter needs the novel only for its address, so a bare stand-in is
         # enough. Reading the novel again here would fetch its page once per chapter.
         try:
-            with self._reasons("chapter"):
+            with self._reasons(
+                "This chapter could not be read",
+                "This source cannot read the address that the novel was added with. Add the novel"
+                " again, with the address that it has on the site now.",
+            ):
                 source = self.interpreter.download_chapter(
                     _as_source_novel(self.novel_url or self.base_url[0]),
                     _as_source_chapter(chapter),
@@ -188,18 +218,39 @@ class SpecCrawler(Crawler):
         chapter.images = dict(source.images or {})
 
     @contextmanager
-    def _reasons(self, what: str) -> Iterator[None]:
-        """Pass on why a hook gave up, worded for a reader.
+    def _reasons(self, failed: str, wrong_address: str = "") -> Iterator[None]:
+        """Pass on why something of the site could not be read, worded for a reader.
 
         A hook raises a ValueError with the reason, such as an account that has no chapters left
-        for today. As any other error it would be reported as a fault in the app.
+        for today. What the interpreter raises names a field of the definition. As any other error
+        both would be reported as a fault in the app.
         """
+        from sourcelib.engine.report import CrawlError  # type: ignore
+        from sourcelib.net.protocol import FetchError  # type: ignore
+
+        answer: Exception | None = None
         try:
             yield
         except ValueError as e:
             if not self._is_from_hook(e):
                 raise
-            raise LNException(f"This {what} could not be read: {e}") from e
+            raise LNException(f"{failed}: {e}") from e
+        except FetchError as e:
+            # Every address that the definition knows for the page failed.
+            answer = answer_behind(e)
+            if answer is None:
+                raise
+        except CrawlError as e:
+            # One of them gave a page. Another that was refused is the reason all the same, and one
+            # that is not there is not.
+            answer = answer_behind(e)
+            if answer is None or blocking_layer(answer) is None:
+                if e.field.startswith(_FROM_ADDRESS) and wrong_address:
+                    raise LNException(wrong_address) from e
+                raise LNException(_FOUND_NOTHING.get(e.field) or f"{failed}: {e}") from e
+        if answer is not None:
+            # Out here, as the error it was found behind must not become its cause in turn.
+            raise answer
 
     def _is_from_hook(self, error: ValueError) -> bool:
         # A subclass, such as a JSONDecodeError, is something that the hook did not expect.

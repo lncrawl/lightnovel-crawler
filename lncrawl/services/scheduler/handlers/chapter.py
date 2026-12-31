@@ -26,7 +26,10 @@ class ChapterHandler(BatchHandler):
             refresh=(not self.job.parent_job_id),
         )
         if not chapter.is_available:
-            raise HandlerException("Failed to fetch contents")
+            raise HandlerException(
+                "The page of this chapter came without any text. The site may have locked or removed"
+                " the chapter, or has changed since this source was written."
+            )
 
         if JobType.IMAGE_BATCH not in added_types:
             images = ctx.images.list(chapter_id=chapter.id)

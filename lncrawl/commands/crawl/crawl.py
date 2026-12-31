@@ -15,17 +15,22 @@ logger = logging.getLogger(__name__)
 
 
 def _failures_by_reason(failed: dict[str, str]) -> list[tuple[str, list[int]]]:
-    """Chapter numbers sharing the first line of an error, the most common one first."""
+    """Chapter numbers whose errors share the first line, the most common one first.
+
+    With the whole error of the first of them, as what to do about it comes after that line.
+    """
     ids = list(failed)
-    groups: dict[str, list[int]] = {}
+    groups: dict[str, tuple[str, list[int]]] = {}
     # In batches, because SQLite limits how many ids one query may name.
     for chapter in chain.from_iterable(
         ctx.chapters.get_many(ids[i : i + 500]) for i in range(0, len(ids), 500)
     ):
         # Most messages name the address, which would put every chapter in a group of its own.
-        reason = failed[chapter.id].replace(chapter.url, "").strip().partition("\n")[0].rstrip(" :")
-        groups.setdefault(reason, []).append(chapter.serial)
-    return sorted(groups.items(), key=lambda item: (-len(item[1]), min(item[1])))
+        first, *more = failed[chapter.id].replace(chapter.url, "").strip().split("\n")
+        first = first.rstrip(" :")
+        reason = "\n  ".join([first, *more])
+        groups.setdefault(first, (reason, []))[1].append(chapter.serial)
+    return sorted(groups.values(), key=lambda item: (-len(item[1]), min(item[1])))
 
 
 def _as_ranges(numbers: list[int], limit: int = 5) -> str:
@@ -103,6 +108,7 @@ def crawl(
     from rich.console import Console
     from rich.panel import Panel
 
+    from ...core.diagnosis import explain
     from ...dao import Artifact
     from ...exceptions import ServerError
     from ...utils.file_tools import format_size, open_folder
@@ -152,7 +158,14 @@ def crawl(
     # fetch novel details
     with console.status("Fetching novel details..."):
         user = ctx.users.get_admin()
-        novel = ctx.crawler.fetch_novel(user.id, url, custom=crawler)
+        try:
+            novel = ctx.crawler.fetch_novel(user.id, url, custom=crawler)
+        except Exception as e:
+            reason = explain(e, advise=ctx.scraper.advice)
+            if not reason:
+                raise
+            console.print(reason, style="red", markup=False)
+            raise typer.Exit(1) from e
     print(
         Panel(
             "\n".join(
@@ -225,9 +238,9 @@ def crawl(
         chapter_image_ids += ctx.images.list_ids(chapter_id=chapter.id)
 
     failed_chapters = {
-        chapter_id: str(future.exception()) or type(future.exception()).__name__
+        chapter_id: explain(error, advise=ctx.scraper.advice) or str(error) or type(error).__name__
         for future, chapter_id in chapter_futures.items()
-        if has_failed(future)
+        if has_failed(future) and (error := future.exception())
     }
     if failed_chapters:
         print(f"[red]{len(failed_chapters)} chapter(s) failed to download[/red]")

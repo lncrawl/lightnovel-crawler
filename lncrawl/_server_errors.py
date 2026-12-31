@@ -45,6 +45,10 @@ class ServerError(HTTPException, LNException):
             error += f" [{self.extra}]"
         return error
 
+    def plain(self) -> str:
+        """The error for a reader, to whom the status of an answer says nothing."""
+        return f"{self.detail}: {self.extra}" if self.extra else str(self.detail)
+
     def format(self, with_stack=False) -> str:
         stack = ""
         if with_stack:

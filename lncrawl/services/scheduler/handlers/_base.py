@@ -8,7 +8,7 @@ from typing import Any
 from scraper import extract_host, failure_kind
 
 from ....context import ctx
-from ....core.diagnosis import describe, diagnosis_extra, over_limit
+from ....core.diagnosis import describe, diagnosis_extra, explain, over_limit
 from ....dao import Job, JobStatus
 from ....exceptions import AbortedException, LNException, ScraperErrorGroup
 from ....utils.error_tools import full_traceback, unexpected_message
@@ -130,7 +130,7 @@ class BaseHandler(ABC):
         except LNException as e:
             # Raised on purpose and worded for a reader, such as a chapter that needs a
             # membership, so the message is the explanation.
-            return self._set_failure(str(e) or unexpected_message(e), e)
+            return self._set_failure(explain(e) or unexpected_message(e), e)
         except Exception as e:
             if limit := self._limit_behind(e):
                 return self._hold_off(limit)
@@ -160,7 +160,11 @@ class BaseHandler(ABC):
         message = f"{domain} gives no more pages for now. Try again in {minutes} min."
         if error is None:
             return self._set_failure(message)
-        return self._set_failure(f"{message}\n{error}", error, **diagnosis_extra(error))
+        return self._set_failure(
+            describe(error, opening=message, advise=ctx.scraper.advice),
+            error,
+            **diagnosis_extra(error),
+        )
 
     def _set_diagnosed(self, error: Exception) -> bool:
         """Fail the job with what the retrieval concluded, not with a stack.
@@ -178,7 +182,7 @@ class BaseHandler(ABC):
         if self.job.domain:
             ctx.health.record(self.job.domain, reason, str(error))
         return self._set_failure(
-            describe(error, no_browser=ctx.scraper.no_browser),
+            describe(error, advise=ctx.scraper.advice),
             error,
             **diagnosis_extra(error),
         )

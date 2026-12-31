@@ -28,7 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The server no longer cleans up on its own.** An administrator starts the cleanup on the Storage page, which lists what each part would take now and how it went last. It never touches the files of a novel, and now really deletes deactivated accounts. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone, so a server that relied on the limit has to be looked after there.
 - **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP, each with the limits it had.
 - **DOCX files start at the Collector tier**, as PDF files do. These two take the most CPU and memory to make. Bookworm, which was Premium, had DOCX before.
-- **Updated** `lncrawl-scraper` to 1.19.0 and `lncrawl-sourcelib` to 0.6.4, or newer. A page without the element its source waits for now says what it did hold.
+- **Error messages are written anew.** They say what the site did, why the request ended and what could still help, with the names of the settings. The advice goes by what was tried: a site whose check the browser did not pass was said to need a browser. The terminal shows the same words.
+- **Updated** `lncrawl-scraper` to 1.22.1 and `lncrawl-sourcelib` to 0.6.7, or newer. A page without the element its source waits for now says what it did hold.
 
 ### Fixed
 
@@ -39,6 +40,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A MySQL or MariaDB database works again.** It could neither be created nor brought up to date.
 - **A SQLite database from an early 4.x version opens again.** The start failed with `near ":param_1": syntax error`.
 - **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` until the novel was refreshed by hand.
+- **The address of a chapter is told from that of its novel.** A request with one failed with `{vars.book_id} has no value in this context`. It says now to use the address of the novel.
+- **A refused page is no longer reported as a fault in the app** where the source knows several addresses for it, or needs a browser and there is none.
 - **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`.
 - **A new source written on Windows is saved with the same line endings as the others.**
 - **The file name of an e-book has one space between words.** A title with a dash or a colon, such as `Re: Zero`, gave two or three.

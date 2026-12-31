@@ -19,6 +19,7 @@ if TYPE_CHECKING:
         ExitSpec,
         Memory,
         OriginProfile,
+        Remedy,
         Scraper,
         ScraperConfig,
         SharedState,
@@ -129,6 +130,47 @@ class ScraperService:
         """
         with self._lock:
             return "" if self.solver else self._no_browser
+
+    def advice(self, remedy: Remedy, unavailable: bool) -> str:
+        """How to get to a browser, or a person to the check, with what is set up here.
+
+        For `core.diagnosis.describe`, which has general words where this has none. *unavailable*
+        is whether the browser that is set up could not be used.
+        """
+        from scraper import FlareSolverrSolver, Remedy
+
+        if remedy is Remedy.BROWSER and self.no_browser:
+            return self.no_browser
+        solver = self.solver
+        service = isinstance(solver, FlareSolverrSolver)
+        if remedy is Remedy.BROWSER and unavailable:
+            if service:
+                return (
+                    "Check that the solver service runs, and that Solver Service in the browser"
+                    " settings has its address."
+                )
+            return (
+                "Check that the browser starts on the computer where lncrawl runs, or choose"
+                " another one under Browser in the browser settings."
+            )
+        if remedy is not Remedy.PERSON or solver is None:
+            return ""
+        if service:
+            if solver.interactive:
+                return (
+                    "A person may get past the check in the window of the solver service, on its"
+                    " port 6080. Try again, and pass it there."
+                )
+            return (
+                "A person may get past the check in a window of the solver service. An"
+                " lncrawl-solver has one on its port 6080 when it is started with SOLVER_WINDOW=1."
+            )
+        if solver.interactive:
+            return (
+                "A person may get past the check in the window that opens for it on the computer"
+                " where lncrawl runs. Try again, and pass it there."
+            )
+        return ""
 
     def _build_solver(self) -> BrowserSolver | None:
         self._no_browser = ""

@@ -18,6 +18,7 @@ from scraper import extract_base, extract_host
 
 from ...context import ctx
 from ...core import Crawler
+from ...core.diagnosis import explain
 from ...exceptions import ServerErrors
 from ...server.models import SourceDraft, SourceItem, SourceProblem
 from .bases import base_code, list_bases, open_repository, refuse_early, spec_root
@@ -100,7 +101,7 @@ def draft_source(url: str, again: bool = False) -> SourceDraft:
     Always gives something to start from: when no base reads the site, a blank definition. A site
     that has a source is only tried when *again* is true, such as one that was rebuilt.
     """
-    from sourcelib.net.scraper import ScraperFetcher, describe_failure  # type: ignore
+    from sourcelib.net.scraper import ScraperFetcher  # type: ignore
     from sourcelib.tools.draft import blank, draft  # type: ignore[import-not-found]
 
     ctx.sources.ensure_load()
@@ -114,7 +115,7 @@ def draft_source(url: str, again: bool = False) -> SourceDraft:
         result = draft(url, ScraperFetcher(session=session), root)
     except Exception as e:
         logger.info(f"Could not draft a source for {host}: {e!r}")
-        reason = "; ".join(describe_failure(e, url))
+        reason = explain(e, advise=ctx.scraper.advice) or str(e) or type(e).__name__
         return SourceDraft(host=host, url=url, text=blank(url), error=reason)
 
     if ctx.sources.known_source(result.host) and not again:

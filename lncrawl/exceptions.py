@@ -7,7 +7,13 @@ from requests.exceptions import RequestException
 # renamed the class to `Aborted` in 1.0, and chasing that through ~45 raise/except
 # sites would churn every job handler for no behavioural change.
 from scraper.browser import RenderError, SolveError
-from scraper.exceptions import Aborted as AbortedException, Blocked, Poisoned
+from scraper.exceptions import (
+    Aborted as AbortedException,
+    Blocked,
+    MissingDependency,
+    Poisoned,
+    TierUnavailable,
+)
 
 if TYPE_CHECKING:
     # The errors of the services. Their module imports this one, so they are
@@ -50,6 +56,8 @@ ScraperErrorGroup = (
     Poisoned,
     RenderError,
     SolveError,
+    TierUnavailable,
+    MissingDependency,
     RequestException,
     UnidentifiedImageError,
 )

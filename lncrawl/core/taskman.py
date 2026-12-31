@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Generator, Iterable
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
+import re
 from threading import Event, Semaphore, Thread
 from typing import Any, TypeVar
 
@@ -12,6 +13,14 @@ from ..context import ctx
 T = TypeVar("T")
 
 _resolver = Semaphore(1)
+
+
+def _in_a_line(error: Exception) -> str:
+    """What to say of *error* while others still run, without the address that it is about."""
+    from .diagnosis import explain
+
+    said = explain(error).partition("\n")[0]
+    return re.sub(r":? https?://\S+$", "", said) or repr(error)
 
 
 class TaskManager:
@@ -211,9 +220,10 @@ class TaskManager:
                     raise
                 except Exception as e:
                     # Once each, or a book with hundreds of locked chapters buries the rest.
-                    if repr(e) not in reported:
-                        reported.add(repr(e))
-                        bar.write(repr(e))
+                    reason = _in_a_line(e)
+                    if reason not in reported:
+                        reported.add(reason)
+                        bar.write(reason)
                     yield None
                 finally:
                     bar.update()

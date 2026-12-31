@@ -21,6 +21,7 @@ from scraper import Aborted, extract_host, pick_chromium, sign_in
 from scraper.browser import has_display
 
 from ..context import ctx
+from ..core.diagnosis import explain
 from ..core.spec import BrowserLoginPage, SpecCrawler
 from ..exceptions import ServerErrors
 from ..server.models import BrowserLogin, LoginData
@@ -159,7 +160,7 @@ class BrowserLoginService:
             return
         except Exception as e:
             logger.error(f"Could not sign in to {attempt.host}: {e}", exc_info=True)
-            error = str(getattr(e, "detail", "") or e) or "The browser could not be used"
+            error = explain(e, advise=ctx.scraper.advice) or str(e) or "The browser failed"
         with self._lock:
             if attempt.status == "waiting":
                 attempt.error = error

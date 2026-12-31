@@ -23,14 +23,14 @@ def full_traceback(error: BaseException) -> str:
 def unexpected_message(error: BaseException, kind: str | None = None) -> str:
     """A plain-language line for a failure nothing anticipated.
 
-    Says outright that this is not the site refusing us, because the two want different
-    responses from whoever reads it and look identical from a failed job.
+    Says whose fault it is, because a site that refuses wants another response from whoever
+    reads it and looks identical from a failed job.
     """
     what = f"{kind} job" if kind else "job"
     detail = str(error).strip()
     head = (
-        f"An unexpected error stopped this {what}."
-        " This is a fault in the app or in this source rather than the site refusing us."
+        f"An unexpected error stopped this {what}. The fault is in lncrawl or, where a site was"
+        " read, in its source. Please report it."
     )
     name = type(error).__name__
     return f"{head}\n{name}: {detail}" if detail else f"{head}\n{name}"

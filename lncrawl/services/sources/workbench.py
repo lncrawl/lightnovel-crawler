@@ -18,6 +18,7 @@ from scraper import extract_base
 import yaml
 
 from ...context import ctx
+from ...core.diagnosis import explain
 from ...exceptions import ServerErrors
 from ...server.models import (
     PageDigest,
@@ -71,10 +72,8 @@ def _read_page(url: str, render: bool, *, again: bool) -> Any:
     return Document.from_html(kept[1], url=kept[0])
 
 
-def _reason(error: Exception, url: str) -> str:
-    from sourcelib.net.scraper import describe_failure  # type: ignore[import-not-found]
-
-    return "; ".join(describe_failure(error, url))
+def _reason(error: Exception) -> str:
+    return explain(error, advise=ctx.scraper.advice) or str(error) or type(error).__name__
 
 
 def describe_page(url: str, render: bool = False) -> PageDigest:
@@ -85,7 +84,7 @@ def describe_page(url: str, render: bool = False) -> PageDigest:
         digest = explain(_read_page(url, render, again=True))
     except Exception as e:
         logger.info(f"Could not describe {url}: {e!r}")
-        return PageDigest(url=url, error=_reason(e, url))
+        return PageDigest(url=url, error=_reason(e))
     return PageDigest.model_validate(digest.to_dict())
 
 
@@ -94,7 +93,7 @@ def select_on_page(url: str, selector: str, attr: str = "", render: bool = False
     try:
         document = _read_page(url, render, again=False)
     except Exception as e:
-        return PageMatches(error=_reason(e, url))
+        return PageMatches(error=_reason(e))
     try:
         found = document.node.select(selector)
     except Exception as e:

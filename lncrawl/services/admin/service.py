@@ -1,4 +1,5 @@
 from ...context import ctx
+from ...core.diagnosis import explain
 from ...exceptions import ScraperErrorGroup, ServerErrors
 from ...server.models import ConfigUpdateRequest, SourceRelease
 from .config import list_config_sections, update_config
@@ -32,5 +33,5 @@ class AdminService:
         try:
             ctx.sources.refresh()
         except (ValueError, *ScraperErrorGroup) as e:
-            raise ServerErrors.source_not_updated.with_extra(e) from e
+            raise ServerErrors.source_not_updated.with_extra(explain(e) or e) from e
         return ctx.sources.release

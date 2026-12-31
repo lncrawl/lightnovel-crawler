@@ -1,4 +1,5 @@
 from ....context import ctx
+from ....core.diagnosis import explain
 from ....enums import JobType
 from ....exceptions import LNException
 from ._base import AbortedException, BatchHandler
@@ -32,4 +33,4 @@ class NovelBatchHandler(BatchHandler):
                 ctx.jobs.fetch_novel(self.user, url, parent_id=self.job.id, full=full)
             except LNException as e:
                 # Failing here would cancel the other novels, for one whose site is turned off.
-                ctx.jobs.refuse_novel(self.user, url, str(e), parent_id=self.job.id, full=full)
+                ctx.jobs.refuse_novel(self.user, url, explain(e), parent_id=self.job.id, full=full)

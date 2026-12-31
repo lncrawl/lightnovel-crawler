@@ -5,6 +5,7 @@ import logging
 from urllib.parse import quote, unquote, urljoin, urlparse
 
 from scraper import Scraper
+from scraper.browser import SolveError
 from scraper.exceptions import Blocked, NotPublic
 from starlette.datastructures import MutableHeaders
 from starlette.requests import Request
@@ -102,8 +103,8 @@ class BrowserNavigation:
         try:
             try:
                 resp = scraper.fetch(request.method, path, data=body or None)
-            except Blocked as e:
-                # The escalating path is out of options. Re-send once with the visitor's
+            except (Blocked, SolveError) as e:
+                # The escalating path is out of options, or its browser is. Re-send once with the visitor's
                 # own headers and cookies and no redirect following — their session may
                 # carry a clearance this process has no way to earn.
                 logger.warning(f"{path}: {e!r}")
