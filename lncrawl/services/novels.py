@@ -41,7 +41,17 @@ class NovelService:
             conditions: list[Any] = []
 
             if domain:
-                conditions.append(sq.col(Novel.url).ilike(f"%{domain}%"))
+                # Match the stored host exactly (or a subdomain of it), so
+                # filtering by webnovel.com does not also list novels from
+                # freewebnovel.com the way a substring match on the URL did.
+                host = domain.strip().lower().removeprefix("www.").rstrip(".")
+                if host:
+                    conditions.append(
+                        sq.or_(
+                            sq.col(Novel.domain) == host,
+                            sq.col(Novel.domain).endswith(f".{host}", autoescape=True),
+                        )
+                    )
 
             if search:
                 conditions.append(
