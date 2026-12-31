@@ -74,7 +74,7 @@ def clean_body(body: str) -> str:
     """Normalise a GitHub release body into changelog section content.
 
     - drops the redundant "## What's Changed" wrapper heading
-    - removes the auto-generated "New Contributors" and "Full Changelog" footer
+    - removes the auto-generated "Contributors" and "Full Changelog" footer
     - demotes stray level-1/level-2 headings to level-3 so version headers
       (level-2) stay the document's section markers
     """
@@ -84,7 +84,7 @@ def clean_body(body: str) -> str:
     text = body.replace("\r\n", "\n").strip()
 
     # Drop everything from the auto-generated footer onward.
-    text = re.split(r"^#+\s*New Contributors\b", text, maxsplit=1, flags=re.M)[0]
+    text = re.split(r"^#+\s*(?:New )?Contributors\b", text, maxsplit=1, flags=re.M)[0]
     text = re.split(r"^\*\*Full Changelog\*\*", text, maxsplit=1, flags=re.M)[0]
 
     src = text.split("\n")

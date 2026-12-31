@@ -41,18 +41,38 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: 🏷️ Extract changelog
-        id: changelog
         run: |
           version=$(head -n 1 lncrawl/VERSION)
-          body=$(awk "/^## \[$version\]/{p=1; next} /^## \[/{if(p) exit} p" CHANGELOG.md)
-          echo "body<<EOF" >> "$GITHUB_OUTPUT"
-          echo "$body" >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
+          awk "/^## \[$version\]/{p=1; next} /^## \[/{if(p) exit} p" CHANGELOG.md > notes.md
+
+      # GitHub lists the pull requests since the last release, one on a line.
+      # Here each person gets one line with all of theirs.
+      - name: 🙌 Add contributors
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="$GITHUB_REF_NAME" --jq .body > generated.md
+          awk '
+            /^\* .* by @[^ ]+ in https:/ {
+              who = $(NF - 2)
+              if (who ~ /\[bot\]$/) next
+              if (!(who in pulls)) people[++count] = who
+              pulls[who] = pulls[who] (pulls[who] ? ", " : "") $NF
+            }
+            /^\*\*Full Changelog\*\*/ { link = $0 }
+            END {
+              if (count) print "## Contributors"
+              for (i = 1; i <= count; i++) print "* " people[i] " in " pulls[people[i]]
+              print "\n" link
+            }
+          ' generated.md >> notes.md
+          cat notes.md
 
       - name: 🚀 Create draft release
         uses: ncipollo/release-action@v1
         with:
-          body: ${{ steps.changelog.outputs.body }}
+          bodyFile: notes.md
           draft: true
           allowUpdates: true
           token: ${{ secrets.GITHUB_TOKEN }}
