@@ -33,11 +33,11 @@ def search(
         help="Maximum number of results to return",
     ),
     timeout: float = typer.Option(
-        30,
+        120,
         "-t",
         "--timeout",
         min=1,
-        help="Seconds to wait for the search",
+        help="Seconds to wait for the search; a single request waits at most 30",
     ),
     query: str | None = typer.Argument(
         None,

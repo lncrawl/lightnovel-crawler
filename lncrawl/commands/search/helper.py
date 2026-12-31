@@ -117,7 +117,8 @@ def search_job(source: "SourceItem", query: str, signal: Event, timeout: float):
     from ...core import SearchResult
 
     url = source.url
-    crawler = ctx.sources.init_crawler(url, timeout=timeout, probe=True)
+    # A stalled request holds a worker, and the exit, for as long as its own timeout.
+    crawler = ctx.sources.init_crawler(url, timeout=min(timeout, 30), probe=True)
     original_signal = crawler.scraper.signal
     crawler.scraper.signal = signal
     try:
