@@ -43,6 +43,12 @@ class __AppContext__:
         return SourceHealth()
 
     @cached_property
+    def pauses(self):
+        from .services.pauses import SourcePauses
+
+        return SourcePauses()
+
+    @cached_property
     def logger(self):
         from .services.logger import Logger
 
@@ -157,6 +163,12 @@ class __AppContext__:
         return ArtifactService()
 
     @cached_property
+    def storage(self):
+        from .services.storage import StorageService
+
+        return StorageService()
+
+    @cached_property
     def jobs(self):
         from .services.jobs.service import JobService
 
@@ -222,6 +234,12 @@ class __AppContext__:
 
         return JobNotificationService()
 
+    @cached_property
+    def updates(self):
+        from .services.updates import UpdateService
+
+        return UpdateService()
+
     # ------------------------------------------------------------
     # Context management
     # ------------------------------------------------------------
@@ -231,6 +249,8 @@ class __AppContext__:
 
     def destroy(self):
         self.__ready = False
+        if "updates" in self.__dict__:
+            self.updates.cancel()
         if "scheduler" in self.__dict__:
             self.scheduler.stop()
         if "sponsors" in self.__dict__:

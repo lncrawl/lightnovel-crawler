@@ -72,6 +72,10 @@ each other the same way).
   `destroy()` guard if it holds threads/connections/files; add a `setup()` call only for
   boot-time initialization; server-start background work goes in the FastAPI lifespan
   instead.
+- **Work that goes through many files runs in a process of its own**, with `run_apart`
+  ([utils/folder_worker.py](lncrawl/utils/folder_worker.py)). In a thread each file waits for the
+  crawls to hand Python's lock back, 5 to 16 ms instead of microseconds. Delete a folder with
+  `ctx.files.remove_folders`, not `shutil.rmtree`. That module imports only the standard library.
 - Notable services: **`ctx.tier`** (`AccessManager`, [services/access.py](lncrawl/services/access.py))
   — every quota/permission check goes through `ctx.tier.<check>(user)`; limits are per-tier
   class dicts where `None` means unlimited. A user has the higher of `tier`, which an
@@ -119,12 +123,16 @@ each other the same way).
   `receive` and `AppWindow._tell` have to agree on the keys. Its server answers only its own pages
   (`middleware.py` in that folder) and does not take the default admin password. A plain
   `lncrawl server` does both, which is accepted: see [SECURITY.md](SECURITY.md).
+  **`ctx.updates`** ([services/updates.py](lncrawl/services/updates.py)) tells its window of a new
+  release, and does nothing until the launcher calls `attach`. The installer replaces the files the
+  app runs from, so the launcher starts it only once the window is closed.
 
 ### Job scheduler
 
 [lncrawl/services/scheduler/](lncrawl/services/scheduler/) — `JobScheduler` spawns daemon
-worker threads: general job runners, a dedicated artifact-only worker, a `Scrubber` cleanup
-loop, and a stale-job reset loop. `JobRunner._claim_next()` does find-and-claim under a
+worker threads: general job runners, a dedicated artifact-only worker, and a stale-job reset
+loop. Old records are deleted only when an administrator starts the cleanup on the Storage page
+(`services/scrubber.py`). `JobRunner._claim_next()` does find-and-claim under a
 module-level `EventLock` (fairness: free users take turns, of the same priority the oldest job
 goes first, and a source domain never runs more than its `max_jobs()`);
 `run_job()` executes outside the lock, dispatching to the first matching handler in
@@ -152,7 +160,9 @@ its structure when none reads it. Neither is ever registered as a source.
 **New sources are not written here.** They are definitions in `lncrawl/sources`, and the skills for
 adding and fixing them are in that repository (`make setup` clones it to `../sources`). Its `disabled/`
 folder also records the sites that are turned off and why, which `load_disabled` reads. **A rebuilt
-site needs a parser fix instead.**
+site needs a parser fix instead.** An administrator can turn off a source for one server: `Sources.disable`
+keeps that in `local_edits/disabled.json`, which `_load_tiers` applies last. Such an item has
+`disabled_here`, and stays editable: look it up with `known_source`, not in `sources`.
 
 `spec_sync.py` keeps the latest release of that repository in `APP_DIR/sources-v2` and `spec_tier.py`
 turns each file into a `Crawler`. A check asks for `VERSION`, the tag of the release, and a new one is

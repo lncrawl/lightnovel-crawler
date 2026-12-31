@@ -71,9 +71,10 @@ def refuse_early(content: str) -> list[SourceProblem]:
     try:
         for token in yaml.scan(content):
             if isinstance(token, yaml.AliasToken):
+                mark = token.start_mark
                 return [
                     SourceProblem(
-                        line=token.start_mark.line + 1,
+                        line=mark.line + 1 if mark else None,
                         message="YAML aliases are not supported here",
                     )
                 ]
@@ -164,11 +165,11 @@ def _repository_class() -> Any:
         def raw(self, path: Path, text: str | None = None) -> dict:
             if text is None:
                 text = Path(path).read_text(encoding="utf-8")
-            merged = parse_yaml(text)
+            lineage: list[dict] = [parse_yaml(text)]
             chain = [str(path)]
             seen = {_name_of(Path(path))}
-            while merged.get("extends"):
-                reference = merged["extends"]
+            while lineage[-1].get("extends"):
+                reference = lineage[-1]["extends"]
                 name, parent = self._parent(reference)
                 if name in seen:
                     raise ResolveError(f"extends forms a cycle: {' -> '.join(chain)} -> {name}")
@@ -179,8 +180,14 @@ def _repository_class() -> Any:
                         f"extends chain deeper than {MAX_DEPTH}: {' -> '.join(chain)}"
                     )
                 self.used.add(name)
-                child = {k: v for k, v in merged.items() if k != "extends"}
-                merged = merge(parent, child)  # makes a new one, and leaves the parent alone
+                lineage.append(parent)
+
+            # From the root down. Merging upward from the child spends a null on the nearest base
+            # that sets the key, and the value of the one above it comes back.
+            merged = lineage.pop()
+            while lineage:
+                child = {k: v for k, v in lineage.pop().items() if k != "extends"}
+                merged = merge(merged, child)  # makes a new one, and leaves the parent alone
             return merged
 
     return LocalRepository

@@ -1,18 +1,13 @@
 from collections.abc import Iterator
 from contextlib import contextmanager, suppress
-import logging
 import os
 from pathlib import Path
-import shlex
 import shutil
-import subprocess
 import tempfile
 
 from slugify import slugify
 
-from .platforms import NO_WINDOW, Platform
-
-logger = logging.getLogger(__name__)
+from .platforms import Platform
 
 
 @contextmanager
@@ -72,39 +67,6 @@ def format_size(num_bytes: int, decimals: int = 1, suffix: str = "B") -> str:
     return f"{size:.{decimals}f} Y{suffix}"
 
 
-def folder_size(folder: str | Path) -> int:
-    """
-    Return the total size of a folder in bytes.
-
-    Uses PowerShell on Windows or `du` on POSIX for speed.
-    Falls back to a Python directory walk if the system command fails.
-    Returns 0 if the folder does not exist or no files are readable.
-    """
-    try:
-        if Platform.windows:
-            cmd = [
-                "powershell",
-                "-NoProfile",
-                "-Command",
-                f"(Get-ChildItem -LiteralPath '{folder}' -Recurse -Force -File | Measure-Object Length -Sum).Sum",
-            ]
-            out = subprocess.check_output(cmd, text=True, **NO_WINDOW).strip()
-            return int(out) if out else 0
-        elif Platform.posix:
-            cmd = shlex.split(f'du -s -B1 "{folder}"')
-            out = subprocess.check_output(cmd, text=True).strip()
-            return int(out.split()[0]) if out else 0
-    except Exception:
-        logger.warning("System command failed, falling back to Python scan", exc_info=True)
-
-    # Python fallback
-    try:
-        return sum(f.stat().st_size for f in Path(folder).rglob("*") if f.is_file())
-    except Exception:
-        logger.error("Failed to calculate folder size in Python fallback", exc_info=True)
-        return 0
-
-
 # Windows reserved device names
 _WINDOWS_RESERVED = {
     "CON",
@@ -117,20 +79,17 @@ _WINDOWS_RESERVED = {
 
 
 def safe_filename(name: str) -> str:
-    name = (
-        slugify(
-            name,
-            max_length=255,
-            separator=" ",
-            # Windows forbidden: < > : " / \ | ? *
-            # URL reserved/special: # % & ; = @ ^ ` { } !
-            # Control chars: \x00-\x1F (C0) and \x7F (DEL)
-            regex_pattern=r'[<>:"/\\|?*#%&+;=@^`{}!\x00-\x1F\x7F]',
-        )
-        .strip(" .")
-        .strip("-")
-        or "untitled"
+    name = slugify(
+        name,
+        max_length=255,
+        separator=" ",
+        # Windows forbidden: < > : " / \ | ? *
+        # URL reserved/special: # % & ; = @ ^ ` { } !
+        # Control chars: \x00-\x1F (C0) and \x7F (DEL)
+        regex_pattern=r'[<>:"/\\|?*#%&+;=@^`{}!\x00-\x1F\x7F]',
     )
+    # A removed character leaves a space beside the ones around it: "Re: Zero" has two by now.
+    name = " ".join(name.split()).strip(" .").strip("-") or "untitled"
     if name.upper() in _WINDOWS_RESERVED:
         name = f"_{name}"
     return name or "untitled"

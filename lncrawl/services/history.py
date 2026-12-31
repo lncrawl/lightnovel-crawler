@@ -163,6 +163,29 @@ class ReadHistoryService:
         """Mark a chapter and all chapters after it as unread. Returns how many were read."""
         return self._change(user_id, chapter_id, lambda read, serial, _: cut_ranges(read, serial))
 
+    def remove_novel(self, user_id: str, novel_id: str) -> bool:
+        """Forget what a user has read of a novel. False if there was nothing."""
+        with ctx.db.session() as sess:
+            result = sess.exec(
+                sq.delete(ReadProgress).where(
+                    sq.col(ReadProgress.user_id) == user_id,
+                    sq.col(ReadProgress.novel_id) == novel_id,
+                )
+            )
+            sess.commit()
+            return result.rowcount > 0
+
+    def clear(self, user_id: str) -> int:
+        """Forget everything a user has read. Returns the number of novels."""
+        with ctx.db.session() as sess:
+            result = sess.exec(
+                sq.delete(ReadProgress).where(
+                    sq.col(ReadProgress.user_id) == user_id,
+                )
+            )
+            sess.commit()
+            return result.rowcount
+
     def _change(
         self,
         user_id: str,
@@ -264,6 +287,12 @@ class ReadHistoryService:
                 last_serial = moves.get(item.last_serial, item.last_serial)
                 item.sqlmodel_update(_columns(new, last_serial))
                 sess.add(item)
+
+    def over_total(self) -> int:
+        """How many novels are remembered beyond the total the server keeps."""
+        with ctx.db.session() as sess:
+            total = sess.exec(sq.select(sq.func.count()).select_from(ReadProgress)).one()
+        return max(0, total - _MAX_TOTAL)
 
     def prune_total(self) -> int:
         """Forget the novels read longest ago, beyond the total the server keeps."""

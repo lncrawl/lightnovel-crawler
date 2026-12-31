@@ -1,5 +1,4 @@
 import builtins
-import shutil
 from typing import Any
 
 import sqlmodel as sq
@@ -219,8 +218,7 @@ class NovelService:
     def delete(self, novel_id: str, language: LanguageCode | None = None) -> bool:
         if language:
             return self.delete_translation(novel_id, language)
-        novel_dir = ctx.files.resolve(f"novels/{novel_id}")
-        shutil.rmtree(novel_dir, True)
+        ctx.files.remove_folders(ctx.files.resolve(f"novels/{novel_id}"))
         with ctx.db.session() as sess:
             novel = sess.get(Novel, novel_id)
             if not novel:

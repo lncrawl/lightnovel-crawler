@@ -958,32 +958,6 @@ class SchedulerConfig(_Section):
     def runner_reset_interval(self, v: int) -> None:
         self._set("runner_reset_interval", v)
 
-    @property
-    def disk_size_limit(self) -> int:
-        """Disk Size Limit.
-
-        Most space for downloaded novels, in bytes. `0` means no limit. Default: `0`.
-        """
-        mb = self._get("disk_size_limit_mb", 0)
-        return mb * 1024 * 1024
-
-    @disk_size_limit.setter
-    def disk_size_limit(self, bytes_val: int) -> None:
-        mb = None if bytes_val is None else bytes_val // (1024 * 1024)
-        self._set("disk_size_limit_mb", mb)
-
-    @property
-    def scrubber_cooldown(self) -> int:
-        """Scrubber Cooldown.
-
-        Seconds between two cleanups. Default: `1800`.
-        """
-        return self._get("cleaner_cooldown", 30 * 60)
-
-    @scrubber_cooldown.setter
-    def scrubber_cooldown(self, v: int) -> None:
-        self._set("cleaner_cooldown", v)
-
 
 # ------------------------------------------------------------------ #
 #                           Server Section                           #

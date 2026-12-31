@@ -61,6 +61,9 @@ make push-tag                 # tags v$(VERSION) and pushes → fires release.ym
   writes the spec file and adds the second one to it, since PyInstaller's command line makes
   one program only. The installer's shortcuts point to `lncrawlw.exe`. The wheel has the same
   pair, as a script and a GUI script.
+- The desktop app looks for its update in the latest release, by the names `lncrawl.exe`,
+  `lncrawl.dmg`, `lncrawl-mac` and `lncrawl-linux` (`_asset_name` in `services/updates.py`). Apps
+  that are out there go on looking for these, so **don't rename them**. The tag has to be `vX.Y.Z`.
 - Inno Setup (`installer/installer.iss`): the **AppId GUID must never change** — it identifies
   the app for upgrades/uninstalls. Install is per-user (`PrivilegesRequired=lowest`). The
   doubled `{{` in the AppId is Inno's escape for a literal brace — don't "fix" it.

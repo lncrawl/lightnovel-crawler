@@ -86,9 +86,9 @@ def keep_signed_in(response: Response, bearer: HTTPAuthorizationCredentials | No
         response.headers["X-Refresh-Token"] = renewed
 
 
-def ensure_admin(
-    user: User = Security(ensure_user, scopes=[UserRole.ADMIN]),
-) -> User:
+def ensure_admin(user: User = Security(ensure_user)) -> User:
+    # Not by a scope of the token: that is the role at sign-in, so a user who was made
+    # an administrator since then would be refused until the token is renewed.
     if user.role != UserRole.ADMIN:
         raise ServerErrors.forbidden
     return user

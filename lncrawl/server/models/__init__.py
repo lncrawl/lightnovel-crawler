@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from .activity import UserActivityStats
     from .announcement import AnnouncementCreateRequest, AnnouncementUpdateRequest
+    from .artifact import FormatAccess
     from .config import ConfigProperty, ConfigSection, ConfigUpdateRequest
     from .crawler import (
         BrowserLogin,
@@ -29,7 +30,11 @@ if TYPE_CHECKING:
         FetchMissingChaptersRequest,
         FetchNovelsRequest,
         FetchVolumesRequest,
+        JobBulkRequest,
+        JobPriorityRequest,
         MakeArtifactsRequest,
+        QueueGroup,
+        QueueStatus,
         SearchSourceRequest,
         TranslateChaptersRequest,
         TranslateNovelsRequest,
@@ -53,8 +58,11 @@ if TYPE_CHECKING:
         SourceBase,
         SourceContent,
         SourceDiagnosis,
+        SourceDisableRequest,
         SourceDraft,
         SourceDraftRequest,
+        SourceFailure,
+        SourceHealthItem,
         SourceItem,
         SourceProblem,
         SourceRelease,
@@ -70,6 +78,17 @@ if TYPE_CHECKING:
         SponsorInfo,
         SponsorStep,
     )
+    from .storage import (
+        CleanupKey,
+        StorageCleanup,
+        StorageCleanupRun,
+        StorageMeasure,
+        StorageNovel,
+        StorageOverview,
+        StorageProgress,
+        StorageUser,
+    )
+    from .update import AppUpdate
     from .user import (
         CreateRequest,
         ForgotPasswordRequest,
@@ -91,6 +110,8 @@ __all__ = [
     # announcement
     "AnnouncementCreateRequest",
     "AnnouncementUpdateRequest",
+    # artifact
+    "FormatAccess",
     # app config
     "ConfigProperty",
     "ConfigSection",
@@ -112,8 +133,11 @@ __all__ = [
     "SourceBase",
     "SourceContent",
     "SourceDiagnosis",
+    "SourceDisableRequest",
     "SourceDraft",
     "SourceDraftRequest",
+    "SourceFailure",
+    "SourceHealthItem",
     "SourceItem",
     "SourceProblem",
     "SourceRelease",
@@ -135,6 +159,10 @@ __all__ = [
     "FetchImagesRequest",
     "FetchMissingChaptersRequest",
     "FetchLatestRequest",
+    "JobBulkRequest",
+    "JobPriorityRequest",
+    "QueueGroup",
+    "QueueStatus",
     "MakeArtifactsRequest",
     "TranslateNovelsRequest",
     "TranslateVolumesRequest",
@@ -170,6 +198,17 @@ __all__ = [
     # history
     "ContinueReadingResponse",
     "ReadHistoryNovel",
+    # storage
+    "CleanupKey",
+    "StorageCleanup",
+    "StorageCleanupRun",
+    "StorageMeasure",
+    "StorageNovel",
+    "StorageOverview",
+    "StorageProgress",
+    "StorageUser",
+    # update
+    "AppUpdate",
 ]
 
 # name -> submodule holding it (relative to this package)
@@ -177,6 +216,7 @@ _LAZY: dict[str, str] = {
     "UserActivityStats": ".activity",
     "AnnouncementCreateRequest": ".announcement",
     "AnnouncementUpdateRequest": ".announcement",
+    "FormatAccess": ".artifact",
     "ConfigProperty": ".config",
     "ConfigSection": ".config",
     "ConfigUpdateRequest": ".config",
@@ -196,7 +236,11 @@ _LAZY: dict[str, str] = {
     "FetchMissingChaptersRequest": ".job",
     "FetchNovelsRequest": ".job",
     "FetchVolumesRequest": ".job",
+    "JobBulkRequest": ".job",
+    "JobPriorityRequest": ".job",
     "MakeArtifactsRequest": ".job",
+    "QueueGroup": ".job",
+    "QueueStatus": ".job",
     "SearchSourceRequest": ".job",
     "TranslateChaptersRequest": ".job",
     "TranslateNovelsRequest": ".job",
@@ -224,8 +268,11 @@ _LAZY: dict[str, str] = {
     "SourceBase": ".sources",
     "SourceContent": ".sources",
     "SourceDiagnosis": ".sources",
+    "SourceDisableRequest": ".sources",
     "SourceDraft": ".sources",
     "SourceDraftRequest": ".sources",
+    "SourceFailure": ".sources",
+    "SourceHealthItem": ".sources",
     "SourceItem": ".sources",
     "SourceProblem": ".sources",
     "SourceRelease": ".sources",
@@ -234,6 +281,15 @@ _LAZY: dict[str, str] = {
     "GithubSignIn": ".sponsor",
     "SponsorInfo": ".sponsor",
     "SponsorStep": ".sponsor",
+    "CleanupKey": ".storage",
+    "StorageCleanup": ".storage",
+    "StorageCleanupRun": ".storage",
+    "StorageMeasure": ".storage",
+    "StorageNovel": ".storage",
+    "StorageOverview": ".storage",
+    "StorageProgress": ".storage",
+    "StorageUser": ".storage",
+    "AppUpdate": ".update",
     "CreateRequest": ".user",
     "ForgotPasswordRequest": ".user",
     "LoginRequest": ".user",

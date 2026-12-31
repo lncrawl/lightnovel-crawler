@@ -39,6 +39,9 @@ LAUNCH_GRACE = 3.0
 # them within a moment, and the address in the last one signs in.
 FORGET_AFTER = 10.0
 
+# How long the browser gets to close its window by itself.
+QUIT_TIMEOUT = 5.0
+
 # A folder of a page this old was left behind by a start that was killed. One in use is
 # needed only until its server is up.
 STALE_AFTER = 300.0
@@ -171,6 +174,21 @@ class AppWindow:
             self._proc.wait(FORGET_AFTER)
         shutil.rmtree(self._folder, ignore_errors=True)
         self._proc.wait()
+
+    def quit(self) -> None:
+        """Close the window as its user would, from another thread than the one that waits.
+
+        Killing the browser, as close does, can lose what the page has just saved, and the
+        next window would offer to restore the last one.
+        """
+        if sys.platform == "win32":
+            from ...utils.taskbar import close_windows
+
+            close_windows(self._proc.pid)
+        with suppress(subprocess.TimeoutExpired):
+            self._proc.wait(QUIT_TIMEOUT)
+            return
+        self._proc.terminate()
 
     def close(self) -> None:
         self._closed.set()

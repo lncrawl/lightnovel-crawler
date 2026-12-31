@@ -6,6 +6,7 @@ from threading import Event
 import time
 
 from ...assets.version import get_version
+from ...context import ctx
 from ...utils.sockets import free_port
 from . import console
 from .logs import StartupLog
@@ -133,6 +134,7 @@ def _show_failure(window: AppWindow | None, log: StartupLog, error: Exception) -
 
 def _show_in_window(window: AppWindow, url: str, manage_console: bool) -> None:
     """Send the window to the app, and block until it is closed."""
+    ctx.updates.attach(window.quit)
     window.go(url)
     window.confirm_opened()
 
@@ -145,10 +147,16 @@ def _show_in_window(window: AppWindow, url: str, manage_console: bool) -> None:
         console.status("Keep this window open. Closing it stops the server.")
 
     window.wait_closed()
+    try:
+        ctx.updates.run_installer()
+    except OSError as e:
+        logger.exception("Could not start the installer")
+        console.dialog(f"The installer of the new version could not start.\n\n{e}", "Close")
 
 
 def _show_in_system_browser(url: str) -> None:
     """Open the app in the default browser, and block until the user stops the server."""
+    ctx.updates.attach(None)  # there is no window of ours to close for an installer
     console.restore_console()
     console.line()
     console.status("Opening in your default web browser:")

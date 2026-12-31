@@ -14,10 +14,9 @@ def recover_empty_chapters(
 ):
     """Find chapters stored with an empty body and let them be fetched again.
 
-    The background scrubber does this on its own for chapters stored before empty bodies
-    were detected at all. This command reports what it would touch before touching it,
-    and can reach the ones the scrubber leaves alone: chapters given up on after their
-    retries ran out, which are worth another attempt once the source itself is fixed.
+    These were stored before empty bodies were detected at all. This command reports what
+    it would touch before touching it, and can also reach the chapters given up on after
+    their retries ran out, which are worth another attempt once the source itself is fixed.
     """
     ctx.setup(sync_remote_index=False)
 

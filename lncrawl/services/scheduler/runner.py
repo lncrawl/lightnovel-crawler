@@ -27,6 +27,9 @@ _queue: dict[str, _Claim] = {}
 # out, and the others need not ask the database again.
 _idle_until: dict[bool, float] = {}
 
+# Set while no runner may take a job. What a runner holds already runs to its end.
+_paused = Event()
+
 
 def _release(job_id: str) -> None:
     """Release a claimed job from the queue. Caller must hold _lock."""
@@ -64,6 +67,8 @@ class JobRunner:
     def _claim_next(signal: Event, artifact: bool) -> tuple[Job, Event] | None:
         with _lock.using(signal):
             while not signal.is_set():
+                if _paused.is_set():
+                    return None
                 if time.monotonic() < _idle_until.get(artifact, 0):
                     return None
 
@@ -75,6 +80,7 @@ class JobRunner:
                     held_ids=_queue.keys(),
                     busy_users={c.user_id for c in _queue.values()},
                     busy_domains=JobRunner._saturated_domains(),
+                    paused_domains=ctx.pauses.worth_waiting(),
                 )
                 if not job:
                     _idle_until[artifact] = time.monotonic() + ctx.config.scheduler.runner_cooldown
@@ -118,6 +124,26 @@ class JobRunner:
                 sess.commit()
         except Exception:
             logger.error(f"Failed to mark job {job_id} as failed", exc_info=True)
+
+    @staticmethod
+    def pause(paused: bool) -> None:
+        """Stop the runners from taking jobs, or let them again."""
+        with _lock:
+            if paused:
+                _paused.set()
+            else:
+                _paused.clear()
+                _idle_until.clear()
+
+    @staticmethod
+    def is_paused() -> bool:
+        return _paused.is_set()
+
+    @staticmethod
+    def held() -> int:
+        """How many jobs the runners hold right now."""
+        with _lock:
+            return len(_queue)
 
     @staticmethod
     def cancel(job_id: str, cancel_children: bool = True):

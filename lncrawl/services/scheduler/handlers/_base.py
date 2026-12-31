@@ -1,13 +1,14 @@
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 from functools import cached_property
+import math
 from threading import Event
 from typing import Any
 
-from scraper import failure_kind
+from scraper import extract_host, failure_kind
 
 from ....context import ctx
-from ....core.diagnosis import describe, diagnosis_extra
+from ....core.diagnosis import describe, diagnosis_extra, over_limit
 from ....dao import Job, JobStatus
 from ....exceptions import AbortedException, LNException, ScraperErrorGroup
 from ....utils.error_tools import full_traceback, unexpected_message
@@ -95,7 +96,7 @@ class BaseHandler(ABC):
     def _set_failure(
         self,
         error: str = "",
-        err_source: Exception | None = None,
+        err_source: BaseException | None = None,
         **extra: Any,
     ) -> bool:
         if err_source is not None:
@@ -110,22 +111,56 @@ class BaseHandler(ABC):
         return False
 
     def _guarded(self, on_success: Callable[[], bool]) -> bool:
+        if ctx.pauses.left(self.job.domain):
+            return self._hold_off()
         try:
             self.run()
-            return on_success()
+            result = on_success()
+            if self.job.domain:
+                ctx.pauses.worked(self.job.domain)
+            return result
         except AbortedException:
             return False  # ignore error
         except HandlerException as e:
             return self._set_failure(e.message, e)
         except ScraperErrorGroup as e:
+            if limit := self._limit_behind(e):
+                return self._hold_off(limit)
             return self._set_diagnosed(e)
         except LNException as e:
             # Raised on purpose and worded for a reader, such as a chapter that needs a
             # membership, so the message is the explanation.
             return self._set_failure(str(e) or unexpected_message(e), e)
         except Exception as e:
+            if limit := self._limit_behind(e):
+                return self._hold_off(limit)
             action = self.job.type.name.lower().replace("_", " ")
             return self._set_failure(unexpected_message(e, action), e)
+
+    def _limit_behind(self, error: Exception) -> BaseException | None:
+        """The refusal of the source of this job for asking too much, not of a host of its images."""
+        domain = self.job.domain
+        limit = over_limit(error) if domain else None
+        host = extract_host(getattr(limit, "url", "") or "")
+        return limit if not host or host == domain or host.endswith(f".{domain}") else None
+
+    def _hold_off(self, error: BaseException | None = None) -> bool:
+        """Leave the job until its source may be asked again, or fail it where that is no use.
+
+        A job that is left is picked up again like one that a restart interrupted.
+        """
+        domain = self.job.domain or ""
+        if error is not None:
+            ctx.health.record(domain, "over_limit", str(error))
+            ctx.pauses.start(domain)
+        if ctx.jobs.can_wait(self.job) and domain in ctx.pauses.worth_waiting():
+            ctx.logger.debug(f"Left for later: [b]{self.job.id}[/b] | {self.job.job_title}")
+            return False
+        minutes = max(1, math.ceil(ctx.pauses.left(domain) / 60))
+        message = f"{domain} gives no more pages for now. Try again in {minutes} min."
+        if error is None:
+            return self._set_failure(message)
+        return self._set_failure(f"{message}\n{error}", error, **diagnosis_extra(error))
 
     def _set_diagnosed(self, error: Exception) -> bool:
         """Fail the job with what the retrieval concluded, not with a stack.
