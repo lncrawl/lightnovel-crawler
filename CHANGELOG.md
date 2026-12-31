@@ -49,6 +49,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A new source written on Windows is saved with the same line endings as the others.**
 - **The file name of an e-book has one space between words.** A title with a dash or a colon, such as `Re: Zero`, gave two or three.
 - **A user who is made an administrator can use the admin pages at once.** They answered `Forbidden` until the login was renewed.
+- **Canceling a request no longer counts the rest of it as failed.** One that was canceled after 10 of 100 chapters said that 90 had failed and that all were done.
+- **A canceled request is no longer shown as an error**, with advice that had nothing to do with it. A replay also starts afresh: it kept the failure details of the old request, and sent no email that the old one had sent.
 
 ## [4.17.1] - 2026-12-30
 

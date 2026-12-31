@@ -71,6 +71,26 @@ _ERROR_TEXTS = 10_000
 
 _ADDRESS = re.compile(r"https?://[^\s'\"<>)\]]+")
 
+# What a job notes in `extra` about how it went, and not about what to do. All after `traceback`
+# is from `diagnosis_extra`.
+_OUTCOME_KEYS = frozenset(
+    {
+        "email_sent",
+        "retried_as",
+        "traceback",
+        "failure_kind",
+        "failure_detail",
+        "failure_url",
+        "status_code",
+        "is_permanent",
+        "remedies",
+        "blocking_layer",
+        "blocking_layer_name",
+        "reads",
+        "stance",
+    }
+)
+
 
 class JobService:
     # -------------------------------------------------------------------------
@@ -771,11 +791,14 @@ class JobService:
     def delete(self, job_id: str) -> None:
         with ctx.db.session() as sess:
             result = sess.exec(
-                sq.select(Job.done, Job.total, Job.failed).where(Job.id == job_id)
+                sq.select(Job.is_done, Job.done, Job.total, Job.failed).where(Job.id == job_id)
             ).first()
             if not result:
                 return
-            done, total, failed = result
+            is_done, done, total, failed = result
+            if is_done:
+                # A canceled job keeps what it had done, but counts in full on the ones above it
+                done = total
 
             self._update_up(
                 sess,
@@ -839,13 +862,15 @@ class JobService:
     # -------------------------------------------------------------------------
 
     def cancel(self, job_id: str, who: str = "admin") -> None:
+        """Stop a job and everything under it. It keeps the counts it had until then.
+
+        The jobs above it count what is left as done, or they would never end. It is not counted
+        as failed anywhere: nothing went wrong with it.
+        """
         with ctx.db.session() as sess:
-            # Counts what is left as failed up the chain, and closes everything under the job
-            self._fail(
-                sess,
-                job_id,
-                reason=f"Canceled as the parent job was canceled by {who}",
-            )
+            if not self._is_over(sess, job_id):
+                pending = self._count_pending(sess, job_id)
+                self._update_up(sess, job_id, done=Job.done + pending)
             self._cancel_down(sess, job_id, True)
             self._update(
                 sess,
@@ -915,23 +940,22 @@ class JobService:
             ).all()
 
         for job, user in rows:
-            data = {
-                key: value
-                for key, value in job.extra.items()
-                # What the old request did is not what the new one has done
-                if key not in ("email_sent", "retried_as")
-            }
-            if "search_results" in data:
-                data["search_results"] = []
-            created = self._create(
-                user=user,
-                data=data,
-                type=job.type,
-                depends_on=job.depends_on,
-                unlimited=True,
-            )
+            created = self.replay(user, job, unlimited=True)
             self.update_extra(job.id, {"retried_as": created.id})
         return len(rows)
+
+    def replay(self, user: User, job: Job, *, unlimited: bool = False) -> Job:
+        """Make a request again for *user*, without what the old one noted about how it went."""
+        data = {key: value for key, value in job.extra.items() if key not in _OUTCOME_KEYS}
+        if "search_results" in data:
+            data["search_results"] = []
+        return self._create(
+            user=user,
+            data=data,
+            type=job.type,
+            depends_on=job.depends_on,
+            unlimited=unlimited,
+        )
 
     def set_priority(self, job_id: str, priority: JobPriority) -> Job:
         """Give a request and everything under it another priority."""

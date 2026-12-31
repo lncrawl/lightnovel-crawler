@@ -128,15 +128,7 @@ def replay_job(
 ) -> Job:
     job = ctx.jobs.get(job_id)
     _ensure_replay_allowed(user, job)
-    data = dict(**job.extra)
-    if job.type in (JobType.SEARCH_ALL_SOURCES, JobType.SEARCH_SOURCE):
-        data["search_results"] = []
-    return ctx.jobs._create(
-        user=user,
-        data=data,
-        type=job.type,
-        depends_on=job.depends_on,
-    )
+    return ctx.jobs.replay(user, job)
 
 
 @router.post("/create/fetch-novels", summary="Create a job to fetch multiple novels")
