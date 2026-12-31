@@ -30,7 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP, each with the limits it had.
 - **The support dialog no longer opens by itself for the Bookworm tier and above**, as these users already pay. The **Support** button still opens it.
 - **DOCX files start at the Collector tier**, as PDF files do. These two take the most CPU and memory to make. Bookworm, which was Premium, had DOCX before.
-- **`lncrawl search` waits up to 120 seconds by default**, instead of 30, so that more sources can answer. A single request still waits at most 30. The search ends as soon as all have answered, and `--timeout` changes the limit.
+- **`lncrawl search` waits up to 40 seconds by default**, instead of 30, so that more sources can answer. A single request still waits at most 30. The search ends as soon as all have answered, and `--timeout` changes the limit.
 - **Error messages are written anew.** They say what the site did, why the request ended and what could still help, with the names of the settings. The advice goes by what was tried: a site whose check the browser did not pass was said to need a browser. The terminal shows the same words.
 - **Chrome on the computer where lncrawl runs comes before the solver service.** It tries hidden first, and opens a window if a challenge needs a person. The service is used where there is no Chrome or no screen, as in the Docker image. Before, a service that was set answered every challenge.
 - **The Docker image has no browser of its own any more.** A solver service opens the sites with a browser challenge, and `compose.yml` starts one with the server. If you run only the server container, start a solver beside it as the README shows, or these sites fail. The image is about half as large.
@@ -55,7 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The file name of an e-book has one space between words.** A title with a dash or a colon, such as `Re: Zero`, gave two or three.
 - **A user who is made an administrator can use the admin pages at once.** They answered `Forbidden` until the login was renewed.
 - **`lncrawl search` lists the titles that contain the query, from the start of a word, first, with the closest one on top.** The number of sources came before it, so a novel with a similar name on more sites could hide the one asked for.
-- **`lncrawl search` sums up the sources that failed in one line** instead of printing each error between the results. `lncrawl -l search` lists them.
+- **`lncrawl search` sums up the sources that failed in one line** instead of printing each error between the results. `lncrawl -ll search` lists them.
 - **Canceling a request no longer counts the rest of it as failed.** One that was canceled after 10 of 100 chapters said that 90 had failed and that all were done.
 - **A canceled request is no longer shown as an error**, with advice that had nothing to do with it. A replay also starts afresh: it kept the failure details and the e-book of the old request, and sent no email that the old one had sent.
 
