@@ -21,8 +21,8 @@ from threading import Event, Lock, Thread
 import time
 from typing import Any
 
+from .. import profiles
 from ..assets.version import get_version
-from ..config import APP_DIR
 from ..context import ctx
 from ..exceptions import AbortedException, ServerErrors
 from ..server.models import AppUpdate
@@ -30,6 +30,7 @@ from ..server.models import AppUpdate
 logger = logging.getLogger(__name__)
 
 LATEST_RELEASE = "https://api.github.com/repos/lncrawl/lightnovel-crawler/releases/latest"
+UPGRADE_COMMAND = "pip install -U lightnovel-crawler"
 
 # How long an answer of GitHub is good for, and how soon to ask again after none. It takes 60
 # requests an hour from an address, which other programs may need too.
@@ -39,7 +40,7 @@ _RETRY_AFTER = 600.0
 # So that the page gets to show that the installer is opening
 _CLOSE_DELAY = 1.0
 
-_FOLDER = APP_DIR / "updates"
+_FOLDER = profiles.home() / "updates"
 _VERSION = re.compile(r"v?(\d+)\.(\d+)\.(\d+)")
 _DIGEST = re.compile(r"sha256:([0-9a-f]{64})")
 
@@ -59,6 +60,18 @@ def _asset_name() -> str | None:
         in_bundle = ".app/Contents/" in Path(sys.executable).as_posix()
         return "lncrawl.dmg" if in_bundle else "lncrawl-mac"
     return "lncrawl-linux"
+
+
+def download_url() -> str | None:
+    """The file of the newest release for this program, whichever release that is.
+
+    For a start that failed, when there is no `ctx` to ask GitHub with. None where the program
+    came from pip.
+    """
+    name = _asset_name()
+    if name is None:
+        return None
+    return f"https://github.com/lncrawl/lightnovel-crawler/releases/latest/download/{name}"
 
 
 class UpdateService:

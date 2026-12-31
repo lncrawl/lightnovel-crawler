@@ -7,10 +7,12 @@ server thread is still setting `ctx` up.
 The page is a copy of `assets/pages/loading.html` in a folder of its own. A page opened from
 a file can ask nothing of the app, but it can load a script from its folder. So the app
 writes its messages there as `message-1.js`, `message-2.js` and so on: what it logs while
-it starts, and at the end where to go, or that it could not start.
+it starts, and at the end where to go, or that it could not start. The way back is `ChoiceServer` in
+choices.py.
 """
 
 from contextlib import suppress
+from dataclasses import asdict
 import json
 import logging
 import os
@@ -26,7 +28,8 @@ from typing import Any
 from scraper import pick_chromium
 
 from ...assets.pages import loading_page
-from ...config import APP_DIR
+from ...profiles import home
+from .choices import Choice, ChoiceServer
 
 logger = logging.getLogger(__name__)
 
@@ -58,6 +61,7 @@ class AppWindow:
             raise FallbackException("No Chromium-based browser found")
 
         self._told = 0
+        self._choices: ChoiceServer | None = None
         self._folder = self._make_folder()
         page = self._folder / "index.html"
         shutil.copyfile(loading_page(), page)
@@ -67,7 +71,7 @@ class AppWindow:
             f"--app={page.as_uri()}",
             "--new-window",
             "--window-size=1400,1000",
-            f"--user-data-dir={APP_DIR / 'app-browser'}",
+            f"--user-data-dir={home() / 'app-browser'}",
             "--no-first-run",
             "--no-default-browser-check",
         ]
@@ -94,7 +98,7 @@ class AppWindow:
     def _make_folder() -> Path:
         # Beside the browser's own data, which it can read for sure: a browser that is boxed
         # in, as a snap is, does not see the system's folder for temporary files.
-        parent = APP_DIR / "tmp"
+        parent = home() / "tmp"
         parent.mkdir(parents=True, exist_ok=True)
         for old in parent.glob("window-*"):
             with suppress(OSError):
@@ -112,6 +116,10 @@ class AppWindow:
         if self._exited is None:
             self._exited = time.monotonic()
         return True
+
+    @property
+    def pid(self) -> int:
+        return self._proc.pid
 
     def never_opened(self) -> bool:
         """If the browser exits during the grace window, the window never opened."""
@@ -156,10 +164,66 @@ class AppWindow:
         """Send the window from its loading page to *url*."""
         self._tell(go=url)
 
-    def fail(self, reason: str) -> None:
-        """Show on the loading page that the app could not start, and why. The log stays."""
+    def starting(self) -> None:
+        """Show that the app starts, after the page showed something else."""
         with suppress(Exception):
-            self._tell(fail={"reason": reason})
+            self._tell(start=True)
+
+    def fail(self, reason: str, *, hint: str, report: bool, choices: list[Choice]) -> None:
+        """Show on the loading page that the app could not start, and why. The log stays.
+
+        With *report* the page asks to report it. `wait_choice` gives which one of the *choices*
+        was taken.
+        """
+        with suppress(Exception):
+            self._tell(
+                fail={
+                    "reason": reason,
+                    "hint": hint,
+                    "report": report,
+                    "choices": [asdict(choice) for choice in choices],
+                    "url": self._choice_url() if choices else "",
+                }
+            )
+
+    def pick(self, folders: list[Path], choices: list[Choice]) -> None:
+        """Show the profiles in *folders*, the last used first.
+
+        `wait_choice` then gives `open-0` for the first one, `remove-0` to take it off the list,
+        or the name of one of the *choices*.
+        """
+        self._tell(
+            pick={
+                "profiles": [{"name": x.name or str(x), "folder": str(x)} for x in folders],
+                "choices": [asdict(choice) for choice in choices],
+                "url": self._choice_url(),
+            }
+        )
+
+    def note(self, text: str | None) -> None:
+        """Answer a choice after which the page stays as it is, with *text* if there is one."""
+        with suppress(Exception):
+            self._tell(note=text)
+
+    # ------------------------------------------------------------------ #
+    #                        What the user chooses                        #
+    # ------------------------------------------------------------------ #
+
+    def _choice_url(self) -> str:
+        if self._choices is None:
+            self._choices = ChoiceServer()
+        return self._choices.url
+
+    def wait_choice(self) -> str | None:
+        """Block until something is chosen on the page. None once the window is closed.
+
+        The page takes no other choice until it is answered with one of the methods above.
+        """
+        while self._choices is not None and not self._is_gone():
+            choice = self._choices.take(timeout=0.2)
+            if choice is not None:
+                return choice
+        return None
 
     # ------------------------------------------------------------------ #
     #                              The end                                #
@@ -189,6 +253,8 @@ class AppWindow:
 
     def close(self) -> None:
         self._closed.set()
+        if self._choices is not None:
+            self._choices.close()
         if self._proc.poll() is None:
             self._proc.terminate()
             try:

@@ -279,5 +279,15 @@ class __AppContext__:
         self.secrets.setup_secret()
         self.sources.load(sync_remote_index, wait_for_sync)
 
+    def forget(self) -> None:
+        """Drop every service, so that a `setup` that failed can run again.
+
+        The settings are read anew too, as they may be what was put right in between.
+        """
+        self.destroy()
+        for name in list(self.__dict__):
+            if isinstance(getattr(type(self), name, None), cached_property):
+                del self.__dict__[name]
+
 
 ctx = __AppContext__()

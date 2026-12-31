@@ -76,7 +76,9 @@ def main(
     # load config
     if config:
         os.environ["LNCRAWL_CONFIG"] = str(config)
-    ctx.config.load()
+    if context.invoked_subcommand != "app":
+        # The desktop app does it once its profile is chosen, and shows what is wrong in its window
+        ctx.config.load()
 
 
 @app.command("app", help="Launches the web application.")

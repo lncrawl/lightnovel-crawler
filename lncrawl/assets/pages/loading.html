@@ -71,10 +71,15 @@
         letter-spacing: -0.01em;
       }
       #detail,
+      #hint,
       #advice {
         margin: 8px 0 0;
         color: var(--quiet);
         max-width: 60ch;
+        overflow-wrap: anywhere;
+      }
+      #hint:empty {
+        display: none;
       }
 
       /* The sign that the app is at work: a piece of the bar runs along it for as long as
@@ -168,11 +173,13 @@
         font-variant-numeric: tabular-nums;
       }
 
-      /* When the app could not start: the page stays, with the reason and the whole log. */
+      /* When the app could not start: the page stays, with the reason, what can be done about
+         it and the whole log. With several profiles it first asks for one. */
       #advice,
-      #copy {
-        display: none;
-      }
+      #ways,
+      #profiles,
+      .picking #copy,
+      .picking #progress,
       .failed #progress {
         display: none;
       }
@@ -183,12 +190,17 @@
       .failed #detail {
         color: var(--failure);
       }
-      .failed #advice {
+      .failed.report #advice {
         display: block;
       }
-      .failed #copy {
-        display: inline-block;
+      .failed #ways,
+      .picking #ways {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
         margin-top: 20px;
+      }
+      button {
         padding: 7px 14px;
         font: inherit;
         font-size: 13.5px;
@@ -198,13 +210,88 @@
         border-radius: 6px;
         cursor: pointer;
       }
-      .failed #copy:hover {
+      button:hover:enabled {
         border-color: var(--teal);
       }
-      #copy:focus-visible {
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      /* The teal of the logo is too light for white text of this size */
+      button.first {
+        background: #007a6e;
+        border-color: #007a6e;
+      }
+      button.first:hover:enabled {
+        background: #00877a;
+      }
+      button:focus-visible {
         outline: 2px solid var(--teal);
         outline-offset: 2px;
       }
+
+      /* It keeps its place, which holds the last line of the page at the bottom */
+      .picking #log {
+        visibility: hidden;
+      }
+
+      /* One row for each profile: the whole row opens it, and the cross at its end takes it
+         off the list. */
+      .picking #profiles {
+        display: block;
+        list-style: none;
+        margin: 26px 0 0;
+        padding: 0;
+        max-height: 50vh;
+        overflow: auto;
+      }
+      #profiles li {
+        display: flex;
+        border-top: 1px solid var(--rule);
+      }
+      #profiles li:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+      #profiles button {
+        border: 0;
+        border-radius: 0;
+      }
+      #profiles button:focus-visible {
+        outline-offset: -2px;
+      }
+      #profiles li:hover {
+        background: #242424;
+      }
+      #profiles .open {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 14px;
+        text-align: left;
+      }
+      #profiles strong {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      #profiles .last {
+        margin-left: 10px;
+        color: #2fb8aa;
+      }
+      #profiles .folder {
+        display: block;
+        color: var(--quiet);
+        overflow-wrap: anywhere;
+      }
+      #profiles .remove {
+        flex: none;
+        width: 48px;
+        padding: 0;
+        font-size: 18px;
+        color: var(--quiet);
+      }
+      #profiles .remove:hover {
+        color: var(--text);
+      }
+
       .failed main {
         padding-top: 9vh;
       }
@@ -281,10 +368,11 @@
       <div id="words">
         <h1 id="headline">Opening your library</h1>
         <p id="detail">Lightnovel Crawler is starting.</p>
+        <p id="hint" role="status"></p>
         <div id="progress" role="progressbar" aria-label="Starting"></div>
         <p id="advice">
-          Close this window and start the app again. If it fails again, report
-          it at
+          <span id="again">Close this window and start the app again.</span>
+          If it fails again, report it at
           <a
             href="https://github.com/lncrawl/lightnovel-crawler/issues"
             target="_blank"
@@ -292,7 +380,10 @@
           >
           with the details below.
         </p>
-        <button id="copy" type="button">Copy details</button>
+        <ul id="profiles"></ul>
+        <div id="ways">
+          <button id="copy" type="button">Copy details</button>
+        </div>
       </div>
 
       <ol id="log" aria-label="What the app is doing"></ol>
@@ -311,11 +402,13 @@
       // order. See `AppWindow` in lncrawl/server/desktop/window.py.
       const SHOWN_LINES = 400;
 
-      const opened = Date.now();
+      let opened = Date.now();
       const lines = [];
       let next = 1;
-      let over = false;
+      let over = false; // no more messages
+      let waiting = false; // for the user, and not for the server
       let version = "";
+      let reason = "";
 
       const $ = (id) => document.getElementById(id);
 
@@ -325,7 +418,14 @@
           $("version").textContent = "Lightnovel Crawler " + version;
         }
         (message.logs || []).forEach(addLine);
-        if (message.fail) fail(message.fail.reason);
+        // Each of these answers the last choice, so the buttons can be used again
+        if (message.start) start();
+        if (message.fail) fail(message.fail);
+        if (message.pick) pick(message.pick);
+        if ("note" in message) {
+          if (message.note) $("hint").textContent = message.note;
+          setButtons(true);
+        }
         if (message.go) {
           over = true;
           $("detail").textContent = "Waking the server up.";
@@ -347,20 +447,112 @@
         while (log.children.length > SHOWN_LINES) log.firstChild.remove();
       }
 
-      function fail(reason) {
-        over = true;
-        document.body.className = "failed";
-        $("headline").textContent = "Lightnovel Crawler could not start";
-        $("detail").textContent = reason;
+      // Shows the page in one of its states: "" while the app starts, "failed" or "picking"
+      function show(state, headline, detail, hint) {
+        waiting = state !== "";
+        document.body.className = state;
+        $("headline").textContent = headline;
+        $("detail").textContent = detail;
+        $("hint").textContent = hint;
+        document.querySelectorAll(".choice").forEach((x) => x.remove());
+        setButtons(true);
+      }
+
+      function start() {
+        opened = Date.now();
+        $("log").removeAttribute("tabindex");
+        show("", "Opening your library", "Lightnovel Crawler is starting.", "");
+      }
+
+      function fail(failure) {
+        reason = failure.reason;
+        over = failure.choices.length === 0;
+        show(
+          failure.report ? "failed report" : "failed",
+          "Lightnovel Crawler could not start",
+          reason,
+          failure.hint
+        );
+        $("again").hidden = !over;
+        failure.choices.forEach((choice, index) => {
+          const button = addButton(choice, failure.url);
+          if (!index) button.classList.add("first");
+        });
         const log = $("log");
         log.tabIndex = 0;
         log.scrollTop = log.scrollHeight;
       }
 
+      function pick(picking) {
+        show(
+          "picking",
+          "Choose a profile",
+          "Each one is a library in a folder of its own.",
+          ""
+        );
+        const several = picking.profiles.length > 1;
+        const rows = picking.profiles.map((profile, index) => {
+          const name = document.createElement("strong");
+          name.textContent = profile.name;
+          const folder = document.createElement("span");
+          folder.className = "folder";
+          folder.textContent = profile.folder;
+          const open = makeButton("open", picking.url + "open-" + index);
+          open.append(name);
+          if (!index && several) {
+            const last = document.createElement("span");
+            last.className = "last";
+            last.textContent = "Last used";
+            open.append(last);
+          }
+          open.append(folder);
+          const row = document.createElement("li");
+          row.append(open);
+          if (several) {
+            const remove = makeButton("remove", picking.url + "remove-" + index);
+            remove.textContent = "\u00d7";
+            remove.title = "Take it off this list. Its files are not deleted.";
+            remove.setAttribute("aria-label", "Take " + profile.name + " off this list");
+            row.append(remove);
+          }
+          return row;
+        });
+        $("profiles").replaceChildren(...rows);
+        picking.choices.forEach((choice) => addButton(choice, picking.url));
+        rows[0].firstChild.focus();
+      }
+
+      function addButton(choice, url) {
+        const button = makeButton("choice", url + choice.name);
+        button.textContent = choice.label;
+        $("copy").before(button);
+        return button;
+      }
+
+      // The app takes a choice as a visit to an address of its own. It answers without a page,
+      // so this one stays, and says what comes of it in its next message. Until then nothing
+      // else can be chosen. See `ChoiceServer` in lncrawl/server/desktop/choices.py.
+      function makeButton(kind, address) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = kind;
+        button.onclick = () => {
+          setButtons(false);
+          location.href = address;
+        };
+        return button;
+      }
+
+      function setButtons(usable) {
+        document
+          .querySelectorAll(".choice, #profiles button")
+          .forEach((x) => (x.disabled = !usable));
+      }
+
       function details() {
         return [
           "Lightnovel Crawler " + version + " could not start",
-          $("detail").textContent,
+          reason,
           "",
         ]
           .concat(lines)
@@ -406,7 +598,7 @@
       }
 
       setInterval(() => {
-        if (over) return;
+        if (over || waiting) return;
         const seconds = Math.round((Date.now() - opened) / 1000);
         $("elapsed").textContent = seconds + " s";
         if (seconds === 15) {

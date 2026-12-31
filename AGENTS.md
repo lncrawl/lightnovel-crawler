@@ -123,7 +123,11 @@ each other the same way).
   copy of `assets/pages/loading.html`. A page opened from a file can only load scripts from
   its folder, so `AppWindow` writes numbered `message-N.js` files there: what the app logs
   while it starts (`logs.py`), and at the end where to go, or why it failed. The page's
-  `receive` and `AppWindow._tell` have to agree on the keys. Its server answers only its own pages
+  `receive` and `AppWindow._tell` have to agree on the keys. The page has buttons after a start that
+  failed while `ctx.setup()` ran, and to choose a profile when there are several (`recovery.py`). It
+  sends a choice to a small server that answers "204 No Content" (`choices.py`), so every choice needs
+  a message back. The app then starts in the same process after `ctx.forget()`.
+  Its server answers only its own pages
   (`middleware.py` in that folder) and does not take the default admin password. A plain
   `lncrawl server` does both, which is accepted: see [SECURITY.md](SECURITY.md).
   **`ctx.updates`** ([services/updates.py](lncrawl/services/updates.py)) tells its window of a new
@@ -169,9 +173,9 @@ site needs a parser fix instead.** An administrator can turn off a source for on
 keeps that in `local_edits/disabled.json`, which `_load_all` applies last. Such an item has
 `disabled_here`, and stays editable: look it up with `known_source`, not in `sources`.
 
-`spec_sync.py` keeps the latest release of that repository in `APP_DIR/sources-v2` and `spec_tier.py`
-turns each file into a `Crawler`. How a release is checked, written and read is in `sourcelib.release`, with
-tests. A check asks for `VERSION`, the tag of the release, and a new one is
+`spec_sync.py` keeps the latest release of that repository in `sources-v2` of the data folder and
+`spec_tier.py` turns each file into a `Crawler`. How a release is checked, written and read is in
+`sourcelib.release`, with tests. A check asks for `VERSION`, the tag of the release, and a new one is
 downloaded as one archive: never a request for each file, which took minutes. A reload reads
 `bundle.json`, which the sync writes next to the files with the text of all of them: opening hundreds of
 files, or a statement for each search key, takes minutes while crawls keep Python busy. So an edit by
@@ -181,7 +185,7 @@ that repository. Release builds carry the published archive as
 downloaded yet, so a new install works offline. [CONTRIBUTING.md](.github/CONTRIBUTING.md) shows this flow
 as a chart. Change `res/diagrams/source-update-flow.html` with it, and take the picture again.
 
-What an administrator adds or edits on a server is kept in `APP_DIR/sources-local` by `local.py` and
+What an administrator adds or edits on a server is kept in `sources-local` of the data folder by `local.py` and
 serves its hosts ahead of anything else, without a reload. No sync touches that folder, and a file in it is
 dropped once the same text is published. New sources are always definitions, and pull requests for them go
 to `lncrawl/sources`, so the server's GitHub token needs write access to that repository.
@@ -199,6 +203,8 @@ UNIX-ms timestamps, JSON `extra`). Enums in [lncrawl/enums.py](lncrawl/enums.py)
 re-exported from `dao/__init__.py`, stored **by name** (native ENUM on Postgres → enum
 changes need a sync migration). SQLite by default, Postgres/MySQL via `DATABASE_URL`;
 Alembic migrations run automatically on startup via the `dev migrate` CLI machinery.
+`ctx.db.bootstrap()` raises `DatabaseProblem` with a reason for the user. It creates a database that
+is missing, but never deletes one or puts a new one in its place.
 Recipe: **`db-migration` skill**.
 
 ### Server API
@@ -228,8 +234,11 @@ section already says. Keep the rest to one or two short sentences, and explain m
 The page keeps the order of definition. `browser`, `proxy` and `scheduler` are sections of
 their own but are saved under `crawler`, so a key must be unique across the four. Secrets are
 marked `Annotated[..., Sensitive]` and redacted in the admin API. Data dir: `LNCRAWL_DATA_PATH`
-env var, else the platform app dir; `DATABASE_URL` and `LNCRAWL_CONFIG` override DB and config
-file; `.env` is auto-loaded.
+env var, else the last used **profile** ([profiles.py](lncrawl/profiles.py)): a folder with the settings,
+the database and the files of one library. `profiles.txt` in the platform app dir lists them, and
+without it that dir is the only one. The desktop app can change to another before `ctx.setup()`, so
+call `profiles.current()` where the folder is needed and never at import. `DATABASE_URL` and
+`LNCRAWL_CONFIG` override DB and config file; `.env` is auto-loaded.
 
 ## Conventions
 

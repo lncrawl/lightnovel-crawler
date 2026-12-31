@@ -11,6 +11,7 @@ import sqlmodel as sa
 
 from ..context import ctx
 from ..dao import SQLModel
+from ..exceptions import DatabaseProblem, DatabaseTooNew, DatabaseUnreachable
 
 logger = logging.getLogger(__name__)
 
@@ -68,6 +69,12 @@ def _localhost_address(port: int, wait: float = 3.0) -> str | None:
     finally:
         for sock in opened:
             sock.close()
+
+
+def _first_line(error: Exception) -> str:
+    """What the driver of the database says of *error*, without the statement and the links."""
+    text = str(getattr(error, "orig", None) or error).strip()
+    return text.splitlines()[0] if text else type(error).__name__
 
 
 class DB:
@@ -137,7 +144,31 @@ class DB:
     #                          Prepare Database                          #
     # ------------------------------------------------------------------ #
 
-    def bootstrap(self):
+    def bootstrap(self) -> None:
+        """Make the database ready for the models.
+
+        Raises `DatabaseProblem` with the reason when that cannot be done. The database is not
+        deleted or started anew then.
+        """
+        try:
+            self._prepare()
+        except DatabaseProblem:
+            raise
+        except Exception as e:
+            logger.exception("Could not prepare the database.")
+            raise DatabaseProblem(self._reason(e)) from e
+
+    def _reason(self, error: Exception) -> str:
+        """What to tell of an error that has no words of its own, such as a damaged file."""
+        said = _first_line(error)
+        try:
+            path = self._sqlite_path()
+        except Exception:
+            path = None
+        what = f"The database file '{path}'" if path else "The database"
+        return f"{what} cannot be used: {said.rstrip('.')}."
+
+    def _prepare(self) -> None:
         # Schema evolution is split by dialect. SQLite (single-user CLI/desktop)
         # never executes migration scripts at runtime: a fresh DB is built
         # straight from the models and an existing DB is reconciled additively.
@@ -224,10 +255,12 @@ class DB:
             self._convert_read_history()
             self._sync_sqlite_schema()
             self._normalize_enum_values()
-        except Exception:
+        except Exception as e:
             logger.exception("Schema reconciliation failed.")
             self._restore_database(backup)
-            raise
+            raise DatabaseProblem(
+                "The database could not be updated for this version, and was put back as it was."
+            ) from e
         else:
             self._set_sqlite_user_version(fingerprint)
             self._discard_backup(backup)
@@ -286,15 +319,25 @@ class DB:
         if base and not self.current_revision():
             command.stamp(self.alembic_config, base)
 
-        if self.current_revision() == self.latest_revision():
-            return  # already at head; never auto-downgrade if DB is ahead
+        current, latest = self.current_revision(), self.latest_revision()
+        if current == latest:
+            return
+        if current not in {x.revision for x in self.alembic_script.walk_revisions()}:
+            # The way back is in a script that this version does not have.
+            logger.error(f"The database is at revision {current}, and the app at {latest}.")
+            raise DatabaseTooNew(
+                "The database was last used by a newer version of Lightnovel Crawler."
+                " Update the app to open it."
+            )
 
         try:
             command.upgrade(self.alembic_config, "head")
             logger.info("Database migrations applied.")
-        except Exception:
+        except Exception as e:
             logger.exception("Database migration failed.")
-            raise
+            raise DatabaseProblem(
+                "The database could not be updated for this version. Your library is still in it."
+            ) from e
 
     def _stamp_head(self):
         from alembic import command
@@ -397,68 +440,6 @@ class DB:
             ddl += f" DEFAULT {default_sql}"
         with self.engine.begin() as conn:
             conn.exec_driver_sql(ddl)
-
-    def rebuild(self) -> None:
-        """Rebuild the SQLite database from the current models, preserving data.
-
-        The escape hatch for a *destructive* schema change (rename, type change,
-        column split) that additive sync cannot apply. Every table is dropped and
-        recreated from the models; rows are copied back column-by-column, keeping
-        only columns that still exist. Columns that were dropped/renamed are left
-        behind; new columns take their default. The copy is done at the raw driver
-        level so stored values (including JSON `extra`) are preserved verbatim
-        rather than re-serialized. A backup is taken and restored on any failure.
-        """
-        if self.engine.dialect.name != "sqlite":
-            raise RuntimeError("rebuild is only supported for SQLite databases")
-
-        from sqlalchemy import MetaData
-
-        backup = self._backup_database()
-        try:
-            self._convert_read_history()
-            # Snapshot every existing row at the driver level (no type coercion).
-            reflected = MetaData()
-            reflected.reflect(bind=self.engine)
-            snapshot: dict[str, tuple[list[str], list]] = {}
-            with self.engine.connect() as conn:
-                for name in reflected.tables:
-                    cur = conn.exec_driver_sql(f'SELECT * FROM "{name}"')
-                    # Iterating the cursor itself would read its rows instead of its columns.
-                    snapshot[name] = (list(cur.keys()), list(cur.fetchall()))
-                    total = conn.exec_driver_sql(f'SELECT COUNT(*) FROM "{name}"').scalar()
-                    if len(snapshot[name][1]) != total:
-                        raise RuntimeError(
-                            f"Read {len(snapshot[name][1])} of {total} rows of {name}"
-                        )
-
-            # Rebuild the schema from the models.
-            reflected.drop_all(self.engine)
-            SQLModel.metadata.create_all(self.engine)
-
-            # Copy rows back, keeping only columns that still exist.
-            restored = 0
-            with self.engine.begin() as conn:
-                for table in SQLModel.metadata.sorted_tables:
-                    old_keys, rows = snapshot.get(table.name, ([], []))
-                    if not rows:
-                        continue
-                    keep = [k for k in old_keys if k in table.columns]
-                    idx = [old_keys.index(k) for k in keep]
-                    columns = ", ".join(f'"{k}"' for k in keep)
-                    placeholders = ", ".join("?" for _ in keep)
-                    sql = f'INSERT INTO "{table.name}" ({columns}) VALUES ({placeholders})'
-                    conn.exec_driver_sql(sql, [tuple(row[i] for i in idx) for row in rows])
-                    restored += len(rows)
-
-            self._set_sqlite_user_version(self._schema_fingerprint())
-            logger.info(f"Database rebuilt from models; {restored} row(s) preserved.")
-        except Exception:
-            logger.exception("Database rebuild failed.")
-            self._restore_database(backup)
-            raise
-        else:
-            self._discard_backup(backup)
 
     @cached_property
     def alembic_config(self):
@@ -579,8 +560,12 @@ class DB:
         except OSError:
             logger.debug(f"Could not remove backup '{backup_path}'.")
 
-    def _ensure_database(self, max_retries=10) -> None:
-        """Create the database if it doesn't exist (MySQL and PostgreSQL only)."""
+    def _ensure_database(self, wait: float = 10.0) -> None:
+        """Create the database if it doesn't exist (MySQL and PostgreSQL only).
+
+        One that is still starting has *wait* seconds to answer. They are not counted in tries,
+        as a try takes anything from no time to the whole `connect_timeout`.
+        """
         url = make_url(ctx.config.db.url)
         scheme = url.drivername
         database = url.database
@@ -609,7 +594,8 @@ class DB:
             raise ValueError(f"Unsupported database scheme: {scheme}")
 
         engine = self._create_engine(server_url.render_as_string(hide_password=False))
-        for attempt in range(1, max_retries + 1):
+        deadline = time.monotonic() + wait
+        while True:
             try:
                 logger.debug(f"Ensuring database '{database}' exists...")
                 # AUTOCOMMIT is required for PostgreSQL; it is harmless for MySQL.
@@ -621,12 +607,18 @@ class DB:
                         logger.info(f"Database '{database}' created.")
                 engine.dispose()
                 return
-            except BaseException as e:
-                if attempt == max_retries:
+            except Exception as e:
+                if time.monotonic() >= deadline:
                     engine.dispose()
-                    raise RuntimeError("Could not create database") from e
+                    logger.error(f"Could not connect to database: {_first_line(e)}")
+                    port = url.port or _DEFAULT_PORTS.get(url.get_backend_name())
+                    raise DatabaseUnreachable(
+                        f"The database at {url.host or 'localhost'}:{port} cannot be opened."
+                        " Check that it is running, and that the user name and the password in"
+                        " its address are right."
+                    ) from e
                 logger.critical(
-                    f"Could not connect to database. Retrying... ({attempt}/{max_retries})",
+                    "Could not connect to database. Retrying...",
                     exc_info=ctx.logger.is_debug,
                 )
                 time.sleep(1)

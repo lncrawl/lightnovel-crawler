@@ -112,7 +112,8 @@ class Sources:
         self._ready = False
         self.sources.clear()
         self.disabled.clear()
-        self._sync_lock.abort()
+        if hasattr(self, "_sync_lock"):
+            self._sync_lock.abort()
 
     def ensure_load(self):
         # Not a `join`: requests wait here side by side, and on Python 3.11 two of them joining the

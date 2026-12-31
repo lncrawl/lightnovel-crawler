@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 from scraper import BROWSER_MODES, extract_base, pick_chromium, pick_firefox
 from scraper.browser import has_display
 
-from ..config import APP_DIR
+from .. import profiles
 from ..context import ctx
 from ..utils import proxy_tools
 from ..utils.platforms import Platform
@@ -285,7 +285,7 @@ class ScraperService:
         crawler = ctx.config.crawler
         settings: dict[str, Any] = {
             "exits": self._exits(),
-            "data_dir": APP_DIR / "scraper",
+            "data_dir": profiles.current() / "scraper",
             "browser": self.solver,
             # lncrawl crawls a curated list of novel sites, not an open frontier, so
             # AI-labyrinth decoys are not its threat model and a false positive costs a

@@ -12,8 +12,8 @@ import time
 from typing import Annotated, Any, TypeVar, cast
 
 import dotenv
-import typer
 
+from . import profiles
 from .utils import proxy_tools
 from .utils.proxy_tools import ProxyExit
 
@@ -22,16 +22,6 @@ T = TypeVar("T")
 logger = logging.getLogger(__name__)
 
 ROOT_DIR = Path(__file__).parent.absolute()
-APP_DIR = Path(
-    os.getenv("LNCRAWL_DATA_PATH")
-    or typer.get_app_dir(
-        "LNCrawl",
-        force_posix=True,
-        roaming=True,
-    )
-).absolute()
-DEFAULT_CONFIG_FILE = APP_DIR / "config.json"
-
 DEFAULT_ADMIN_USERNAME = "admin"
 DEFAULT_ADMIN_PASSWORD = "admin"
 
@@ -238,18 +228,22 @@ class Config:
         - Loads from param `file` if provided
         - Loads from `LNCRAWL_CONFIG` env var if available
         - Loads from default config file otherwise
+
+        Raises `SettingsProblem` when the file cannot be read. With the default settings the app
+        would go on with another database, and look as if the library was gone.
         """
         env_file = os.getenv("LNCRAWL_CONFIG")
         if not file and env_file:
             file = Path(env_file)
 
-        file = file or DEFAULT_CONFIG_FILE
+        file = file or profiles.current() / "config.json"
         if file == self.config_file:
             return
 
         if file.is_file():
             try:
-                source = json.loads(file.read_text(encoding="utf-8"))
+                # Some editors on Windows put a mark at the start of the file
+                source = json.loads(file.read_text(encoding="utf-8-sig"))
                 assert isinstance(source, dict)
 
                 self.config_file = None
@@ -260,9 +254,13 @@ class Config:
 
                 if new_deprecated:
                     self._data["__deprecated__"] = new_deprecated
-            except Exception:
-                logger.error(f"Failed to load config file: {file}", exc_info=True)
-                return
+            except Exception as e:
+                from .exceptions import SettingsProblem
+
+                logger.debug("Failed to load the settings", exc_info=True)
+                raise SettingsProblem(
+                    f"The settings file '{file}' cannot be read: {str(e) or 'it holds no settings'}."
+                ) from e
 
         self.config_file = file
         logger.info(f"Config file: {file}")
@@ -331,7 +329,7 @@ class AppConfig(_Section):
 
     @cached_property
     def app_dir(self) -> Path:
-        return APP_DIR
+        return profiles.current()
 
     @property
     def github_token(self) -> Annotated[str, Sensitive]:
@@ -385,7 +383,7 @@ class TranslatorConfig(_Section):
         routing). Managed through the translator dashboard; the file is created on
         first change. Default lives in the app data directory.
         """
-        return str(APP_DIR / "translator.yml")
+        return str(profiles.current() / "translator.yml")
 
     @property
     def enabled(self) -> bool:
@@ -480,7 +478,7 @@ class DatabaseConfig(_Section):
 
     def __url(self) -> str:
         env_url = os.getenv("DATABASE_URL")
-        sqlite_url = f"sqlite:///{(APP_DIR / 'sqlite.db').resolve().as_posix()}"
+        sqlite_url = f"sqlite:///{(profiles.current() / 'sqlite.db').resolve().as_posix()}"
         return env_url or sqlite_url
 
     @property
@@ -555,7 +553,7 @@ class CrawlerConfig(_Section):
     @cached_property
     def synced_specs(self) -> Path:
         """Where the published declarative specs are downloaded to."""
-        return APP_DIR / "sources-v2"
+        return profiles.current() / "sources-v2"
 
     @cached_property
     def bundled_specs(self) -> Path:
@@ -565,7 +563,7 @@ class CrawlerConfig(_Section):
     @cached_property
     def local_edits(self) -> Path:
         """Where the sources added or edited on this server are kept. No sync touches it."""
-        return APP_DIR / "sources-local"
+        return profiles.current() / "sources-local"
 
     # Not cached: the synced copy does not exist until the first download finishes.
     @property

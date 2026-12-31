@@ -33,6 +33,9 @@ def server(
     else:
         from ..server.app import app as server
 
+        # The app does it as it starts, but a failure there is a traceback in the log of
+        # uvicorn. Here it ends the command with its reason.
+        ctx.setup(wait_for_sync=False)
         uvicorn.run(
             server,
             port=port,

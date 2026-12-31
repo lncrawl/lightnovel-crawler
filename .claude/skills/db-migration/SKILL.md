@@ -16,8 +16,9 @@ differently per dialect** (`services/db.py`):
   fingerprint makes startup a single PRAGMA read (no Alembic import). On a mismatch the schema
   is reconciled *additively* — create missing tables/columns/indexes, skip drops and type
   changes — so an older app runs safely against a newer DB and no migration can corrupt data.
-- **Existing Postgres/MySQL (server):** real Alembic migrations (`upgrade head`); never
-  auto-downgrades when the DB is ahead of the code. The usual start is one query:
+- **Existing Postgres/MySQL (server):** real Alembic migrations (`upgrade head`). A
+  revision that the scripts here do not have is from a newer version: the start ends with
+  `DatabaseTooNew` and changes nothing. The usual start is one query:
   `_at_newest_revision` compares `alembic_version` with the head that `_newest_revision` reads
   from the text of the scripts, and loads Alembic only when they differ. That reader wants
   `revision` and `down_revision` as plain strings in double quotes, as the template writes
@@ -33,10 +34,9 @@ model changes — new columns must be **nullable or have a `server_default`** (S
 NULLable regardless). Renames, type narrowing, splits, and backfills are *non-additive*: they
 apply on the server via the script, but on SQLite degrade to additive (the old column lingers,
 data is not migrated). To carry data over there too, share the conversion between the script and
-`_bootstrap_sqlite`, as `migrations/read_history.py` does. For a genuinely destructive change on the single-user path, use
-`dev migrate rebuild`: it drops and recreates every table from the models and copies rows back
-at the raw driver level (keeping only columns that still exist, preserving JSON `extra`
-verbatim), backing up and restoring on failure. SQLite only; the server uses migration scripts.
+`_bootstrap_sqlite`, as `migrations/read_history.py` does. Watch for a column that is NOT NULL
+without a `server_default`: once it is gone from the model it still lingers in an old SQLite
+file, and every insert into that table fails. Drop it in `_bootstrap_sqlite` as well.
 
 ## DAO model conventions
 

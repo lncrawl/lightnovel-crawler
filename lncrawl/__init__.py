@@ -59,8 +59,16 @@ def main():
     else:
         # Start main app
         from .app import app
+        from .exceptions import StartProblem
 
-        app()
+        try:
+            app()
+        except StartProblem as e:
+            # The reason alone. What went wrong inside was logged where it happened.
+            import logging
+
+            logging.getLogger(__name__).error(e)
+            sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ from typing import Any
 
 from ...context import ctx
 from ...enums import UserRole
+from ...exceptions import StartProblem
 from .logs import StartupLog
 
 logger = logging.getLogger(__name__)
@@ -45,6 +46,18 @@ class LocalServer:
         """
         return not self._thread.is_alive()
 
+    @property
+    def can_start_again(self) -> bool:
+        """Whether another server can be started in this process after this one failed.
+
+        That is so while it was still setting `ctx` up. Later the app was changed for its port,
+        and a thread that is only slow may be in the middle of a migration.
+        """
+        return self.error is not None and self._server is None
+
+    def join(self) -> None:
+        self._thread.join()
+
     def url(self) -> str:
         """The address of the app, with a token that signs the window in."""
         # It is on the command line of the browser and in its history, so it lasts only
@@ -60,9 +73,12 @@ class LocalServer:
     def _run(self) -> None:
         try:
             self._serve()
-        except BaseException as e:
+        except StartProblem as e:
+            logger.error(e)  # its cause is in the log already
             self.error = e
+        except BaseException as e:
             logger.exception("Server thread crashed")
+            self.error = e
 
     def _serve(self) -> None:
         import uvicorn
