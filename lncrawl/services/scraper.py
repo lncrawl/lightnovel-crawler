@@ -36,6 +36,9 @@ PERSON_TIMEOUT = 300.0
 # Pictures per second to ask of a host that is not known to mind
 IMAGE_RATE_LIMIT = 5.0
 
+# The most to read from an address that any user can choose
+MAX_UNTRUSTED_BYTES = 4 * 1024 * 1024
+
 
 class ScraperService:
     """The only place a `Scraper` is constructed.
@@ -332,6 +335,7 @@ class ScraperService:
         timeout: float | None = None,
         probe: bool = False,
         person: bool = False,
+        untrusted: bool = False,
     ) -> ScraperConfig:
         from scraper import CdpSolver, PacingPolicy, ScraperConfig
 
@@ -355,6 +359,9 @@ class ScraperService:
             settings["max_attempts"] = 3
             settings["max_rotations"] = 0
             warmup = False
+        if untrusted:
+            settings["public_only"] = True
+            settings["max_response_bytes"] = MAX_UNTRUSTED_BYTES
         settings["pacing"] = PacingPolicy(warmup=warmup)
         return ScraperConfig(**settings)
 
@@ -460,6 +467,7 @@ class ScraperService:
         parser: str | None = None,
         rate_limit: float = 0.0,
         timeout: float | None = None,
+        untrusted: bool = False,
     ) -> Scraper:
         """A scraper for one throwaway question against *origin*.
 
@@ -478,11 +486,14 @@ class ScraperService:
 
         Shares the process state regardless, so a probe still paces itself against what
         a crawl has already learned about the same site.
+
+        *untrusted* is for an address that any user can choose. This network is refused
+        then, whatever the settings allow for crawling, and so is a large answer.
         """
         return self._session(
             origin,
             rate_limit,
-            self._crawl_config(parser=parser, timeout=timeout, probe=True),
+            self._crawl_config(parser=parser, timeout=timeout, probe=True, untrusted=untrusted),
         )
 
     @property

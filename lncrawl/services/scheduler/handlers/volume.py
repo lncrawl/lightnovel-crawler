@@ -8,9 +8,6 @@ class VolumeHandler(BatchHandler):
     def can_activate(job) -> bool:
         return job.type == JobType.VOLUME
 
-    child_key = "chapter_id"
-    empty_done = False
-
     def run(self) -> None:
         volume_id = self.job.extra.get("volume_id")
         if not volume_id:

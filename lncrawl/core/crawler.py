@@ -143,13 +143,13 @@ class Crawler:
         """What reads the site. One for every instance, because it holds the state of a crawl."""
         if self._reader is None:
             if self.spec is None:
-                from sourcelib.engine.guess import Guesser  # type: ignore
-                from sourcelib.net.scraper import UndescribedFetcher  # type: ignore
+                from sourcelib.engine.guess import Guesser
+                from sourcelib.net.scraper import UndescribedFetcher
 
                 self._reader = Guesser(UndescribedFetcher(self.scraper))
             else:
-                from sourcelib.engine.interpreter import Interpreter  # type: ignore
-                from sourcelib.net.scraper import ScraperFetcher  # type: ignore
+                from sourcelib.engine.interpreter import Interpreter
+                from sourcelib.net.scraper import ScraperFetcher
 
                 self._reader = Interpreter.load(
                     self.spec, ScraperFetcher(self.scraper), root=self.root
@@ -179,7 +179,7 @@ class Crawler:
         if cls.spec is None or cls.root is None:
             return None
 
-        from sourcelib.engine.hooks import HookRegistry  # type: ignore
+        from sourcelib.engine.hooks import HookRegistry
 
         hooks = cls.spec.hooks
         reference = hooks if isinstance(hooks, str) else (hooks or {}).get("login")
@@ -221,14 +221,14 @@ class Crawler:
         ):
             novel = self.reader.read_novel(url)
         if self.spec is None:
-            from sourcelib.engine.guess import VERDICT  # type: ignore
+            from sourcelib.engine.guess import VERDICT
 
             logger.warning(f"No source for {url}, so this is a guess: {novel.extras[VERDICT]}")
         return novel
 
     def download_chapter(self, chapter: Chapter) -> None:
         """Set the body of *chapter*."""
-        from sourcelib.core.template import TemplateError  # type: ignore
+        from sourcelib.core.template import TemplateError
 
         # The interpreter needs the novel only for its address, so a bare stand-in is
         # enough. Reading the novel again here would fetch its page once per chapter.
@@ -258,8 +258,8 @@ class Crawler:
         for today. What the interpreter raises names a field of the definition. As any other error
         both would be reported as a fault in the app.
         """
-        from sourcelib.engine.report import CrawlError  # type: ignore
-        from sourcelib.net.protocol import FetchError  # type: ignore
+        from sourcelib.engine.report import CrawlError
+        from sourcelib.net.protocol import FetchError
 
         answer: Exception | None = None
         try:

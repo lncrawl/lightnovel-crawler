@@ -59,10 +59,6 @@ class GithubClient:
     def repo(self) -> str:
         return self._repo
 
-    @property
-    def internal(self):
-        return self._gh
-
     @staticmethod
     def get_view_link(file_path: str) -> str:
         return f"https://github.com/{_SPECS_REPO}/blob/{_SPECS_BRANCH}/{file_path.strip('/')}"

@@ -42,8 +42,3 @@ class SourceHealth:
     def samples(self, domain: str, reason: str) -> list[str]:
         with self._lock:
             return list(self._samples.get((domain, reason), ()))
-
-    def reset(self) -> None:
-        with self._lock:
-            self._counts.clear()
-            self._samples.clear()

@@ -27,7 +27,6 @@ from scraper import pick_chromium
 
 from ...assets.pages import loading_page
 from ...config import APP_DIR
-from ...utils.platforms import Screen
 
 logger = logging.getLogger(__name__)
 
@@ -63,13 +62,11 @@ class AppWindow:
         page = self._folder / "index.html"
         shutil.copyfile(loading_page(), page)
 
-        width = min(1400, Screen.view_width - 20)
-        height = min(1000, Screen.view_height - 80)
         args = [
             str(binary),
             f"--app={page.as_uri()}",
             "--new-window",
-            f"--window-size={width},{height}",
+            "--window-size=1400,1000",
             f"--user-data-dir={APP_DIR / 'app-browser'}",
             "--no-first-run",
             "--no-default-browser-check",

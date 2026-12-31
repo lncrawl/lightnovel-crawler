@@ -5,8 +5,8 @@ import sys
 from rich import print
 import typer
 
-from ...assets.icons import Icons
 from ...context import ctx
+from ...utils.platforms import Platform
 from .app import app
 
 
@@ -85,7 +85,7 @@ def list_all(
         table.add_column("MTL", justify="center", min_width=5)
         for i, item in enumerate(sources):
             yes_no = {
-                True: Icons.CHECK,
+                True: "Y" if Platform.ci else ":heavy_check_mark:",
                 False: "",
             }
             url = Text(item.url, style="blue")

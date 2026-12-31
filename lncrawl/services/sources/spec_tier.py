@@ -26,7 +26,7 @@ def build_crawler(
 
     *version* is the date of the file at *path*, where that is known already.
     """
-    from sourcelib.spec.validate import capabilities  # type: ignore[import-not-found]
+    from sourcelib.spec.validate import capabilities
 
     can = capabilities(spec, set(spec.hooks) if isinstance(spec.hooks, dict) else set())
     return type(
@@ -69,7 +69,7 @@ def parse_spec(
     if root is None:
         raise RuntimeError("The declarative sources have not been downloaded yet")
 
-    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
+    from sourcelib.repository import normalise_host
 
     from .bases import open_repository
 
@@ -97,8 +97,8 @@ def load_specs(root: Path | None) -> dict[str, type[Crawler]]:
     if root is None or not Path(root).is_dir():
         return {}
 
-    from sourcelib.release import Release  # type: ignore[import-not-found]
-    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
+    from sourcelib.release import Release
+    from sourcelib.repository import normalise_host
 
     from .bases import open_repository
 

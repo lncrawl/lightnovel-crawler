@@ -73,25 +73,6 @@ def is_calibre_available() -> bool:
     return __calibre_exe_path() is not None
 
 
-def __parse_option_string(value: str) -> list[Option]:
-    """Parse a command-line option string into ordered (flag, value) pairs."""
-    tokens = shlex.split(value)
-    options: list[Option] = []
-    index = 0
-    while index < len(tokens):
-        token = tokens[index]
-        index += 1
-        if not token.startswith("--"):
-            continue
-        flag = token[2:]
-        if index < len(tokens) and not tokens[index].startswith("-"):
-            options.append((flag, tokens[index]))
-            index += 1
-        else:
-            options.append((flag, None))
-    return options
-
-
 def __build_options(artifact: Artifact, novel: Novel, volume: Volume | None) -> list[Option]:
     """Build the ordered conversion options shared by both backends."""
     options: list[Option] = []

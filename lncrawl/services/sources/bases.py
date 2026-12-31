@@ -97,7 +97,7 @@ def open_repository(
     *drafts* stand in for documents that are being edited, by where they would go. *published* are
     the texts of files that need not be opened again, by the same names.
     """
-    from sourcelib.repository import LayeredRepository  # type: ignore[import-not-found]
+    from sourcelib.repository import LayeredRepository
 
     return LayeredRepository(root, ctx.config.crawler.local_edits, drafts, published)
 
@@ -223,7 +223,7 @@ def open_with_base(name: str, url: str, content: str) -> tuple[Any, Path]:
     With the definition of the site at *url*, which has to extend that base and be readable. Raises
     a RuntimeError worded for whoever edits the base when it does not.
     """
-    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
+    from sourcelib.repository import normalise_host
 
     file = base_file(name)
     root = spec_root()

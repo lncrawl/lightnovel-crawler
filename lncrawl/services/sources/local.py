@@ -41,7 +41,7 @@ __all__ = [
 
 def spec_file(host: str) -> str:
     """Where the definition of *host* lives, relative to any copy of the definitions."""
-    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
+    from sourcelib.repository import normalise_host
 
     name = normalise_host(host)
     # It becomes a path on this machine and in a repository.
@@ -69,7 +69,7 @@ def check_spec(host: str, content: str) -> list[SourceProblem]:
 
 def spec_schema() -> dict[str, Any]:
     """The JSON Schema of a definition, with the bases that can be extended here."""
-    from sourcelib.spec.schema import build  # type: ignore[import-not-found]
+    from sourcelib.spec.schema import build
 
     schema = build()
     bases = _bases()
@@ -100,8 +100,8 @@ def draft_source(url: str, again: bool = False) -> SourceDraft:
     Always gives something to start from: when no base reads the site, a blank definition. A site
     that has a source is only tried when *again* is true, such as one that was rebuilt.
     """
-    from sourcelib.net.scraper import ScraperFetcher  # type: ignore
-    from sourcelib.tools.draft import blank, draft  # type: ignore[import-not-found]
+    from sourcelib.net.scraper import ScraperFetcher
+    from sourcelib.tools.draft import blank, draft
 
     ctx.sources.ensure_load()
     root = spec_root()

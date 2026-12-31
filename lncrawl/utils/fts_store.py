@@ -38,10 +38,6 @@ _DELETE_ALL_SQL = """
     DELETE FROM store WHERE key IN (SELECT json_each.value FROM json_each(?))
 """
 
-_DELETE_MATCHING_SQL = """
-    DELETE FROM store WHERE key MATCH ?
-"""
-
 _PURGE_SQL = """
     DELETE FROM store; VACUUM;
 """
@@ -98,14 +94,6 @@ class FTSStore:
         """Insert a single item."""
         self.insert_dict({key: value})
 
-    def insert_keys(self, keys: Iterable[str], value: str):
-        """Assign same value to multiple keys"""
-        self.insert_dict(dict.fromkeys(keys, value))
-
-    def insert_pairs(self, pairs: Iterable[tuple[str, str]]):
-        """Insert multiple items."""
-        self.insert_dict(dict(pairs))
-
     def delete_many(self, keys: Iterable[str]):
         """Insert multiple items by key."""
         with self._lock, self._db:
@@ -114,8 +102,3 @@ class FTSStore:
     def delete(self, key: str):
         """Delete an item by key."""
         self.delete_many([key])
-
-    def search_and_delete(self, query: str):
-        """Insert multiple items by key."""
-        with self._lock, self._db:
-            self._db.execute(_DELETE_MATCHING_SQL, [_escape_query(query)])

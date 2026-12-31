@@ -1,31 +1,55 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
 import hashlib
-from io import BytesIO
 import logging
 from pathlib import Path
-import threading
-from threading import Event
+from threading import Event, Lock
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any
+from urllib.parse import urljoin
 
-from PIL import Image
 import requests
-from scraper import extract_base
+from scraper import extract_base, extract_host
 
 from ..assets.images import favicon_icon
 from ..context import ctx
-from ..utils.public_http import fetch_public
+from ..exceptions import ServerError
+from ..utils.file_tools import atomic_write
+
+if TYPE_CHECKING:
+    from PIL.Image import Image
+    from scraper import Scraper
 
 logger = logging.getLogger(__name__)
 
+# A page waits for the icon, so all of its requests together end after this many seconds.
+_ICON_TIME_LIMIT = 15.0
+_ICON_SIZE = 128
+_MAX_ICON_PIXELS = 4_000_000
+_MAX_ICON_LINKS = 3
+
+# Pillow opens other formats too, and starts another program for some of them.
+_ICON_FORMATS = {"ICO", "PNG", "JPEG", "GIF", "WEBP", "BMP"}
+_RETRY_AFTER = 3600.0
+_MAX_FAILED = 4096
+
 
 class FetchService:
-    """Shared HTTP client for non-crawl traffic (translator service, Calibre
-    API, favicons, published sources).
+    """Shared HTTP client for non-crawl traffic (translator service, published sources), and
+    the icons of sites.
 
     One scraper for the process, from `ctx.scraper.plain()`. A job's abort signal is
     passed per request rather than assigned to the session, so nothing a caller sets
     can reach another thread's request.
+
+    Icons are asked for as the pictures of a chapter are, with what the crawls know about the
+    site, because many sites refuse a plain request.
     """
+
+    def __init__(self) -> None:
+        self._icon_lock = Lock()
+        self._icon_busy: dict[str, Lock] = {}
+        self._icon_failed: dict[str, float] = {}
 
     def post(
         self,
@@ -44,66 +68,110 @@ class FetchService:
         resp.raise_for_status()
         return resp.content
 
-    def download(
-        self,
-        url: str,
-        file: Path,
-        signal: Event | None = None,
-    ) -> None:
-        ctx.scraper.plain().get_file(url, output_file=file, signal=signal)
-        logger.debug(f"Downloaded: {file}")
+    def favicon(self, url: str) -> Path:
+        """The icon of the site at *url*, or the default one."""
+        base = extract_base(url)
+        filename = hashlib.sha256(f"{base}favicon.ico".encode()).hexdigest()[:32]
+        file = ctx.files.resolve(f"favicons/{filename}.ico")
+        if file.is_file():
+            return file
 
-    def favicon(
-        self,
-        url: str,
-        signal: Event | None = None,
-    ) -> Path:
-        """The icon of the site at *url*, or the default one.
+        # A page shows many novels of one site, which is asked once for all of them.
+        with self._icon_lock:
+            busy = self._icon_busy.setdefault(filename, Lock())
+        with busy:
+            if file.is_file():
+                return file
+            failed_at = self._icon_failed.get(filename)
+            if failed_at is not None and time.monotonic() - failed_at < _RETRY_AFTER:
+                return favicon_icon()
 
-        Any user can ask for any address here, so the request only goes to the public internet,
-        and only a small picture is kept. Files are in a folder of their own, because the one
-        used before could hold whatever a server had answered.
-        """
-        favicon_url = f"{extract_base(url)}favicon.ico"
-
-        filename = hashlib.sha256(favicon_url.encode()).hexdigest()[:32]
-        out_file = ctx.files.resolve(f"favicons/{filename}.ico")
-        if out_file.is_file():
-            return out_file
-
-        with _failed_lock:
-            failed_at = _failed.get(filename)
-        if failed_at is not None and time.monotonic() - failed_at < _RETRY_AFTER:
-            return favicon_icon()
-
-        try:
-            content = fetch_public(favicon_url, max_bytes=_MAX_FAVICON_BYTES)
-            _require_picture(content)
-            out_file.parent.mkdir(parents=True, exist_ok=True)
-            tmp_file = out_file.with_suffix(f".tmp{threading.get_ident()}")
-            tmp_file.write_bytes(content)
-            tmp_file.replace(out_file)
-        except Exception:
-            logger.info(f"Failed to download favicon: {url}")
-            # Remembered here, not on disk: a file for every address asked for would fill it.
-            with _failed_lock:
-                if len(_failed) >= _MAX_FAILED:
-                    _failed.pop(next(iter(_failed)))
-                _failed[filename] = time.monotonic()
-            return favicon_icon()
-
-        return out_file
+            try:
+                icon = _find_icon(base)
+                with atomic_write(file) as tmp:
+                    icon.save(tmp, "ICO", sizes=[icon.size])
+                return file
+            except Exception as e:
+                logger.info(f"No icon of {base}: {e}")
+                # Kept here, not on disk: a file for every address asked for would fill it.
+                with self._icon_lock:
+                    if len(self._icon_failed) >= _MAX_FAILED:
+                        self._icon_failed.pop(next(iter(self._icon_failed)))
+                    self._icon_failed[filename] = time.monotonic()
+                return favicon_icon()
+            finally:
+                with self._icon_lock:
+                    self._icon_busy.pop(filename, None)
 
 
-_MAX_FAVICON_BYTES = 512 * 1024
-_PICTURE_FORMATS = {"ICO", "PNG", "JPEG", "GIF", "WEBP", "BMP"}
-_RETRY_AFTER = 6 * 3600.0
-_MAX_FAILED = 4096
-_failed: dict[str, float] = {}
-_failed_lock = threading.Lock()
+class _Deadline:
+    """An abort signal that is set when the time is over."""
+
+    def __init__(self, seconds: float) -> None:
+        self._end = time.monotonic() + seconds
+
+    def is_set(self) -> bool:
+        return time.monotonic() > self._end
 
 
-def _require_picture(content: bytes) -> None:
-    """Raise unless *content* is a picture in a format a browser shows as one."""
-    with Image.open(BytesIO(content), formats=sorted(_PICTURE_FORMATS)) as image:
-        image.verify()
+def _find_icon(base: str) -> "Image":
+    """The icon at the usual address, or else the first that the home page names and that opens."""
+    deadline = _Deadline(_ICON_TIME_LIMIT)
+    with ctx.scraper.probe(base, timeout=_ICON_TIME_LIMIT / 2, untrusted=True) as scraper:
+        for address in _icon_addresses(scraper, base, deadline):
+            if deadline.is_set():
+                break
+            try:
+                with _no_trace(address):
+                    return _small(scraper.get_image(address, signal=deadline))
+            except Exception as e:
+                logger.debug(f"No icon at {address}: {e!r}")
+    raise LookupError("none of its addresses gave a picture")
+
+
+def _icon_addresses(scraper: "Scraper", base: str, deadline: _Deadline) -> Iterator[str]:
+    yield f"{base}favicon.ico"
+    try:
+        with _no_trace(base):
+            page = scraper.get_soup(base, signal=deadline)
+    except Exception as e:
+        logger.debug(f"No home page at {base}: {e!r}")
+        return
+    links = page.select('link[rel~="icon" i][href], link[rel~="apple-touch-icon" i][href]')
+    found = [urljoin(scraper.last_url or base, str(link["href"]).strip()) for link in links]
+    # Pillow cannot read an SVG
+    yield from [url for url in found if ".svg" not in url and "image/svg" not in url][
+        :_MAX_ICON_LINKS
+    ]
+
+
+@contextmanager
+def _no_trace(url: str) -> Iterator[None]:
+    """Let the scraper forget a site that has no source and that it did not know before.
+
+    Any user can ask for any address, and the memory holds a limited number of sites. The ones
+    that are crawled would be dropped for them.
+    """
+    known = ctx.scraper.knows(url) is not None or _has_source(url)
+    try:
+        yield
+    finally:
+        if not known:
+            ctx.scraper.memory.forget(url)
+
+
+def _has_source(url: str) -> bool:
+    try:
+        return bool(ctx.sources.get_source(extract_host(url)))
+    except ServerError:
+        return False
+
+
+def _small(image: "Image") -> "Image":
+    if image.format not in _ICON_FORMATS:
+        raise ValueError(f"{image.format} is not a format for an icon")
+    if image.width * image.height > _MAX_ICON_PIXELS:
+        raise ValueError(f"{image.width}x{image.height} is too large for an icon")
+    icon = image.convert("RGBA")
+    icon.thumbnail((_ICON_SIZE, _ICON_SIZE))
+    return icon

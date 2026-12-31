@@ -46,7 +46,7 @@ SPEC_SYNC_INTERVAL = 60
 
 
 def _release_at(root: Path) -> Any:
-    from sourcelib.release import Release  # type: ignore[import-not-found]
+    from sourcelib.release import Release
 
     return Release(root)
 
@@ -461,9 +461,6 @@ class Sources:
                 return None
             raise
 
-    def get_info(self, domain: str) -> CrawlerInfo:
-        return self.info[self._served(domain).crawler_id]
-
     def diagnose(self, domain: str) -> SourceDiagnosis:
         """Why *domain* is or is not working.
 
@@ -514,10 +511,6 @@ class Sources:
         if source.is_disabled:
             raise ServerErrors.no_crawler.with_extra(source.disable_reason)
         return source
-
-    def find_crawler(self, url: str) -> type[Crawler]:
-        self.ensure_load()
-        return self.get_crawler(self.get_domain(url))
 
     def init_crawler(
         self,

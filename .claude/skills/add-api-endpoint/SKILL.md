@@ -32,8 +32,6 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
 - `ensure_admin` = `ensure_user` plus a check of the role the user has now, in the database. It
   asks for no ADMIN scope: a token keeps the role of its sign-in, so a user promoted since then
   would be refused. `_authorize` in `api/translator.py` does the same.
-- `ensure_local` exists but is currently used by no endpoint — don't copy it as a live
-  pattern without checking.
 - `ensure_admin_here` is for what happens on the machine the server runs on, such as the browser
   window of `/api/browser-login`: an admin whose request comes from that machine, and not through
   a proxy on it. The desktop app passes, and so does a browser on the machine of

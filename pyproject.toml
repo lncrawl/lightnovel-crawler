@@ -3,7 +3,6 @@ build-backend = "setuptools.build_meta"
 requires = [
   # only for build
   "setuptools>=75.3.0",
-  "wheel>=0.40.0",
 ]
 
 [project]
@@ -29,9 +28,7 @@ dependencies = [
   "alembic>=1.14.0",
   "argon2-cffi>=23.1.0",
   "beautifulsoup4>=4.0.0,<5.0.0",
-  "brotli>=1.2.0",
   "cryptography>=44.0",
-  "curl_cffi>=0.17.1",
   "ebooklib>=0.18.0,<1.0.0",
   "email-validator>=2.0.0",
   "fastapi>=0.115.0",
@@ -44,7 +41,6 @@ dependencies = [
   "lxml>=5.4.0,<7.0.0",
   "pillow>=10.0.0",
   "psycopg[binary]>=3.2.0",
-  "pycryptodome>=3.0.0,<5.0.0",
   "pyjwt>=2.10.0,<3.0.0",
   "python-dotenv>=1.0.0,<2.0.0",
   "python-multipart>=0.0.18",
@@ -81,7 +77,6 @@ build = [
   "build>=1.2.0",
   "pyinstaller>=6.0.0",
   "setuptools>=75.3.0",
-  "wheel>=0.40.0",
 ]
 
 [dependency-groups]
@@ -90,7 +85,6 @@ dev = [
   "pyright>=1.1.409",
   "ruff>=0.9.0",
   "types-pyyaml>=6.0.12.20250915",
-  "types-setuptools>=65.0.0",
   "types-tqdm>=4.65.0",
   "types-zstd>=1.5.0",
 ]

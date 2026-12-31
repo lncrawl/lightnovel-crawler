@@ -122,16 +122,6 @@ def ensure_admin(user: User = Security(ensure_user)) -> User:
     return user
 
 
-def ensure_local(
-    user: User = Security(ensure_user, scopes=[UserRole.LOCAL]),
-) -> User:
-    # LOCAL scope is granted during token creation for local requests, but the
-    # underlying user must have ADMIN role to access local-only endpoints.
-    if user.role != UserRole.ADMIN:
-        raise ServerErrors.forbidden
-    return user
-
-
 # What a proxy adds to say whom it speaks for.
 _FORWARDED = (
     "forwarded",

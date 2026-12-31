@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Chapters from SpaceBattles, Sufficient Velocity, Questionable Questing and atsu.moe can be downloaded.** A novel from them that is in the library already has to be refreshed first.
 - **A novel that reads from right to left stays that way when it is refreshed.** Before, its e-books turned to left to right.
 - **Pictures that a chapter names by a relative address are no longer missing**, as on alvilda-tl.com. A chapter that is in the library already has to be downloaded again.
+- **The icons of many more sites are shown.** They are fetched the way chapter pictures are, and found on the home page where the usual address has none.
+- **Reaching the limit of novels in a library says so**, and so does a translator without quota. Before, both ended in a server error.
 
 ### Removed
 

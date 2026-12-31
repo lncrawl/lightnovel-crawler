@@ -133,23 +133,6 @@ class ArtifactService:
             ).all()
             return list(rows)
 
-    def get_latest(
-        self,
-        novel_id: str,
-        format: OutputFormat,
-        volume: int | None = None,
-    ) -> Artifact | None:
-        with ctx.db.session() as sess:
-            artifact = sess.exec(
-                sq.select(Artifact)
-                .where(Artifact.novel_id == novel_id)
-                .where(Artifact.format == format)
-                .where(self._volume_filter(volume))
-                .order_by(sq.desc(Artifact.updated_at))
-                .limit(1)
-            ).first()
-            return artifact
-
     @staticmethod
     def _volume_filter(volume: int | None):
         """Match a specific volume when given, else whole-novel artifacts only."""

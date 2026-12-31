@@ -53,8 +53,8 @@ _pages_lock = Lock()
 
 def _read_page(url: str, render: bool, *, again: bool) -> Any:
     """The page at *url* as the interpreter would read it. Asks the site when *again* is true."""
-    from sourcelib.core.document import Document  # type: ignore[import-not-found]
-    from sourcelib.net.scraper import ScraperFetcher  # type: ignore[import-not-found]
+    from sourcelib.core.document import Document
+    from sourcelib.net.scraper import ScraperFetcher
 
     key = (url, render)
     with _pages_lock:
@@ -77,7 +77,7 @@ def _reason(error: Exception) -> str:
 
 def describe_page(url: str, render: bool = False) -> PageDigest:
     """What the page at *url* offers a definition: what repeats, and what carries the data."""
-    from sourcelib.tools.explain import explain  # type: ignore[import-not-found]
+    from sourcelib.tools.explain import explain
 
     try:
         digest = explain(_read_page(url, render, again=True))
@@ -176,7 +176,7 @@ class _Subject:
         return not self.trial.error
 
     def fetcher(self) -> Any:
-        from sourcelib.net.scraper import ScraperFetcher  # type: ignore[import-not-found]
+        from sourcelib.net.scraper import ScraperFetcher
 
         return ScraperFetcher(
             session=ctx.scraper.open(
@@ -187,7 +187,7 @@ class _Subject:
 
 
 def _report(trial: Any, content: str) -> SourceTrial:
-    from sourcelib.spec.lines import line_map, locate  # type: ignore[import-not-found]
+    from sourcelib.spec.lines import line_map, locate
 
     # Its own lines are those of the merged text, which nobody is looking at.
     lines = line_map(content)
@@ -207,7 +207,7 @@ def try_source(
     toc_pages: int | None = None,
 ) -> SourceTrial:
     """Read the novel at *url* with a definition, and say what each of its fields found."""
-    from sourcelib.tools.trial import run_trial  # type: ignore[import-not-found]
+    from sourcelib.tools.trial import run_trial
 
     subject = _Subject(content, domain, base, url)
     if not subject.ready:
@@ -228,7 +228,7 @@ def try_search(
     content: str, query: str, *, domain: str = "", base: str = "", url: str = ""
 ) -> SourceTrial:
     """Search the site for *query*. For a base, *url* is a novel of the site to ask."""
-    from sourcelib.tools.trial import run_search_trial  # type: ignore[import-not-found]
+    from sourcelib.tools.trial import run_search_trial
 
     subject = _Subject(content, domain, base, url)
     if not subject.ready:

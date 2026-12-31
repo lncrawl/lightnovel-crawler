@@ -24,7 +24,7 @@ PUBLISHED = "https://lncrawl.github.io/sources/"
 
 def sync_specs(target: Path, signal: Event) -> bool:
     """Bring *target* up to date with the latest release. True if anything changed."""
-    from sourcelib.release import ARCHIVE, VERSION, Release  # type: ignore[import-not-found]
+    from sourcelib.release import ARCHIVE, VERSION, Release
 
     release = Release(target)
     latest = ctx.http.get(PUBLISHED + VERSION, signal).decode("utf-8", "replace").strip()
@@ -38,7 +38,7 @@ def sync_specs(target: Path, signal: Event) -> bool:
 
 def install_specs(archive: Path | BinaryIO, target: Path) -> bool:
     """Make *target* the release in *archive*. True if that changed anything."""
-    from sourcelib.release import Release  # type: ignore[import-not-found]
+    from sourcelib.release import Release
 
     done = Release(target).install(archive)
     logger.info(f"Declarative sources {done.tag}: {done.updated} updated, {done.removed} removed")

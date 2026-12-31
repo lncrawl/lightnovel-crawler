@@ -41,10 +41,6 @@ class TaskManager:
         self.init_executor(workers)
 
     @property
-    def executor(self) -> ThreadPoolExecutor:
-        return self._executor
-
-    @property
     def futures(self) -> list[Future]:
         return list(self._futures)
 

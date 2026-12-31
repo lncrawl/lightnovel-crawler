@@ -31,10 +31,10 @@ def match_base(url: str) -> type[Crawler] | None:
     if root is None:
         return None
 
-    from sourcelib.net.protocol import FetchError  # type: ignore[import-not-found]
-    from sourcelib.net.scraper import ScraperFetcher  # type: ignore[import-not-found]
-    from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
-    from sourcelib.tools.draft import draft  # type: ignore[import-not-found]
+    from sourcelib.net.protocol import FetchError
+    from sourcelib.net.scraper import ScraperFetcher
+    from sourcelib.repository import normalise_host
+    from sourcelib.tools.draft import draft
 
     class PagesOnly(ScraperFetcher):
         def render(self, url: str, *, wait_for: str | None = None) -> Any:
