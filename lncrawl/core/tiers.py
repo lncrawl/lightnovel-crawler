@@ -1,91 +1,37 @@
-"""Which tier a source comes from, and what that means for stored content.
-
-While declarative specs and Python crawlers both exist, a host may be served by either. Two
-rules follow, and both are easy to get wrong in a way nothing reports.
-
-**Precedence is by tier, never by version.** A source's version is a timestamp, so a legacy
-crawler re-downloaded by the sync gets a fresh one and would outrank the spec meant to replace
-it, intermittently and depending on file modification times.
+"""What stored content came from, and whether that makes it out of date.
 
 **Staleness needs positive evidence.** A version is also a cache key: stored chapters are
-re-downloaded when it changes. A host moving from one tier to the other changes the value
-without changing the content, and treating that as staleness would make every user's library
-look stale at once, with nothing about the symptom pointing here.
+re-downloaded when it changes. Most libraries hold content from the Python crawlers that the
+definitions replaced. Their versions say nothing about a definition, and comparing the two would
+make every such library look stale at once, with nothing about the symptom pointing here. So each
+stamp names the kind of crawler beside its version, and only two of a kind are compared.
 """
 
 from collections.abc import Mapping
-from pathlib import Path
 from typing import Any
 
 __all__ = [
     "LEGACY",
     "SPEC",
-    "TIERS",
-    "describe",
-    "outranks",
-    "rank",
     "stamp",
     "stored_version",
     "is_stale",
     "is_current",
 ]
 
-#: A declarative spec from the definitions repository.
+#: A definition from the definitions repository.
 SPEC = "spec"
 
-#: A Python crawler from the bundled corpus or the user's own directory.
+#: Anything else. The Python crawlers are gone, but what they stored is not, and it carries this
+#: name or none at all. `GenericCrawler` stamps it too.
 LEGACY = "legacy"
-
-#: Highest precedence first.
-TIERS = (SPEC, LEGACY)
 
 #: Where a stamp records what produced some stored content.
 VERSION_KEY = "crawler_version"
 TIER_KEY = "crawler_tier"
 
 
-def describe(tier: str | None, path: Any = None) -> str:
-    """Which tier serves a host and from what file, for a log line.
-
-    The file name alone, because the extension already separates the tiers and a full path
-    from the data directory buries the answer the line exists to give.
-    """
-    # Absent means legacy, as everywhere else here: content and crawlers predating tiers.
-    known = tier or LEGACY
-    label = known if known in TIERS else f"unknown tier {tier!r}"
-    name = Path(str(path)).name if path else ""
-    return f"{label} ({name})" if name else label
-
-
-def rank(tier: str | None) -> int:
-    """How strongly a tier claims a host. Lower wins."""
-    try:
-        return TIERS.index(tier or LEGACY)
-    except ValueError:
-        # An unknown tier loses to everything known rather than winning by accident.
-        return len(TIERS)
-
-
-def outranks(tier: str | None, version: Any, other_tier: str | None, other: Any) -> bool:
-    """Whether (*tier*, *version*) should replace (*other_tier*, *other*).
-
-    Tier decides first. Version only breaks a tie within one tier, which is what stops a
-    re-synced legacy crawler from displacing a spec.
-    """
-    mine, theirs = rank(tier), rank(other_tier)
-    if mine != theirs:
-        return mine < theirs
-    return _as_number(version) >= _as_number(other)
-
-
-def _as_number(value: Any) -> float:
-    try:
-        return float(str(value))
-    except (TypeError, ValueError):
-        return -1.0
-
-
-def stamp(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) -> dict[str, Any]:
+def stamp(extra: Mapping[str, Any] | None, version: Any, tier: str) -> dict[str, Any]:
     """Record what produced this content, alongside whatever else *extra* holds."""
     out: dict[str, Any] = dict(extra or {})
     out[VERSION_KEY] = None if version is None else str(version)
@@ -115,7 +61,7 @@ def stored_tier(extra: Mapping[str, Any] | None) -> str:
     return str(extra.get(TIER_KEY) or LEGACY)
 
 
-def is_stale(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) -> bool:
+def is_stale(extra: Mapping[str, Any] | None, version: Any, tier: str) -> bool:
     """Whether stored content was produced by something other than this crawler.
 
     Deliberately conservative. It answers True only with evidence: the same tier, both versions
@@ -135,7 +81,7 @@ def is_stale(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) 
     return stored != str(version)
 
 
-def is_current(extra: Mapping[str, Any] | None, version: Any, tier: str = LEGACY) -> bool:
+def is_current(extra: Mapping[str, Any] | None, version: Any, tier: str) -> bool:
     """Whether stored content is known to come from this crawler: the same tier and version.
 
     Not the opposite of `is_stale`, which also answers False where nothing is known.

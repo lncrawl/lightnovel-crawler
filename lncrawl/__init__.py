@@ -52,12 +52,7 @@ def gui():
 
 
 def main():
-    if os.environ.get("LNCRAWL_PYLSP") == "1":
-        # Start pylsp server
-        from pylsp import __main__ as _pylsp_main
-
-        _pylsp_main.main()
-    elif is_frozen and (len(sys.argv) <= 1 or _is_windowed()):
+    if is_frozen and (len(sys.argv) <= 1 or _is_windowed()):
         # No CLI args: double-click launch — start the GUI. The program without a console
         # is only for that, as a command would have nowhere to print.
         gui()

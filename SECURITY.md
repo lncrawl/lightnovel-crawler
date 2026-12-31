@@ -27,7 +27,6 @@ The following are **out of scope**:
 
 - Vulnerabilities in third-party sites that lncrawl crawls
 - Issues that require physical access to the machine
-- Self-inflicted issues from running untrusted user sources (`user_sources` config)
 
 ## Accepted risks
 

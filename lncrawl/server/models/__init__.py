@@ -44,8 +44,6 @@ if TYPE_CHECKING:
     from .novel import ReadChapterResponse
     from .pagination import Paginated
     from .sources import (
-        AppInfo,
-        CrawlerIndex,
         CrawlerInfo,
         CrawlerTestRequest,
         PageDigest,
@@ -126,9 +124,7 @@ __all__ = [
     "SourceTrial",
     "SourceTrialRequest",
     "TrialFinding",
-    "AppInfo",
     "CrawlerInfo",
-    "CrawlerIndex",
     "CrawlerTestRequest",
     "SourceBase",
     "SourceContent",
@@ -250,8 +246,6 @@ _LAZY: dict[str, str] = {
     "LibraryUpdateRequest": ".library",
     "ReadChapterResponse": ".novel",
     "Paginated": ".pagination",
-    "AppInfo": ".sources",
-    "CrawlerIndex": ".sources",
     "CrawlerInfo": ".sources",
     "CrawlerTestRequest": ".sources",
     "PRCreateRequest": ".sources",

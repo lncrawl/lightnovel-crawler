@@ -5,9 +5,8 @@ from ..context import ctx
 from ..exceptions import ServerErrors
 
 _GITHUB_API = "https://api.github.com"
-_GITHUB_REPO = "lncrawl/lightnovel-crawler"
 _SPECS_REPO = "lncrawl/sources"
-_DEFAULT_BRANCH = "dev"
+_SPECS_BRANCH = "main"
 
 # A name goes into the address of a request as it is. A `?` or a `#` in it would cut the
 # address short, and the request would then be about another branch or file.
@@ -28,11 +27,11 @@ def _file(path: str) -> str:
 
 
 class GithubClient:
-    """The GitHub API for one repository, the crawler's own unless told otherwise."""
+    """The GitHub API for the repository of the source definitions."""
 
-    def __init__(self, repo: str = _GITHUB_REPO, base: str = _DEFAULT_BRANCH) -> None:
-        self._repo = repo
-        self._base = base
+    def __init__(self) -> None:
+        self._repo = _SPECS_REPO
+        self._base = _SPECS_BRANCH
         token = ctx.config.app.github_token
         if not token:
             raise ServerErrors.server_error.with_extra("No GitHub Token available")
@@ -56,11 +55,6 @@ class GithubClient:
     def __exit__(self, exc_type, exc, tb):
         self._gh.__exit__()
 
-    @classmethod
-    def for_specs(cls) -> "GithubClient":
-        """The repository of declarative sources."""
-        return cls(_SPECS_REPO, "main")
-
     @property
     def repo(self) -> str:
         return self._repo
@@ -70,16 +64,8 @@ class GithubClient:
         return self._gh
 
     @staticmethod
-    def get_remote_view_link(file_path: str, branch: str = _DEFAULT_BRANCH):
-        return f"https://github.com/{_GITHUB_REPO}/blob/{branch}/{file_path.strip('/')}"
-
-    @staticmethod
-    def get_spec_view_link(file_path: str) -> str:
-        return f"https://github.com/{_SPECS_REPO}/blob/main/{file_path.strip('/')}"
-
-    @staticmethod
-    def get_remote_edit_link(file_path: str, branch: str = _DEFAULT_BRANCH):
-        return f"https://github.com/{_GITHUB_REPO}/edit/{branch}/{file_path.strip('/')}"
+    def get_view_link(file_path: str) -> str:
+        return f"https://github.com/{_SPECS_REPO}/blob/{_SPECS_BRANCH}/{file_path.strip('/')}"
 
     def get_sha(self, branch: str):
         resp = self._gh.get(f"/repos/{self._repo}/git/ref/heads/{_branch(branch)}")

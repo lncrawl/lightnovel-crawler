@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **A sponsor can always sign in with GitHub.** Without an account they get one, and can set a password for it with **Forgot password?**. An account with an unconfirmed email address is confirmed, and keeps its password.
 
+### Removed
+
+- **Python crawlers are not loaded any more**, as announced in 4.15.0. This concerns only those you added yourself, in the `sources` folder of the data folder or by editing one on a server. The files stay where they are, but their sites need a [definition](https://github.com/lncrawl/sources) now. Novels downloaded with them stay in the library.
+- **The language server for Python in the source editor is gone**, with its settings, the `lsp` extra and `/api/lsp`. The help for writing definitions stays.
+- **`tier` is gone from the sources in the API**, because all of them are definitions.
+
 ## [4.18.0] - 2026-12-31
 
 ### Added

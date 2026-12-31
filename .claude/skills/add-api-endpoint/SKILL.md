@@ -44,15 +44,14 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
   whose `Host` or `Origin` is not `localhost` on the app's port, and
   `ctx.users.refuse_default_password()` makes `verify` refuse the default admin password. On a
   server the default login is accepted as it is (`SECURITY.md`); do not add checks against it.
-- WebSocket routers must **not** inherit HTTP security dependencies — that's why the LSP
-  router is included first, without a parent dependency (see the comment in
-  `api/__init__.py`). The only WebSocket is `/api/lsp`.
+- There is no WebSocket. A router for one must **not** inherit HTTP security dependencies, so
+  include it without a parent dependency and check its token in the route.
 - Protected static files (`/static/novels|sources/...`) authenticate via a `?token=`
   **query param** (`StaticFilesGuard` middleware), not headers — that's how the web UI loads
   images and downloads artifacts.
 - A token in an address ends up in logs and history, so the web UI does not put the login
-  token there. `POST /api/auth/me/url-token/{static|lsp}` gives one with a `use` claim
-  (`generate_url_token` in `services/users.py`) that `/static` or `/api/lsp` accepts and
+  token there. `POST /api/auth/me/url-token/static` gives one with a `use` claim
+  (`generate_url_token` in `services/users.py`) that `/static` accepts and
   `verify_token` refuses, so it opens no API route. The one exception is
   `/api/meta/favicon`, which an `<img>` loads: it takes the `static` one through
   `ensure_static_user` (`security.py`). Anything else loaded by address gets its own `use`,
@@ -121,8 +120,7 @@ dependencies=[Security(...)])` block per module; the composite router mounts at 
 - **Errors**: raise the pre-instantiated singletons from `ServerErrors`
   (`lncrawl/exceptions.py`), optionally `.with_extra(detail)`. Add new error kinds to that
   catalog; do **not** hand-roll `HTTPException`. Exception handlers registered in `app.py`
-  produce `{"error": ..., "detail": ...}` bodies. WebSocket errors use the separate
-  `WebSocketError` classes.
+  produce `{"error": ..., "detail": ...}` bodies.
 - Swagger UI at `/docs`, ReDoc at `/redoc`, raw spec at `/openapi.json`; `/health` is the
   unauthenticated liveness probe.
 - `server/web/` is committed build output synced from the lncrawl-web repo's `artifacts`

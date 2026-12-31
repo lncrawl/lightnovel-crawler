@@ -1,32 +1,14 @@
 from collections.abc import Callable
-import hashlib
 import json
-import types
 from typing import Any
 
-from scraper import extract_base, extract_host
+from scraper import extract_base
 import yaml
 
 from lncrawl.context import ctx
 from lncrawl.core import Chapter, Crawler, Novel, PageSoup
 from lncrawl.services.sources.bases import crawler_with_base
-from lncrawl.services.sources.helper import extract_crawlers
-from lncrawl.services.sources.spec_tier import is_spec, parse_spec
-from lncrawl.utils.log_sink import LogSink
-
-
-def parse_content(host: str, content: str) -> type[Crawler]:
-    if is_spec(content):
-        return parse_spec(ctx.config.crawler.spec_sources, host, content)
-    mod_name = hashlib.md5(content.encode()).hexdigest()
-    module = types.ModuleType(mod_name)
-    module.__file__ = f"{mod_name}_test.py"
-    exec(compile(content, module.__file__, "exec"), module.__dict__)
-    for constructor in extract_crawlers(module):
-        for url in constructor.base_url:
-            if extract_host(host) == extract_host(url):
-                return constructor
-    raise RuntimeError(f"No crawler found for {host}")
+from lncrawl.services.sources.spec_tier import parse_spec
 
 
 def run_crawler_test(
@@ -94,14 +76,8 @@ def run_crawler_test(
     if base:
         constructor = crawler_with_base(base, url, content)
     else:
-        constructor = parse_content(origin, content)
+        constructor = parse_spec(ctx.config.crawler.spec_sources, origin, content)
     show_crawler_cls(constructor)
-
-    # Pipe the crawler's internal log sink to our stdout emitter. A definition has no module of
-    # its own to log from, so it has none.
-    crawler_log_sink = getattr(constructor, "__logs__", None)
-    if isinstance(crawler_log_sink, LogSink):
-        crawler_log_sink.attach(emit)
 
     step("Initializing crawler")
     crawler = constructor(

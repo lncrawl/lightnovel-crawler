@@ -5,7 +5,6 @@ from pathlib import Path
 import httpx
 
 from ..context import ctx
-from ..core.tiers import SPEC
 from ..dao import User
 from ..exceptions import ServerErrors
 from ..server.models import PRCreateRequest, PRResponse
@@ -13,7 +12,6 @@ from ..utils.attempts import Attempts
 from ..utils.github import GithubClient
 from .sources.bases import base_file, check_base
 from .sources.local import check_spec, spec_file
-from .sources.spec_tier import is_spec
 
 logger = logging.getLogger(__name__)
 
@@ -46,15 +44,12 @@ class GitHubService:
         return file.read_text(encoding="utf-8")
 
     def fetch_source_pr(self, domain: str) -> PRResponse:
-        ctx.sources.ensure_load()
-        source = ctx.sources.known_source(domain)
-        in_specs = source is None or source.tier == SPEC
         branch = _source_branch(domain)
-        with GithubClient.for_specs() if in_specs else GithubClient() as gh:
+        with GithubClient() as gh:
             return _open_pr(gh, branch)
 
     def fetch_base_pr(self, name: str) -> PRResponse:
-        with GithubClient.for_specs() as gh:
+        with GithubClient() as gh:
             return _open_pr(gh, _base_branch(name))
 
     def create_base_pr(self, user: User, name: str, req: PRCreateRequest) -> PRResponse:
@@ -63,9 +58,7 @@ class GitHubService:
         problems = check_base(name, req.content)
         if problems:
             raise ServerErrors.invalid_input.with_extra(problems[0].describe())
-        return self._submit(
-            GithubClient.for_specs(), user, file_path, _base_branch(name), file_path, req
-        )
+        return self._submit(user, file_path, _base_branch(name), file_path, req)
 
     def create_source_pr(
         self,
@@ -73,44 +66,30 @@ class GitHubService:
         domain: str,
         req: PRCreateRequest,
     ) -> PRResponse:
-        """Propose *req* to the repository its kind of source lives in.
-
-        A definition may be for a site nobody has yet, or one that has a Python crawler.
-        """
-        if is_spec(req.content):
-            problems = check_spec(domain, req.content)
-            if problems:
-                raise ServerErrors.invalid_input.with_extra(problems[0].describe())
-            file_path = spec_file(domain)
-            client = GithubClient.for_specs()
-        else:
-            source = ctx.sources.get_source(domain)
-            if source.tier == SPEC:
-                raise ServerErrors.invalid_input.with_extra(
-                    "This source is a definition, which starts with `spec: 1`"
-                )
-            file_path = source.file_path
-            client = GithubClient()
+        """Propose *req* as the definition of *domain*, which may be a site nobody has yet."""
+        problems = check_spec(domain, req.content)
+        if problems:
+            raise ServerErrors.invalid_input.with_extra(problems[0].describe())
 
         # The branch is named like the file, not like the address the request came by:
         # the two have to be about the same site.
         branch = _source_branch(domain)
-        return self._submit(client, user, branch.removeprefix("fix/"), branch, file_path, req)
+        return self._submit(user, branch.removeprefix("fix/"), branch, spec_file(domain), req)
 
     def _submit(
         self,
-        client: GithubClient,
         user: User,
         subject: str,
         branch: str,
         file_path: str,
         req: PRCreateRequest,
     ) -> PRResponse:
-        if not user.is_admin and not self._proposals.take(user.id):
-            raise ServerErrors.rate_limit.with_extra(
-                f"You can propose {_PROPOSALS_PER_HOUR} changes an hour. Try again later."
-            )
-        with client as gh:
+        with GithubClient() as gh:
+            # In here, because without a token there is no client, and that is not a proposal.
+            if not user.is_admin and not self._proposals.take(user.id):
+                raise ServerErrors.rate_limit.with_extra(
+                    f"You can propose {_PROPOSALS_PER_HOUR} changes an hour. Try again later."
+                )
             try:
                 return self._propose(gh, user, subject, branch, file_path, req)
             except httpx.HTTPStatusError as err:

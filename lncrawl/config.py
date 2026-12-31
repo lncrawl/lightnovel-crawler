@@ -229,11 +229,6 @@ class Config:
         """Database Settings."""
         return DatabaseConfig(self)
 
-    @cached_property
-    def lsp(self):
-        """LSP Server Settings."""
-        return PythonLanguageServerConfig(self)
-
     # -------------------------------------------------------------- #
 
     def load(self, file: Path | None = None) -> None:
@@ -556,15 +551,6 @@ class DatabaseConfig(_Section):
 # ------------------------------------------------------------------ #
 class CrawlerConfig(_Section):
     section = "crawler"
-
-    @cached_property
-    def user_sources(self) -> Path:
-        return APP_DIR / "sources"
-
-    @cached_property
-    def user_index_file(self) -> Path:
-        """What a version before 4.15 downloaded. Only read to delete it."""
-        return self.user_sources / "_index.json"
 
     @cached_property
     def synced_specs(self) -> Path:
@@ -1324,73 +1310,3 @@ class SponsorConfig(_Section):
     @sage_amount.setter
     def sage_amount(self, v: int) -> None:
         self._set("sage_amount", _at_least("sage_amount", v, 1))
-
-
-# ------------------------------------------------------------------ #
-#                   PythonLanguageServer Section                             #
-# ------------------------------------------------------------------ #
-
-
-class PythonLanguageServerConfig(_Section):
-    section = "lsp"
-
-    @property
-    def enabled(self) -> bool:
-        """Enable LSP.
-
-        Code help for Python crawlers in the source editor. Needs the `lsp` extra. Off by default.
-        """
-        return self._get("enabled", False)
-
-    @enabled.setter
-    def enabled(self, v: bool) -> None:
-        self._set("enabled", v)
-
-    @property
-    def host(self) -> str:
-        """Host.
-
-        Address to listen on in `tcp` mode. `0.0.0.0` lets other machines in. Default:
-        `127.0.0.1`.
-        """
-        return self._get("host", "127.0.0.1")
-
-    @host.setter
-    def host(self, v: str) -> None:
-        self._set("host", v)
-
-    @property
-    def port(self) -> int:
-        """Port.
-
-        `0` picks a free one. Default: `0`.
-        """
-        return self._get("port", 0)
-
-    @port.setter
-    def port(self, v: int) -> None:
-        self._set("port", v)
-
-    @property
-    def max_sessions(self) -> int:
-        """Max Sessions.
-
-        Editors served at once. Each starts a process. Default: `3`.
-        """
-        return self._get("max_sessions", 3)
-
-    @max_sessions.setter
-    def max_sessions(self, v: int) -> None:
-        self._set("max_sessions", v)
-
-    @property
-    def idle_timeout(self) -> int:
-        """Idle Timeout.
-
-        Seconds until an unused session is closed. Default: `1800`.
-        """
-        return self._get("idle_timeout", 1800)
-
-    @idle_timeout.setter
-    def idle_timeout(self, v: int) -> None:
-        self._set("idle_timeout", v)

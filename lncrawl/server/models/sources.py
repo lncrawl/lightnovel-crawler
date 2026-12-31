@@ -1,21 +1,12 @@
 from pydantic import BaseModel, Field, computed_field, field_validator
 
-from ...core.tiers import LEGACY
 from ...utils.github import GithubClient
-
-
-class AppInfo(BaseModel):
-    windows: str = Field(..., description="Windows app download URL")
-    linux: str = Field(..., description="Linux app download URL")
-    version: str = Field(..., description="Application version")
-    home: str | None = Field(None, description="Homepage URL or None")
-    pypi: str = Field(..., description="PyPI release URL")
 
 
 class _CommonSourceInfo(BaseModel):
     version: int = Field(..., description="Version number")
     md5: str = Field(..., description="MD5 hash of the crawler file")
-    file_path: str = Field(..., description="File path of the crawler module")
+    file_path: str = Field(..., description="Where it lives in the definitions repository")
 
     language: str = Field("en", description="2 letter language code")
     has_manga: bool = Field(default=False, description="True if source has manga")
@@ -33,9 +24,7 @@ class _CommonSourceInfo(BaseModel):
     @computed_field  # type: ignore[misc]
     @property
     def github_url(self) -> str:
-        if self.file_path.endswith(".yaml"):
-            return GithubClient.get_spec_view_link(self.file_path)
-        return GithubClient.get_remote_view_link(self.file_path)
+        return GithubClient.get_view_link(self.file_path)
 
 
 class CrawlerInfo(_CommonSourceInfo):
@@ -44,17 +33,6 @@ class CrawlerInfo(_CommonSourceInfo):
 
     def __hash__(self) -> int:
         return hash(self.id)
-
-
-class CrawlerIndex(BaseModel):
-    v: int = Field(..., description="Version or build number")
-    app: AppInfo = Field(..., description="Application information")
-    supported: dict[str, str] = Field(
-        default_factory=dict, description="Dictionary of supported sources"
-    )
-    crawlers: dict[str, CrawlerInfo] = Field(
-        default_factory=dict, description="Dictionary of crawlers"
-    )
 
 
 class SourceItem(_CommonSourceInfo):
@@ -71,11 +49,6 @@ class SourceItem(_CommonSourceInfo):
     # the definitions changes.
     updated_at: int | None = Field(
         default=None, description="When it last changed, in UNIX seconds, if that is known"
-    )
-    tier: str = Field(
-        default=LEGACY,
-        description="Which tier serves this host: 'spec' for a declarative definition, "
-        "'legacy' for a Python crawler. Decides precedence when both exist.",
     )
 
     is_local: bool = Field(
@@ -163,16 +136,16 @@ class SourceBase(BaseModel):
     @computed_field  # type: ignore[misc]
     @property
     def github_url(self) -> str:
-        return GithubClient.get_spec_view_link(self.file_path) if self.is_published else ""
+        return GithubClient.get_view_link(self.file_path) if self.is_published else ""
 
 
 class CrawlerTestRequest(BaseModel):
     url: str = Field(..., description="Novel URL to fetch with the crawler")
-    content: str = Field(..., description="Crawler source code to test")
+    content: str = Field(..., description="Definition to test")
 
 
 class SourceContent(BaseModel):
-    content: str = Field(..., description="Source code or definition")
+    content: str = Field(..., description="Text of the definition")
 
 
 class SourceProblem(BaseModel):

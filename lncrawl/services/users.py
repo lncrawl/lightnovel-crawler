@@ -31,9 +31,8 @@ from ..utils.time_utils import current_timestamp
 logger = logging.getLogger(__name__)
 
 #: What a token made for an address can open: the files under `/static` and the site
-#: icons of `/api/meta/favicon`, or the language server for a minute.
+#: icons of `/api/meta/favicon`.
 URL_TOKEN_STATIC = "static"
-URL_TOKEN_LSP = "lsp"
 #: The token in the link of a password reset mail. It sets a new password and nothing else.
 URL_TOKEN_RESET = "reset"
 
@@ -45,8 +44,6 @@ TOKEN_USE_VERIFY = "verify"
 _TOKEN_ALGORITHM = "HS256"
 
 _STATIC_TOKEN_WINDOW = 6 * 3600
-# Long enough to open the connection it was asked for, and no use after that
-_LSP_TOKEN_SECONDS = 60
 # A mail is opened days after it was sent
 _MAIL_TOKEN_SECONDS = 30 * 24 * 3600
 # The mail says so: `assets/emails/repass.html.j2`
@@ -181,16 +178,13 @@ class UserService:
         the browser and in whatever a user copies and shares. A login token there would
         hand over the whole account, so the web app asks for one of these instead.
         """
-        now = int(datetime.now(UTC).timestamp())
-        if use == URL_TOKEN_STATIC:
-            # Cut to a fixed window, so that every request within one gets the same token.
-            # The address of a file then stays the same and the browser can cache it.
-            # It is valid for one to two windows.
-            exp = (now // _STATIC_TOKEN_WINDOW + 2) * _STATIC_TOKEN_WINDOW
-        elif use == URL_TOKEN_LSP:
-            exp = now + _LSP_TOKEN_SECONDS
-        else:
+        if use != URL_TOKEN_STATIC:
             raise ServerErrors.forbidden
+        # Cut to a fixed window, so that every request within one gets the same token.
+        # The address of a file then stays the same and the browser can cache it.
+        # It is valid for one to two windows.
+        now = int(datetime.now(UTC).timestamp())
+        exp = (now // _STATIC_TOKEN_WINDOW + 2) * _STATIC_TOKEN_WINDOW
         return self.encode_claims({"sub": user.id, "use": use, "exp": exp})
 
     def generate_mail_token(self, user: User) -> str:

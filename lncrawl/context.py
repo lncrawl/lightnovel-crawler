@@ -211,12 +211,6 @@ class __AppContext__:
         return BinderService()
 
     @cached_property
-    def lsp(self):
-        from .services.lsp import PythonLanguageServer
-
-        return PythonLanguageServer()
-
-    @cached_property
     def tier(self):
         from .services.access import AccessManager
 
@@ -263,8 +257,6 @@ class __AppContext__:
             self.mail.close()
         if "db" in self.__dict__:
             self.db.close()
-        if "lsp" in self.__dict__:
-            self.lsp.stop()
         if "translator" in self.__dict__:
             self.translator.close()
         if "scraper" in self.__dict__:

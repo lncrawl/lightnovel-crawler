@@ -11,7 +11,6 @@ exactly like success. Nothing below is allowed to report a number without also r
 what it could not account for.
 """
 
-from collections.abc import Iterable
 from dataclasses import dataclass, field
 from itertools import pairwise
 import logging
@@ -21,8 +20,8 @@ from urllib.parse import urljoin, urlsplit
 
 from scraper import PageSoup
 
+from .crawler import Crawler
 from .models import Chapter, Novel
-from .template import SoupTemplate
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +84,7 @@ class GenericVerdict:
         return head + ("" if self.complete else "; " + "; ".join(self.notes))
 
 
-class GenericCrawler(SoupTemplate):
+class GenericCrawler(Crawler):
     """Guesses a site's structure. Never registered as a source — built on demand."""
 
     base_url: Any = []
@@ -440,11 +439,8 @@ class GenericCrawler(SoupTemplate):
 
     # ------------------------------------------------------------------- body
 
-    def select_chapter_tags(self, tag: PageSoup, novel: Novel, volume=None) -> Iterable[PageSoup]:
-        return []
-
     def download_chapter(self, chapter: Chapter) -> None:
-        url = self.build_chapter_url(chapter)
+        url = self.absolute_url(chapter.url)
         soup = self.scraper.get_soup(url)
         body = self.find_body(soup)
         if body is None and self._can_render():
@@ -459,7 +455,7 @@ class GenericCrawler(SoupTemplate):
         if body is None:
             logger.warning("Generic crawler found no chapter text at %s", url)
             return
-        self.parse_chapter_body(body, chapter)
+        chapter.body = self.cleaner.extract_contents(body)
 
     def find_body(self, soup: PageSoup) -> Any:
         """The densest run of prose on the page.

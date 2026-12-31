@@ -43,8 +43,7 @@ class Crawler(ABC):
     disable_reason = ""
     version = 0
 
-    # Which tier this crawler came from. A spec-backed crawler sets `spec`, and that decides
-    # precedence when both tiers claim a host. See core/tiers.py.
+    # Stamped on what this crawler stores, beside its version. See core/tiers.py.
     tier = LEGACY
 
     # The novel being crawled, set before any stage runs. `download_chapter` receives only a
@@ -80,15 +79,6 @@ class Crawler(ABC):
         what left ten sources single-threaded for declaring no rate limit.
         """
         return max(1, ctx.config.crawler.max_sessions_per_exit) + 1
-
-    @classmethod
-    def max_concurrency(cls) -> int:
-        """Deprecated alias for `max_workers`.
-
-        Kept because sources are downloaded to disk at runtime, so a user's copy may
-        still call it; removing it would make that source fail rather than age.
-        """
-        return cls.max_workers()
 
     # ------------------------------------------------------------------------- #
     # Constructor & Destructors

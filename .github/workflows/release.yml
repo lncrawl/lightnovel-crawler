@@ -84,7 +84,7 @@ jobs:
           PYTHONIOENCODING: utf-8
           UV_PROJECT_ENVIRONMENT: .venv
         run: |
-          uv sync --no-dev --extra build --extra lsp
+          uv sync --no-dev --extra build
           uv run python -m build -w
           uv run python setup_pyi.py
 
@@ -141,7 +141,7 @@ jobs:
           PYTHONIOENCODING: utf-8
           UV_PROJECT_ENVIRONMENT: .venv
         run: |
-          uv sync --no-dev --extra build --extra lsp
+          uv sync --no-dev --extra build
           uv run python -m build -w
           uv run python setup_pyi.py
           mv ./dist/lncrawl ./dist/lncrawl-mac
@@ -200,7 +200,7 @@ jobs:
           PYTHONIOENCODING: utf-8
           UV_PROJECT_ENVIRONMENT: .venv
         run: |
-          uv sync --no-dev --extra build --extra lsp
+          uv sync --no-dev --extra build
           uv run python -m build -w
           uv run python setup_pyi.py
           mv ./dist/lncrawl ./dist/lncrawl-linux

@@ -433,31 +433,6 @@ class ServerErrors:
     )
 
 
-class WebSocketError(LNException):
-    """Raised when a WebSocket LSP session cannot be started or must be closed."""
-
-    def __init__(self, code: int, reason: str) -> None:
-        super().__init__(reason)
-        self.code = code
-        self.reason = reason
-
-    def __str__(self) -> str:
-        return f"LanguageServerError({self.code}): {self.reason}"
-
-
-class WebSocketErros:
-    lsp_unavailable = _E(
-        WebSocketError,
-        status.WS_1011_INTERNAL_ERROR,
-        "LSP is not available",
-    )
-    lsp_session_limit = _E(
-        WebSocketError,
-        status.WS_1013_TRY_AGAIN_LATER,
-        "LSP session limit reached",
-    )
-
-
 def get_exception_handlers():
     from fastapi import HTTPException as FastAPIHTTPException
     from starlette.responses import JSONResponse

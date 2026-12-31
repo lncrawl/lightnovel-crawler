@@ -100,7 +100,6 @@ def windows_spec() -> Path:
 
 def gather_packages():
     packages = [
-        "pylsp",
         "translator",
         "curl_cffi",
         # Unconditional, and it has to be. The solver imports websockets lazily per the

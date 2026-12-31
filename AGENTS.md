@@ -109,8 +109,7 @@ each other the same way).
 
 - [lncrawl/\_\_main\_\_.py](lncrawl/__main__.py) → `main()` in `lncrawl/__init__.py`: frozen
   (PyInstaller) double-click launches the desktop app, and so does `gui()`, which the
-  `lncrawlw` program runs with no console; an env flag re-execs the exe as
-  the Python LSP server; otherwise the Typer CLI in [lncrawl/app.py](lncrawl/app.py)
+  `lncrawlw` program runs with no console; otherwise the Typer CLI in [lncrawl/app.py](lncrawl/app.py)
   (`version`, `config`, `sources`, `crawl`, `search`, `server`, `app`, plus a hidden `dev`
   group with the migration commands).
 - [lncrawl/server/app.py](lncrawl/server/app.py): FastAPI app. `lifespan` runs `ctx.setup()`
@@ -141,19 +140,19 @@ module-level `EventLock` (fairness: free users take turns, of the same priority 
 goes first, and a source domain never runs more than its `max_jobs()`);
 `run_job()` executes outside the lock, dispatching to the first matching handler in
 `_HANDLER_REGISTRY`. Cancellation is **cooperative** — a per-claim `Event` that handlers
-poll; nothing kills threads. Job status is polled via REST; the only WebSocket is `/api/lsp`.
+poll; nothing kills threads. Job status is polled via REST; there is no WebSocket.
 Full contracts and the add-a-job-type recipe: **`add-job-type` skill**.
 
 ### Source crawlers
 
-Every site is read from a definition in [lncrawl/sources](https://github.com/lncrawl/sources). No Python
-crawler is left here: [sources/](sources/) holds only the last index, which 4.14 and older download.
-Nothing reads or renews it any more, and it must stay where it is. Python crawlers that users
-wrote still load from `ctx.config.crawler.user_sources`, for hosts that have neither a definition nor an
-entry in `disabled/`. That ends after 4.15.
-Base classes in [lncrawl/core/](lncrawl/core/): `Crawler` (abstract) → `CrawlerTemplate` → `SoupTemplate`
-(declarative selectors) and `LegacyCrawler` (the classic `read_novel_info`/`download_chapter_body` API,
-kept only for those users).
+Every site is read from a definition in [lncrawl/sources](https://github.com/lncrawl/sources), and
+nothing loads a Python crawler any more. [sources/](sources/) holds only the last index of those, which
+4.14 and older download. Nothing reads or renews it here, and it must stay where it is. What they
+stored is still in every library, stamped `legacy` or not at all, so
+[core/tiers.py](lncrawl/core/tiers.py) never compares its version with that of a definition: that
+would download whole libraries again.
+In [lncrawl/core/](lncrawl/core/), `Crawler` is abstract. `SpecCrawler` runs a definition, and
+`GenericCrawler` guesses.
 **A source never drives a browser**: the scraper escalates to one on its own evidence, and a
 page whose HTML is not its content is fetched with `self.scraper.render_soup(url, wait_for=…)`
 — preferring an API the site's own front-end calls when one exists, but rendering rather than
@@ -165,7 +164,7 @@ its structure when none reads it. Neither is ever registered as a source.
 adding and fixing them are in that repository (`make setup` clones it to `../sources`). Its `disabled/`
 folder also records the sites that are turned off and why, which `load_disabled` reads. **A rebuilt
 site needs a parser fix instead.** An administrator can turn off a source for one server: `Sources.disable`
-keeps that in `local_edits/disabled.json`, which `_load_tiers` applies last. Such an item has
+keeps that in `local_edits/disabled.json`, which `_load_all` applies last. Such an item has
 `disabled_here`, and stays editable: look it up with `known_source`, not in `sources`.
 
 `spec_sync.py` keeps the latest release of that repository in `APP_DIR/sources-v2` and `spec_tier.py`

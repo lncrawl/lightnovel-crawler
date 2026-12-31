@@ -29,7 +29,6 @@ from ...server.models import (
 )
 from .bases import base_file, open_repository, open_with_base, refuse_early, spec_root
 from .local import spec_file
-from .spec_tier import is_spec
 
 logger = logging.getLogger(__name__)
 
@@ -157,8 +156,6 @@ class _Subject:
                 return
             text = None
         else:
-            if not is_spec(content):
-                raise ServerErrors.invalid_input.with_extra("Only a definition can be tried")
             self.repository = open_repository(self.root)
             self.path = self.root / spec_file(domain)
             text = content

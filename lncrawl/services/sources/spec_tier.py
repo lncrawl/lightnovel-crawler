@@ -3,8 +3,8 @@
 What such a crawler does is in core/spec.py. This module decides which there are, and gives each
 one what the registry reads from a class.
 
-The import of the interpreter is lazy and optional on purpose: a missing one means no spec tier,
-not a broken application.
+The import of the interpreter is lazy and optional on purpose: a missing one means no sources, not
+a broken application.
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ from __future__ import annotations
 import hashlib
 import logging
 from pathlib import Path
-import re
 from typing import Any
 
 from ...core import Crawler
@@ -21,7 +20,7 @@ from .spec_sync import read_bundle
 
 logger = logging.getLogger(__name__)
 
-__all__ = ["available", "is_spec", "load_specs", "parse_spec"]
+__all__ = ["available", "load_specs", "parse_spec"]
 
 
 def available() -> bool:
@@ -35,7 +34,7 @@ def available() -> bool:
 
 def _requirement_hint() -> str:
     return (
-        "the spec tier needs lncrawl-sourcelib. Install it with: "
+        "the sources need lncrawl-sourcelib. Install it with: "
         "pip install 'lncrawl-sourcelib[fetch]'"
     )
 
@@ -58,8 +57,7 @@ def build_crawler(
             "spec": spec,
             "root": root,
             "base_url": [str(spec.base_url)],
-            # Never left empty: the index derives a language from the file path when a crawler
-            # declares none, which for a spec would yield its filename. Detection at crawl time
+            # Never left empty, because the list of sources shows it. Detection at crawl time
             # overrides this anyway (source format section 7.4).
             "language": spec.language or "en",
             "has_mtl": spec.has_mtl,
@@ -71,8 +69,7 @@ def build_crawler(
             # Derived rather than declared, so a flag cannot drift from what resolves.
             "can_search": can["can_search"],
             "can_login": can["can_login"],
-            # The registry expects what `extract_crawlers` sets on an imported .py crawler. A
-            # spec is not imported, so they are set here rather than discovered.
+            # What the registry knows a crawler by.
             "__id__": hashlib.md5(f"spec:{host}".encode()).hexdigest(),
             "__file__": str(path),
             # An integer, because the index casts it. A content digest arrives with the manifest,
@@ -81,11 +78,6 @@ def build_crawler(
             "version": _mtime(path) if version is None else version,
         },
     )
-
-
-def is_spec(content: str) -> bool:
-    """Whether *content* is a definition rather than a Python crawler."""
-    return re.search(r"^spec:\s*\d", content, re.MULTILINE) is not None
 
 
 def parse_spec(

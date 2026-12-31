@@ -21,8 +21,6 @@ if TYPE_CHECKING:
     from ._server_errors import (
         ServerError,
         ServerErrors,
-        WebSocketError,
-        WebSocketErros,
         get_exception_handlers,
     )
 
@@ -31,8 +29,6 @@ __all__ = [
     "OutdatedChapter",
     "ServerError",
     "ServerErrors",
-    "WebSocketError",
-    "WebSocketErros",
     "AbortedException",
     "ScraperErrorGroup",
     "get_exception_handlers",
@@ -67,8 +63,6 @@ _SERVER_NAMES = frozenset(
     {
         "ServerError",
         "ServerErrors",
-        "WebSocketError",
-        "WebSocketErros",
         "get_exception_handlers",
     }
 )

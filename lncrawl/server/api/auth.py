@@ -6,7 +6,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from ...context import ctx
 from ...dao import ActivityType, User, UserToken
 from ...exceptions import ServerErrors
-from ...services.users import URL_TOKEN_LSP, URL_TOKEN_STATIC
+from ...services.users import URL_TOKEN_STATIC
 from ..models import (
     ForgotPasswordRequest,
     GithubConnectRequest,
@@ -104,15 +104,11 @@ def me(
     summary="Get a token to put in an address, which opens only what it names",
 )
 def create_url_token(
-    use: Literal["static", "lsp"] = Path(
-        description="`static` for the files under /static and the site icons,"
-        " `lsp` for the language server, for a minute",
+    use: Literal["static"] = Path(
+        description="`static` for the files under /static and the site icons",
     ),
     user: User = Security(ensure_user),
 ) -> TokenResponse:
-    # Its settings can name a program to run, so it is not for every user.
-    if use == URL_TOKEN_LSP and not user.is_admin:
-        raise ServerErrors.forbidden
     return TokenResponse(token=ctx.users.generate_url_token(user, use))
 
 

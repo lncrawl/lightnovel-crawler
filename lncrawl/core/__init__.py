@@ -1,9 +1,8 @@
-"""Crawler core: base classes, templates and shared models.
+"""Crawler core: base classes and shared models.
 
 Submodules are imported lazily via ``__getattr__`` so that ``import
-lncrawl.core`` (and every source that imports from it) only pays for what it
-actually uses — e.g. a ``LegacyCrawler`` source never loads the templates. The
-``TYPE_CHECKING`` block keeps these names statically resolvable for pyright.
+lncrawl.core`` only pays for what is actually used. The ``TYPE_CHECKING``
+block keeps these names statically resolvable for pyright.
 """
 
 from typing import TYPE_CHECKING, Any
@@ -13,10 +12,8 @@ if TYPE_CHECKING:
 
     from .cleaner import TextCleaner
     from .crawler import Crawler
-    from .legacy import LegacyCrawler
     from .models import Chapter, CombinedSearchResult, Novel, SearchResult, Volume
     from .taskman import TaskManager
-    from .template import CrawlerTemplate, SoupTemplate
 
 __all__ = [
     "Crawler",
@@ -29,9 +26,6 @@ __all__ = [
     "Chapter",
     "SearchResult",
     "CombinedSearchResult",
-    "CrawlerTemplate",
-    "LegacyCrawler",
-    "SoupTemplate",
 ]
 
 # name -> submodule (relative to this package, or "scraper" for the external one)
@@ -40,15 +34,12 @@ _LAZY: dict[str, str] = {
     "Scraper": "scraper",
     "TextCleaner": ".cleaner",
     "Crawler": ".crawler",
-    "LegacyCrawler": ".legacy",
     "Chapter": ".models",
     "CombinedSearchResult": ".models",
     "Novel": ".models",
     "SearchResult": ".models",
     "Volume": ".models",
     "TaskManager": ".taskman",
-    "CrawlerTemplate": ".template",
-    "SoupTemplate": ".template",
 }
 
 

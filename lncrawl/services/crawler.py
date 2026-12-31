@@ -2,6 +2,7 @@ from contextlib import contextmanager
 from difflib import SequenceMatcher
 import gc
 import logging
+from pathlib import Path
 from threading import Event
 
 from pydantic import HttpUrl
@@ -9,7 +10,7 @@ from scraper import extract_host
 
 from ..context import ctx
 from ..core import Chapter as CrawlerChapter, Crawler, Novel as CrawlerNovel, SearchResult
-from ..core.tiers import describe, is_current, is_stale, stamp
+from ..core.tiers import is_current, is_stale, stamp
 from ..dao import Chapter, ChapterImage, Novel
 from ..enums import LanguageCode
 from ..exceptions import LNException, OutdatedChapter, ServerError, ServerErrors
@@ -52,7 +53,9 @@ def _as_crawler_chapter(chapter: Chapter) -> CrawlerChapter:
 
 
 def _origin_of(crawler: Crawler) -> str:
-    return describe(getattr(crawler, "tier", None), getattr(crawler, "__file__", ""))
+    """What reads a site, for a log line: the file of its definition, if it has one."""
+    file = getattr(crawler, "__file__", "")
+    return Path(file).name if file else type(crawler).__name__
 
 
 class CrawlerService:
