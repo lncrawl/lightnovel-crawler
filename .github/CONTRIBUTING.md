@@ -30,6 +30,52 @@ Or run the CLI directly:
 uv run python -m lncrawl crawl "https://example.com/novel/url" --first 3 -f epub
 ```
 
+<details>
+<summary>All make commands</summary>
+
+```bash
+# setup
+make setup            # install uv, and clone lncrawl/sources next to this repository
+make install          # install uv and the dependencies
+make sync             # install the dependencies only
+make upgrade          # update the lock file to the newest versions
+
+# development
+make start            # run the server
+make dev              # run the server and reload it on changes
+make app              # open the desktop app
+make lint             # check types and style
+make lint-fix         # fix style problems
+make check-sources    # check which sites are online
+
+# version, written to lncrawl/VERSION
+make patch            # or: make minor, make major
+
+# build
+make build            # wheel, executable and installer
+make build-wheel
+make build-exe
+make fetch-specs      # download the site definitions that a build includes
+
+# dependencies
+make add-dep <pkg>    # add a dependency
+make add-dev <pkg>    # add a development dependency
+make rm-dep <pkg>
+make rm-dev <pkg>
+
+# docker
+make docker-build
+make docker-up
+make docker-down
+make docker-logs
+
+# other
+make clean            # remove .venv, builds and caches
+make version          # print the current version
+```
+
+</details>
+
 ---
 
 ## Code style
