@@ -13,7 +13,6 @@ from typing import Any
 
 from ...core import Crawler
 from ...core.tiers import SPEC
-from .spec_sync import read_bundle
 
 logger = logging.getLogger(__name__)
 
@@ -98,22 +97,23 @@ def load_specs(root: Path | None) -> dict[str, type[Crawler]]:
     if root is None or not Path(root).is_dir():
         return {}
 
+    from sourcelib.release import Release  # type: ignore[import-not-found]
     from sourcelib.repository import normalise_host  # type: ignore[import-not-found]
 
     from .bases import open_repository
 
     root = Path(root)
-    # Not `Registry.load`, which opens every file. See spec_sync.py for what that costs.
-    bundle = read_bundle(root)
-    if bundle is None:
+    # Not `Registry.load`, which opens every file. The module of `Release` says what that costs.
+    texts = Release(root).texts()
+    if texts is None:
         files = [(path, None, None) for path in sorted((root / "specs").glob("*.yaml"))]
     else:
         files = [
             (root / name, date, text)
-            for name, (date, text) in bundle.items()
+            for name, (date, text) in texts.items()
             if name.startswith("specs/")
         ]
-    published = {name: text for name, (_, text) in (bundle or {}).items()}
+    published = {name: text for name, (_, text) in (texts or {}).items()}
     repository = open_repository(root, published=published)
 
     built: dict[str, type[Crawler]] = {}

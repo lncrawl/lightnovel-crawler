@@ -1,9 +1,11 @@
 import asyncio
 from copy import copy
 import logging
+from pathlib import Path
 from threading import Event, Lock, Thread
 import time
 import traceback
+from typing import Any
 from urllib.parse import urlsplit
 from zlib import crc32
 
@@ -33,7 +35,7 @@ from .local import (
     save_local,
 )
 from .matching import match_base
-from .spec_sync import load_dates, load_disabled, load_release, sync_specs, unpack_specs
+from .spec_sync import install_specs, sync_specs
 from .spec_tier import load_specs
 from .tester import run_crawler_test
 
@@ -41,6 +43,12 @@ logger = logging.getLogger(__name__)
 
 # Seconds before the published declarative sources are checked again.
 SPEC_SYNC_INTERVAL = 60
+
+
+def _release_at(root: Path) -> Any:
+    from sourcelib.release import Release  # type: ignore[import-not-found]
+
+    return Release(root)
 
 
 class Sources:
@@ -74,10 +82,10 @@ class Sources:
         """Which release of the definitions is in use, and since when."""
         self.ensure_load()
         root = ctx.config.crawler.spec_sources
-        version, updated_at = load_release(root) or (None, None)
+        release = _release_at(root) if root else None
         return SourceRelease(
-            version=version,
-            updated_at=updated_at,
+            version=release and release.tag,
+            updated_at=release and release.installed_at,
             is_checkout=root not in (None, ctx.config.crawler.synced_specs),
         )
 
@@ -146,7 +154,7 @@ class Sources:
         if root is None:
             return False
         # The tag is written last, so a first download that was cut short has none.
-        return root != ctx.config.crawler.synced_specs or load_release(root) is not None
+        return root != ctx.config.crawler.synced_specs or _release_at(root).tag is not None
 
     def try_update(self) -> None:
         """Update if possible. The sources already loaded are good enough when it is not."""
@@ -183,7 +191,7 @@ class Sources:
         if ctx.config.crawler.spec_sources is not None or not archive.is_file():
             return
         try:
-            unpack_specs(archive, ctx.config.crawler.synced_specs)
+            install_specs(archive, ctx.config.crawler.synced_specs)
         except Exception as e:
             logger.warning(f"Could not unpack the declarative sources: {e}")
 
@@ -273,7 +281,8 @@ class Sources:
         One that is turned off for everybody can still be repaired on this server, so this only
         refuses a site that would otherwise have no source at all.
         """
-        for host, reason in load_disabled(ctx.config.crawler.spec_sources).items():
+        root = ctx.config.crawler.spec_sources
+        for host, reason in (_release_at(root).disabled() if root else {}).items():
             if self._signal.is_set():
                 return
             if host not in self.sources:
@@ -297,7 +306,8 @@ class Sources:
 
     def load_dates(self) -> None:
         """Say when each definition last changed. Its file only tells when it was downloaded."""
-        for host, updated_at in load_dates(ctx.config.crawler.spec_sources).items():
+        root = ctx.config.crawler.spec_sources
+        for host, updated_at in (_release_at(root).dates() if root else {}).items():
             item = self.sources.get(host) or self.disabled.get(host)
             if item is not None and not item.is_local:
                 item.updated_at = updated_at

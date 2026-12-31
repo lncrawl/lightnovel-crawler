@@ -46,7 +46,6 @@ make dev              # run the server and reload it on changes
 make app              # open the desktop app
 make lint             # check types and style
 make lint-fix         # fix style problems
-make check-sources    # check which sites are online
 
 # version, written to lncrawl/VERSION
 make patch            # or: make minor, make major

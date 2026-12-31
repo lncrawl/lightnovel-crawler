@@ -6,7 +6,6 @@ definition that extends it, and is dropped once the same text has been published
 
 from __future__ import annotations
 
-from functools import lru_cache
 import logging
 import os
 from pathlib import Path
@@ -88,116 +87,6 @@ def refuse_early(content: str) -> list[SourceProblem]:
 # ------------------------------------------------------------------ #
 
 
-@lru_cache(1)
-def _repository_class() -> Any:
-    # Made on first use, because the interpreter is optional.
-    from sourcelib.repository import Repository  # type: ignore[import-not-found]
-    from sourcelib.spec.inherit import (  # type: ignore[import-not-found]
-        MAX_DEPTH,
-        ResolveError,
-        merge,
-    )
-    from sourcelib.spec.layout import EXTENDABLE  # type: ignore[import-not-found]
-    from sourcelib.spec.parse import parse_yaml  # type: ignore[import-not-found]
-
-    class LocalRepository(Repository):
-        """A checkout in which a base kept on this server is read before the published one.
-
-        `extends` is followed here and not by the interpreter, which reads one folder only. The
-        rules are the interpreter's own.
-
-        A document that others extend is read once, because hundreds of sites share a few bases.
-        So this is made anew for each use, and never kept.
-        """
-
-        __slots__ = ("_parents", "drafts", "local", "published", "used")
-
-        def __init__(
-            self,
-            root: Path,
-            local: Path,
-            drafts: dict[str, str] | None = None,
-            published: dict[str, str] | None = None,
-        ) -> None:
-            super().__init__(root)
-            self.local = Path(local)
-            #: Texts that are not saved anywhere yet, by where they would go.
-            self.drafts = drafts or {}
-            #: Texts of the files at *root* that were read already, by name.
-            self.published = published or {}
-            #: Every document that something read through this was found to extend.
-            self.used: set[str] = set()
-            self._parents: dict[str, tuple[str, dict]] = {}
-
-        def _parent(self, reference: Any) -> tuple[str, dict]:
-            """The name and the content of the document that *reference* names."""
-            if not isinstance(reference, str):
-                raise ResolveError("extends must name one document")
-            if reference not in self._parents:
-                name, text = self._find(reference)
-                self._parents[reference] = name, parse_yaml(text)
-            return self._parents[reference]
-
-        def _find(self, reference: str) -> tuple[str, str]:
-            if reference in self.published and reference not in self.drafts:
-                is_base = reference.startswith("base/")
-                if not (is_base and (self.local / reference).is_file()):
-                    return reference, self.published[reference]
-
-            root = self.root.resolve()
-            target = (root / reference).resolve()
-            if not target.is_relative_to(root):
-                raise ResolveError(f"extends {reference!r} escapes the repository")
-            parts = target.relative_to(root).parts
-            if len(parts) < 2 or parts[0] not in EXTENDABLE:
-                allowed = " or ".join(f"{name}/" for name in EXTENDABLE)
-                raise ResolveError(f"extends {reference!r} must name a document in {allowed}")
-
-            name = "/".join(parts)
-            if name in self.drafts:
-                return name, self.drafts[name]
-            files = [self.local / name, target] if parts[0] == "base" else [target]
-            for file in files:
-                if file.is_file():
-                    return name, file.read_text(encoding="utf-8")
-            raise ResolveError(f"extends {reference!r} does not exist")
-
-        def raw(self, path: Path, text: str | None = None) -> dict:
-            if text is None:
-                text = Path(path).read_text(encoding="utf-8")
-            lineage: list[dict] = [parse_yaml(text)]
-            chain = [str(path)]
-            seen = {_name_of(Path(path))}
-            while lineage[-1].get("extends"):
-                reference = lineage[-1]["extends"]
-                name, parent = self._parent(reference)
-                if name in seen:
-                    raise ResolveError(f"extends forms a cycle: {' -> '.join(chain)} -> {name}")
-                seen.add(name)
-                chain.append(name)
-                if len(chain) - 1 > MAX_DEPTH:
-                    raise ResolveError(
-                        f"extends chain deeper than {MAX_DEPTH}: {' -> '.join(chain)}"
-                    )
-                self.used.add(name)
-                lineage.append(parent)
-
-            # From the root down. Merging upward from the child spends a null on the nearest base
-            # that sets the key, and the value of the one above it comes back.
-            merged = lineage.pop()
-            while lineage:
-                child = {k: v for k, v in lineage.pop().items() if k != "extends"}
-                merged = merge(merged, child)  # makes a new one, and leaves the parent alone
-            return merged
-
-    return LocalRepository
-
-
-def _name_of(path: Path) -> str:
-    """`base/x.yaml` for a file of that name in any copy of the definitions."""
-    return f"{path.parent.name}/{path.name}"
-
-
 def open_repository(
     root: Path,
     drafts: dict[str, str] | None = None,
@@ -208,7 +97,9 @@ def open_repository(
     *drafts* stand in for documents that are being edited, by where they would go. *published* are
     the texts of files that need not be opened again, by the same names.
     """
-    return _repository_class()(root, ctx.config.crawler.local_edits, drafts, published)
+    from sourcelib.repository import LayeredRepository  # type: ignore[import-not-found]
+
+    return LayeredRepository(root, ctx.config.crawler.local_edits, drafts, published)
 
 
 def _kept(name: str) -> Path:
