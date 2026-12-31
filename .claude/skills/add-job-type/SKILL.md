@@ -10,6 +10,11 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
 **artifact-only** worker, and one stale-job reset loop. `JobRunner`
 (runner.py) claims jobs; handlers in `scheduler/handlers/` execute them.
 
+`ctx.jobs` is the `JobService` in `services/jobs/service.py`, which reads, deletes, cancels and
+retries jobs. The rest of it comes from its base classes: `create.py` (the factories), `progress.py`
+(counts, locks and how a job ends), `queue.py` (which job runs next) and `overview.py` (the pages of
+an administrator). The queries that they share are in `queries.py`.
+
 ## The recipe, end to end
 
 1. **Enum** — add a member to `JobType(IntEnum)` in `lncrawl/enums.py` (values are grouped by
@@ -17,10 +22,11 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
    `dao/__init__.py`. The database holds the number, so this needs no migration. Never give a
    number to another member later.
 2. **JobService factory** — add a `def my_job(self, user, ..., *, parent_id=None,
-   depends_on=None, **data) -> Job` method in `services/jobs/service.py` that funnels into
-   `self._create(...)`. `_create` applies tier limits (`ctx.tier.max_active_jobs`), sets
-   `priority=ctx.tier.job_priority(user)`, resolves `domain`, and rolls `total` up the
-   ancestor chain. If the job hits one source domain and must respect the
+   depends_on=None, **data) -> Job` method in `services/jobs/create.py` that funnels into
+   `self._create(user, type, data, parent_id, depends_on)`. A job about one novel calls
+   `self._add_novel(data, novel_id)` first, which names the novel in its `extra`. `_create` applies
+   tier limits (`ctx.tier.max_active_jobs`), sets the priority (of the parent, or of the tier for a
+   request), resolves `domain`, and rolls `total` up the ancestor chain. If the job hits one source domain and must respect the
    one-running-job-per-domain rule, add its type to `_DOMAIN_JOB_TYPES` and make sure the
    job data lets `_resolve_domain` work (`domain`/`url`/`novel_id`/`chapter_id`).
 3. **Handler** — create `services/scheduler/handlers/my_job.py`:
@@ -72,16 +78,16 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
   `core/diagnosis.py`). A hook raises the same error. The lengths are ours, never the site's
   `Retry-After`. Jobs for which `JobService.can_wait` is true stay open and are left out by
   `_pending`; the others are claimed only to fail with the reason. A new type that hits a source
-  and may wait goes into `_PATIENT_JOB_TYPES`.
+  and may wait goes into `_PATIENT_JOB_TYPES` in `services/jobs/queue.py`.
 - Cancel = set the claim's `Event` (in-memory) + mark the job and its descendants CANCELED in
   DB (`ctx.jobs.cancel`, which also sends the mail). A job that ended stays as it is.
   `reset_stale` re-signals claims older than the configured max age.
 - `JobScheduler.stop()` keeps the claim of a job whose worker is still busy, as with a
   conversion that cannot be interrupted, or the job would run twice after a Soft Restart.
 - Progress (`done/failed/total`) rolls up ancestor chains via recursive CTEs
-  (`services/jobs/utils.py`); a parent auto-completes when `done == total`, so a step that is
+  (`services/jobs/queries.py`); a parent auto-completes when `done == total`, so a step that is
   counted twice leaves its request running forever. Whatever counts holds the request first
-  (`_lock_parents`, which `_is_over` calls), always from the top, or two of them wait for each other.
+  (`_lock_parents`, which `_count_pending` calls), always from the top, or two of them wait for each other.
 - Deleting a job would take along those that `depends_on` it, also of other requests. Call
   `ctx.jobs.let_go` first, as `ctx.jobs.delete` does.
 - The `Scrubber` (`services/scrubber.py`) deletes old jobs, tokens and activities, only when an

@@ -322,7 +322,7 @@ class ChapterService:
                 raise ServerErrors.tier_not_allowed
             elif auto_fetch:
                 fetch_job_id = job.id if job else None
-                translate_job = ctx.jobs.get_chapter_translation_job(user.id, chapter_id, language)
+                translate_job = ctx.jobs.get_chapter_job(user.id, chapter_id, language)
                 if not translate_job:
                     translate_job = ctx.jobs.translate_chapter(
                         user, chapter_id, language, depends_on=fetch_job_id

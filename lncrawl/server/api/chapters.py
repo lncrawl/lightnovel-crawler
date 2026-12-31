@@ -77,7 +77,7 @@ def translate_chapter(
         raise ServerErrors.translation_disabled
     if not ctx.tier.translation_enabled(user):
         raise ServerErrors.tier_not_allowed
-    job = ctx.jobs.get_chapter_translation_job(user.id, chapter_id, language)
+    job = ctx.jobs.get_chapter_job(user.id, chapter_id, language)
     if not job:
         job = ctx.jobs.translate_chapter(user, chapter_id, language)
     return job

@@ -40,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Two translations of a novel at the same time no longer fail.**
 - **E-books can be made for titles of any length**, and one that is open in another program is named as the reason.
 - **Mails about a request come only once**, and also for one that was canceled.
+- **A link to an unsupported site is taken with Allow Local Network on.** Before, it was refused where a VPN or DNS gives sites private addresses.
 
 ### Removed
 
