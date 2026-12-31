@@ -7,7 +7,6 @@ and False when the window was closed instead.
 
 from __future__ import annotations
 
-from contextlib import suppress
 import logging
 
 from ... import profiles
@@ -16,19 +15,13 @@ from ...exceptions import (
     DatabaseUnreachable,
     ProfileProblem,
     SettingsProblem,
-    StartProblem,
 )
+from ...recovery import ABOUT_CREATE, CREATE, PICK, RETRY, UPDATE, choices_after
 from ...utils.folder_dialog import pick_folder
 from . import console
-from .choices import Choice
 from .window import AppWindow
 
 logger = logging.getLogger(__name__)
-
-UPDATE = Choice("update", "Download the update")
-RETRY = Choice("retry", "Try again")
-CREATE = Choice("create", "Create a new profile")
-PICK = Choice("pick", "Choose another profile")
 
 
 # ------------------------------------------------------------------ #
@@ -37,13 +30,10 @@ PICK = Choice("pick", "Choose another profile")
 
 
 def recover(window: AppWindow, error: Exception, can_start_again: bool) -> bool:
-    choices = _choices_after(error) if can_start_again else []
-    hint = ""
-    if CREATE in choices:
-        hint = "A new profile is an empty library in a folder of its own. This one is not changed."
+    choices = choices_after(error) if can_start_again else []
     window.fail(
         _reason_of(error),
-        hint=hint,
+        hint=ABOUT_CREATE if CREATE in choices else "",
         report=_is_fault(error),
         choices=choices,
     )
@@ -63,20 +53,6 @@ def recover(window: AppWindow, error: Exception, can_start_again: bool) -> bool:
             return True
         if choice == UPDATE.name:
             _download_update(window)
-
-
-def _choices_after(error: Exception) -> list[Choice]:
-    """What helps against *error*, the best one first."""
-    from ...services.updates import download_url
-
-    choices = [RETRY]
-    if isinstance(error, DatabaseTooNew) and download_url():
-        choices.insert(0, UPDATE)
-    if isinstance(error, StartProblem) and profiles.can_change():
-        # Unless the list of them is what cannot be read
-        with suppress(ProfileProblem):
-            choices.append(PICK if profiles.must_ask() else CREATE)
-    return choices
 
 
 def _reason_of(error: Exception) -> str:

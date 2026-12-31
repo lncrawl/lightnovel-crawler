@@ -2,19 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from queue import Empty, Queue
 import secrets
 from threading import Thread
-
-
-@dataclass(frozen=True)
-class Choice:
-    """A button on the page."""
-
-    name: str
-    label: str
 
 
 class ChoiceServer:

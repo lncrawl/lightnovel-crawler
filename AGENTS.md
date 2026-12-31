@@ -63,7 +63,7 @@ each other the same way).
   secrets) → sources. `ctx.destroy()` closes resource-holding services, guarded by
   `if "<name>" in self.__dict__` so never-touched services aren't constructed at shutdown —
   the guard string must match the property name exactly.
-- Every terminal command waits for `ctx.setup()`, and most of that wait is imports. A module
+- Most terminal commands wait for `ctx.setup()`, and most of that wait is imports. A module
   it loads (`services/users.py`, `utils/github.py`, `_server_errors.py`, the models) imports
   FastAPI, `jwt`, `httpx` and Alembic inside the function that needs them, never at its top.
   `python -X importtime -m lncrawl sources list` shows what a change added.
@@ -110,8 +110,13 @@ each other the same way).
 - [lncrawl/\_\_main\_\_.py](lncrawl/__main__.py) → `main()` in `lncrawl/__init__.py`: frozen
   (PyInstaller) double-click launches the desktop app, and so does `gui()`, which the
   `lncrawlw` program runs with no console; otherwise the Typer CLI in [lncrawl/app.py](lncrawl/app.py)
-  (`version`, `config`, `sources`, `crawl`, `search`, `server`, `app`, plus a hidden `dev`
-  group with the migration commands).
+  (`version`, `config`, `profile`, `sources`, `crawl`, `search`, `server`, `app`, plus a hidden
+  `dev` group with the migration commands). A `StartProblem` ends up in `main()`, which prints its
+  reason, asks how to go on (`commands/recovery.py`) and runs the command again after
+  `ctx.forget()`. So a command calls `ctx.setup()` before it asks or changes anything. Without a
+  terminal or with `--noin` nothing is asked. The choices are the same as in the window of the desktop app
+  ([recovery.py](lncrawl/recovery.py)). `config`, `profile` and `version` work without the
+  database, and the last two without the settings too.
 - [lncrawl/server/app.py](lncrawl/server/app.py): FastAPI app. `lifespan` runs `ctx.setup()`
   then starts the background services (mail, scheduler, recommendation warmup) and
   `ctx.destroy()`s on exit. API at `/api`, SPA at `/`, Swagger at `/docs`, `/health` for
@@ -236,9 +241,9 @@ their own but are saved under `crawler`, so a key must be unique across the four
 marked `Annotated[..., Sensitive]` and redacted in the admin API. Data dir: `LNCRAWL_DATA_PATH`
 env var, else the last used **profile** ([profiles.py](lncrawl/profiles.py)): a folder with the settings,
 the database and the files of one library. `profiles.txt` in the platform app dir lists them, and
-without it that dir is the only one. The desktop app can change to another before `ctx.setup()`, so
-call `profiles.current()` where the folder is needed and never at import. `DATABASE_URL` and
-`LNCRAWL_CONFIG` override DB and config file; `.env` is auto-loaded.
+without it that dir is the only one. `lncrawl profile` changes them, and after a failed start the
+same process can go on with another one, so call `profiles.current()` where the folder is needed and
+never at import. `DATABASE_URL` and `LNCRAWL_CONFIG` override DB and config file; `.env` is auto-loaded.
 
 ## Conventions
 

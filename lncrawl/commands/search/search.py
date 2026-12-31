@@ -54,6 +54,9 @@ def search(
     """
     from .helper import perform_search, prompt_query
 
+    # setup context
+    ctx.setup()
+
     # Prompt for query if not provided
     if not query:
         query = prompt_query()
@@ -64,11 +67,8 @@ def search(
         print("[red]Search query must be at least 2 characters long[/red]")
         raise typer.Exit(1)
 
-    # setup context
-    ctx.setup()
-    ctx.sources.ensure_load()
-
     # Get searchable crawlers
+    ctx.sources.ensure_load()
     sources = ctx.sources.list(
         source_query,
         can_search=True,

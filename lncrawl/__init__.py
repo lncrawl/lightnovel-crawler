@@ -61,14 +61,20 @@ def main():
         from .app import app
         from .exceptions import StartProblem
 
-        try:
-            app()
-        except StartProblem as e:
-            # The reason alone. What went wrong inside was logged where it happened.
-            import logging
+        while True:
+            try:
+                app()
+            except StartProblem as e:
+                # The reason alone. What went wrong inside was logged where it happened.
+                import logging
 
-            logging.getLogger(__name__).error(e)
-            sys.exit(1)
+                from .commands.recovery import recover
+                from .context import ctx
+
+                logging.getLogger(__name__).error(e)
+                if not recover(e):
+                    sys.exit(1)
+                ctx.forget()
 
 
 if __name__ == "__main__":

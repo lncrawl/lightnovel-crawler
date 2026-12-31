@@ -29,7 +29,8 @@ from scraper import pick_chromium
 
 from ...assets.pages import loading_page
 from ...profiles import home
-from .choices import Choice, ChoiceServer
+from ...recovery import Choice
+from .choices import ChoiceServer
 
 logger = logging.getLogger(__name__)
 

@@ -1,9 +1,9 @@
 """The folder that the app keeps its data in.
 
 Such a folder is a profile: the settings, the database, the files of the novels, all of it. The
-first profile is the standard folder of the system. The desktop app can make others, and
-`profiles.txt` in the standard folder names them, one path on a line and the last used first. That
-is no setting, as the settings are in the profile themselves.
+first profile is the standard folder of the system. `lncrawl profile` and the desktop app can make
+others, and `profiles.txt` in the standard folder names them, one path on a line and the last used
+first. That is no setting, as the settings are in the profile themselves.
 
 `LNCRAWL_DATA_PATH` goes before the list, and so does a settings file that a command names.
 """
@@ -52,6 +52,11 @@ def is_there(folder: Path) -> bool:
     return folder == home() or folder.is_dir()
 
 
+def full_path(folder: Path) -> Path:
+    """*folder* as the list has it, whichever way it was typed."""
+    return Path(os.path.abspath(folder.expanduser()))
+
+
 def must_ask() -> bool:
     """Whether the user has to say which one to open."""
     folders = listed()
@@ -67,7 +72,7 @@ def current() -> Path:
             # Making it anew would look as if the library was gone
             raise _problem(
                 f"The folder of the profile '{folder}' is not there. Choose another one in the"
-                f" desktop app, or take its line out of '{list_file()}'."
+                " desktop app, or with: lncrawl profile use"
             )
         _current = folder
     return _current
@@ -76,13 +81,16 @@ def current() -> Path:
 def use(folder: Path) -> None:
     """Open *folder* in this run, and in the next ones."""
     global _current
-    _save([folder, *(x for x in listed() if x != folder)])
+    folders = listed()
+    if folder in folders:
+        folder = folders.pop(folders.index(folder))  # Windows takes it in small letters too
+    _save([folder, *folders])
     _current = folder
 
 
 def add(folder: Path) -> None:
     """Make *folder* a profile, or take the one that it holds, and use it."""
-    folder = folder.absolute()
+    folder = full_path(folder)
     settings = folder / "config.json"
     if folder not in listed() and not settings.is_file():
         if any(folder.is_relative_to(x) for x in listed()):

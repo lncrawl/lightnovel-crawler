@@ -8,8 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **The desktop app says why it cannot use its database, and what you can do about it.** For a database that a newer version has used it offers the update. One that does not answer can be tried again without closing the app. A server and a command give the same reason in one line.
-- **The desktop app can have several profiles.** When it cannot start, **Create a new profile** opens an empty library in a folder that you choose, and the old one is not changed. From then on the app asks at the start which profile to open. Commands in a terminal use the last one.
+- **The desktop app says why it cannot use its database, and what you can do about it.** For a database that a newer version has used it offers the update. One that does not answer can be tried again without closing the app. A command in a terminal gives the same reason, and asks how to go on. With `--noin`, in a script and in Docker it only ends.
+- **The desktop app can have several profiles.** When it cannot start, **Create a new profile** opens an empty library in a folder that you choose, and the old one is not changed. From then on the app asks at the start which profile to open. Commands in a terminal use the last one, and `lncrawl profile` lists the profiles, adds one and switches between them.
 
 ### Changed
 
@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **`lncrawl config` works without the database**, so it can correct a wrong `database.url`.
 - **The installed app makes e-books again for a title with a curly apostrophe, an accent or Chinese characters.** Since 4.16.0 it failed with `module 'text_unidecode' has no attribute 'unidecode'`, because the Windows, macOS and Linux builds left that module out.
 - **A settings file with a mistake in it stops the start, and is named with the line of the mistake.** Before, the app went on with the default settings, so with a new and empty library.
 - **Chapters from SpaceBattles, Sufficient Velocity, Questionable Questing and atsu.moe can be downloaded.** A novel from them that is in the library already has to be refreshed first.

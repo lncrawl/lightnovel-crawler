@@ -77,6 +77,14 @@ def _first_line(error: Exception) -> str:
     return text.splitlines()[0] if text else type(error).__name__
 
 
+def _log_failure(what: str, error: Exception) -> None:
+    """Log all of *error*. In a terminal that takes `-l`, or its reason would be lost in it."""
+    if ctx.logger.is_warn or not sys.stderr.isatty():
+        logger.error(f"{what}.", exc_info=error)
+    else:
+        logger.error(f"{what}: {_first_line(error)} (-l shows more)")
+
+
 class DB:
     def __init__(self) -> None:
         pass
@@ -155,7 +163,7 @@ class DB:
         except DatabaseProblem:
             raise
         except Exception as e:
-            logger.exception("Could not prepare the database.")
+            _log_failure("Could not prepare the database", e)
             raise DatabaseProblem(self._reason(e)) from e
 
     def _reason(self, error: Exception) -> str:
@@ -256,7 +264,7 @@ class DB:
             self._sync_sqlite_schema()
             self._normalize_enum_values()
         except Exception as e:
-            logger.exception("Schema reconciliation failed.")
+            _log_failure("Schema reconciliation failed", e)
             self._restore_database(backup)
             raise DatabaseProblem(
                 "The database could not be updated for this version, and was put back as it was."
@@ -334,7 +342,7 @@ class DB:
             command.upgrade(self.alembic_config, "head")
             logger.info("Database migrations applied.")
         except Exception as e:
-            logger.exception("Database migration failed.")
+            _log_failure("Database migration failed", e)
             raise DatabaseProblem(
                 "The database could not be updated for this version. Your library is still in it."
             ) from e

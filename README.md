@@ -204,6 +204,10 @@ lncrawl search "The Beginning After The End"
 # open the web app, or run it as a server
 lncrawl app
 lncrawl server --port 8181
+
+# keep a second library in a folder of its own, and choose between them
+lncrawl profile add "path/to/folder"
+lncrawl profile use
 ```
 
 `lncrawl <command> --help` shows the options of a command. `lncrawl config` reads and changes the same settings as the
@@ -232,6 +236,7 @@ Usage: lncrawl [OPTIONS] COMMAND [ARGS]...
 │ version  Show current version.                                               │
 │ dev      Run development commands.                                           │
 │ config   View and modify configuration settings.                             │
+│ profile  Keep several libraries, each in a folder of its own.                │
 │ sources  Manage sources.                                                     │
 │ crawl    Crawl from novel page URL.                                          │
 │ search   Search for novels by query string.                                  │
