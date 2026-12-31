@@ -4,60 +4,54 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.18.0] - 2026-12-31
 
 ### Added
 
-- **A sponsorship on GitHub gives a tier on the server**, by its monthly amount and for as long as it lasts. Users connect their GitHub account on the Account page. A tier given by an administrator stays as it is. It is off until the new **Sponsorship** settings are filled in.
-- **Users can sign in with GitHub** once the OAuth app of the **Sponsorship** settings is filled in. It finds the user by the connected GitHub account, or by an email address that is verified both here and on GitHub. It does not create accounts.
-- **Reaching a limit of a tier shows the tier that lifts it**, with its monthly amount and a link to become a sponsor, on servers where a sponsorship gives a tier.
-- **Make Artifact lists every e-book format** that the server can make. The ones above the tier of the user are marked, and a click on one offers the upgrade.
-- **The Users page can be filtered by tier and by sponsorship**, and marks each user whose sponsorship gives them a tier.
-- **The source editor has more tools for writing and repairing a definition.** **Fields** shows what each field found, **Page** tries selectors, **Search** tries the search, **Bases** finds the template that reads a site, **Merged** adds what comes from the base, and **Health** tells what stands between the server and the site.
-- **A finished request can be deleted** by the user who made it and by an administrator. An administrator can also delete all that match the filters of the Requests page, 500 at a time.
-- **Administrators have a Queue page.** It pauses the runners, so that a restart cuts no job short, and cancels, retries or deletes requests by user, source or type. The priority of a request can be changed on its own page.
-- **Administrators have a Storage page.** It shows the space on the disk, the e-book files of each user and the 100 largest novels, with the numbers so far while it measures. The e-book files or the images of a novel can be deleted there, and both can be made again. Folders that deleted novels left behind can be deleted too.
-- **Administrators have a Source Health page.** It lists how many jobs of each source succeeded and failed, the worst first, with the common errors. A source can be turned off there for this server only, and stays off through updates until it is turned on again.
-- **The page of a source shows how well it works**: how many of its jobs failed and succeeded lately, and when one last failed.
-- **A user can remove novels from their reading history**, one by one or all at once. The chapters count as unread again.
-- **A source that says it was asked too much is left alone for a while.** Its downloads wait in the queue instead of failing one after the other, and go on by themselves after 5 minutes, or up to an hour if the site still refuses. After five pauses in a row they fail with the reason. A search, a single chapter and the details of a novel fail at once and say when to try again.
-- **Guessing passwords is limited by address.** After 10 different wrong passwords from one address, the server takes no password from it for 15 minutes. Whoever is signed in stays signed in. A proxy in front of the server has to send `X-Forwarded-For`, or nothing is limited, as all users then seem to have the address of the proxy.
-- **The desktop app says when a new version is out**, with what is new in it. On Windows it downloads the installer, checks it and opens it. While requests are running it asks first, as the app has to close for it. On macOS and Linux it links to the new file, and after an installation with pip it shows the command.
+- **Sponsors on GitHub get a tier on the server** for as long as the sponsorship lasts, once the new **Sponsorship** settings are filled in. A tier given by an administrator stays as it is.
+- **Users can sign in with GitHub**, through the same settings. It does not create accounts.
+- **Reaching a limit shows the tier that lifts it** where a sponsorship gives a tier, and **Make Artifact** lists every format, with the ones above the tier of the user marked.
+- **Administrators have a Queue page.** It pauses the runners before a restart, and cancels, retries or deletes requests by user, source or type.
+- **Administrators have a Storage page.** It shows what fills the disk, and deletes e-book files, images and the folders that deleted novels left behind.
+- **Administrators have a Source Health page.** It lists the failures of each source, and can turn a source off for this server only. The page of a source shows everyone how well it works.
+- **The Users page can be filtered by tier and by sponsorship.**
+- **The source editor has more tools for writing and repairing a definition.** They show what each field found, try selectors and the search, find the base that reads a site, and check what stands between the server and the site.
+- **Finished requests can be deleted**, and novels can be removed from the reading history.
+- **Each volume on the novel page has a menu** to read, fetch or translate it, or to make its e-book.
+- **A source that says it was asked too much is left alone for a while.** Its downloads wait, and go on by themselves after 5 minutes, or up to an hour if the site still refuses.
+- **Guessing passwords is limited by address.** After 10 different wrong ones, the server takes no password from it for 15 minutes. A proxy in front of the server has to send `X-Forwarded-For`, or nothing is limited.
+- **The desktop app says when a new version is out.** On Windows it also downloads the installer and opens it.
 
 ### Changed
 
-- **The server no longer cleans up on its own.** An administrator starts the cleanup on the Storage page, which lists what each part would take now and how it went last. It never touches the files of a novel, and now really deletes deactivated accounts. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone, so a server that relied on the limit has to be looked after there.
-- **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP, each with the limits it had.
-- **The support dialog no longer opens by itself for the Bookworm tier and above**, as these users already pay. The **Support** button still opens it.
-- **DOCX files start at the Collector tier**, as PDF files do. These two take the most CPU and memory to make. Bookworm, which was Premium, had DOCX before.
-- **`lncrawl search` waits up to 40 seconds by default**, instead of 30, so that more sources can answer. A single request still waits at most 30. The search ends as soon as all have answered, and `--timeout` changes the limit.
-- **Error messages are written anew.** They say what the site did, why the request ended and what could still help, with the names of the settings. The advice goes by what was tried: a site whose check the browser did not pass was said to need a browser. The terminal shows the same words.
-- **Chrome on the computer where lncrawl runs comes before the solver service.** It tries hidden first, and opens a window if a challenge needs a person. The service is used where there is no Chrome or no screen, as in the Docker image. Before, a service that was set answered every challenge.
-- **The Docker image has no browser of its own any more.** A solver service opens the sites with a browser challenge, and `compose.yml` starts one with the server. If you run only the server container, start a solver beside it as the README shows, or these sites fail. The image is about half as large.
-- **Updated** `lncrawl-scraper` to 1.22.1 and `lncrawl-sourcelib` to 0.6.7, or newer. A page without the element its source waits for now says what it did hold.
+- **The server no longer cleans up on its own.** An administrator starts the cleanup on the Storage page. The settings **Scrubber Cooldown** and **Disk Size Limit** are gone, so a server that relied on the limit has to be looked after there.
+- **There are five tiers: Reader, Bookworm, Collector, Scholar and Sage.** Reader was Basic, Bookworm was Premium and Sage was VIP. Their limits are the same, but DOCX files now start at Collector.
+- **The Docker image has no browser of its own any more**, and is about half as large. `compose.yml` starts a solver service beside it. If you run only the server container, start one as the README shows, or sites with a browser challenge fail.
+- **Chrome on the computer where lncrawl runs comes before the solver service**, which is used where there is no Chrome or no screen.
+- **Error messages are written anew.** They say what the site did, why the request ended and what could still help.
+- **`lncrawl search` waits up to 40 seconds by default**, instead of 30, and sums up the sources that failed in one line. `lncrawl -ll search` lists them.
+- **All pages of the web app share one look.**
+- **The support dialog no longer opens by itself for the Bookworm tier and above.**
+- **Updated** `lncrawl-scraper` to 1.22.1 and `lncrawl-sourcelib` to 0.6.7, or newer.
 
 ### Fixed
 
 - **Every command starts faster**, by about five seconds on Windows with a PostgreSQL or MySQL database on `localhost`.
-- **The chapters of a volume open at once on the novel page**, also with many novels on the server.
-- **Searching the novels is several times faster on PostgreSQL.** The update adds the `pg_trgm` extension, so the database user must be allowed to create it. A search of one or two letters is as slow as before.
-- **An EPUB with many pictures no longer fills the memory of the server.** All its pictures were loaded at once, and the memory was not given back after the book was made.
-- **The Docker image gives memory back after a big job.** It uses `jemalloc` now, as Linux and Python by themselves kept much of it until a restart.
-- **A client that sends its password with every request no longer takes a gigabyte of memory.** Each check of a password fills 64 MB, and there was one for every request. A right password is checked once now, and no more than two are checked at a time.
-- **Deleting a novel with many files no longer takes minutes while the server crawls.**
-- **A MySQL or MariaDB database works again.** It could neither be created nor brought up to date.
-- **A SQLite database from an early 4.x version opens again.** The start failed with `near ":param_1": syntax error`.
-- **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context` until the novel was refreshed by hand.
-- **The address of a chapter is told from that of its novel.** A request with one failed with `{vars.book_id} has no value in this context`. It says now to use the address of the novel.
-- **A refused page is no longer reported as a fault in the app** where the source knows several addresses for it, or needs a browser and there is none.
+- **Searching the novels is several times faster on PostgreSQL.** The update adds the `pg_trgm` extension, so the database user must be allowed to create it.
+- **The chapters of a volume open at once**, and deleting a big novel no longer takes minutes, also while the server is busy.
+- **The server uses less memory.** The pictures of an EPUB are no longer loaded all at once, the Docker image gives memory back after a big job, and a client that sends its password with every request no longer takes a gigabyte.
+- **A MySQL or MariaDB database works again**, and so does a SQLite database from an early 4.x version, which failed with `near ":param_1": syntax error`.
+- **A chapter that was listed before its source was rewritten downloads again.** It failed with `{chapter.chapter_id} has no value in this context`.
+- **The address of a chapter is told from that of its novel**, and the error says to use the latter.
+- **A refused page is no longer reported as a fault in the app.**
+- **Updating the sources no longer ends in `KeyError: 'hooks'`.**
+- **A cover that could not be downloaded is asked for again.** The generated one stayed for good.
 - **Testing a source works again.** Since 4.16.0 every test failed at `Novel Data`.
-- **A new source written on Windows is saved with the same line endings as the others.**
-- **The file name of an e-book has one space between words.** A title with a dash or a colon, such as `Re: Zero`, gave two or three.
-- **A user who is made an administrator can use the admin pages at once.** They answered `Forbidden` until the login was renewed.
-- **`lncrawl search` lists the titles that contain the query, from the start of a word, first, with the closest one on top.** The number of sources came before it, so a novel with a similar name on more sites could hide the one asked for.
-- **`lncrawl search` sums up the sources that failed in one line** instead of printing each error between the results. `lncrawl -ll search` lists them.
-- **Canceling a request no longer counts the rest of it as failed.** One that was canceled after 10 of 100 chapters said that 90 had failed and that all were done.
-- **A canceled request is no longer shown as an error**, with advice that had nothing to do with it. A replay also starts afresh: it kept the failure details and the e-book of the old request, and sent no email that the old one had sent.
+- **A new source written on Windows keeps the line endings of the others.**
+- **The file name of an e-book has one space between words**, also for a title such as `Re: Zero`.
+- **A user who is made an administrator can use the admin pages at once**, without a new login.
+- **`lncrawl search` lists the titles closest to the query first.** A similar name on more sites could hide the one asked for.
+- **A canceled request is shown as canceled**, not as failed, and a replay of it starts afresh.
 
 ## [4.17.1] - 2026-12-30
 
