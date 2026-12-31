@@ -104,8 +104,11 @@ services:
     restart: unless-stopped
     environment:
       - TZ=${TZ:-UTC}
+      - SOLVER_WINDOW=1
     labels:
       - autoheal=true
+    ports:
+      - "0.0.0.0:23460:6080"
     deploy:
       resources:
         limits:

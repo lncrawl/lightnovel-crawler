@@ -809,9 +809,9 @@ class BrowserConfig(_Section):
     def solver_url(self) -> str:
         """Solver Service.
 
-        Address of an lncrawl-solver or FlareSolverr that answers challenges in place of the
-        browser here, such as `http://solver:8191`. It must reach sites from the same IP address
-        as this server. Blank uses the browser here, which the Docker image does not have.
+        Address of an lncrawl-solver or FlareSolverr, such as `http://solver:8191`. It answers
+        challenges where this server has no Chrome or no screen, as in the Docker image. It must
+        reach sites from the same IP address as this server.
         """
         return (self._get("solver_url", "") or os.getenv("SOLVER_URL") or "").strip().rstrip("/")
 

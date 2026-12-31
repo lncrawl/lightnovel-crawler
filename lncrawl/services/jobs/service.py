@@ -75,6 +75,7 @@ _ADDRESS = re.compile(r"https?://[^\s'\"<>)\]]+")
 # is from `diagnosis_extra`.
 _OUTCOME_KEYS = frozenset(
     {
+        "artifact_id",
         "email_sent",
         "retried_as",
         "traceback",

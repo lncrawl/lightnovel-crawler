@@ -65,17 +65,17 @@ services:
       PIN_EXIT_RELAY: "true"
       SESSION_PORT_BASE: "19600"
 
-  # The browser for sites that show a challenge. 8191: API, 6080: its window with SOLVER_WINDOW=1
+  # The browser for sites that show a challenge. 8191: API, 8192: its window
   solver:
     image: ghcr.io/lncrawl/solver:latest
     restart: unless-stopped
     ports:
-      - "6080:6080"
       - "8191:8191"
+      - "8192:6080"
     environment:
-      TZ: ${TZ:-UTC}
-      SOLVER_WINDOW: ${SOLVER_WINDOW:-0}
-      SOLVER_VNC_PASSWORD: ${SOLVER_VNC_PASSWORD:-}
+      TZ: UTC
+      SOLVER_WINDOW: 1
+      # SOLVER_VNC_PASSWORD:
 
 volumes:
   pgdata:

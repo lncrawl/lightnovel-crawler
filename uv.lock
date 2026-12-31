@@ -1065,7 +1065,7 @@ dev = [
 
 [[package]]
 name = "lncrawl-scraper"
-version = "1.22.1"
+version = "1.22.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1074,9 +1074,9 @@ dependencies = [
     { name = "requests", extra = ["socks"] },
     { name = "soupsieve" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/56/1e/86f624677d0497e6b19e6d57bdc699b05b20b599e81e215892662710601e/lncrawl_scraper-1.22.1.tar.gz", hash = "sha256:7e8f358789d3c1ba839b0fa999437234c941187043059b074fd4a06574a4d67e", size = 1503785, upload-time = "2026-12-31T05:09:27.438Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/de/3b98181da2731edee247275d54a99729af6d10eec7995d03e53737b89eab/lncrawl_scraper-1.22.2.tar.gz", hash = "sha256:b058b170740100ce42643ee98aaa00b8f2690a1787663e7167fdb59ba2e1c76f", size = 1507122, upload-time = "2026-12-31T06:44:37.418Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/e2/95b1168b1650e42c6345940b5abfab9211a6842cd73dfcf328a9167f2dbd/lncrawl_scraper-1.22.1-py3-none-any.whl", hash = "sha256:5a0c86291a40a8debfd4356fc4c2471eea232a9f5fc0eeb63539a397c5923280", size = 247934, upload-time = "2026-12-31T05:09:26.149Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/f7/446230a2f7e0eb72ed998809e4b22d83288565f0364ab0373caad5787644/lncrawl_scraper-1.22.2-py3-none-any.whl", hash = "sha256:0193f0184fc1a5dae292340701a9d70fe364672b8272b9c52f09876877c555b0", size = 249086, upload-time = "2026-12-31T06:44:36.11Z" },
 ]
 
 [package.optional-dependencies]
