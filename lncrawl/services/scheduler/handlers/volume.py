@@ -1,35 +1,16 @@
+from collections.abc import Iterable
+
 from ....context import ctx
 from ....enums import JobType
-from ._base import AbortedException, BatchHandler, HandlerException
+from .chapter_batch import ChapterBatchHandler
 
 
-class VolumeHandler(BatchHandler):
+class VolumeHandler(ChapterBatchHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.VOLUME
 
-    def run(self) -> None:
-        volume_id = self.job.extra.get("volume_id")
-        if not volume_id:
-            raise HandlerException("No volume id")
-
-        added_chapters = set()
-        if self.job.is_running:
-            added_chapters = {job.extra.get("chapter_id") for job in self.children}
-        else:
-            self._set_running()
-
-        chapter_ids = ctx.chapters.list_ids(volume_id=volume_id)
-        for chapter_id in chapter_ids:
-            if chapter_id in added_chapters:
-                continue
-
-            if self.signal.is_set():
-                raise AbortedException()
-
-            ctx.jobs.fetch_chapter(
-                self.user,
-                chapter_id,
-                parent_id=self.job.id,
-                novel_title=self.job.extra.get("novel_title"),
-            )
+    def items(self) -> Iterable[str]:
+        return ctx.chapters.list_ids(
+            volume_id=self.require("volume_id"),
+        )

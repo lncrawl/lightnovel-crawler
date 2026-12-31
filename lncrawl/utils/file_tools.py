@@ -116,12 +116,13 @@ _WINDOWS_RESERVED = {
 
 
 def safe_filename(name: str) -> str:
+    """*name* as part of a file name, short enough to add a volume, a language and a suffix."""
     # Not at the top, as every command loads this module for its settings
     from slugify import slugify
 
     name = slugify(
         name,
-        max_length=255,
+        max_length=120,
         separator=" ",
         # Windows forbidden: < > : " / \ | ? *
         # URL reserved/special: # % & ; = @ ^ ` { } !

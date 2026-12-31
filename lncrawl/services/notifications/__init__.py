@@ -34,9 +34,8 @@ class JobNotificationService:
     def notify(self, user: User, job: Job) -> None:
         """Notify by email for a job state change.
 
-        Resolves which emails to send for the job's current state and updates the job's
-        ``email_sent`` bookkeeping. Hands delivery to a background worker so that the job
-        runner is never blocked.
+        Resolves which emails to send for the job's current state. Hands delivery to a background
+        worker so that the job runner is never blocked.
         """
         if not user.is_verified:
             return
@@ -70,22 +69,32 @@ class JobNotificationService:
 
             self._taskman.submit_task(self._deliver, item, user, job)
 
-    @staticmethod
-    def _deliver(item: NotificationItem, user: User, job: Job) -> None:
+    def _deliver(self, item: NotificationItem, user: User, job: Job) -> None:
         try:
             handler = NOTIFICATIONS[item]
-            if not handler.can_activate(job):
+            if not handler.can_activate(job) or not self._mark_sent(job, item, True):
                 return
-
-            def _update_extra(extra: dict):
-                email_sent = set(extra.get("email_sent") or [])
-                email_sent.add(item.value)
-                extra["email_sent"] = list(email_sent)
-
-            handler().send(user, job)
-            ctx.jobs.update_extra(job, _update_extra)
+            try:
+                handler().send(user, job)
+            except Exception:
+                self._mark_sent(job, item, False)
+                raise
         except Exception:
             ctx.logger.warn(
                 f"Failed to notify {item.name!r} for job {job.id!r}",
                 exc_info=ctx.logger.is_debug,
             )
+
+    @staticmethod
+    def _mark_sent(job: Job, item: NotificationItem, is_sent: bool) -> bool:
+        """Mark the mail as sent, or as not sent. False when the job has it that way already."""
+        is_new = False
+
+        def change(extra: dict) -> None:
+            nonlocal is_new
+            email_sent = set(extra.get("email_sent") or [])
+            is_new = (item.value in email_sent) != is_sent
+            extra["email_sent"] = sorted(email_sent ^ {item.value} if is_new else email_sent)
+
+        ctx.jobs.update_extra(job, change)
+        return is_new

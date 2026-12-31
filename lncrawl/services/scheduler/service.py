@@ -92,22 +92,24 @@ class JobScheduler:
     def _thread(self, run: Callable[[Event], None], interval: int, name: str) -> None:
         t = Thread(
             target=self._loop,
-            args=[run, interval],
+            args=[run, interval, self._signal],
             name=name,
             daemon=True,  # does not block exit
         )
         t.start()
         self._threads.append(t)
 
-    def _loop(self, run: Callable[[Event], None], interval: int) -> None:
-        while self.running:
+    @staticmethod
+    def _loop(run: Callable[[Event], None], interval: int, signal: Event) -> None:
+        # With a signal of its own, or a worker that is late to stop goes on after a restart
+        while not signal.is_set():
             try:
-                run(self._signal)
-                self._signal.wait(interval)
+                run(signal)
+                signal.wait(interval)
             except AbortedException:
                 break
             except Exception:
                 logger.error("Unexpected error in scheduler", exc_info=True)
-                self._signal.wait(_ERROR_PAUSE)
-        if self.running:
+                signal.wait(_ERROR_PAUSE)
+        if not signal.is_set():
             logger.warning(f"Worker {current_thread().name!r} exited while scheduler is running")

@@ -345,6 +345,10 @@ class ServerErrors:
         status.HTTP_500_INTERNAL_SERVER_ERROR,
         "Failed to create artifact",
     )
+    ebook_in_use = _se(
+        status.HTTP_409_CONFLICT,
+        "The e-book is open in another program",
+    )
     format_not_available = _se(
         status.HTTP_503_SERVICE_UNAVAILABLE,
         "The output format is not available",

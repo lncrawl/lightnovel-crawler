@@ -1,8 +1,6 @@
 import html
-import logging
 from pathlib import Path
 import re
-import shutil
 from threading import Event
 
 from ebooklib import epub  # type: ignore
@@ -18,8 +16,6 @@ from .chapter_count import ChapterCount
 from .details import novel_details, translators
 from .pictures import BookPictures
 from .scope import book_id, book_title, single_volume
-
-logger = logging.getLogger(__name__)
 
 STYLE_FILE_NAME = "style.css"
 COVER_IMAGE_NAME = "cover.jpg"
@@ -174,8 +170,7 @@ def make_epub(
     report: Report = no_report,
     **kwargs,
 ) -> None:
-    out_file = ctx.files.resolve(artifact.output_file)
-    tmp_file = working_dir / out_file.name
+    tmp_file = working_dir / artifact.file_name
 
     toc = []
     spine = []
@@ -304,7 +299,3 @@ def make_epub(
 
     # save file, where an error would otherwise only leave half a book behind
     epub.write_epub(str(tmp_file), book, {"raise_exceptions": True})
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.unlink(True)
-    shutil.move(str(tmp_file), str(out_file))
-    logger.info(f"Created: {out_file}")

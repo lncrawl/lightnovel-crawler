@@ -5,6 +5,7 @@ import time
 
 from ...context import ctx
 from ...dao import Job
+from ...exceptions import AbortedException
 from ...utils.event_lock import EventLock
 from ...utils.time_utils import current_timestamp
 from .handlers import run_job
@@ -31,10 +32,12 @@ _idle_until: dict[bool, float] = {}
 _paused = Event()
 
 
-def _release(job_id: str) -> None:
-    """Release a claimed job from the queue. Caller must hold _lock."""
-    claim = _queue.pop(job_id, None)
-    if claim:
+def _release(job_id: str, signal: Event | None = None) -> None:
+    """Release a claimed job from the queue, or only the claim with *signal*, as another worker
+    may have the job by now. Caller must hold _lock."""
+    claim = _queue.get(job_id)
+    if claim and signal in (None, claim.signal):
+        del _queue[job_id]
         claim.signal.set()
         _idle_until.clear()  # its user, its domain or what waited for it may be free now
 
@@ -50,6 +53,8 @@ class JobRunner:
             job, job_signal = claimed
             try:
                 run_job(job, job_signal)
+            except AbortedException:
+                logger.debug(f"Deleted while it ran: [b]{job.id}[/b]")
             except Exception:
                 # handlers normally mark their own failures; this is a safety
                 # net for errors escaping run_job
@@ -58,7 +63,7 @@ class JobRunner:
             finally:
                 # release from queue
                 with _lock:
-                    _release(job.id)
+                    _release(job.id, job_signal)
 
             # take a rest before continuing
             signal.wait(ctx.config.scheduler.runner_cooldown)
@@ -158,11 +163,11 @@ class JobRunner:
 
     @staticmethod
     def cancel_all():
-        # release everything from the queue and set all signals
+        # Set all signals. A claim stays until its worker lets go of the job, which can take
+        # minutes, or the job would start a second time after a restart.
         with _lock:
             for claim in _queue.values():
                 claim.signal.set()
-            _queue.clear()
 
     @staticmethod
     def reset_stale(max_age: int) -> None:

@@ -1,16 +1,17 @@
 from abc import ABC, abstractmethod
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from functools import cached_property
 import math
 from threading import Event
 from typing import Any
 
 from scraper import extract_host, failure_kind
+from sqlmodel import Session
 
 from ....context import ctx
 from ....core.diagnosis import describe, diagnosis_extra, explain, over_limit
 from ....dao import Job, JobStatus
-from ....exceptions import AbortedException, LNException, ScraperErrorGroup
+from ....exceptions import AbortedException, LNException, ScraperErrorGroup, ServerError
 from ....utils.error_tools import full_traceback, unexpected_message
 from ....utils.time_utils import current_timestamp
 
@@ -64,6 +65,12 @@ class BaseHandler(ABC):
     def _set_extra(self, **values: Any) -> None:
         ctx.jobs.update_extra(self.job, values)
 
+    def _reload(self, sess: Session) -> None:
+        job = sess.get(Job, self.job.id)
+        if not job:
+            raise AbortedException()  # deleted while it ran
+        self.job = job
+
     def _set_running(self) -> None:
         with ctx.db.session() as sess:
             now = current_timestamp()
@@ -79,7 +86,7 @@ class BaseHandler(ABC):
         with ctx.db.session() as sess:
             ctx.jobs._increment_up(sess, self.job.id)
             sess.commit()
-            self.job = sess.get_one(Job, self.job.id)
+            self._reload(sess)
 
         ctx.job_notifier.notify(self.user, self.job)
         return True
@@ -88,7 +95,7 @@ class BaseHandler(ABC):
         with ctx.db.session() as sess:
             ctx.jobs._success(sess, self.job.id)
             sess.commit()
-            self.job = sess.get_one(Job, self.job.id)
+            self._reload(sess)
 
         ctx.job_notifier.notify(self.user, self.job)
         return True
@@ -105,7 +112,7 @@ class BaseHandler(ABC):
         with ctx.db.session() as sess:
             ctx.jobs._fail(sess, self.job.id, error.strip(), extra)
             sess.commit()
-            self.job = sess.get_one(Job, self.job.id)
+            self._reload(sess)
 
         ctx.job_notifier.notify(self.user, self.job)
         return False
@@ -209,6 +216,52 @@ class BatchHandler(BaseHandler):
             self.children = ctx.jobs.get_children(self.job.id)
 
         return self._guarded(self._increment)
+
+
+class ItemBatchHandler(BatchHandler):
+    """A batch that makes one job for each of its items, which are ids most of the time."""
+
+    batch_key: str
+    """Where the `extra` of the batch lists the items."""
+
+    child_key: str
+    """Where the `extra` of a child names its item."""
+
+    @abstractmethod
+    def create(self, item: str) -> Job:
+        raise NotImplementedError()
+
+    def items(self) -> Iterable[str]:
+        return self.job.extra.get(self.batch_key) or []
+
+    def require(self, key: str, name: str | None = None) -> Any:
+        """What `extra` has for *key*, without which the job fails."""
+        value = self.job.extra.get(key)
+        if not value:
+            raise HandlerException(f"No {name or key}")
+        return value
+
+    def run(self) -> None:
+        if not self.job.is_running:
+            self._set_running()
+
+        added = {job.extra.get(self.child_key) for job in self.children}
+        gone: ServerError | None = None
+        for item in self.items():
+            if item in added:
+                continue
+            if self.signal.is_set():
+                raise AbortedException()
+            try:
+                self.children.append(self.create(item))
+            except ServerError as e:
+                if e.status_code != 404:
+                    raise
+                # Deleted since the request was made, which is no reason to stop the others
+                ctx.logger.warn(f"Left out of [b]{self.job.id}[/b]: {e.plain()} ({item})")
+                gone = e
+        if gone and not self.children:
+            raise gone
 
 
 # ------------------------------------------------------------------ #

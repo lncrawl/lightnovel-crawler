@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import logging
 from typing import Any
 
+from sqlalchemy.orm import aliased
 import sqlmodel as sq
 
 from ..context import ctx
@@ -49,26 +50,41 @@ def _ids(table: type[Job] | type[User], conditions: list[Any]) -> list[str]:
 # ------------------------------------------------------------
 
 
+def _finished_before(days: int) -> list[Any]:
+    # Not `updated_at`, which stays at the time when the job was made
+    finished_at = sq.func.coalesce(Job.finished_at, Job.updated_at)
+    return [sq.col(Job.is_done).is_(True), finished_at < current_timestamp() - days * _day]
+
+
 def _old_requests() -> list[Any]:
-    return [
-        sq.col(Job.parent_job_id).is_(None),
-        sq.col(Job.status) != JobStatus.PENDING,
-        sq.col(Job.updated_at) < current_timestamp() - 90 * _day,
-    ]
+    return [sq.col(Job.parent_job_id).is_(None), *_finished_before(90)]
 
 
 def _old_steps() -> list[Any]:
-    return [
-        sq.col(Job.parent_job_id).is_not(None),
-        sq.col(Job.updated_at) < current_timestamp() - 15 * _day,
-    ]
+    parent = aliased(Job)
+    finished = sq.select(parent.id).where(sq.col(parent.is_done).is_(True))
+    return [sq.col(Job.parent_job_id).in_(finished), *_finished_before(15)]
 
 
 def _stuck_requests() -> list[Any]:
+    since = current_timestamp() - 16 * _hour
+    # The jobs that started or finished since then, and every job above them
+    active = (
+        sq.select(Job.id, Job.parent_job_id)
+        .where(sq.or_(sq.col(Job.started_at) >= since, sq.col(Job.finished_at) >= since))
+        .cte("active", recursive=True)
+    )
+    above = aliased(Job)
+    active = active.union(
+        sq.select(above.id, above.parent_job_id).join(
+            active, sq.col(above.id) == active.c.parent_job_id
+        )
+    )
     return [
         sq.col(Job.parent_job_id).is_(None),
         sq.col(Job.status) == JobStatus.RUNNING,
-        sq.col(Job.updated_at) < current_timestamp() - 16 * _hour,
+        sq.col(Job.updated_at) < since,
+        sq.col(Job.id).not_in(sq.select(active.c.id)),
     ]
 
 
@@ -141,6 +157,12 @@ def _delete_requests() -> int:
     return len(job_ids)
 
 
+def _delete_steps() -> int:
+    steps = _old_steps()
+    ctx.jobs.let_go(sq.select(Job.id).where(*steps))
+    return _delete(Job, steps)
+
+
 def _cancel_requests() -> int:
     job_ids = _ids(Job, _stuck_requests())
     for job_id in job_ids:
@@ -165,47 +187,42 @@ TASKS = [
     CleanupTask(
         key="folders",
         title="Folders with no novel",
-        description="Folders on the disk that no novel uses, such as those left behind by "
-        "deleted novels, with all files in them.",
+        description="Folders that no novel uses, such as those of deleted novels, with all files.",
         count=lambda: len(ctx.storage.stray_folders()),
         run=lambda: ctx.storage.delete_stray_folders(),
     ),
     CleanupTask(
         key="requests",
         title="Old requests",
-        description="Requests with no change for 90 days, unless they still wait to start. "
-        "The e-book files they made are kept.",
+        description="Requests that ended over 90 days ago. Their e-books are kept.",
         count=lambda: _count(Job, _old_requests()),
         run=_delete_requests,
     ),
     CleanupTask(
         key="steps",
         title="Old steps of requests",
-        description="The jobs inside a request, with no change for 15 days. "
-        "The request itself stays.",
+        description="Jobs inside requests that ended over 15 days ago. The requests stay.",
         count=lambda: _count(Job, _old_steps()),
-        run=lambda: _delete(Job, _old_steps()),
+        run=_delete_steps,
     ),
     CleanupTask(
         key="stuck",
         title="Stuck requests",
-        description="Requests that run with no progress for 16 hours. "
-        "They are canceled, not deleted.",
+        description="Requests with no progress for 16 hours. They are canceled, not deleted.",
         count=lambda: _count(Job, _stuck_requests()),
         run=_cancel_requests,
     ),
     CleanupTask(
         key="activity",
         title="Old activity",
-        description="Visits of users older than 90 days. The activity pages no longer count them.",
+        description="Visits older than 90 days. The activity pages no longer count them.",
         count=lambda: _count(UserActivity, _old_visits()),
         run=lambda: _delete(UserActivity, _old_visits()),
     ),
     CleanupTask(
         key="history",
         title="Oldest reading history",
-        description="The novels read longest ago, where the server keeps more than "
-        "2.5 million of them for all users.",
+        description="The novels read longest ago, beyond 2.5 million for all users.",
         count=lambda: ctx.history.over_total(),
         run=lambda: ctx.history.prune_total(),
     ),
@@ -219,8 +236,7 @@ TASKS = [
     CleanupTask(
         key="accounts",
         title="Deactivated accounts",
-        description="Accounts that their user deleted or an administrator deactivated, "
-        "with no change for 30 days. They cannot be recovered after this.",
+        description="Accounts deleted or deactivated over 30 days ago. This cannot be undone.",
         count=lambda: _count(User, _deactivated_accounts()),
         run=_delete_accounts,
     ),
@@ -229,8 +245,7 @@ TASKS = [
 _LEFTOVERS = CleanupTask(
     key="leftovers",
     title="Leftover records",
-    description="Chapters, libraries and other records that an older version left behind when "
-    "their novel or user was deleted.",
+    description="Records that an older version kept after their novel or user was deleted.",
     count=_count_leftovers,
     run=_delete_leftovers,
 )

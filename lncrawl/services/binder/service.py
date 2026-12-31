@@ -1,13 +1,14 @@
 from collections.abc import Callable
 from functools import cached_property
 import logging
+from pathlib import Path
 import shutil
 from threading import Event
 
 from ...context import ctx
 from ...dao import Artifact, LanguageCode, OutputFormat
 from ...exceptions import ServerErrors
-from ...utils.file_tools import safe_filename
+from ...utils.file_tools import safe_filename, when_free
 from ...utils.live_progress import Report, no_report
 from .calibre import convert_epub, is_calibre_available
 from .epub import make_epub
@@ -99,11 +100,24 @@ class BinderService:
             working_dir.mkdir(parents=True)
             make(working_dir, signal=signal, artifact=artifact, epub=epub, report=report)
             file = ctx.files.resolve(artifact.output_file)
-            if file.is_file():
-                artifact.file_size = file.stat().st_size
+            self._store(working_dir / file_name, file)
+            artifact.file_size = file.stat().st_size
             with ctx.db.session() as sess:
                 sess.add(artifact)
                 sess.commit()
                 return artifact
         finally:
             shutil.rmtree(working_dir, True)
+
+    @staticmethod
+    def _store(made: Path, file: Path) -> None:
+        """Put the e-book that was just made in the place of the last one."""
+        file.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            when_free(lambda: file.unlink(True))
+        except PermissionError as e:
+            if getattr(e, "winerror", None) != 32:  # the one for a file in use, on Windows only
+                raise
+            raise ServerErrors.ebook_in_use.with_extra(file.name) from e
+        shutil.move(made, file)
+        logger.info(f"Created: {file}")

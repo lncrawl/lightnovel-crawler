@@ -24,8 +24,11 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
    one-running-job-per-domain rule, add its type to `_DOMAIN_JOB_TYPES` and make sure the
    job data lets `_resolve_domain` work (`domain`/`url`/`novel_id`/`chapter_id`).
 3. **Handler** — create `services/scheduler/handlers/my_job.py`:
-   - `BaseHandler` for a leaf job; `BatchHandler` when the job spawns child jobs.
-   - Implement `can_activate(job)` (match on `job.type`) and `run()`.
+   - `BaseHandler` for a leaf job; `BatchHandler` when the job spawns child jobs;
+     `ItemBatchHandler` when it spawns one for each of a list of ids.
+   - Implement `can_activate(job)` (match on `job.type`) and `run()`, or for an
+     `ItemBatchHandler` `batch_key`, `child_key` and `create(item)`. Its `run()` leaves out an
+     item that is gone (a 404) with a warning, and fails when all of them are.
    - Register it in `_HANDLER_REGISTRY` in `handlers/__init__.py` — **before**
      `FallbackHandler`, which must stay last (it fails any unmatched job).
 4. **`job_title`** — add a branch in `Job.job_title` (`dao/job.py`) so the UI/logs render a
@@ -46,10 +49,10 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
 - Idiom inside `run()`: `if not self.job.is_running: self._set_running()`, and poll
   `if self.signal.is_set(): raise AbortedException()` between units of work — cancellation is
   **cooperative**; nothing kills the thread.
-- **`BatchHandler.run()` is re-entered repeatedly** until all children are done (its
-  `process()` marks success only when every child `is_done`). `run()` must be idempotent —
-  guard against re-creating children (see the `added_*` bookkeeping in existing batch
-  handlers like `chapter_batch.py`).
+- **`BatchHandler.run()` runs again after a restart** that interrupted it. It must not create a
+  child twice: `self.children` holds those from before (see `added_types` in `novel.py`).
+- A child is not created under a job that ended or was deleted: `_create` raises
+  `AbortedException`, which stops the handler.
 
 ## Scheduling model (what to know when debugging)
 
@@ -71,9 +74,16 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
   `_pending`; the others are claimed only to fail with the reason. A new type that hits a source
   and may wait goes into `_PATIENT_JOB_TYPES`.
 - Cancel = set the claim's `Event` (in-memory) + mark the job and its descendants CANCELED in
-  DB (`ctx.jobs.cancel`). `reset_stale` re-signals claims older than the configured max age.
+  DB (`ctx.jobs.cancel`, which also sends the mail). A job that ended stays as it is.
+  `reset_stale` re-signals claims older than the configured max age.
+- `JobScheduler.stop()` keeps the claim of a job whose worker is still busy, as with a
+  conversion that cannot be interrupted, or the job would run twice after a Soft Restart.
 - Progress (`done/failed/total`) rolls up ancestor chains via recursive CTEs
-  (`services/jobs/utils.py`); a parent auto-completes when `done == total`.
+  (`services/jobs/utils.py`); a parent auto-completes when `done == total`, so a step that is
+  counted twice leaves its request running forever. Whatever counts holds the request first
+  (`_lock_parents`, which `_is_over` calls), always from the top, or two of them wait for each other.
+- Deleting a job would take along those that `depends_on` it, also of other requests. Call
+  `ctx.jobs.let_go` first, as `ctx.jobs.delete` does.
 - The `Scrubber` (`services/scrubber.py`) deletes old jobs, tokens and activities, only when an
   administrator starts the cleanup on the Storage page. Nothing deletes them by itself, so a
   query over jobs has to stay fast on a table that keeps growing.
@@ -82,5 +92,5 @@ N general runners (count from `ctx.config.scheduler.runner_concurrency`), one de
 
 Subclass `MailNotification` (`services/notifications/_base.py`), add a `NotificationItem`
 enum member, and register the class in the `NOTIFICATIONS` dict in
-`services/notifications/__init__.py`. Delivery is deduped via `job.extra["email_sent"]` and
-sent on a background `TaskManager`.
+`services/notifications/__init__.py`. Delivery is deduped via `job.extra["email_sent"]`, which is
+noted before the mail is sent and taken back when that fails, on a background `TaskManager`.

@@ -32,6 +32,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A novel that is refreshed while its chapters download keeps the new title, cover and chapter count.**
 - **Commands that start at the same time no longer crash on Windows**, and a settings file that cannot be written is named.
 - **The reading history survives an update that is interrupted.**
+- **A request always ends after one of its steps was canceled or deleted.** Before, it could go on forever. **Stuck requests** in the cleanup ends those.
+- **The cleanup leaves long requests alone.** It takes a request as stuck only when nothing in it started or ended for 16 hours, and deletes old steps only from requests that ended.
+- **Canceling a finished request no longer changes how it ended**, and deleting a request keeps others that were repeated from its steps.
+- **A request for many chapters, volumes or novels goes on when one of them is gone.** Before, all of it failed.
+- **Soft Restart no longer makes the same e-book twice at the same time.**
+- **Two translations of a novel at the same time no longer fail.**
+- **E-books can be made for titles of any length**, and one that is open in another program is named as the reason.
+- **Mails about a request come only once**, and also for one that was canceled.
 
 ### Removed
 

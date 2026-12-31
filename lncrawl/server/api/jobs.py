@@ -197,7 +197,8 @@ def make_artifacts(
     user: User = Security(ensure_user),
     body: MakeArtifactsRequest = Body(),
 ) -> Job:
-    formats = list(set(body.formats) & ctx.tier.enabled_formats(user))
+    enabled = ctx.tier.enabled_formats(user)
+    formats = [format for format in dict.fromkeys(body.formats) if format in enabled]
     if len(formats) == 0:
         if body.formats:
             raise ctx.tier.formats_refused(user, body.formats)

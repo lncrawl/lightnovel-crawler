@@ -292,8 +292,7 @@ def convert_epub(
     epub: Artifact | None = None,
     report: Report = no_report,
 ) -> None:
-    out_file = ctx.files.resolve(artifact.output_file)
-    tmp_file = working_dir / out_file.name
+    tmp_file = working_dir / artifact.file_name
     if not epub:
         raise ServerErrors.no_epub_file
 
@@ -306,7 +305,7 @@ def convert_epub(
         raise ServerErrors.calibre_exe_not_found
 
     tmp_file.parent.mkdir(parents=True, exist_ok=True)
-    logger.info(f'Converting "{epub_file.name}" to "{out_file.name}"')
+    logger.info(f'Converting "{epub_file.name}" to "{tmp_file.name}"')
 
     options = __build_options(artifact, novel, single_volume(artifact, language))
     if novel.cover_available:
@@ -339,8 +338,3 @@ def convert_epub(
 
     if not converted:
         raise ServerErrors.failed_creating_artifact
-
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.unlink(True)
-    shutil.move(str(tmp_file), str(out_file))
-    logger.info("Created: %s", out_file.name)

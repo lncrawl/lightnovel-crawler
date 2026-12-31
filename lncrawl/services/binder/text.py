@@ -1,6 +1,4 @@
-import logging
 from pathlib import Path
-import shutil
 from threading import Event
 import zipfile
 
@@ -14,8 +12,6 @@ from .details import novel_details
 from .pictures import BookPictures
 from .scope import book_title, single_volume
 
-logger = logging.getLogger(__name__)
-
 
 def make_text(
     working_dir: Path,
@@ -24,8 +20,7 @@ def make_text(
     report: Report = no_report,
     **kwargs,
 ) -> None:
-    out_file = ctx.files.resolve(artifact.output_file)
-    tmp_file = working_dir / out_file.name
+    tmp_file = working_dir / artifact.file_name
 
     language = LanguageCode(artifact.language) if artifact.language else None
     novel = ctx.novels.get(artifact.novel_id, language)
@@ -90,8 +85,3 @@ def make_text(
             ]
         )
         zipf.writestr("meta.txt", meta_text.encode())
-
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.unlink(True)
-    shutil.move(str(tmp_file), str(out_file))
-    logger.info(f"Created: {out_file}")

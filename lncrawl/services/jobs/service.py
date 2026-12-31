@@ -21,7 +21,7 @@ from ...dao import (
     User,
     UserRole,
 )
-from ...exceptions import ServerErrors
+from ...exceptions import AbortedException, ServerErrors
 from ...server.models import (
     Paginated,
     QueueGroup,
@@ -790,7 +790,10 @@ class JobService:
     #                              DELETE Jobs
     # -------------------------------------------------------------------------
     def delete(self, job_id: str) -> None:
+        """Delete a job and everything under it."""
+        self.let_go(select_descendants(job_id, True))
         with ctx.db.session() as sess:
+            self._lock_parents(sess, job_id)
             result = sess.exec(
                 sq.select(Job.is_done, Job.done, Job.total, Job.failed).where(Job.id == job_id)
             ).first()
@@ -812,6 +815,32 @@ class JobService:
             sa_deps = select_descendants(job_id, True)
             sess.exec(sq.delete(Job).where(sq.col(Job.id).in_(sa_deps)))
 
+            sess.commit()
+
+    def let_go(self, job_ids: Any) -> None:
+        """Keep the jobs that depend on one of *job_ids*, a query, from being deleted with it.
+
+        One that is not finished cannot go on without it, and is canceled.
+        """
+        outside = [
+            sq.col(Job.depends_on).in_(job_ids),
+            sq.col(Job.id).not_in(job_ids),
+        ]
+        with ctx.db.session() as sess:
+            waiting = sess.exec(
+                sq.select(Job.id).where(
+                    *outside,
+                    sq.col(Job.is_done).is_(False),
+                ),
+            ).all()
+        for id in waiting:
+            self.cancel(id, "the deletion of the job that it depends on")
+            ctx.scheduler.stop_job(id)
+
+        with ctx.db.session() as sess:
+            sess.exec(
+                sq.update(Job).where(*outside).values(depends_on=None),
+            )
             sess.commit()
 
     def delete_many(
@@ -866,12 +895,13 @@ class JobService:
         """Stop a job and everything under it. It keeps the counts it had until then.
 
         The jobs above it count what is left as done, or they would never end. It is not counted
-        as failed anywhere: nothing went wrong with it.
+        as failed anywhere: nothing went wrong with it. A job that ended already stays as it is.
         """
         with ctx.db.session() as sess:
-            if not self._is_over(sess, job_id):
-                pending = self._count_pending(sess, job_id)
-                self._update_up(sess, job_id, done=Job.done + pending)
+            if self._is_over(sess, job_id):
+                return
+            pending = self._count_pending(sess, job_id)
+            self._update_up(sess, job_id, done=Job.done + pending)
             self._cancel_down(sess, job_id, True)
             self._update(
                 sess,
@@ -880,6 +910,9 @@ class JobService:
                 status=JobStatus.CANCELED,
             )
             sess.commit()
+            job = sess.get_one(Job, job_id)
+
+        ctx.job_notifier.notify(ctx.users.get(job.user_id), job)
 
     def cancel_many(
         self,
@@ -961,6 +994,7 @@ class JobService:
     def set_priority(self, job_id: str, priority: JobPriority) -> Job:
         """Give a request and everything under it another priority."""
         with ctx.db.session() as sess:
+            self._lock_parents(sess, job_id)
             sess.exec(
                 sq.update(Job)
                 .where(sq.col(Job.id).in_(select_descendants(job_id, True)))
@@ -1235,6 +1269,8 @@ class JobService:
                 priority=ctx.tier.job_priority(user) if priority is None else JobPriority(priority),
                 domain=self._resolve_domain(type, data),
             )
+            if parent_id is not None and self._is_over(sess, parent_id):
+                raise AbortedException()  # canceled or deleted while its worker adds jobs to it
             sess.add(job)
 
             self._update_up(
@@ -1367,6 +1403,21 @@ class JobService:
         """
         self._update(sess, job_id, error=Job.error)
 
+    def _lock_parents(self, sess: Session, job_id: str) -> None:
+        """Lock the topmost parent, or the job if it has none, before changing counts under it.
+
+        A finished step updates the jobs above it, and a cancel the jobs below. Without one lock
+        that both take first, each could hold a row that the other waits for.
+        """
+        sess.exec(
+            sq.update(Job)
+            .where(
+                sq.col(Job.parent_job_id).is_(None),
+                sq.col(Job.id).in_(select_ancestors(job_id, inclusive=True)),
+            )
+            .values(error=Job.error)
+        )
+
     def _update_up(
         self,
         sess: Session,
@@ -1433,12 +1484,13 @@ class JobService:
         )
 
     def _is_over(self, sess: Session, job_id: str) -> bool:
-        """Whether the job is settled already, and with it its share of every ancestor's count.
+        """Whether the job is settled or deleted, and with it its share of every ancestor's count.
 
         A job that was canceled or closed by a failed parent can still be in a worker's hands.
         What it reports when it ends has been counted, so it must not be counted again.
         """
-        return bool(sess.exec(sq.select(Job.is_done).where(Job.id == job_id)).first())
+        self._lock_parents(sess, job_id)  # so that two that end the job do not both see it open
+        return sess.exec(sq.select(Job.is_done).where(Job.id == job_id)).first() is not False
 
     def _start(self, sess: Session, job_id: str, now: int) -> bool:
         """Mark the job running, unless it is settled or deleted already.
@@ -1470,6 +1522,8 @@ class JobService:
         return sess.exec(sq.select(Job.total - Job.done).where(Job.id == job_id)).one()
 
     def _success(self, sess: Session, job_id: str) -> None:
+        if self._is_over(sess, job_id):
+            return
         pending = self._count_pending(sess, job_id)
         self._increment_up(sess, job_id, pending)
 
@@ -1529,6 +1583,7 @@ class JobService:
         if root:
             # Only what is under it: the root is settled, and keeps who canceled it
             with ctx.db.session() as sess:
+                self._lock(sess, root.id)
                 self._cancel_down(sess, root.id)
                 sess.commit()
 

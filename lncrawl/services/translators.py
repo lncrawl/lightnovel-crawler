@@ -332,7 +332,9 @@ class TranslationService:
             synopsis = syn.html
             terms = {**terms, **syn.new_terms}
 
-        with ctx.db.session() as sess:
+        with ctx.chapters.holding(novel.id), ctx.db.session() as sess:
+            if ctx.novels.get_novel_translation(novel, target):
+                return  # another request was faster
             sess.add(
                 NovelTranslation(
                     novel_id=novel.id,
@@ -368,7 +370,9 @@ class TranslationService:
         engine = result.engine
         title = result.translations[0] if result.translations else volume.title
 
-        with ctx.db.session() as sess:
+        with ctx.chapters.holding(volume.novel_id), ctx.db.session() as sess:
+            if ctx.volumes.get_volume_translation(volume, target):
+                return  # another request was faster
             sess.add(
                 VolumeTranslation(
                     novel_id=volume.novel_id,

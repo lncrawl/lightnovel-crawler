@@ -1,7 +1,5 @@
 import json
-import logging
 from pathlib import Path
-import shutil
 from threading import Event
 import zipfile
 
@@ -13,8 +11,6 @@ from .chapter_count import ChapterCount
 from .pictures import BookPictures
 from .scope import single_volume
 
-logger = logging.getLogger(__name__)
-
 
 def make_json(
     working_dir: Path,
@@ -23,8 +19,7 @@ def make_json(
     report: Report = no_report,
     **kwargs,
 ) -> None:
-    out_file = ctx.files.resolve(artifact.output_file)
-    tmp_file = working_dir / out_file.name
+    tmp_file = working_dir / artifact.file_name
 
     language = LanguageCode(artifact.language) if artifact.language else None
     novel = ctx.novels.get(artifact.novel_id, language)
@@ -79,8 +74,3 @@ def make_json(
 
         meta_json = json.dumps(novel_data, indent=2, ensure_ascii=False)
         zipf.writestr("meta.json", meta_json.encode())
-
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.unlink(True)
-    shutil.move(str(tmp_file), str(out_file))
-    logger.info(f"Created: {out_file}")
