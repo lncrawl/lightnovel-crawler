@@ -33,7 +33,7 @@ def search(
         help="Maximum number of results to return",
     ),
     timeout: float = typer.Option(
-        120,
+        40,
         "-t",
         "--timeout",
         min=1,

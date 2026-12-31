@@ -37,23 +37,18 @@ def perform_search(
     """Perform the actual search across sources."""
     from ...core import CombinedSearchResult, TaskManager
 
-    def job(source: "SourceItem") -> list["SearchResult"] | tuple[str, Exception]:
-        # Returned, because the task manager prints what is raised.
-        try:
-            return search_job(source, query, signal, timeout)
-        except Exception as e:
-            return source.url, e
-
     signal = Event()
     taskman = TaskManager(concurrency, signal=signal)
 
     logger.info(f'Searching {len(sources)} sources for "{query}"')
-    futures = [taskman.submit_task(job, source) for source in sources]
+    futures = [
+        taskman.submit_task(search_job, source, query, signal, timeout) for source in sources
+    ]
 
     # Wait for all tasks to finish with progress
     answered = 0
+    failed = 0
     records: list[SearchResult] = []
-    failures: list[tuple[str, Exception]] = []
     try:
         for result in taskman.resolve(
             futures,
@@ -63,10 +58,10 @@ def perform_search(
             timeout=timeout,
         ):
             answered += 1
-            if isinstance(result, tuple):
-                failures.append(result)
+            if result is None:
+                failed += 1
             else:
-                records += result or []
+                records += result
     except KeyboardInterrupt:
         signal.set()
     except FutureTimeout:
@@ -80,12 +75,9 @@ def perform_search(
         signal.set()
         taskman.shutdown()
 
-    if failures:
-        hint = "" if ctx.logger.is_warn else "; run `lncrawl -l search` to see why"
-        logger.warning(f"{len(failures)} of {len(sources)} sources failed{hint}")
-        if ctx.logger.is_warn:
-            for url, error in failures:
-                logger.warning(escape(f"{url}: {error!r}"))
+    if failed:
+        hint = "" if ctx.logger.is_info else "; run `lncrawl -ll search` to see why"
+        logger.warning(f"{failed} of {len(sources)} sources failed{hint}")
 
     # Combine the search results
     combined: dict[str, list[SearchResult]] = {}
@@ -130,19 +122,26 @@ def perform_search(
     return results[:limit]
 
 
-def search_job(source: "SourceItem", query: str, signal: Event, timeout: float):
+def search_job(
+    source: "SourceItem", query: str, signal: Event, timeout: float
+) -> list["SearchResult"] | None:
+    """The results of one source, or None if it failed"""
     from ...core import SearchResult
 
     url = source.url
-    # A stalled request holds a worker, and the exit, for as long as its own timeout.
-    crawler = ctx.sources.init_crawler(url, timeout=min(timeout, 30), probe=True)
-    original_signal = crawler.scraper.signal
-    crawler.scraper.signal = signal
     try:
-        results = [SearchResult(**item) for item in crawler.search(query)]
-    finally:
-        crawler.scraper.signal = original_signal
-        crawler.close()
+        # A stalled request holds a worker, and the exit, for as long as its own timeout.
+        crawler = ctx.sources.init_crawler(url, timeout=min(timeout, 30), probe=True)
+        original_signal = crawler.scraper.signal
+        crawler.scraper.signal = signal
+        try:
+            results = [SearchResult(**item) for item in crawler.search(query)]
+        finally:
+            crawler.scraper.signal = original_signal
+            crawler.close()
+    except Exception as e:
+        logger.info(f"[red]{url}[/red] {escape(repr(e))}")
+        return None
 
     logger.info(f"[green]{url}[/green] Found {len(results)} results")
     return results
