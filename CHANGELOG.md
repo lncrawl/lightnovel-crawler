@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **The installed app makes e-books again for a title with a curly apostrophe, an accent or Chinese characters.** Since 4.16.0 it failed with `module 'text_unidecode' has no attribute 'unidecode'`, because the Windows, macOS and Linux builds left that module out.
 - **Chapters from SpaceBattles, Sufficient Velocity, Questionable Questing and atsu.moe can be downloaded.** A novel from them that is in the library already has to be refreshed first.
 - **A novel that reads from right to left stays that way when it is refreshed.** Before, its e-books turned to left to right.
 - **Pictures that a chapter names by a relative address are no longer missing**, as on alvilda-tl.com. A chapter that is in the library already has to be downloaded again.

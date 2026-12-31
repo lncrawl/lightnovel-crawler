@@ -107,6 +107,9 @@ def gather_packages():
         # frozen build would ship the solver with no transport, falling back to no
         # solver at all without saying so. Exactly the bug that left curl_cffi out.
         "websockets",
+        # `slugify` imports it by name since version 10, only for a text that is not ASCII. With
+        # its data file alone, the folder is an empty package and such a title has no file name.
+        "text_unidecode",
     ]
     return [f"--collect-all={pkg}" for pkg in packages]
 
@@ -116,7 +119,6 @@ def gather_data_files():
         ROOT / "pyproject.toml": ".",
         ROOT / "lncrawl": "lncrawl",
         SITE_PACKAGES / "wcwidth" / "version.json": "wcwidth",
-        SITE_PACKAGES / "text_unidecode" / "data.bin": "text_unidecode",
     }
 
     results = []
