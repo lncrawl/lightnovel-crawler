@@ -1,6 +1,6 @@
 from typing import Literal
 
-from fastapi import APIRouter, Body, Form, Path, Query, Response, Security
+from fastapi import APIRouter, Body, Form, Path, Query, Request, Response, Security
 from fastapi.security import HTTPAuthorizationCredentials
 
 from ...context import ctx
@@ -23,7 +23,7 @@ from ..models import (
     UpdateRequest,
     UserActivityStats,
 )
-from ..security import bearer_auth, ensure_user, keep_signed_in
+from ..security import bearer_auth, client_address, ensure_user, keep_signed_in
 
 # The root router
 router = APIRouter()
@@ -31,12 +31,13 @@ router = APIRouter()
 
 @router.post("/login", summary="Login with username or email and password")
 def login(
+    request: Request,
     credentials: LoginRequest = Body(
         default=...,
         description="The login credentials",
     ),
 ) -> LoginResponse:
-    user = ctx.users.verify(credentials)
+    user = ctx.users.verify(credentials, client_address(request))
     token = ctx.users.generate_token(user)
     return LoginResponse(
         token=token,
@@ -142,12 +143,13 @@ def self_name_update(
 
 @router.put("/me/password", summary="Update current user password")
 def self_password_update(
+    request: Request,
     response: Response,
     user: User = Security(ensure_user),
     bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
     body: PasswordUpdateRequest = Body(description="The update request"),
 ) -> bool:
-    ctx.users.change_password(user, body)
+    ctx.users.change_password(user, body, client_address(request))
     keep_signed_in(response, bearer)
     return True
 

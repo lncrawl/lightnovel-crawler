@@ -1,4 +1,4 @@
-from ipaddress import IPv4Address, IPv6Address, ip_address
+from ipaddress import IPv4Address, IPv6Address, ip_address, ip_network
 from urllib.parse import urlsplit
 
 from fastapi import Query, Request, Response, Security
@@ -20,7 +20,33 @@ basic_auth = HTTPBasic(auto_error=False)
 bearer_auth = HTTPBearer(auto_error=False)
 
 
+def client_address(request: Request) -> str | None:
+    """The address on the internet that a request came from, to count what it does wrong.
+
+    A proxy in front of the server connects for everybody, so by its address one guesser
+    would lock all users out. It is on this machine or network, and adds whom it speaks for
+    at the end of `X-Forwarded-For`. What is before that the client wrote itself, and so is
+    all of it when the client connects directly: the first address on the internet, seen
+    from here, is the one to trust.
+
+    None if there is no such address: on a home network, or behind a proxy that does not
+    send the header.
+    """
+    forwarded = ",".join(request.headers.getlist("x-forwarded-for")).split(",")
+    for host in (request.client.host if request.client else "", *reversed(forwarded)):
+        address = _address(host.strip())
+        if address is None:
+            return None
+        if address.is_global:
+            if address.version == 4:
+                return str(address)
+            # A customer gets a whole /64 of IPv6, so a guesser has no end of addresses there
+            return str(ip_network((address, 64), strict=False))
+    return None
+
+
 def authenticate(
+    request: Request,
     basic: HTTPBasicCredentials | None,
     bearer: HTTPAuthorizationCredentials | None,
     scopes: list[str],
@@ -32,7 +58,7 @@ def authenticate(
             email=basic.username,
             password=basic.password,
         )
-        user = ctx.users.verify(login)
+        user = ctx.users.verify(login, client_address(request))
     elif bearer:
         user = ctx.users.verify_token(bearer.credentials, scopes)
     else:
@@ -43,14 +69,16 @@ def authenticate(
 
 
 def ensure_user(
+    request: Request,
     security_scopes: SecurityScopes,
     basic: HTTPBasicCredentials | None = Security(basic_auth),
     bearer: HTTPAuthorizationCredentials | None = Security(bearer_auth),
 ) -> User:
-    return authenticate(basic, bearer, security_scopes.scopes)
+    return authenticate(request, basic, bearer, security_scopes.scopes)
 
 
 def ensure_static_user(
+    request: Request,
     token: str | None = Query(
         default=None,
         description="The `static` token of `POST /api/auth/me/url-token/static`",
@@ -65,7 +93,7 @@ def ensure_static_user(
     The `static` token carries no scopes, so a route that needs one cannot use this.
     """
     if token is None:
-        return authenticate(basic, bearer, [])
+        return authenticate(request, basic, bearer, [])
     user = ctx.users.verify_url_token(token, URL_TOKEN_STATIC)
     if not user.is_active:
         raise ServerErrors.inactive_user

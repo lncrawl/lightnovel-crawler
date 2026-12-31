@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The page of a source shows how well it works**: how many of its jobs failed and succeeded lately, and when one last failed.
 - **A user can remove novels from their reading history**, one by one or all at once. The chapters count as unread again.
 - **A source that says it was asked too much is left alone for a while.** Its downloads wait in the queue instead of failing one after the other, and go on by themselves after 5 minutes, or up to an hour if the site still refuses. After five pauses in a row they fail with the reason. A search, a single chapter and the details of a novel fail at once and say when to try again.
+- **Guessing passwords is limited by address.** After 10 different wrong passwords from one address, the server takes no password from it for 15 minutes. Whoever is signed in stays signed in. A proxy in front of the server has to send `X-Forwarded-For`, or nothing is limited, as all users then seem to have the address of the proxy.
 - **The desktop app says when a new version is out**, with what is new in it. On Windows it downloads the installer, checks it and opens it. While requests are running it asks first, as the app has to close for it. On macOS and Linux it links to the new file, and after an installation with pip it shows the command.
 
 ### Changed
@@ -41,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Searching the novels is several times faster on PostgreSQL.** The update adds the `pg_trgm` extension, so the database user must be allowed to create it. A search of one or two letters is as slow as before.
 - **An EPUB with many pictures no longer fills the memory of the server.** All its pictures were loaded at once, and the memory was not given back after the book was made.
 - **The Docker image gives memory back after a big job.** It uses `jemalloc` now, as Linux and Python by themselves kept much of it until a restart.
+- **A client that sends its password with every request no longer takes a gigabyte of memory.** Each check of a password fills 64 MB, and there was one for every request. A right password is checked once now, and no more than two are checked at a time.
 - **Deleting a novel with many files no longer takes minutes while the server crawls.**
 - **A MySQL or MariaDB database works again.** It could neither be created nor brought up to date.
 - **A SQLite database from an early 4.x version opens again.** The start failed with `near ":param_1": syntax error`.

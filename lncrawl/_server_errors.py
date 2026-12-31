@@ -110,6 +110,10 @@ class ServerErrors:
         status.HTTP_401_UNAUTHORIZED,
         "Wrong email or password",
     )
+    too_many_wrong_passwords = _se(
+        status.HTTP_429_TOO_MANY_REQUESTS,
+        "Too many wrong passwords. Try again in 15 minutes.",
+    )
     rate_limit = _se(
         status.HTTP_429_TOO_MANY_REQUESTS,
         "Too Many Requests",

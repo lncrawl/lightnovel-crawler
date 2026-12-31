@@ -34,6 +34,12 @@ class Attempts:
             times.append(now)
             return True
 
+    def is_spent(self, key: str) -> bool:
+        """Whether one more try under *key* would be one too many. Counts nothing."""
+        oldest = time.monotonic() - self._seconds
+        with self._lock:
+            return sum(at > oldest for at in self._times.get(key, ())) >= self._limit
+
     def _sweep(self, oldest: float) -> None:
         for key in [k for k, times in self._times.items() if not times or times[-1] <= oldest]:
             del self._times[key]

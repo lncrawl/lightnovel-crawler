@@ -63,7 +63,7 @@ async def _authorize(request: Request) -> Response | None:
         basic = await basic_auth(request)
         bearer = await bearer_auth(request)
         # The role decides and not a scope of the token, as in `ensure_admin`
-        user = authenticate(basic, bearer, [])
+        user = authenticate(request, basic, bearer, [])
         if user.role != UserRole.ADMIN:
             raise ServerErrors.forbidden
     except ServerError as err:

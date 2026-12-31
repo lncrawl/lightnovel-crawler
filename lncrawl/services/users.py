@@ -9,8 +9,6 @@ import secrets
 from typing import Any
 from urllib.parse import urlencode
 
-from argon2 import PasswordHasher
-from argon2.exceptions import InvalidHashError, VerificationError
 from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
@@ -27,6 +25,7 @@ from ..server.models import (
     UpdateRequest,
 )
 from ..utils.attempts import Attempts
+from ..utils.passwords import Passwords
 from ..utils.time_utils import current_timestamp
 
 logger = logging.getLogger(__name__)
@@ -61,6 +60,9 @@ _CODE_MINUTES = 5
 # one chance in 40,000 an hour, and the owner of the address a mail for every code.
 _CODE_TRIES = 5
 _CODES_PER_HOUR = 5
+# From one address on the internet. The error says so: `too_many_wrong_passwords`
+_WRONG_PASSWORDS = 10
+_WRONG_PASSWORDS_SECONDS = 15 * 60
 
 
 class UserService:
@@ -70,22 +72,14 @@ class UserService:
         self._codes_sent = Attempts(_CODES_PER_HOUR, 3600)
         self._code_tries = Attempts(_CODE_TRIES, _CODE_MINUTES * 60 + 60)
         self._reset_mails = Attempts(_RESET_MAILS, _RESET_MAILS_SECONDS)
-        self._hasher = PasswordHasher()
-
-    def _hash(self, plain_password: str) -> str:
-        return self._hasher.hash(plain_password)
-
-    def _check(self, plain: str, hashed: str) -> bool:
-        try:
-            return self._hasher.verify(hashed, plain)
-        except (VerificationError, InvalidHashError):
-            # a wrong password, or what is stored is not a hash this can read
-            return False
+        self._wrong_passwords = Attempts(_WRONG_PASSWORDS, _WRONG_PASSWORDS_SECONDS)
+        self._wrong_guesses = Attempts(1, _WRONG_PASSWORDS_SECONDS)
+        self._passwords = Passwords()
 
     @cached_property
     def _hash_of_nobody(self) -> str:
         """A hash that fits no password, to check one against when there is no user."""
-        return self._hash(secrets.token_urlsafe(32))
+        return self._passwords.hash(secrets.token_urlsafe(32))
 
     def setup_admin(self) -> None:
         email = ctx.config.app.admin_email
@@ -96,7 +90,7 @@ class UserService:
                 logger.info("Adding admin user")
                 user = User(
                     email=email,
-                    password=self._hash(password),
+                    password=self._passwords.hash(password),
                     name="Server Admin",
                     role=UserRole.ADMIN,
                     tier=UserTier.SAGE,
@@ -105,8 +99,8 @@ class UserService:
                 sess.add(user)
             else:
                 logger.info("Updating admin user")
-                if not self._check(password, user.password):
-                    user.password = self._hash(password)
+                if not self._passwords.check(password, user.password):
+                    user.password = self._passwords.hash(password)
                 user.role = UserRole.ADMIN
                 user.tier = UserTier.SAGE
                 user.is_active = True
@@ -249,7 +243,7 @@ class UserService:
             mark = str(payload.get("pwd") or "")
             if not secrets.compare_digest(mark, self._password_mark(user)):
                 raise ServerErrors.reset_link_invalid
-            user.password = self._hash(password)
+            user.password = self._passwords.hash(password)
             sess.commit()
             email = user.email
         self.set_verified(email)
@@ -418,7 +412,25 @@ class UserService:
                 raise ServerErrors.no_such_user
             return user
 
-    def verify(self, creds: LoginRequest) -> User:
+    def _check_password(self, email: str, plain: str, hashed: str, address: str | None) -> bool:
+        """Check a password, unless too many wrong ones came from *address* lately.
+
+        The same wrong one counts once. An app that sends its password with every request
+        goes on with the old one after a change, and would keep its owner out of the web
+        app too. Without an address nothing is counted.
+        """
+        if address and self._wrong_passwords.is_spent(address):
+            raise ServerErrors.too_many_wrong_passwords
+        if self._passwords.check(plain, hashed):
+            return True
+        if address and self._wrong_guesses.take(self._passwords.print_of(address, email, plain)):
+            counted = self._wrong_passwords.take(address)
+            if counted and self._wrong_passwords.is_spent(address):
+                logger.warning(f"Too many wrong passwords from {address}")
+        return False
+
+    def verify(self, creds: LoginRequest, address: str | None = None) -> User:
+        """The user of a login. *address* is where it came from, to count the wrong ones by."""
         if (
             self._default_password_refused
             and creds.password == DEFAULT_ADMIN_PASSWORD
@@ -428,15 +440,16 @@ class UserService:
         with ctx.db.session() as sess:
             q = sq.select(User).where(User.email == creds.email)
             user = sess.exec(q).first()
-            if not user:
-                # The answer of a wrong password, constant time
-                self._check(creds.password, self._hash_of_nobody)
-                raise ServerErrors.wrong_login
-            if not self._check(creds.password, user.password):
-                raise ServerErrors.wrong_login
-            if not user.is_active:
-                raise ServerErrors.inactive_user
-            return user
+        # The check can wait for its turn, so it holds no connection to the database
+        if not user:
+            # The answer of a wrong password, constant time
+            self._check_password(creds.email, creds.password, self._hash_of_nobody, address)
+            raise ServerErrors.wrong_login
+        if not self._check_password(creds.email, creds.password, user.password, address):
+            raise ServerErrors.wrong_login
+        if not user.is_active:
+            raise ServerErrors.inactive_user
+        return user
 
     def create(self, body: CreateRequest) -> User:
         with ctx.db.session() as sess:
@@ -449,7 +462,7 @@ class UserService:
                 role=body.role,
                 tier=body.tier,
                 referrer_id=body.referrer_id,
-                password=self._hash(body.password),
+                password=self._passwords.hash(body.password),
                 extra={
                     "email_alerts": {
                         NotificationItem.NOVEL_SUCCESS: 1,
@@ -471,7 +484,7 @@ class UserService:
             if body.name is not None:
                 user.name = body.name
             if body.password is not None:
-                user.password = self._hash(body.password)
+                user.password = self._passwords.hash(body.password)
             if body.role is not None:
                 user.role = body.role
             if body.tier is not None:
@@ -485,8 +498,13 @@ class UserService:
 
             sess.commit()
 
-    def change_password(self, user: User, body: PasswordUpdateRequest) -> None:
-        if not self._check(body.old_password, user.password):
+    def change_password(
+        self,
+        user: User,
+        body: PasswordUpdateRequest,
+        address: str | None = None,
+    ) -> None:
+        if not self._check_password(user.email, body.old_password, user.password, address):
             raise ServerErrors.unauthorized
         request = UpdateRequest(password=body.new_password)
         self.update(user.id, request)
