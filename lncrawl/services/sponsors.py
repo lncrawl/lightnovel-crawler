@@ -169,15 +169,16 @@ class SponsorService:
         Raises when the list cannot be read, and then changes nothing: no answer from
         GitHub is not the news that nobody sponsors any more.
         """
-        config = ctx.config.sponsor
         with self._lock:
-            # Not `>`: the clock stands still for some milliseconds on Windows, and a
-            # second look within them would get the list of the first.
-            age = time.monotonic() - self._read_at
-            if self._amounts is None or age >= max_age:
-                self._amounts = github_sponsors.monthly_amounts(config.token, config.account)
-                self._read_at = time.monotonic()
-            self._apply(self._amounts)
+            self._apply(self._read(max_age))
+
+    def tier_of_account(self, number: int) -> UserTier | None:
+        """The tier that a GitHub account sponsors for, whether or not a user is connected to it.
+
+        Raises when the list cannot be read, which does not mean that it sponsors nothing.
+        """
+        with self._lock:
+            return self.tier_for(self._read(_FRESH_SECONDS).get(number, 0))
 
     def start(self) -> None:
         """Keep the tiers up to date for as long as the server runs."""
@@ -211,6 +212,20 @@ class SponsorService:
             (UserTier.SCHOLAR, config.scholar_amount),
             (UserTier.SAGE, config.sage_amount),
         ]
+
+    def _read(self, max_age: float) -> dict[int, int]:
+        """The dollars a month of each sponsor, from a list no older than *max_age* seconds.
+
+        The caller holds the lock.
+        """
+        config = ctx.config.sponsor
+        # Not `>`: the clock stands still for some milliseconds on Windows, and a
+        # second look within them would get the list of the first.
+        age = time.monotonic() - self._read_at
+        if self._amounts is None or age >= max_age:
+            self._amounts = github_sponsors.monthly_amounts(config.token, config.account)
+            self._read_at = time.monotonic()
+        return self._amounts
 
     def _apply(self, amounts: dict[int, int]) -> None:
         changed = 0

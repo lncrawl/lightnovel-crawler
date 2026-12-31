@@ -91,8 +91,12 @@ each other the same way).
   answer. **`ctx.github_login`**
   (`GithubLoginService`, [services/github_login.py](lncrawl/services/github_login.py)) — the
   login with GitHub, by the same OAuth app. It finds the user a GitHub account is connected
-  to, or the one with the same email address when both sides have confirmed it, and never
-  makes an account. **`ctx.scraper`** (`ScraperService`,
+  to, or the one with the same email address when both sides have confirmed it. For a
+  sponsor whose sponsorship gives a tier the word of GitHub is enough: an account with the
+  address unconfirmed is marked verified, and without one an account is made. The password of
+  an account that exists is never changed here, which is up to its user. An administrator's
+  account is never taken over so.
+  **`ctx.scraper`** (`ScraperService`,
   [services/scraper.py](lncrawl/services/scraper.py)) — the only place a `Scraper` is built;
   `open()` for crawl traffic (paced, remembered, routed through the configured exits) and
   `plain()` for everything else. **`ctx.http`** ([services/fetch.py](lncrawl/services/fetch.py))

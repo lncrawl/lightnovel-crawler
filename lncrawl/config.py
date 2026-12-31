@@ -1215,7 +1215,8 @@ class SponsorConfig(_Section):
     It is on once the three secrets are set. A user proves which GitHub account is theirs
     by signing in to the OAuth app, and the server reads who sponsors with the token.
 
-    The OAuth app by itself lets users sign in to the server with GitHub.
+    The OAuth app by itself lets users sign in to the server with GitHub. With the token
+    too, a sponsor who has no account gets one by signing in.
     """
 
     section = "sponsor"

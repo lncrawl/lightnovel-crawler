@@ -9,6 +9,7 @@ import sqlmodel as sq
 from ..context import ctx
 from ..dao import User
 from ..exceptions import ServerError, ServerErrors
+from ..server.models import CreateRequest
 from ..utils import github_sponsors
 from ..utils.attempts import Attempts
 from ..utils.github_sponsors import GithubRefusal
@@ -29,7 +30,10 @@ class GithubLoginService:
     It uses the OAuth app of the sponsorship settings, and needs nothing else of them. Two
     kinds of account are found: the one the GitHub account was connected to, and the one
     with the same email address when both sides have confirmed it. The second is then
-    connected, so the next sign-in is of the first kind. Nobody gets a new account here.
+    connected, so the next sign-in is of the first kind.
+
+    A sponsor always gets in, once the rest of those settings is filled in. The word of
+    GitHub is enough for their address, and without an account they get a new one.
     """
 
     def __init__(self) -> None:
@@ -99,6 +103,16 @@ class GithubLoginService:
         # The tier of a sponsor at once, as when they connect on the profile
         if connected and ctx.sponsors.enabled:
             return ctx.sponsors.check(user)
+        # Only the address that GitHub has confirmed. Another one may be somebody else's,
+        # whose own sign-in would then be taken to this account.
+        if (
+            not user.is_verified
+            and user.sponsor_tier is not None
+            and email
+            and user.email.lower() == email.lower()
+        ):
+            ctx.users.set_verified(user.email)
+            return ctx.users.get(user.id)
         return user
 
     # ------------------------------------------------------------------ #
@@ -115,33 +129,79 @@ class GithubLoginService:
                     sess.refresh(user)
                 return user, False
 
-            # An address counts when its owner has confirmed it on both sides. Otherwise
-            # an account made with the address of somebody else would be theirs to open,
-            # with the password of who made it still working.
             if email:
                 user = sess.exec(
-                    sq.select(User).where(
-                        sq.func.lower(User.email) == email.lower(),
-                        sq.col(User.is_verified).is_(True),
-                    )
+                    sq.select(User)
+                    .where(sq.func.lower(User.email) == email.lower())
+                    .order_by(sq.col(User.is_verified).desc())
                 ).first()
-            if not user:
-                raise ServerErrors.github_no_account.with_extra(
-                    "Sign in with your password, and connect GitHub on the Account page"
-                )
-            if user.github_id is not None:
-                raise ServerErrors.github_login_failed.with_extra(
-                    "Your account here is connected to another GitHub account"
-                )
-            user.github_id = number
-            user.github_login = login
+
+        if user and not user.is_active:
+            raise ServerErrors.inactive_user
+        if user and user.github_id is not None:
+            raise ServerErrors.github_login_failed.with_extra(
+                "Your account here is connected to another GitHub account"
+            )
+        # GitHub may be asked for the sponsors now, so no session is open
+        if not user or not user.is_verified:
+            user = self._admit_sponsor(user, number, login, email)
+
+        with ctx.db.session() as sess:
+            row = sess.get(User, user.id)
+            if not row:
+                raise ServerErrors.no_such_user
+            row.github_id = number
+            row.github_login = login
             try:
                 sess.commit()
             except IntegrityError as e:
                 # two sign-ins of one GitHub account at the same moment
                 raise ServerErrors.github_login_failed.with_extra("Try again.") from e
-            sess.refresh(user)
-            return user, True
+            sess.refresh(row)
+            return row, True
+
+    def _admit_sponsor(
+        self,
+        user: User | None,
+        number: int,
+        login: str,
+        email: str | None,
+    ) -> User:
+        """An account with a confirmed address for a GitHub account that sponsors.
+
+        *user* is the one with the same address, which nobody has confirmed here. Without
+        one a new account is made. Who does not sponsor is refused.
+        """
+        # The address of the built-in administrator is only a setting. If it belongs to a
+        # stranger, a sponsorship must not hand them the server.
+        if (user and user.is_admin) or not self._is_sponsor(number):
+            raise ServerErrors.github_no_account.with_extra(
+                "Sign in with your password, and connect GitHub on the Account page"
+            )
+        if not email:
+            raise ServerErrors.github_login_failed.with_extra(
+                "A new account needs an email address. Confirm yours on GitHub, and try again."
+            )
+
+        # The password of an account that exists is left for its user to change
+        if not user:
+            password = secrets.token_urlsafe(32)
+            user = ctx.users.create(CreateRequest(name=login, email=email, password=password))
+            logger.info(f"Made an account for the sponsor @{login}")
+        ctx.users.set_verified(user.email)
+        return user
+
+    def _is_sponsor(self, number: int) -> bool:
+        """Whether the sponsorship of a GitHub account gives a tier now."""
+        if not ctx.sponsors.enabled:
+            return False
+        try:
+            return ctx.sponsors.tier_of_account(number) is not None
+        except Exception as e:
+            logger.warning(f"Could not read the sponsors: {e!r}")
+            raise ServerErrors.github_login_failed.with_extra(
+                "Could not look for your sponsorship on GitHub. Try again."
+            ) from e
 
     @property
     def _return_address(self) -> str:
