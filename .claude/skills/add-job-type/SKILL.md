@@ -6,10 +6,11 @@ description: Add or change a background job of lncrawl. Use for a new job kind, 
 # Jobs
 
 `ctx.jobs` is the `JobService` in `services/jobs/service.py`, which reads, deletes, cancels and retries. Its
-base classes have the rest: `create.py` (the factories), `queue.py` (which job is next), `progress.py` (counts,
-locks, how a job ends), `overview.py` (the admin pages), and they share `queries.py`. `JobScheduler`
-(`services/scheduler/service.py`) runs the `JobRunner` threads: general ones
-(`ctx.config.scheduler.runner_concurrency`), one for artifacts only, and a loop that resets stale jobs.
+base classes have the rest: `create.py` (the factories), `insert.py` (the limits, and how a job gets into the
+table), `queue.py` (which job is next), `progress.py` (counts, locks, how a job ends), `overview.py` (the admin
+pages), and they share `queries.py`. `JobScheduler` (`services/scheduler/service.py`) runs the `JobRunner`
+threads: general ones (`ctx.config.scheduler.runner_concurrency`), one for artifacts only, and a loop that
+resets stale jobs.
 
 ## Add a job type
 
@@ -19,8 +20,8 @@ locks, how a job ends), `overview.py` (the admin pages), and they share `queries
    **data) -> Job`, which ends in `self._create(user, type, data, parent_id, depends_on)`. That applies the
    limits and sets priority, domain and totals.
    - About one novel: call `self._add_novel(data, novel_id)` first.
-   - Counts for the `max_jobs()` of a source: add the type to `_DOMAIN_JOB_TYPES`, and put `domain`, `url`,
-     `novel_id` or `chapter_id` in the data.
+   - Counts for the `max_jobs()` of a source: add the type to `_DOMAIN_JOB_TYPES` in `insert.py`, and put `domain`,
+     `url`, `novel_id` or `chapter_id` in the data.
    - Hits a source and may wait while it is paused: add it to `_PATIENT_JOB_TYPES` in `queue.py`.
    - Made by the hundreds: add an `add_...` method that hands all of them to `_add_steps`, in one transaction.
 3. **Handler** in `services/scheduler/handlers/my_job.py`, with `can_activate(job)` and `run()`. For a job for
@@ -67,8 +68,8 @@ locks, how a job ends), `overview.py` (the admin pages), and they share `queries
 - `JobScheduler.stop()` keeps the claim of a job whose worker is still busy, or it would run twice after a Soft
   Restart.
 - A source whose site was asked too much is paused (`ctx.pauses`, in memory; `over_limit` in
-  `services/network/diagnosis.py`). The lengths are ours, never the `Retry-After` of the site. Jobs for which `can_wait` is
-  true stay in the queue, the others fail with the reason.
+  `services/network/diagnosis.py`). The lengths are ours, never the `Retry-After` of the site. Jobs for which
+  `can_wait` is true stay in the queue, the others fail with the reason.
 - Before deleting a job, call `ctx.jobs.let_go` as `ctx.jobs.delete` does, or those that `depends_on` it go too.
 - Old jobs are deleted only when an administrator starts the cleanup on the Storage page
   (`services/system/scrubber.py`). So the table keeps growing, and a query over it has to stay fast.

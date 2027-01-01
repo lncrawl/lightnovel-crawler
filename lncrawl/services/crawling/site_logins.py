@@ -27,7 +27,7 @@ from ...exceptions import ServerError, ServerErrors
 from ...server.models import LoginChoice, LoginData, LoginSite, LoginTest, SiteLogin
 from ...utils.time_utils import current_timestamp
 from ..network.diagnosis import describe
-from ..network.scraper import PERSON_TIMEOUT
+from ..network.scraper_setup import PERSON_TIMEOUT
 from .login import LoginForm
 
 logger = logging.getLogger(__name__)

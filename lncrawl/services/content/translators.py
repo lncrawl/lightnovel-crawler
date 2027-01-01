@@ -1,22 +1,15 @@
 """Novel translation on top of the embedded `lncrawl-translator` package.
 
-Translation runs in-process: the package's `TranslatorService` (stateless,
-multi-engine, glossary-aware) is owned lazily by this service, and its
-dashboard is mounted into the server API. This service owns the glossary
-loop: it loads a novel's stored glossary, sends the terms a request's text
-contains, and merges the `new_terms` the engine returns back into storage so
-names stay consistent across chapters.
-
-The package refuses a request that is over one of its limits before it asks
-any engine, so what is sent is cut to them here: see `_limit`.
+This service owns the glossary loop: it loads a novel's stored glossary, sends
+the terms a request's text contains, and merges the `new_terms` the engine
+returns back into storage so names stay consistent across chapters. How the
+package is asked is in `translation_engine.py`.
 """
 
-from collections.abc import Callable
-from functools import cached_property
 from hashlib import sha256
 import logging
 from threading import Event, Lock
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any
 
 import sqlmodel as sq
 
@@ -31,26 +24,12 @@ from ...dao import (
     VolumeTranslation,
 )
 from ...enums import LanguageCode
-from ...exceptions import AbortedException, ServerErrors
-
-if TYPE_CHECKING:
-    from translator import (
-        TranslateHtmlResponse,
-        TranslateTextResponse,
-        TranslatorService,
-    )
+from .translation_engine import TranslationEngine, language_code, plain_text
 
 logger = logging.getLogger(__name__)
 
-T = TypeVar("T")
-
 # How many characters of the previous translated chapter to pass as continuity context.
 _PREV_TAIL_CHARS = 500
-
-# The package's request limits, for a version of it that does not name one: the glossary
-# limit came with 0.4.0. A limit that is not there is not enforced either.
-_MAX_CONTEXT_CHARS = 5_000
-_MAX_GLOSSARY_TERMS = 50_000
 
 # Serializes read-modify-write of a glossary row per (novel_id, language). Concurrent
 # chapter/volume translation jobs of the same novel+language would otherwise both insert
@@ -69,11 +48,6 @@ def _glossary_lock(novel_id: str, language: str) -> Lock:
         return lock
 
 
-def _code(lang: Any) -> str:
-    """The bare language code, e.g. 'en' (enum members stringify to their name otherwise)."""
-    return lang.value if isinstance(lang, LanguageCode) else str(lang)
-
-
 def _source_code(novel: Novel) -> str | None:
     """A known source language for `novel`, or None to let the service auto-detect."""
     lang = getattr(novel, "language", None)
@@ -85,148 +59,7 @@ def _source_code(novel: Novel) -> str | None:
         return None
 
 
-def _limit(name: str, default: int) -> int:
-    """A request limit of the installed translator package, by its name in
-    `translator.schemas`. A request over one fails as a whole, whatever the engine."""
-    from translator import schemas
-
-    value: Any = getattr(schemas, name, None)
-    return value if isinstance(value, int) and value > 0 else default
-
-
-def _plain_text(html: str) -> str:
-    """The text of `html`, read the way the package reads a chapter to look for
-    glossary terms in it."""
-    from bs4 import BeautifulSoup
-
-    return BeautifulSoup(html, "html.parser").get_text(" ")
-
-
-def _terms_in(glossary: dict[str, str] | None, text: str) -> dict[str, str]:
-    """The terms of `glossary` that occur in `text`, and no more of them than one
-    request may carry.
-
-    The package makes the same search and hands an engine nothing else, so a term left
-    out here would not have been used. Sending them all only got the request refused
-    once a long novel had collected enough of them.
-    """
-    if not glossary:
-        return {}
-    found: dict[str, str] = {k: v for k, v in glossary.items() if k and k in text}
-    limit = _limit("MAX_GLOSSARY_TERMS", _MAX_GLOSSARY_TERMS)
-    if len(found) > limit:
-        # The longer a term, the less likely it is in the text by accident.
-        found = {k: found[k] for k in sorted(found, key=len, reverse=True)[:limit]}
-    return found
-
-
-class TranslationService:
-    @cached_property
-    def engine(self) -> "TranslatorService":
-        """The embedded translator: engines, routing, and rate limits run
-        in-process on the package's own event-loop thread. Its config file
-        lives in the app data dir and is edited via the mounted dashboard."""
-        from translator import TranslatorService
-
-        return TranslatorService(config_path=ctx.config.translator.config_file)
-
-    def close(self) -> None:
-        engine = self.__dict__.pop("engine", None)
-        if engine:
-            engine.close()
-
-    # ---------------------------------------------------------------------------------------------
-    # Engine plumbing
-    # ---------------------------------------------------------------------------------------------
-
-    def detect_language(self, text: str) -> str | None:
-        """Locally detected ISO 639-1 code for `text`, or None when unknown.
-        No engine quota and no event loop involved."""
-        from translator import detect_code
-
-        return detect_code(text)
-
-    def _invoke(self, call: Callable[[], T]) -> T:
-        """Run an engine call, mapping the package's error taxonomy to ServerErrors."""
-        from translator import AbortedError, ApiError, InvalidRequestError
-
-        try:
-            return call()
-        except AbortedError as e:
-            raise AbortedException(str(e)) from e
-        except ApiError as e:
-            if e.status_code == 503:
-                retry = e.retry_after_seconds
-                extra = f"retry after {retry}s" if retry else (e.message or "all engines busy")
-                raise ServerErrors.translation_quota_exhausted.with_extra(extra) from e
-            raise ServerErrors.translation_failure.with_extra(
-                f"{e.status_code}: {e.message}".strip()
-            ) from e
-        except InvalidRequestError as e:
-            raise ServerErrors.translation_failure.with_extra(e.message) from e
-
-    # ---------------------------------------------------------------------------------------------
-    # Endpoint wrappers
-    # ---------------------------------------------------------------------------------------------
-
-    def _translate_texts(
-        self,
-        texts: list[str],
-        target: Any,
-        *,
-        source: str | None = None,
-        glossary: dict[str, str] | None = None,
-        context: str | None = None,
-        signal: Event | None = None,
-    ) -> "TranslateTextResponse":
-        payload: dict[str, Any] = {
-            "texts": texts,
-            "target_lang": _code(target),
-            "glossary": _terms_in(glossary, "\n".join(texts)),
-        }
-        if source:
-            payload["source_lang"] = source
-        if context:
-            payload["context"] = context[: _limit("MAX_CONTEXT_CHARS", _MAX_CONTEXT_CHARS)]
-        return self._invoke(
-            lambda: self.engine.translate_text(
-                payload,
-                signal=signal,
-                timeout=ctx.config.translator.request_timeout,
-            )
-        )
-
-    def _translate_html(
-        self,
-        html: str,
-        target: Any,
-        *,
-        source: str | None = None,
-        glossary: dict[str, str] | None = None,
-        context: dict[str, str] | None = None,
-        extract_terms: bool = True,
-        signal: Event | None = None,
-    ) -> "TranslateHtmlResponse":
-        payload: dict[str, Any] = {
-            "html": html,
-            "target_lang": _code(target),
-            "glossary": _terms_in(glossary, _plain_text(html)) if glossary else {},
-            "extract_terms": extract_terms,
-        }
-        if source:
-            payload["source_lang"] = source
-        if context:
-            # Every field is a hint to the engine, so the start of a long one will do.
-            limit = _limit("MAX_CONTEXT_CHARS", _MAX_CONTEXT_CHARS)
-            payload["context"] = {k: v[:limit] for k, v in context.items() if v}
-        return self._invoke(
-            lambda: self.engine.translate_html(
-                payload,
-                signal=signal,
-                timeout=ctx.config.translator.request_timeout,
-            )
-        )
-
+class TranslationService(TranslationEngine):
     # ---------------------------------------------------------------------------------------------
     # Glossary storage
     # ---------------------------------------------------------------------------------------------
@@ -236,7 +69,7 @@ class TranslationService:
             row = sess.exec(
                 sq.select(NovelGlossary).where(
                     sq.col(NovelGlossary.novel_id) == novel_id,
-                    sq.col(NovelGlossary.language) == _code(target),
+                    sq.col(NovelGlossary.language) == language_code(target),
                 )
             ).first()
             return dict(row.terms) if row else {}
@@ -247,7 +80,7 @@ class TranslationService:
         and it is not sent the ones the text does not contain."""
         if not new_terms:
             return
-        language = _code(target)
+        language = language_code(target)
         with _glossary_lock(novel_id, language), ctx.db.session() as sess:
             row = sess.exec(
                 sq.select(NovelGlossary).where(
@@ -279,7 +112,7 @@ class TranslationService:
                 sq.select(ChapterTranslation).where(
                     sq.col(ChapterTranslation.novel_id) == chapter.novel_id,
                     sq.col(ChapterTranslation.chapter_serial) == chapter.serial - 1,
-                    sq.col(ChapterTranslation.language) == _code(target),
+                    sq.col(ChapterTranslation.language) == language_code(target),
                 )
             ).first()
         if not prev or not prev.is_available:
@@ -339,7 +172,7 @@ class TranslationService:
             sess.add(
                 NovelTranslation(
                     novel_id=novel.id,
-                    language=_code(target),
+                    language=language_code(target),
                     title=title,
                     authors=authors or None,
                     synopsis=synopsis or None,
@@ -378,7 +211,7 @@ class TranslationService:
                 VolumeTranslation(
                     novel_id=volume.novel_id,
                     volume_serial=volume.serial,
-                    language=_code(target),
+                    language=language_code(target),
                     volume_title=title,
                     extra={"engine": engine} if engine else {},
                 )
@@ -409,7 +242,7 @@ class TranslationService:
             context["novel_title"] = novel.title
         if novel.synopsis:
             # Stored as HTML, and only a hint here: its text says the same in less.
-            context["synopsis"] = " ".join(_plain_text(novel.synopsis).split())
+            context["synopsis"] = " ".join(plain_text(novel.synopsis).split())
         tail = self._previous_chapter_tail(chapter, target)
         if tail:
             context["previous_chapter_tail"] = tail
@@ -449,7 +282,7 @@ class TranslationService:
                     translation = ChapterTranslation(
                         novel_id=chapter.novel_id,
                         chapter_serial=chapter.serial,
-                        language=_code(target),
+                        language=language_code(target),
                         chapter_title=title,
                         content_hash=content_hash,
                         extra={"engine": engine} if engine else {},

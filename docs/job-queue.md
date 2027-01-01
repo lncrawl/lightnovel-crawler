@@ -35,7 +35,7 @@ as one chapter, is a **step**. Both are jobs, and both wait in the same queue.
 | What                                            | Where                                                                   |
 | ----------------------------------------------- | ----------------------------------------------------------------------- |
 | The limits and the priority of each tier        | [services/accounts/access.py](../lncrawl/services/accounts/access.py)   |
-| Which requests are refused                      | [services/jobs/create.py](../lncrawl/services/jobs/create.py)           |
+| Which requests are refused                      | [services/jobs/insert.py](../lncrawl/services/jobs/insert.py)           |
 | Which job is next                               | [services/jobs/queue.py](../lncrawl/services/jobs/queue.py)             |
 | How a job ends, and how the one above counts it | [services/jobs/progress.py](../lncrawl/services/jobs/progress.py)       |
 | The runners                                     | [services/scheduler/runner.py](../lncrawl/services/scheduler/runner.py) |

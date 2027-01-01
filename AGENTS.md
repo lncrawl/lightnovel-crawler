@@ -57,6 +57,10 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
 - A new service takes no arguments. If it holds threads, connections or files, close it in `ctx.destroy()`
   behind `if "<name>" in self.__dict__`, with the exact name of the property. Only what a start needs goes in
   `ctx.setup()`. Background work of the server starts in `ctx.start()`, also after a Soft Restart.
+- A service goes in the folder of its area. The `__init__.py` of `accounts/`, `content/`, `network/`,
+  `crawling/` and `system/` stays empty, or every command loads the whole area.
+- `network/` gets a page and knows nothing of novels. `crawling/` gets a novel.
+- A helper that one area uses is in the folder of that area. `utils/` is for what several share.
 - What `ctx.setup()` loads imports FastAPI, `jwt`, `httpx` and Alembic inside functions, since every command
   waits for it. `python -X importtime -m lncrawl sources list` shows what a change added.
 - Work through many files goes in a process of its own, with `run_apart` (`services/system/folder_worker.py`).

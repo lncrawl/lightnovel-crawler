@@ -36,8 +36,8 @@ or the local `ebook-convert`. Options are `(flag, value)` pairs that fit both.
   (`ctx.config.translator.config_file`), edited in its dashboard.
 - The dashboard is a raw ASGI mount at `/api/translator` (`server/api/translator.py`). The exception handlers and
   router security of the app do **not** apply inside it.
-- Calls go through `_invoke`, which turns the errors of the package into `ServerErrors`, and passes the job's
-  signal and the timeout.
+- Calls go through `_invoke` (`translation_engine.py`), which turns the errors of the package into
+  `ServerErrors`, and passes the job's signal and the timeout.
 - **The package refuses a request whole** when it is over a limit: 5000 characters for a context field, 50,000
   glossary terms. Anything new in a request has to pass through `_limit` or `_terms_in`.
 - A glossary term that is stored keeps its translation. New ones are merged in after each call.

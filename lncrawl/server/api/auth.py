@@ -6,7 +6,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from ...context import ctx
 from ...dao import ActivityType, User, UserToken
 from ...exceptions import ServerErrors
-from ...services.accounts.users import URL_TOKEN_STATIC
+from ...services.accounts.user_tokens import URL_TOKEN_STATIC
 from ..models import (
     ForgotPasswordRequest,
     GithubConnectRequest,
