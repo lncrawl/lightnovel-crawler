@@ -827,7 +827,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27.0" },
     { name = "imap-tools", specifier = ">=1.10.0" },
     { name = "jinja2", specifier = ">=3.1.0" },
-    { name = "lncrawl-scraper", extras = ["all"], specifier = ">=1.23.0,<2" },
+    { name = "lncrawl-scraper", extras = ["all"], specifier = ">=1.23.1,<2" },
     { name = "lncrawl-sourcelib", extras = ["fetch"], specifier = ">=0.6.9,<1" },
     { name = "lncrawl-translator", specifier = ">=0.4.2" },
     { name = "lxml", specifier = ">=5.4.0,<7.0.0" },
@@ -862,7 +862,7 @@ dev = [
 
 [[package]]
 name = "lncrawl-scraper"
-version = "1.23.0"
+version = "1.23.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -871,9 +871,9 @@ dependencies = [
     { name = "requests", extra = ["socks"] },
     { name = "soupsieve" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/c6/ed2ee770af8e48450143e03a5a79b44843438bd2a344417f79d7bba6eff7/lncrawl_scraper-1.23.0.tar.gz", hash = "sha256:6446d522020dc44c6976b52641420142e47b638d27365298c2de51c71b5374b8", size = 1508519, upload-time = "2026-12-31T11:40:53.128Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/50/bd/29f6842f918c7d32c9ddd3c589005464509e60e9c765ddb2c9b2ee176a34/lncrawl_scraper-1.23.1.tar.gz", hash = "sha256:c5dc2dee5e5d3bb81355121d2445db0e25f57416defe6725d82e5622e1b184b0", size = 1504910, upload-time = "2027-01-01T10:53:34.869Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c8/c1/3c4ebb35acdee722019dc3d30694a97f2fa8c0b187294eeb50764a96d8c3/lncrawl_scraper-1.23.0-py3-none-any.whl", hash = "sha256:b50d0552004241bc0bea7cd5df07760b6444c86797b4eba6e4c630f27be87d1f", size = 249385, upload-time = "2026-12-31T11:40:51.682Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/9d/7200c40cc61621edceb55e2a24d7872db47879e7a73d9e4024c33205eb88/lncrawl_scraper-1.23.1-py3-none-any.whl", hash = "sha256:ef9d3f4d2b2b8eb8b52b068e8f379f9cce1a218b2024dcb626473776f8e29c6a", size = 249567, upload-time = "2027-01-01T10:53:33.427Z" },
 ]
 
 [package.optional-dependencies]

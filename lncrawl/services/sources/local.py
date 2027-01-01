@@ -12,6 +12,7 @@ import json
 import logging
 import os
 from pathlib import Path
+from threading import Event
 from typing import Any
 
 from scraper import extract_base, extract_host
@@ -21,7 +22,13 @@ from ...core import Crawler
 from ...core.diagnosis import explain
 from ...exceptions import ServerErrors
 from ...server.models import SourceDraft, SourceProblem
-from .bases import base_code, list_bases, open_repository, refuse_early, spec_root
+from .bases import (
+    base_files,
+    open_repository,
+    read_documents,
+    refuse_early,
+    spec_root,
+)
 from .spec_tier import parse_spec
 
 logger = logging.getLogger(__name__)
@@ -82,19 +89,20 @@ def spec_schema() -> dict[str, Any]:
 def _bases() -> dict[str, dict[str, list[str]]]:
     """Every base, with the names of the pipes and vars a definition gets by extending it."""
     root = spec_root()
-    repository = open_repository(root)
+    documents = read_documents(root)
+    repository = open_repository(root, published={k: v.text for k, v in documents.items()})
     found: dict[str, dict[str, list[str]]] = {}
-    for item in list_bases():
+    for name in base_files(documents):
         try:
-            document = repository.raw(root / item.file_path, base_code(item.name))
+            document = repository.raw(root / name, documents[name].text)
         except Exception as e:
-            logger.warning("Failed to read %s: %r", item.file_path, e)
+            logger.warning("Failed to read %s: %r", name, e)
             continue
-        found[item.file_path] = {key: list(document.get(key) or {}) for key in ("pipes", "vars")}
+        found[name] = {key: list(document.get(key) or {}) for key in ("pipes", "vars")}
     return found
 
 
-def draft_source(url: str, again: bool = False) -> SourceDraft:
+def draft_source(url: str, again: bool = False, signal: Event | None = None) -> SourceDraft:
     """A definition for the site at *url*, which should be one of its novels.
 
     Always gives something to start from: when no base reads the site, a blank definition. A site
@@ -110,7 +118,7 @@ def draft_source(url: str, again: bool = False) -> SourceDraft:
         return SourceDraft(host=host, url=url, known=True)
 
     try:
-        session = ctx.scraper.open(extract_base(url))
+        session = ctx.scraper.open(extract_base(url), signal=signal)
         result = draft(url, ScraperFetcher(session=session), root)
     except Exception as e:
         logger.info(f"Could not draft a source for {host}: {e!r}")
@@ -165,11 +173,11 @@ def remove_local(domain: str) -> bool:
 def load_local() -> Generator[type[Crawler], None, None]:
     """Every source kept here that still loads."""
     for file in sorted((ctx.config.crawler.local_edits / "specs").glob("*.yaml")):
-        if _is_published(file):
-            logger.info(f"Now published, dropping the local copy: {file.name}")
-            file.unlink(missing_ok=True)
-            continue
         try:
+            if _is_published(file):
+                logger.info(f"Now published, dropping the local copy: {file.name}")
+                file.unlink(missing_ok=True)
+                continue
             yield _crawler_in(file)
         except Exception as e:
             logger.warning(f"\\[{file}] local source could not be loaded: {e!r}")

@@ -6,14 +6,18 @@ the server models so the configuration does not depend on the API layer.
 
 from enum import Enum
 from hashlib import md5
+import re
 from typing import Any
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from pydantic import BaseModel, Field, model_validator
 
 DEFAULT_TORPOOL_SOCKS = "socks5h://127.0.0.1:9250"
 DEFAULT_TORPOOL_API = "http://127.0.0.1:8080"
+
+# Up to the last @, as somebody may have left a / in the password as it is
+_PASSWORD = re.compile(r"(?<=://)([^/?#:@]*):.+@")
 
 
 class ProxyKind(str, Enum):
@@ -62,8 +66,10 @@ class ProxyExit(BaseModel):
 
     @property
     def name(self) -> str:
-        """What to call this exit where its URL must not appear."""
-        return self.label or urlsplit(self.url).hostname or self.url
+        """What to call this exit where its URL must not appear. The scraper has to agree on it."""
+        from scraper import extract_host
+
+        return self.label or extract_host(self.url)
 
 
 def mask_url(url: str) -> str:
@@ -73,17 +79,20 @@ def mask_url(url: str) -> str:
     page. Only the password goes: the user and host are what make one entry
     recognisable from another.
     """
+    return _PASSWORD.sub(r"\1:***@", url)
+
+
+def check_port(url: str) -> None:
+    """Raises a ValueError when the port of *url* is not a number that a port can have."""
     try:
-        parts = urlsplit(url)
+        if urlsplit(url).port != 0:
+            return
     except ValueError:
-        return url
-    if not parts.password:
-        return url
-    host = parts.hostname or ""
-    if parts.port:
-        host = f"{host}:{parts.port}"
-    netloc = f"{parts.username}:***@{host}" if parts.username else f"***@{host}"
-    return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
+        pass
+    raise ValueError(
+        f"{mask_url(url)} has no valid port. It is a number from 1 to 65535."
+        " In a password, write / as %2F, ? as %3F and # as %23."
+    )
 
 
 def _stable_id(entry: str) -> str:

@@ -330,7 +330,7 @@ class Crawler:
                 img = img.convert("RGB")
 
         with atomic_write(output_file) as tmp:
-            img.save(tmp, "JPEG", optimized=True)
+            img.save(tmp, "JPEG", optimize=True)
 
     def download_cover(self, cover_url: str, cover_file: Path) -> None:
         from ..utils.imgen import GENERATED_COVER_MARK, is_generated_cover
@@ -359,7 +359,7 @@ class Crawler:
 
         img = generate_cover_image()
         with atomic_write(cover_file) as tmp:
-            img.save(tmp, "JPEG", optimized=True, comment=GENERATED_COVER_MARK)
+            img.save(tmp, "JPEG", optimize=True, comment=GENERATED_COVER_MARK)
         ctx.logger.debug(f"Cover generated: {cover_file}")
 
     # ------------------------------------------------------------------------- #

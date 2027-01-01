@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from dataclasses import asdict
 import json
+from threading import Event
 from typing import Any
 
 from scraper import extract_base
@@ -27,6 +28,7 @@ def run_crawler_test(
     content: str,
     emit: Callable[[str], Any],
     base: str | None = None,
+    signal: Event | None = None,
 ) -> None:
     """Read the novel at *url* with *content*, which is a source, or the base called *base*."""
     _W = 50
@@ -97,6 +99,7 @@ def run_crawler_test(
         ctx.scraper.open(
             origin,
             rate_limit=constructor.request_rate_limit,
+            signal=signal,
         )
     )
     crawler.novel_url = url

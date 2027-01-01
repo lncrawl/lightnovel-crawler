@@ -34,7 +34,7 @@ from .local import (
     save_disabled_here,
     save_local,
 )
-from .matching import match_base
+from .matching import PageMissed, match_base
 from .spec_sync import install_specs, sync_specs
 from .spec_tier import load_specs
 from .tester import run_crawler_test
@@ -43,6 +43,9 @@ logger = logging.getLogger(__name__)
 
 # Seconds before the published declarative sources are checked again.
 SPEC_SYNC_INTERVAL = 60
+
+# Seconds before the bases are tried again on a site that did not give out every page.
+MATCH_RETRY_INTERVAL = 600
 
 
 def _release_at(root: Path) -> Any:
@@ -63,8 +66,9 @@ class Sources:
         self.info: dict[str, CrawlerInfo] = {}  # Map of cid -> crawler info
         self.sources: dict[str, SourceItem] = {}  # Map of host -> source item
         self.disabled: dict[str, SourceItem] = {}  # Same, for the hosts nothing here serves
-        # Map of host without a source -> crawler that reads it anyway, or None if no base does
-        self._matches: dict[str, type[Crawler] | None] = {}
+        # Map of host without a source -> crawler that reads it anyway, or None if no base does,
+        # and until when to believe that
+        self._matches: dict[str, tuple[type[Crawler] | None, float]] = {}
         self._last_spec_sync = float("-inf")
         self._refresh_lock = Lock()
         self._last_refresh = float("-inf")
@@ -143,6 +147,8 @@ class Sources:
                 # check online sources update
                 if sync_remote:
                     self.try_update()
+            except Exception:
+                logger.exception("Could not load the sources")
             finally:
                 loaded.set()
 
@@ -204,12 +210,9 @@ class Sources:
             return False
         if not ignore_cache and time.monotonic() - self._last_spec_sync < SPEC_SYNC_INTERVAL:
             return False
+        self._last_spec_sync = time.monotonic()
         try:
-            with self._sync_lock:
-                if self._signal.is_set():
-                    return False
-                self._last_spec_sync = time.monotonic()
-                return sync_specs(target, self._signal)
+            return sync_specs(target, self._signal, self._sync_lock)
         except AbortedException:
             return False
 
@@ -518,11 +521,13 @@ class Sources:
         url: str,
         timeout: float | None = None,
         probe: bool = False,
+        signal: Event | None = None,
     ) -> Crawler:
+        """The crawler for *url*. *signal* stops the search for a base that reads an unknown site."""
         domain = self.get_domain(url)
         source = self.find_source(domain)
         if source is None:
-            return self._init_unknown(url, domain, timeout, probe)
+            return self._init_unknown(url, domain, timeout, probe, signal)
 
         cid = source.crawler_id
         constructor = self.crawlers[cid]
@@ -543,18 +548,27 @@ class Sources:
 
         return crawler
 
-    def _match(self, url: str, domain: str) -> type[Crawler] | None:
+    def _match(self, url: str, domain: str, signal: Event | None) -> type[Crawler] | None:
         """The crawler of a base that reads *domain*. Looked for once, as it tries all of them."""
         matches = self._matches  # a reload meanwhile starts another, for the new definitions
-        if domain not in matches:
-            ctx.logger.warn(f"No crawler for {domain}, looking for a known site that works like it")
-            try:
-                matches[domain] = match_base(url)
-            except Exception as e:
-                # Not remembered: a site that did not answer says nothing about what it runs on.
-                logger.info(f"Could not try the bases on {domain}: {e!r}")
-                return None
-        return matches[domain]
+        crawler, until = matches.get(domain, (None, 0.0))
+        if time.monotonic() < until:
+            return crawler
+
+        ctx.logger.warn(f"No crawler for {domain}, looking for a known site that works like it")
+        try:
+            matches[domain] = match_base(url, signal), float("inf")
+        except AbortedException:
+            raise
+        except PageMissed as e:
+            # For a while, or each chapter of the novel would try all of them again
+            logger.info(f"Could not try every base on {domain}: {e}")
+            matches[domain] = None, time.monotonic() + MATCH_RETRY_INTERVAL
+        except Exception as e:
+            # Not remembered: a site that did not answer says nothing about what it runs on.
+            logger.info(f"Could not try the bases on {domain}: {e!r}")
+            return None
+        return matches[domain][0]
 
     def _init_unknown(
         self,
@@ -562,6 +576,7 @@ class Sources:
         domain: str,
         timeout: float | None,
         probe: bool,
+        signal: Event | None,
     ) -> Crawler:
         """Read a site nobody has written a crawler for.
 
@@ -571,7 +586,7 @@ class Sources:
         """
         origin = f"{urlsplit(url).scheme or 'https'}://{urlsplit(url).netloc}/"
         # A probe asks a single question, and trying the bases takes dozens.
-        constructor = None if probe else self._match(url, domain)
+        constructor = None if probe else self._match(url, domain, signal)
         if constructor is None:
             ctx.logger.warn(f"No crawler for {domain}, guessing the page structure")
             constructor = Crawler
@@ -589,6 +604,7 @@ class Sources:
         # and which of the published hooks run. So the route takes a changed one from an
         # administrator only.
         event = Event()
+        stop = Event()
         loop = asyncio.get_running_loop()
         queue: asyncio.Queue[str] = asyncio.Queue()
 
@@ -597,7 +613,7 @@ class Sources:
 
         def run():
             try:
-                run_crawler_test(url, content, emit, base)
+                run_crawler_test(url, content, emit, base, stop)
                 emit("\nTEST PASSED!")
             except Exception as e:
                 emit(f"<!> {repr(e)}\n{traceback.format_exc()}")
@@ -608,8 +624,11 @@ class Sources:
 
         Thread(target=run, daemon=True).start()
 
-        while True:
-            item = await queue.get()
-            if event.is_set() and item == "END\n":
-                break
-            yield item
+        try:
+            while True:
+                item = await queue.get()
+                if event.is_set() and item == "END\n":
+                    break
+                yield item
+        finally:
+            stop.set()  # also when whoever asked has left

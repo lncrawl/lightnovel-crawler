@@ -82,6 +82,7 @@ class CrawlerService:
                 url,
                 timeout=PROBE_TIMEOUT if probe else None,
                 probe=probe,
+                signal=signal,
             )
 
         crawler.novel_url = url

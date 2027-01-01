@@ -11,6 +11,7 @@ from scraper.browser import has_display
 
 from .. import profiles
 from ..context import ctx
+from ..exceptions import ServerErrors
 from ..utils import proxy_tools
 from ..utils.platforms import Platform
 from ..utils.proxy_tools import ProxyExit, ProxyKind
@@ -436,20 +437,23 @@ class ScraperService:
         warmup: bool = True,
         raise_for_status: bool = True,
         timeout: float | None = None,
+        signal: threading.Event | None = None,
     ) -> Scraper:
         """A scraper for crawl traffic against *origin*, sharing the process state.
 
-        *rate_limit* is the source's declared requests per second. It seeds this
-        origin's clock and is superseded by anything already learned about the site: a
-        throttle observed on a previous run is a measurement, and this is a guess.
+        *rate_limit* is the source's declared requests per second, and nothing makes
+        this origin faster. Only a slower pace that was learned about the site goes
+        before it, until enough requests went well.
 
         *timeout* bounds a single request, connect and read alike. Worth choosing rather
         than inheriting wherever a caller has a deadline of its own: the default read
         budget is minutes, an abort signal cannot interrupt a blocking socket read, and
         the pool's threads are joined at interpreter exit — so one stalled host holds a
         command open long after its results are on screen.
+
+        *signal* stops every request of this session, which then raises `Aborted`.
         """
-        return self._session(
+        scraper = self._session(
             origin,
             rate_limit,
             self._crawl_config(
@@ -459,6 +463,9 @@ class ScraperService:
                 timeout=timeout,
             ),
         )
+        if signal is not None:
+            scraper.signal = signal
+        return scraper
 
     def probe(
         self,
@@ -676,6 +683,12 @@ class ScraperService:
         built — an operator who just added an address expects the next request to use it.
         """
         merged = proxy_tools.merge_secrets(submitted, ctx.config.proxy.proxies)
+        for proxy in merged:
+            try:
+                proxy_tools.check_port(proxy.url)
+                proxy_tools.check_port(proxy.api_url)
+            except ValueError as e:
+                raise ServerErrors.invalid_input.with_extra(e) from e
         ctx.config.proxy.proxies = merged
         ctx.config.save()
         self.invalidate()

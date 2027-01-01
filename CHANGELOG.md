@@ -24,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Finding the next job stays quick when hundreds of thousands wait.** The first start after the update can take a minute longer on such a server.
 - **A request that waits for a paused site shows as pending**, and not as running.
 - **Browser and proxy settings apply at once**, without a restart.
+- **A running server looks for new sources by itself**, once a day. **Source Update Interval** in the scheduler settings changes how often.
+- **Without internet, a command starts after 5 seconds**, and not after 15 or more.
+- **Chapter pictures take about 5% less space**, with the same quality.
 - **Capitals in an email address no longer matter** when you sign in, sign up or reset a password.
 - **Each user can send 10 invitations an hour.** Administrators have no limit.
 - **A pull request from the source editor no longer carries a code made from your email address**, which could be guessed from it.
@@ -66,6 +69,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A chapter that you untick in `lncrawl crawl` is not downloaded.**
 - **`lncrawl config set` refuses what the settings page refuses**, such as 0 runners, and `lncrawl sources list -o` an unknown format.
 - **A whole number in the settings file counts for a decimal setting**, such as `120` for `solve_timeout`. Before, the default was used.
+- **One damaged file in `sources-local` no longer leaves the app without any source.** It is skipped, and named in the log.
+- **A source can be saved or turned off while an update downloads.** Before, the page waited for it.
+- **The status of a proxy is shown**, and one with a wrong port is refused. Before, such a port broke the Proxies page.
+- **`SOLVER_URL`, `SOLVER_API_TOKEN` and `PROXY_URLS` are no longer copied into the settings file**, so changing them has an effect. What an older version copied stays until you empty the field.
+- **Canceling a request stops it at once when its site has no source**, also while the app tries whether a known one reads it. A site that did not answer then is tried again later.
+- **A site that asked the app to slow down gets its usual pace back later.** Before, a fast source stayed slow, one that has to be slow became too fast, and a source that was made slower had no effect on a site read before.
+- **The tools of the source editor stop when you leave the page**, and the list of bases opens faster.
 
 ### Removed
 

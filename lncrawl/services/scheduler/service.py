@@ -29,6 +29,11 @@ def reset_runner(signal: Event):
     JobRunner.recover()
 
 
+def update_sources(signal: Event):
+    if not signal.wait(ctx.config.scheduler.source_update_interval):
+        ctx.sources.try_update()
+
+
 class JobScheduler:
     def __init__(self) -> None:
         self._threads: list[Thread] = []
@@ -49,10 +54,12 @@ class JobScheduler:
                 return
             JobRunner.pause(False)  # a pause is for one run, so that a restart ends it
             self._signal = Event()
-            for i in range(ctx.config.scheduler.runner_concurrency):
-                self._thread(run_jobs, ctx.config.scheduler.runner_cooldown, f"JobRunner-{i}")
-            self._thread(run_artifact_maker, ctx.config.scheduler.runner_cooldown, "ArtifactMaker")
-            self._thread(reset_runner, ctx.config.scheduler.runner_reset_interval, "RunnerReset")
+            cfg = ctx.config.scheduler
+            for i in range(cfg.runner_concurrency):
+                self._thread(run_jobs, cfg.runner_cooldown, f"JobRunner-{i}")
+            self._thread(run_artifact_maker, cfg.runner_cooldown, "ArtifactMaker")
+            self._thread(reset_runner, cfg.runner_reset_interval, "RunnerReset")
+            self._thread(update_sources, 1, "SourceUpdate")
             logger.info("Scheduler started")
 
     def stop(self):

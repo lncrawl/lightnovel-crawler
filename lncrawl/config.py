@@ -541,9 +541,7 @@ class ProxyConfig(Section):
         environment, when nothing structured has been saved yet.
         """
         legacy = self._get("proxy_urls", "") or os.getenv("PROXY_URLS") or ""
-        # An empty stored list reads as "nothing saved here yet", so the legacy string
-        # still imports: every property is round-tripped through its setter at startup,
-        # which would otherwise write `[]` before the import ever ran.
+        # An empty list is the default, so it means that nothing is saved here yet
         return proxy_tools.load(self._get("proxies", []) or None, legacy)
 
     @proxies.setter
@@ -594,6 +592,18 @@ class SchedulerConfig(Section):
     @runner_reset_interval.setter
     def runner_reset_interval(self, v: int) -> None:
         self._set("runner_reset_interval", v)
+
+    @property
+    def source_update_interval(self) -> int:
+        """Source Update Interval.
+
+        Seconds after which a running server looks for newer sources again. Default: `86400`.
+        """
+        return self._get("source_update_interval", 24 * 3600)
+
+    @source_update_interval.setter
+    def source_update_interval(self, v: int) -> None:
+        self._set("source_update_interval", at_least("source_update_interval", v, 60))
 
 
 # ------------------------------------------------------------------ #

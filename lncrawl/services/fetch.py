@@ -13,7 +13,7 @@ from scraper import extract_base, extract_host
 
 from ..assets.images import favicon_icon
 from ..context import ctx
-from ..exceptions import ServerError
+from ..exceptions import AbortedException, ServerError
 from ..utils.file_tools import atomic_write
 
 if TYPE_CHECKING:
@@ -63,8 +63,19 @@ class FetchService:
         self,
         url: str,
         signal: Event | None = None,
+        time_limit: float | None = None,
     ) -> bytes:
-        resp = ctx.scraper.plain().get(url, signal=signal)
+        """What is at *url*. All attempts together end after *time_limit* seconds."""
+        if time_limit is None:
+            resp = ctx.scraper.plain().get(url, signal=signal)
+        else:
+            deadline = _Deadline(time_limit, signal)
+            try:
+                resp = ctx.scraper.plain().get(url, signal=deadline, timeout=time_limit)
+            except AbortedException as e:
+                if signal is not None and signal.is_set():
+                    raise
+                raise TimeoutError(f"no answer from {extract_host(url)}") from e
         resp.raise_for_status()
         return resp.content
 
@@ -105,13 +116,14 @@ class FetchService:
 
 
 class _Deadline:
-    """An abort signal that is set when the time is over."""
+    """An abort signal that is set when the time is over, or when *other* is set."""
 
-    def __init__(self, seconds: float) -> None:
+    def __init__(self, seconds: float, other: Event | None = None) -> None:
         self._end = time.monotonic() + seconds
+        self._other = other
 
     def is_set(self) -> bool:
-        return time.monotonic() > self._end
+        return time.monotonic() > self._end or (self._other is not None and self._other.is_set())
 
 
 def _find_icon(base: str) -> "Image":

@@ -101,12 +101,10 @@ class SettingsStore:
     def get(self, section: str, key: str, default: T | Callable[[], T] | None = None) -> Any:
         sub: dict = self._data.setdefault(section, {})
         if key not in sub:
-            if callable(default):
-                sub[key] = default()
-            elif default is not None:
-                sub[key] = default
-            else:
+            value = default() if callable(default) else default
+            if value is None:
                 raise ValueError(f"{section}.{key} is not set")
+            sub[key] = serialize(value)
         return deserialize(sub[key], type(sub[key]))
 
     def set(self, section: str, key: str, value: Any) -> None:
@@ -146,13 +144,16 @@ class Section:
 
 
 def _fill_in(obj: object) -> None:
-    """Pass each setting through its getter and setter once, so that the store holds them all."""
+    """Read each setting once, so that the store holds the default of them all.
+
+    They are not set, or a value from the environment would end up in the file.
+    """
     for name in dir(obj):
         if name.startswith("_"):
             continue
         attr = getattr(type(obj), name, None)
         if isinstance(attr, property) and attr.fset:
-            setattr(obj, name, getattr(obj, name))
+            getattr(obj, name)
         elif isinstance(attr, cached_property):
             value = getattr(obj, name)
             if isinstance(value, Section):

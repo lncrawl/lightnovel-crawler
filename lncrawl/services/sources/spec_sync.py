@@ -14,6 +14,7 @@ from threading import Event
 from typing import BinaryIO
 
 from ...context import ctx
+from ...utils.event_lock import EventLock
 
 logger = logging.getLogger(__name__)
 
@@ -21,19 +22,32 @@ __all__ = ["install_specs", "sync_specs"]
 
 PUBLISHED = "https://lncrawl.github.io/sources/"
 
+# Seconds to look for a newer release when there is one to work with. Every command waits for it.
+CHECK_LIMIT = 5.0
 
-def sync_specs(target: Path, signal: Event) -> bool:
-    """Bring *target* up to date with the latest release. True if anything changed."""
+
+def sync_specs(target: Path, signal: Event, lock: EventLock) -> bool:
+    """Bring *target* up to date with the latest release. True if anything changed.
+
+    *lock* is held while *target* is in use, and not during a download.
+    """
     from sourcelib.release import ARCHIVE, VERSION, Release
 
     release = Release(target)
-    latest = ctx.http.get(PUBLISHED + VERSION, signal).decode("utf-8", "replace").strip()
-    if latest == release.tag and release.is_whole():
-        return False
+    answer = ctx.http.get(
+        PUBLISHED + VERSION,
+        signal,
+        time_limit=CHECK_LIMIT if release.tag else None,
+    )
+    with lock:
+        held = release.tag
+        if answer.decode("utf-8", "replace").strip() == held and release.is_whole():
+            return False
     archive = ctx.http.get(PUBLISHED + ARCHIVE, signal)
-    if signal.is_set():
-        return False
-    return install_specs(BytesIO(archive), target)
+    with lock:
+        if signal.is_set() or release.tag != held:
+            return False  # another thread has installed one meanwhile
+        return install_specs(BytesIO(archive), target)
 
 
 def install_specs(archive: Path | BinaryIO, target: Path) -> bool:

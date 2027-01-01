@@ -40,8 +40,8 @@
   <path d="M380 190H428" marker-end="url(#a)"/>
   <path d="M790 190H838" marker-end="url(#a)"/>
   <!-- triggers to the check -->
-  <path d="M340 410V440H1190V410"/>
-  <path d="M770 410V478" marker-end="url(#a)"/>
+  <path d="M340 410V440H1220V410M540 410V440M880 410V440"/>
+  <path d="M770 440V478" marker-end="url(#a)"/>
   <!-- main column -->
   <path d="M770 550V583" marker-end="url(#a)"/>
   <path d="M770 653V698" marker-end="url(#a)"/>
@@ -64,9 +64,10 @@
 <div class="box pub" style="left:840px;top:145px;width:510px;height:90px"><b>GitHub Pages serves two files</b><span>VERSION holds the tag, and sources.zip holds everything</span></div>
 
 <div class="head" style="left:40px;top:268px">What makes the app look for an update</div>
-<div class="box" style="left:40px;top:295px;width:380px;height:115px"><b>The app starts</b><span>A new install first unpacks the copy that its build carries, if it has one</span></div>
-<div class="box" style="left:580px;top:295px;width:380px;height:115px"><b>An admin presses Update</b><span>Always checks</span></div>
-<div class="box" style="left:1000px;top:295px;width:380px;height:115px"><b>Someone opens a source's code</b><span>Only if the last check was over 60 seconds ago</span></div>
+<div class="box" style="left:40px;top:295px;width:320px;height:115px"><b>The app starts</b><span>A new install first unpacks the copy that its build carries, if it has one</span></div>
+<div class="box" style="left:380px;top:295px;width:320px;height:115px"><b>A server has run for a day</b><span>Again after each day, or as often as its settings say</span></div>
+<div class="box" style="left:720px;top:295px;width:320px;height:115px"><b>An admin presses Update</b><span>Always checks</span></div>
+<div class="box" style="left:1060px;top:295px;width:320px;height:115px"><b>Someone opens a source's code</b><span>Only if the last check was over 60 seconds ago</span></div>
 
 <div class="box" style="left:530px;top:480px;width:480px;height:70px"><i class="time" style="font-style:normal">0.2 to 0.7 s</i><b>Get VERSION</b><span>A few bytes</span></div>
 <div class="box ask" style="left:530px;top:585px;width:480px;height:68px"><b>Same tag, and the files are intact?</b></div>
@@ -88,6 +89,6 @@
 
 <div class="lab blue" style="left:135px;top:1040px;width:340px;padding:4px 0;background:none">At a start, the sources on disk are loaded first. A server uses them right away and looks for an update meanwhile. A command waits for both.</div>
 
-<p class="foot">With a checkout of lncrawl/sources in use, no update is looked for: the files there are read as they are. Without internet, the app keeps the sources it has.</p>
+<p class="foot">With a checkout of lncrawl/sources in use, no update is looked for: the files there are read as they are. Without internet, the app keeps the sources it has, and waits 5 seconds at most to find that out.</p>
 </body>
 </html>

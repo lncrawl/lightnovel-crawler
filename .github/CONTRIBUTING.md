@@ -132,7 +132,7 @@ The app never updates the checkout. Run `git pull` in it when you want the lates
 ### How it reaches users
 
 A merged source reaches nobody until `lncrawl/sources` makes a release. Every app then finds it at its next
-start, or when an admin presses **Update**:
+start, a running server within a day, and both when an admin presses **Update**:
 
 [![How a source update reaches the app, from the release to the reload](../res/diagrams/source-update-flow.png)](../res/diagrams/source-update-flow.png)
 
