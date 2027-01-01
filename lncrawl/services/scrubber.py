@@ -11,6 +11,7 @@ import sqlmodel as sq
 from ..context import ctx
 from ..dao import Job, JobStatus, SQLModel, User, UserActivity, UserToken
 from ..utils.time_utils import current_timestamp
+from .jobs.queries import ids_to_write
 
 logger = logging.getLogger(__name__)
 _hour = 3600 * 1000
@@ -155,9 +156,12 @@ def _delete_requests() -> int:
 
 
 def _delete_steps() -> int:
-    steps = _old_steps()
-    ctx.jobs.let_go(sq.select(Job.id).where(*steps))
-    return _delete(Job, steps)
+    steps = sq.select(Job.id).where(*_old_steps())
+    ctx.jobs.let_go(steps)
+    with ctx.db.session() as sess:
+        result = sess.exec(sq.delete(Job).where(sq.col(Job.id).in_(ids_to_write(sess, steps))))
+        sess.commit()
+        return result.rowcount
 
 
 def _cancel_requests() -> int:

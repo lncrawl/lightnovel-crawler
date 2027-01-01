@@ -6,7 +6,7 @@ import time
 from typing import Any
 
 from sqlalchemy import event
-from sqlalchemy.engine import make_url
+from sqlalchemy.engine import URL, make_url
 import sqlmodel as sa
 
 from ..context import ctx
@@ -18,7 +18,6 @@ logger = logging.getLogger(__name__)
 _DEFAULT_PORTS = {
     "postgresql": 5432,
     "mysql": 3306,
-    "mariadb": 3306,
 }
 
 
@@ -97,9 +96,17 @@ class DB:
     def __init__(self) -> None:
         pass
 
+    @property
+    def url(self) -> URL:
+        """The address of the database. MariaDB is a MySQL here, with the driver of the app."""
+        url = make_url(ctx.config.db.url)
+        if url.get_backend_name() in ("mysql", "mariadb"):
+            return url.set(drivername="mysql+pymysql")
+        return url
+
     @cached_property
     def engine(self):
-        return self._create_engine(ctx.config.db.url)
+        return self._create_engine(self.url)
 
     def close(self):
         if "engine" in self.__dict__:
@@ -161,7 +168,7 @@ class DB:
         # Server dialects (Postgres/MySQL, multi-user, unrecoverable data) keep
         # real Alembic migrations. See the `db-migration` skill for the rules.
         start_time = time.monotonic()
-        logger.info(f"Database: '{make_url(ctx.config.db.url)}'")
+        logger.info(f"Database: '{self.url}'")
         if not self._at_newest_revision():
             self._ensure_database()
             if not self.has_any_tables():
@@ -217,6 +224,12 @@ class DB:
 
     def _bootstrap_fresh(self):
         """Build the current schema directly from models, skipping history."""
+        if self.engine.dialect.name == "mysql":
+            # Whoever made the database may have left it at one that has no Chinese, for example
+            with self.engine.begin() as conn:
+                conn.exec_driver_sql(
+                    "ALTER DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+                )
         SQLModel.metadata.create_all(self.engine)
         self._stamp_head()
         if self.engine.dialect.name == "sqlite":
@@ -487,13 +500,18 @@ class DB:
             context = MigrationContext.configure(conn)
             return context.get_current_revision()
 
-    def _create_engine(self, db_url: str, **kwargs):
+    def _create_engine(self, url: URL, **kwargs):
         kwargs.setdefault("echo", ctx.logger.is_debug)
 
         # Connection arguments for database-specific settings
         connect_args: dict = kwargs.setdefault("connect_args", {})
-        if "postgres" in db_url or "mysql" in db_url:
+        backend = url.get_backend_name()
+        if backend in _DEFAULT_PORTS:
             connect_args.setdefault("connect_timeout", ctx.config.db.connect_timeout)
+        if backend == "mysql":
+            # As PostgreSQL does. The default also locks what a subquery reads and the gaps between
+            # rows, so jobs that end at the same time would stop each other with a deadlock.
+            kwargs.setdefault("isolation_level", "READ COMMITTED")
 
         # Pool configuration for connection management
         kwargs.setdefault("pool_size", ctx.config.db.pool_size)
@@ -507,7 +525,7 @@ class DB:
         kwargs.setdefault("pool_pre_ping", True)
 
         # Create the engine
-        engine = sa.create_engine(self._reachable(db_url), **kwargs)
+        engine = sa.create_engine(self._reachable(url), **kwargs)
         if ctx.logger.is_debug:
             engine.logger = logger
         if engine.dialect.name == "sqlite":
@@ -515,9 +533,8 @@ class DB:
 
         return engine
 
-    def _reachable(self, db_url: str):
+    def _reachable(self, url: URL) -> URL:
         """The address of a database on `localhost` with the name already resolved."""
-        url = make_url(db_url)
         port = url.port or _DEFAULT_PORTS.get(url.get_backend_name())
         if sys.platform != "win32" or url.host != "localhost" or not port:
             return url
@@ -525,7 +542,7 @@ class DB:
         return url.set(host=address) if address else url
 
     def _sqlite_path(self) -> Path | None:
-        url = make_url(ctx.config.db.url)
+        url = self.url
         if "sqlite" not in url.drivername:
             return None
         if not url.database or url.database == ":memory:":
@@ -572,7 +589,7 @@ class DB:
         One that is still starting has *wait* seconds to answer. They are not counted in tries,
         as a try takes anything from no time to the whole `connect_timeout`.
         """
-        url = make_url(ctx.config.db.url)
+        url = self.url
         scheme = url.drivername
         database = url.database
 
@@ -589,9 +606,7 @@ class DB:
             check_query = sa.text(
                 "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = :db_name"
             )
-            create_query = sa.text(
-                f"CREATE DATABASE `{database}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-            )
+            create_query = sa.text(f"CREATE DATABASE `{database}`")
         elif "postgres" in scheme:
             server_url = url.set(database="postgres")
             check_query = sa.text("SELECT 1 FROM pg_database WHERE datname = :db_name")
@@ -599,7 +614,7 @@ class DB:
         else:
             raise ValueError(f"Unsupported database scheme: {scheme}")
 
-        engine = self._create_engine(server_url.render_as_string(hide_password=False))
+        engine = self._create_engine(server_url)
         deadline = time.monotonic() + wait
         while True:
             try:

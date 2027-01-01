@@ -1019,8 +1019,8 @@ class DatabaseConfig(Section):
     def url(self) -> Annotated[str, Sensitive]:
         """Database URL.
 
-        Where the data is stored, such as `postgresql+psycopg://user:password@host:5432/lncrawl`.
-        Default: `DATABASE_URL`, or an SQLite file in the data folder.
+        Where the data is stored, such as `postgresql+psycopg://user:password@host:5432/lncrawl`,
+        or `mysql://` and `mariadb://`. Default: `DATABASE_URL`, or an SQLite file in the data folder.
         """
         return self._get("url", self.__url)
 

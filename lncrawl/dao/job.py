@@ -53,7 +53,10 @@ class Job(BaseTable, table=True):
         sa.Index("ix_jobs_domain", "domain"),
     )
 
-    user_id: str = sa.Field(foreign_key="users.id", ondelete="CASCADE")
+    user_id: str = sa.Field(
+        foreign_key="users.id",
+        ondelete="CASCADE",
+    )
     parent_job_id: str | None = sa.Field(
         default=None,
         foreign_key="jobs.id",
@@ -92,23 +95,39 @@ class Job(BaseTable, table=True):
         description="Current status",
     )
     is_done: bool = sa.Field(
-        default=False, sa_type=sa.Boolean, description="Whether the job has completed"
+        default=False,
+        sa_type=sa.Boolean,
+        description="Whether the job has completed",
     )
-    error: str | None = sa.Field(default=None, description="Error state in case of failure")
+    error: str | None = sa.Field(
+        default=None,
+        sa_type=sa.Text,
+        description="Error state in case of failure",
+    )
     started_at: int | None = sa.Field(
-        default=None, sa_type=sa.BigInteger, description="Job start time (UNIX ms)"
+        default=None,
+        sa_type=sa.BigInteger,
+        description="Job start time (UNIX ms)",
     )
     finished_at: int | None = sa.Field(
-        default=None, sa_type=sa.BigInteger, description="Job finish time (UNIX ms)"
+        default=None,
+        sa_type=sa.BigInteger,
+        description="Job finish time (UNIX ms)",
     )
 
-    done: int = sa.Field(default=0, description="Total completed items")
+    done: int = sa.Field(
+        default=0,
+        description="Total completed items",
+    )
     failed: int = sa.Field(
         default=0,
         sa_column_kwargs={"server_default": sa.literal(0)},
         description="Total failed items",
     )
-    total: int = sa.Field(default=1, description="Total items to complete")
+    total: int = sa.Field(
+        default=1,
+        description="Total items to complete",
+    )
 
     @computed_field  # type: ignore[misc]
     @property

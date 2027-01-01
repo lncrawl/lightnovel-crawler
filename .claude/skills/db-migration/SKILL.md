@@ -43,6 +43,9 @@ Keep `revision` and `down_revision` as plain strings in double quotes, as the te
   `sa_type=sa.Enum(SomeEnum, native_enum=False)` and stores the **name**. Large numbers use `sa.BigInteger`.
 - **A new enum member needs no migration**, with one exception: a name in `UserRole` or `OutputFormat` that is
   longer than any before (5 characters now). Widen the `VARCHAR` in a script. `verify` does not see this on SQLite.
+- **Free text uses `sa_type=sa.Text`**, such as a title, an address or an error: a plain `str` holds 255 letters on
+  MySQL. An index there needs a length, and takes `a` and `A` as the same. Where they differ, as in the address of a
+  novel or a tag, use `exact_text()` (`dao/_text.py`).
 - A renamed IntEnum member that a table ever held by name goes into `OLD_NAMES` (`migrations/enum_names.py`).
 - Sessions: `with ctx.db.session() as sess:`. Nothing commits by itself, so call `sess.commit()`.
 
@@ -53,6 +56,10 @@ Keep `revision` and `down_revision` as plain strings in double quotes, as the te
   rows can point at nothing, so a conversion joins the tables it refers to.
 - MySQL: a JSON column takes a default only as `sa.text("('{}')")`. A `VARCHAR` needs a length. `alter_column`
   makes a column nullable unless it gets `existing_nullable=False`.
+- MySQL refuses an `UPDATE` or `DELETE` that reads its own table in a subquery, and MariaDB locks all of it. Give it
+  the ids from `ids_to_write` (`services/jobs/queries.py`).
+- MySQL sets the columns of an `UPDATE` one after the other, and a later one sees the new value of an earlier one.
+  Where that matters, use `.ordered_values(...)`.
 - MySQL drops its index for a foreign key once another one starts with that column. A downgrade that drops the
   other one first makes one for the key (`if dialect == "mysql": op.create_index("<table>_<column>_fkey", ...)`),
   and the upgrade ends with `drop_spare_index` (`migrations/mysql_indexes.py`).

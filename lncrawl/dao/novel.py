@@ -4,6 +4,7 @@ import sqlmodel as sa
 
 from ..context import ctx
 from ._base import BaseTable
+from ._text import exact_text
 
 
 class Novel(BaseTable, table=True):
@@ -24,25 +25,53 @@ class Novel(BaseTable, table=True):
         ).ddl_if(dialect="postgresql"),
     )
 
-    domain: str = sa.Field(index=True, description="Domain name of the source website")
-    url: str = sa.Field(unique=True, description="Full URL of the novel main page")
+    domain: str = sa.Field(
+        index=True,
+        description="Domain name of the source website",
+    )
+    url: str = sa.Field(
+        unique=True,
+        sa_type=exact_text(768),
+        description="Full URL of the novel main page",
+    )
 
-    title: str = sa.Field(description="Title of the novel")
-    authors: str | None = sa.Field(default=None, description="Comma-separated list of authors")
-    synopsis: str | None = sa.Field(default=None, description="Brief synopsis or novel description")
+    title: str = sa.Field(
+        sa_type=sa.Text,
+        description="Title of the novel",
+    )
+    authors: str | None = sa.Field(
+        default=None,
+        sa_type=sa.Text,
+        description="Comma-separated list of authors",
+    )
+    synopsis: str | None = sa.Field(
+        default=None,
+        sa_type=sa.Text,
+        description="Brief synopsis or novel description",
+    )
     tags: list[str] = sa.Field(
-        default=[], sa_type=sa.JSON, description="List of genre or thematic tags"
+        default=[],
+        sa_type=sa.JSON,
+        description="List of genre or thematic tags",
     )
     cover_url: str | None = sa.Field(
         default=None,
+        sa_type=sa.Text,
         description="Cover image URL",
     )
 
-    mtl: bool = sa.Field(default=False, description="True if content is machine-translated")
-    rtl: bool = sa.Field(
-        default=False, description="True if text reads right-to-left (e.g. Arabic, Hebrew)"
+    mtl: bool = sa.Field(
+        default=False,
+        description="True if content is machine-translated",
     )
-    manga: bool = sa.Field(default=False, description="True if this entry is a manga/manhua/comic")
+    rtl: bool = sa.Field(
+        default=False,
+        description="True if text reads right-to-left (e.g. Arabic, Hebrew)",
+    )
+    manga: bool = sa.Field(
+        default=False,
+        description="True if this entry is a manga/manhua/comic",
+    )
     language: str | None = sa.Field(
         default=None,
         sa_column=sa.Column(sa.CHAR(2), index=True),
@@ -85,21 +114,6 @@ event.listen(
 )
 
 
-class NovelTranslation(BaseTable, table=True):
-    __tablename__ = "novel_translations"  # type: ignore
-    __table_args__ = (
-        sa.UniqueConstraint("novel_id", "language"),
-        sa.Index("ix_novel_translation_lookup", "novel_id", "language"),
-    )
-
-    novel_id: str = sa.Field(foreign_key="novels.id", ondelete="CASCADE")
-    language: str = sa.Field(description="Target language code, e.g. 'fr'")
-
-    title: str = sa.Field(description="Translated title of the novel")
-    authors: str | None = sa.Field(default=None, description="Translated list of authors")
-    synopsis: str | None = sa.Field(default=None, description="Translated synopsis or novel")
-
-
 class NovelGlossary(BaseTable, table=True):
     __tablename__ = "novel_glossaries"  # type: ignore
     __table_args__ = (
@@ -107,8 +121,13 @@ class NovelGlossary(BaseTable, table=True):
         sa.Index("ix_novel_glossary_lookup", "novel_id", "language"),
     )
 
-    novel_id: str = sa.Field(foreign_key="novels.id", ondelete="CASCADE")
-    language: str = sa.Field(description="Target language code, e.g. 'en'")
+    novel_id: str = sa.Field(
+        foreign_key="novels.id",
+        ondelete="CASCADE",
+    )
+    language: str = sa.Field(
+        description="Target language code, e.g. 'en'",
+    )
     terms: dict = sa.Field(
         default={},
         sa_type=sa.JSON,

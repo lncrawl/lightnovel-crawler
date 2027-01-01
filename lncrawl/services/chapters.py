@@ -13,8 +13,7 @@ import sqlmodel as sq
 
 from ..context import ctx
 from ..core import PageSoup
-from ..dao import Chapter, Job, JobStatus, LanguageCode, User, Volume
-from ..dao.chapter import ChapterTranslation
+from ..dao import Chapter, ChapterTranslation, Job, JobStatus, LanguageCode, User, Volume
 from ..exceptions import ServerErrors
 from ..server.models import Paginated, ReadChapterResponse
 from ..utils.time_utils import current_timestamp

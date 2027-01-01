@@ -104,6 +104,17 @@ def select_descendants(job_id: str, inclusive: bool = False):
     return sq.select(under.c.id)
 
 
+def ids_to_write(sess: sq.Session, query: Any) -> Any:
+    """The ids that *query* finds, to name the jobs in an update or a delete.
+
+    They stay a subquery, but for MySQL, where they are read first. It refuses one on the table
+    that it writes to, and MariaDB locks each row of the table for it.
+    """
+    if sess.get_bind().dialect.name == "mysql":
+        return sess.exec(query).all()
+    return query.correlate(None)
+
+
 def select_unnamed():
     """The id of every open job that has no `request_id` from an older version, and what it is."""
     above = (

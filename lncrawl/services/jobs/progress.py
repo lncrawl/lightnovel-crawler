@@ -8,7 +8,7 @@ from sqlmodel import Session
 from ...context import ctx
 from ...dao import Job, JobStatus
 from ...utils.time_utils import current_timestamp
-from .queries import select_ancestors, select_descendants
+from .queries import ids_to_write, select_ancestors, select_descendants
 
 
 class JobProgress:
@@ -38,12 +38,11 @@ class JobProgress:
         that both take first, each could hold a row that the other waits for.
         """
         job = aliased(Job)
+        request = sq.select(job.request_id).where(job.id == job_id)
         sess.exec(
             sq.update(Job)
             .where(
-                sq.col(Job.id).in_(
-                    sq.select(job.request_id).where(job.id == job_id),
-                ),
+                sq.col(Job.id).in_(ids_to_write(sess, request)),
             )
             .values(error=Job.error)
         )
@@ -81,20 +80,31 @@ class JobProgress:
         """
         now = current_timestamp()
         is_done = Job.done + done == Job.total + total
+        above = select_ancestors(job_id, inclusive, only_open)
         sess.exec(
             sq.update(Job)
             .where(
-                sq.col(Job.id).in_(select_ancestors(job_id, inclusive, only_open)),
+                sq.col(Job.id).in_(ids_to_write(sess, above)),
                 sq.col(Job.is_done).is_(False),
             )
-            .values(
-                done=Job.done + done,
-                total=Job.total + total,
-                failed=Job.failed + failed,
-                is_done=is_done,
-                status=sq.case((is_done, JobStatus.SUCCESS), else_=Job.status),
-                started_at=sq.func.coalesce(Job.started_at, sq.case((is_done, now))),
-                finished_at=sq.func.coalesce(Job.finished_at, sq.case((is_done, now))),
+            .ordered_values(
+                # MySQL sets one after the other, so the counts that `is_done` reads come last
+                (sq.col(Job.is_done), is_done),
+                (
+                    sq.col(Job.status),
+                    sq.case((is_done, JobStatus.SUCCESS), else_=Job.status),
+                ),
+                (
+                    sq.col(Job.started_at),
+                    sq.func.coalesce(Job.started_at, sq.case((is_done, now))),
+                ),
+                (
+                    sq.col(Job.finished_at),
+                    sq.func.coalesce(Job.finished_at, sq.case((is_done, now))),
+                ),
+                (sq.col(Job.done), Job.done + done),
+                (sq.col(Job.total), Job.total + total),
+                (sq.col(Job.failed), Job.failed + failed),
             )
         )
 
@@ -106,7 +116,7 @@ class JobProgress:
         sess.exec(
             sq.update(Job)
             .where(
-                sq.col(Job.id).in_(job_ids),
+                sq.col(Job.id).in_(ids_to_write(sess, job_ids)),
                 sq.col(Job.is_done).is_(False),
             )
             .values(

@@ -21,7 +21,13 @@ from ...server.models import Paginated
 from ...utils.time_utils import current_timestamp
 from .create import JobCreator
 from .overview import JobOverview
-from .queries import failed_lately, matching, select_ancestors, select_descendants
+from .queries import (
+    failed_lately,
+    ids_to_write,
+    matching,
+    select_ancestors,
+    select_descendants,
+)
 
 # How long after a job for one chapter ended the reader gets that job rather than a new one.
 _RETRY_AFTER = 5 * 60 * 1000
@@ -186,7 +192,8 @@ class JobService(JobCreator, JobOverview):
     # -------------------------------------------------------------------------
     def delete(self, job_id: str) -> None:
         """Delete a job and everything under it."""
-        self.let_go(select_descendants(job_id, True))
+        under = select_descendants(job_id, True)
+        self.let_go(under)
         with ctx.db.session() as sess:
             self._lock_parents(sess, job_id)
             counts = sess.exec(
@@ -198,7 +205,7 @@ class JobService(JobCreator, JobOverview):
             if is_done:
                 done = total
             self._update_up(sess, job_id, done=-done, total=-total, failed=-failed)
-            sess.exec(sq.delete(Job).where(sq.col(Job.id).in_(select_descendants(job_id, True))))
+            sess.exec(sq.delete(Job).where(sq.col(Job.id).in_(ids_to_write(sess, under))))
             sess.commit()
 
     def let_go(self, job_ids: Any) -> None:
@@ -221,8 +228,9 @@ class JobService(JobCreator, JobOverview):
                 ctx.scheduler.stop_job(id)
 
         with ctx.db.session() as sess:
+            still = ids_to_write(sess, sq.select(Job.id).where(*outside))
             sess.exec(
-                sq.update(Job).where(*outside).values(depends_on=None),
+                sq.update(Job).where(sq.col(Job.id).in_(still)).values(depends_on=None),
             )
             sess.commit()
 
@@ -331,9 +339,10 @@ class JobService(JobCreator, JobOverview):
         """Give a request and everything under it another priority."""
         with ctx.db.session() as sess:
             self._lock_parents(sess, job_id)
+            under = ids_to_write(sess, select_descendants(job_id, True))
             sess.exec(
                 sq.update(Job)
-                .where(sq.col(Job.id).in_(select_descendants(job_id, True)))
+                .where(sq.col(Job.id).in_(under))
                 .where(sq.col(Job.is_done).is_(False))
                 .values(priority=priority)
             )

@@ -4,13 +4,13 @@ from ...context import ctx
 
 
 class LibraryCreateRequest(BaseModel):
-    name: str = Field(description="Library name")
+    name: str = Field(max_length=255, description="Library name")
     description: str | None = Field(default=None, description="Library description")
     is_public: bool = Field(default=False, description="Is public")
 
 
 class LibraryUpdateRequest(BaseModel):
-    name: str | None = Field(default=None, description="Library name")
+    name: str | None = Field(default=None, max_length=255, description="Library name")
     description: str | None = Field(default=None, description="Library description")
     is_public: bool | None = Field(default=None, description="Is public")
 

@@ -11,6 +11,7 @@ class Announcement(BaseTable, table=True):
     )
 
     title: str = sa.Field(
+        sa_type=sa.Text,
         description="Announcement title",
     )
     message: str | None = sa.Field(

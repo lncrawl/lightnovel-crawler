@@ -127,6 +127,17 @@ Open <http://localhost:8181> and log in as `admin` with the password `admin`. **
 Set both `TZ` lines to the time zone of the place your server connects from. Some sites compare the browser's clock
 with the location of its address and block a mismatch.
 
+The library is an SQLite file in the data folder. To keep it on a database server instead, set `DATABASE_URL` before the
+first start, or change it later with `lncrawl config set database url "<address>"`:
+
+| Server     | Address                                           |
+| ---------- | ------------------------------------------------- |
+| PostgreSQL | `postgresql+psycopg://user:password@host/lncrawl` |
+| MySQL      | `mysql://user:password@host/lncrawl`              |
+| MariaDB    | `mariadb://user:password@host/lncrawl`            |
+
+The database is created if it is missing. It starts empty: nothing is copied from the one before.
+
 ### Public server
 
 To try it without installing anything, use [lncrawl.bitanon.dev](https://lncrawl.bitanon.dev/). Accounts are by

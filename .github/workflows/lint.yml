@@ -54,6 +54,18 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: mysql
+        ports:
+          - 3306:3306
+        options: >-
+          --tmpfs /var/lib/mysql
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
@@ -81,6 +93,11 @@ jobs:
         run: uv run pytest
         env:
           TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+
+      - name: 🧪 Test on MySQL
+        run: uv run pytest
+        env:
+          TEST_DATABASE_URL: mysql+pymysql://root:mysql@localhost:3306/mysql
 
       - name: 🏗️ Build Wheel
         run: uv run python -m build --wheel --no-isolation

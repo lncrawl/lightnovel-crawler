@@ -61,6 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Only administrators get the stack trace of a failed request** from the API.
 - **A server without mail says so** when somebody asks for a code or sends an invitation. Before, it reported a success.
 - **A full library still takes a novel that is in it already**, and novels that were deleted make room again.
+- **The library can be kept on MySQL or MariaDB**, with an address that starts with `mysql://` or `mariadb://`. Before, the driver was missing, requests failed, and a title or address could have 255 characters at most.
 - **A database address with an escaped character works**, such as a password with `%40`.
 - **A link to an unsupported site is taken with Allow Local Network on.** Before, it was refused where a VPN or DNS gives sites private addresses.
 - **Opening the desktop app a second time says that the profile is open already**, and offers another one. Before, both worked on the same library, and the second one opened in your web browser.

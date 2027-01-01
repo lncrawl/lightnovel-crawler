@@ -79,8 +79,11 @@ class UserActivityService:
 
     def _day_label(self, col):
         """Return an SQL expression that truncates a millisecond-epoch column to YYYY-MM-DD."""
-        if ctx.db.engine.dialect.name == "postgresql":
+        dialect = ctx.db.engine.dialect.name
+        if dialect == "postgresql":
             return sq.func.to_char(sq.func.to_timestamp(col / sq.literal(1000.0)), "YYYY-MM-DD")
+        if dialect == "mysql":
+            return sq.func.date_format(sq.func.from_unixtime(col / sq.literal(1000)), "%Y-%m-%d")
         return sq.func.strftime("%Y-%m-%d", sq.func.datetime(col / 1000, "unixepoch"))
 
     def get_admin_summary(self, days: int) -> GlobalActivitySummary:

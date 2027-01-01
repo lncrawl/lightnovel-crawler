@@ -9,10 +9,24 @@ from ._base import BaseTable
 class Artifact(BaseTable, table=True):
     __tablename__ = "artifacts"  # type: ignore
 
-    novel_id: str = sa.Field(index=True, foreign_key="novels.id", ondelete="CASCADE")
-    job_id: str | None = sa.Field(index=True, foreign_key="jobs.id", ondelete="SET NULL")
-    user_id: str | None = sa.Field(foreign_key="users.id", ondelete="SET NULL")
-    language: str | None = sa.Field(default=None, description="Target language code, e.g. 'en'")
+    novel_id: str = sa.Field(
+        index=True,
+        foreign_key="novels.id",
+        ondelete="CASCADE",
+    )
+    job_id: str | None = sa.Field(
+        index=True,
+        foreign_key="jobs.id",
+        ondelete="SET NULL",
+    )
+    user_id: str | None = sa.Field(
+        foreign_key="users.id",
+        ondelete="SET NULL",
+    )
+    language: str | None = sa.Field(
+        default=None,
+        description="Target language code, e.g. 'en'",
+    )
     volume: int | None = sa.Field(
         default=None,
         index=True,
@@ -23,7 +37,10 @@ class Artifact(BaseTable, table=True):
         sa_column=sa.Column(sa.Enum(OutputFormat, native_enum=False), nullable=False, index=True),
         description="The output format of the artifact",
     )
-    file_name: str = sa.Field(description="Artifact output file name")
+    file_name: str = sa.Field(
+        sa_type=sa.Text,
+        description="Artifact output file name",
+    )
     file_size: int = sa.Field(
         default=0,
         sa_type=sa.BigInteger,

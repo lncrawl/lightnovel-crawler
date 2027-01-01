@@ -12,11 +12,23 @@ class ChapterImage(BaseTable, table=True):
         sa.Index("ix_chapter_image_novel", "novel_id"),
     )
 
-    novel_id: str = sa.Field(foreign_key="novels.id", ondelete="CASCADE")
-    chapter_id: str = sa.Field(foreign_key="chapters.id", ondelete="CASCADE")
+    novel_id: str = sa.Field(
+        foreign_key="novels.id",
+        ondelete="CASCADE",
+    )
+    chapter_id: str = sa.Field(
+        foreign_key="chapters.id",
+        ondelete="CASCADE",
+    )
 
-    url: str = sa.Field(description="Image URL")
-    is_done: bool = sa.Field(default=False, description="Whether the image has been downloaded")
+    url: str = sa.Field(
+        sa_type=sa.Text,
+        description="Image URL",
+    )
+    is_done: bool = sa.Field(
+        default=False,
+        description="Whether the image has been downloaded",
+    )
 
     @computed_field  # type: ignore[misc]
     @property

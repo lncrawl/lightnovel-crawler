@@ -20,8 +20,15 @@ class Library(BaseTable, table=True):
         description="Library name",
         index=True,
     )
-    description: str | None = sa.Field(default=None, description="Library description")
-    is_public: bool = sa.Field(default=False, description="Is library visible to everyone")
+    description: str | None = sa.Field(
+        default=None,
+        sa_type=sa.Text,
+        description="Library description",
+    )
+    is_public: bool = sa.Field(
+        default=False,
+        description="Is library visible to everyone",
+    )
 
     @computed_field  # type: ignore[misc]
     @property

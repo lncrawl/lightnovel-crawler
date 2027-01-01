@@ -42,6 +42,7 @@ dependencies = [
   "pillow>=10.0.0",
   "psycopg[binary]>=3.2.0",
   "pyjwt>=2.10.0,<3.0.0",
+  "pymysql>=1.1.1",
   "python-dotenv>=1.0.0,<2.0.0",
   "python-multipart>=0.0.18",
   "python-slugify>=10.0.1,<11.0.0",

@@ -28,14 +28,14 @@ make install       # uv sync, with all extras and groups
 make dev           # the server with auto-reload (make start: without)
 make lint          # pyright and ruff. Run it before you finish
 make lint-fix
-make test          # only the job queue has tests. Run it after a change to jobs or the scheduler
+make test          # of the job queue and the databases. Run it after a change to jobs, the scheduler or dao/
 uv run python -m lncrawl crawl "<novel-url>" --first 3 -f epub    # try the real thing
 ```
 
 [tests/](tests/) runs the real scheduler and handlers on a database of its own. `Runners` in
 `tests/helpers.py` stands in for the threads and counts time in jobs that ended, so no test ever waits.
-`TEST_DATABASE_URL` runs them on PostgreSQL, as CI does. A rule that the README or the changelog promises gets
-a test. `test.py` is a scratchpad.
+`TEST_DATABASE_URL` runs them on a server, as CI does with PostgreSQL and MySQL (`mysql+pymysql://`). A rule
+that the README or the changelog promises gets a test. `test.py` is a scratchpad.
 
 ## Skills
 
@@ -125,6 +125,8 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
 
 - Models are in `dao/`. Enums (`enums.py`) are stored as numbers or names, never as a native ENUM.
 - `ctx.db.bootstrap()` creates a database that is missing. It never deletes or replaces one.
+- Everything has to work on SQLite, PostgreSQL, MySQL and MariaDB. The last two are both `mysql` in the code:
+  `ctx.db.url` turns `mysql://` and `mariadb://` into the address of the one driver.
 
 ### Server
 
