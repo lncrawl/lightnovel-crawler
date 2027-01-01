@@ -1,6 +1,7 @@
 from pydantic import computed_field
 import sqlmodel as sa
 
+from ..context import ctx
 from ..enums import JobPriority, JobStatus, JobType, LanguageCode
 from ..utils.live_progress import find_progress
 from ._base import BaseTable
@@ -151,9 +152,9 @@ class Job(BaseTable, table=True):
     @computed_field  # type: ignore[misc]
     @property
     def stage(self) -> str | None:
-        """What the job is doing right now, if it tells"""
+        """What the job is doing right now, or that it waits for its site"""
         live = find_progress(self.id) if self.is_running else None
-        return live.message if live else None
+        return live.message if live else ctx.scheduler.wait_reason(self)
 
     @computed_field  # type: ignore[misc]
     @property

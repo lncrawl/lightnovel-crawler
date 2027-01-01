@@ -85,6 +85,7 @@ dev = [
   "lxml-stubs>=0.5.0",
   "pyright>=1.1.409",
   "pytest>=8.4.2",
+  "pytest-xdist>=3.9.0",
   "ruff>=0.9.0",
   "types-pyyaml>=6.0.12.20250915",
   "types-tqdm>=4.65.0",

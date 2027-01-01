@@ -14,7 +14,8 @@ as one chapter, is a **step**. Both are jobs, and both wait in the same queue.
   free, and many long ones end one after the other, and not all of them late.
 - **Every runner goes by the priority.** A lower tier gets the runners that no higher one has a job for, so it can wait
   while those are busy.
-- **A site takes one to three jobs at a time**, so more requests for the same site share those.
+- **A site takes one to three jobs at a time**, so more requests for the same site share those. A runner that the site
+  has no room for goes on with the next request for another site, also of a lower tier. What waits for its site says so.
 - **A request over the open limit is refused.** One over the running limit waits until another one of the user ends.
 - **Steps and chapters that are opened to read** do not wait for the running limit.
 - **The app on your own computer has no limits**, as its user is a Sage.

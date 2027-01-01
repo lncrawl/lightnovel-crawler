@@ -69,7 +69,7 @@ def clean(app):
         sess.commit()
     for state in (runner._queue, runner._idle_until, runner._unsaved):
         state.clear()
-    runner._paused.clear()
+    runner.JobRunner.pause(False)
     app.pauses._pauses.clear()
 
 

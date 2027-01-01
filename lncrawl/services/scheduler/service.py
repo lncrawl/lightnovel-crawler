@@ -4,6 +4,7 @@ from threading import Event, Lock, Thread, current_thread
 import time
 
 from ...context import ctx
+from ...dao import Job
 from ...exceptions import AbortedException
 from .runner import JobRunner
 
@@ -85,6 +86,10 @@ class JobScheduler:
     def held(self) -> int:
         """How many jobs the runners hold right now."""
         return JobRunner.held()
+
+    def wait_reason(self, job: Job) -> str | None:
+        """What keeps *job* from going on, when that is its site."""
+        return JobRunner.wait_reason(job)
 
     def pause(self) -> None:
         JobRunner.pause(True)

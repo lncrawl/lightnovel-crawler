@@ -248,3 +248,38 @@ def test_users_take_turns_with_e_books(runners):
     pool.steps_to_end(few)
     assert not get(many).is_done
     pool.assert_each_ran_once(many, few)
+
+
+def test_a_request_says_when_it_waits_for_its_site(runners):
+    pool, sage = runners(), add_user(UserTier.SAGE)
+    first = request(sage, add_novel(50, site="busy.example"))
+    started = request(add_user(), add_novel(site="busy.example"))
+    pool.run(lambda: pool.ended >= 10)
+    pending = request(add_user(), add_novel(site="busy.example"))
+    for _ in range(20):
+        pool.step()
+        assert get(first).stage is None
+        for job in (started, pending):
+            assert get(job).stage == "Waiting for busy.example"
+    assert get(started).is_running and get(pending).is_pending
+    pool.run()
+    assert get(pending).is_done and get(pending).stage is None
+
+
+def test_a_request_that_waits_for_a_runner_does_not_name_its_site(runners):
+    pool, sage = runners(), add_user(UserTier.SAGE)
+    for _ in range(3):
+        request(sage, add_novel(50))
+    pool.run(lambda: pool.ended >= 10)
+    pending = request(add_user(), add_novel())
+    pool.run(lambda: pool.ended >= 20)
+    assert get(pending).is_pending and get(pending).stage is None
+
+
+def test_a_request_says_how_long_its_site_is_paused(runners):
+    pool, user = runners(), add_user()
+    job = request(user, add_novel(site="paused.example"))
+    pool.step()
+    assert get(job).is_running and get(job).stage is None
+    ctx.pauses.start("paused.example")
+    assert get(job).stage == "paused.example is paused, 5 min left"

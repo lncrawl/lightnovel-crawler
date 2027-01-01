@@ -16,8 +16,21 @@ logger = logging.getLogger(__name__)
 class _Claim:
     signal: Event
     user_id: str
+    request_id: str | None
     domain: str | None
     started_at: int
+
+
+@dataclass(frozen=True)
+class _Look:
+    """How it was when a runner looked for a job last.
+
+    A job that ended since then still counts, or what waits for its site would say so only every
+    other moment.
+    """
+
+    full_sites: frozenset[str] = frozenset()
+    served_requests: frozenset[str | None] = frozenset()
 
 
 _lock = EventLock()
@@ -49,6 +62,8 @@ def _release(job_id: str, signal: Event | None = None) -> None:
 
 
 class JobRunner:
+    _last_look = _Look()
+
     @staticmethod
     def run(signal: Event, artifact: bool):
         while not signal.is_set():
@@ -90,11 +105,19 @@ class JobRunner:
                 blocked_domains=JobRunner._saturated_domains() | ctx.pauses.worth_waiting(),
             )
             if not job:
+                JobRunner._note_look()
                 _idle_until[artifact] = time.monotonic() + _IDLE_TIME
                 return None
 
             job_signal = Event()
-            _queue[job.id] = _Claim(job_signal, job.user_id, job.domain, current_timestamp())
+            _queue[job.id] = _Claim(
+                signal=job_signal,
+                user_id=job.user_id,
+                request_id=job.request_id,
+                domain=job.domain,
+                started_at=current_timestamp(),
+            )
+            JobRunner._note_look()
             return job, job_signal
 
     @staticmethod
@@ -116,6 +139,26 @@ class JobRunner:
         return saturated
 
     @staticmethod
+    def _note_look() -> None:
+        """Caller must hold _lock."""
+        JobRunner._last_look = _Look(
+            full_sites=frozenset(JobRunner._saturated_domains()),
+            served_requests=frozenset(claim.request_id for claim in _queue.values()),
+        )
+
+    @staticmethod
+    def wait_reason(job: Job) -> str | None:
+        """What keeps *job* from going on, when that is its site."""
+        if job.is_done or not job.domain:
+            return None
+        if minutes := ctx.pauses.minutes_left(job.domain):
+            return f"{job.domain} is paused, {minutes} min left"
+        look = JobRunner._last_look
+        if job.domain in look.full_sites and job.request_id not in look.served_requests:
+            return f"Waiting for {job.domain}"
+        return None
+
+    @staticmethod
     def _fail_safe(job_id: str) -> None:
         """Best-effort mark a job failed when run_job raised unexpectedly."""
         try:
@@ -130,6 +173,7 @@ class JobRunner:
     def pause(paused: bool) -> None:
         """Stop the runners from taking jobs, or let them again."""
         with _lock:
+            JobRunner._last_look = _Look()
             if paused:
                 _paused.set()
             else:

@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A new request no longer waits for a long one of the same user or tier to end.** It starts when the next runner is free, and the one with the fewest chapters left goes on first. Before, a novel with hundreds of chapters held up everything after it.
 - **Finding the next job stays quick when hundreds of thousands wait.** The first start after the update can take a minute longer on such a server.
 - **A request that waits for a paused site shows as pending**, and not as running.
+- **A request says when it waits for its site**, because other requests use it or because it is paused, and for how long. Without that it looked as if a lower tier went first, when a free runner took a request for another site.
 - **Browser and proxy settings apply at once**, without a restart.
 - **A running server looks for new sources by itself**, once a day. **Source Update Interval** in the scheduler settings changes how often.
 - **Without internet, a command starts after 5 seconds**, and not after 15 or more.

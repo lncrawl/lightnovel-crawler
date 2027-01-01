@@ -32,19 +32,58 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+
+      - name: 🐍 Install uv & Python
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: 📦 Install Dependencies
+        run: uv sync --frozen --all-extras --all-groups
+
+      - name: 🧹 Lint Code
+        run: |
+          uv run ruff format --diff --check
+          uv run ruff check
+
+      - name: 🔎 Check Types
+        run: |
+          uv run pyright lncrawl --pythonversion 3.11
+          uv run pyright lncrawl --pythonversion 3.14
+
+  # The lowest Python, and the one of the server and the installers
+  test:
+    name: Test on ${{ matrix.database }}, Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
-    name: Python ${{ matrix.python-version }}
+        include:
+          - database: SQLite
+            python-version: "3.11"
+          - database: SQLite
+            python-version: "3.14"
+          - database: PostgreSQL
+            python-version: "3.14"
+            url: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+          - database: MySQL
+            python-version: "3.14"
+            url: mysql+pymysql://root:mysql@localhost:3306/mysql
     services:
+      # A service without an image is not started
       postgres:
-        image: postgres:17-alpine
+        image: ${{ matrix.database == 'PostgreSQL' && 'postgres:17-alpine' || '' }}
         env:
           POSTGRES_PASSWORD: postgres
         ports:
@@ -55,7 +94,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
       mysql:
-        image: mysql:8.4
+        image: ${{ matrix.database == 'MySQL' && 'mysql:8.4' || '' }}
         env:
           MYSQL_ROOT_PASSWORD: mysql
         ports:
@@ -79,28 +118,29 @@ jobs:
       - name: 📦 Install Dependencies
         run: uv sync --frozen --all-extras --all-groups
 
-      - name: 🧹 Lint Code
-        run: |
-          uv run pyright lncrawl
-          uv run ruff format --diff --check
-          uv run ruff check
-          git diff --name-only -- "*.py" | xargs -r pyright
-
-      - name: 🧪 Test on SQLite
-        run: uv run pytest
-
-      - name: 🧪 Test on PostgreSQL
-        run: uv run pytest
+      - name: 🧪 Test on ${{ matrix.database }}
+        run: uv run pytest -n 4
         env:
-          TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+          TEST_DATABASE_URL: ${{ matrix.url }}
 
-      - name: 🧪 Test on MySQL
-        run: uv run pytest
-        env:
-          TEST_DATABASE_URL: mysql+pymysql://root:mysql@localhost:3306/mysql
+  install:
+    name: Install on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+
+      - name: 🐍 Install Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
 
       - name: 🏗️ Build Wheel
-        run: uv run python -m build --wheel --no-isolation
+        run: pip wheel . --no-deps --wheel-dir dist
 
       - name: 🧪 Test Installation
         run: pip install dist/lightnovel_crawler*.whl
