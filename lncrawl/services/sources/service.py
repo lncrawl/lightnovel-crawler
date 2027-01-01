@@ -229,6 +229,7 @@ class Sources(SourceLoader):
         timeout: float | None = None,
         probe: bool = False,
         signal: Event | None = None,
+        user_id: str | None = None,
     ) -> Crawler:
         """The crawler for *url*. *signal* stops the search for a base that reads an unknown site."""
         domain = self.get_domain(url)
@@ -241,14 +242,20 @@ class Sources(SourceLoader):
 
         # create instance
         ctx.logger.debug(f"Creating crawler instance for {url}: {source.file_path}")
-        open_session = ctx.scraper.probe if probe else ctx.scraper.open
-        crawler = constructor(
-            open_session(
+        if probe:
+            session = ctx.scraper.probe(
                 source.url,
                 rate_limit=constructor.request_rate_limit,
                 timeout=timeout,
             )
-        )
+        else:
+            session = ctx.scraper.open(
+                source.url,
+                rate_limit=constructor.request_rate_limit,
+                timeout=timeout,
+                user_id=user_id,
+            )
+        crawler = constructor(session)
 
         if not crawler.language:
             crawler.language = source.language

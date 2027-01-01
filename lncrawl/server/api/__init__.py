@@ -20,6 +20,7 @@ from .source_bases import router as source_bases
 from .sources import router as sources
 from .sponsor import router as sponsor
 from .updates import router as updates
+from .user_browsers import router as user_browsers
 from .users import router as user
 from .volumes import router as volume
 
@@ -63,6 +64,13 @@ router.include_router(
     browser_logins,
     prefix="/browser-login",
     tags=["Site Logins"],
+    dependencies=[Security(ensure_user)],
+)
+
+router.include_router(
+    user_browsers,
+    prefix="/user-browser",
+    tags=["User Browsers"],
     dependencies=[Security(ensure_user)],
 )
 

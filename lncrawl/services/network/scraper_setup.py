@@ -302,6 +302,7 @@ class ScraperSetup:
         probe: bool = False,
         person: bool = False,
         untrusted: bool = False,
+        user_id: str | None = None,
     ) -> ScraperConfig:
         from scraper import CdpSolver, PacingPolicy, ScraperConfig
 
@@ -326,6 +327,9 @@ class ScraperSetup:
         if untrusted:
             settings["public_only"] = True
             settings["max_response_bytes"] = MAX_UNTRUSTED_BYTES
+        user_browser = ctx.user_browsers.tier(user_id)
+        if user_browser:
+            settings["tiers"] = [user_browser]
         settings["pacing"] = PacingPolicy(warmup=warmup)
         return ScraperConfig(**settings)
 

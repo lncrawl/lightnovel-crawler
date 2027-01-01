@@ -411,6 +411,20 @@ class BrowserConfig(Section):
         self._set("can_use_browser", v)
 
     @property
+    def user_browsers(self) -> bool:
+        """User Browsers.
+
+        When a site blocks this server, open its pages in the browser of the user who downloads,
+        if they have the browser extension. Everybody reads what it sends, so turn this on only
+        if you trust your users. Off by default.
+        """
+        return self._get("user_browsers", False)
+
+    @user_browsers.setter
+    def user_browsers(self, v: bool) -> None:
+        self._set("user_browsers", bool(v))
+
+    @property
     def browser_driver(self) -> str:
         """Browser.
 

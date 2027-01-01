@@ -13,7 +13,11 @@ if TYPE_CHECKING:
     from .artifact import FormatAccess
     from .config import ConfigProperty, ConfigSection, ConfigUpdateRequest
     from .crawler import (
+        BrowserErrand,
         BrowserLogin,
+        BrowserNews,
+        BrowserPage,
+        BrowserSites,
         LoginChoice,
         LoginData,
         LoginSite,
@@ -142,7 +146,11 @@ __all__ = [
     "PRCreateRequest",
     "PRResponse",
     # crawler
+    "BrowserErrand",
     "BrowserLogin",
+    "BrowserNews",
+    "BrowserPage",
+    "BrowserSites",
     "LoginChoice",
     "LoginData",
     "LoginSite",
@@ -221,7 +229,11 @@ _LAZY: dict[str, str] = {
     "ConfigProperty": ".config",
     "ConfigSection": ".config",
     "ConfigUpdateRequest": ".config",
+    "BrowserErrand": ".crawler",
     "BrowserLogin": ".crawler",
+    "BrowserNews": ".crawler",
+    "BrowserPage": ".crawler",
+    "BrowserSites": ".crawler",
     "LoginChoice": ".crawler",
     "LoginData": ".crawler",
     "LoginSite": ".crawler",

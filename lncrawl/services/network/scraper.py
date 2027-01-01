@@ -116,6 +116,7 @@ class ScraperService(ScraperSetup):
         raise_for_status: bool = True,
         timeout: float | None = None,
         signal: threading.Event | None = None,
+        user_id: str | None = None,
     ) -> Scraper:
         """A scraper for crawl traffic against *origin*, sharing the process state.
 
@@ -130,6 +131,9 @@ class ScraperService(ScraperSetup):
         command open long after its results are on screen.
 
         *signal* stops every request of this session, which then raises `Aborted`.
+
+        *user_id* is whom the crawl is for. What the site refuses is then asked for by the
+        browser of that user, if there is one.
         """
         scraper = self._session(
             origin,
@@ -138,6 +142,7 @@ class ScraperService(ScraperSetup):
                 warmup=warmup,
                 raise_for_status=raise_for_status,
                 timeout=timeout,
+                user_id=user_id,
             ),
         )
         if signal is not None:
