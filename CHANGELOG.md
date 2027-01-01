@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **You can sign in to cindertl.com in a browser window**, instead of copying a token. Any site that keeps a bare token in its local storage can now offer this.
+
 ## [4.19.1] - 2027-01-01
 
 ### Changed

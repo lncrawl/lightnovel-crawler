@@ -43,9 +43,18 @@ class BrowserLoginPage(NamedTuple):
     #: password in the JSON that is kept under it.
     storage: str = ""
     field: str = ""
+    #: For a site that keeps the password there as it is, not in JSON: the whole key. Not `storage`
+    #: without a `field`, for which an older version opens a window and then finds no login.
+    storage_key: str = ""
+
+    @property
+    def in_local_storage(self) -> bool:
+        return bool(self.storage or self.storage_key)
 
     def password(self, cookies: Mapping[str, str], local_storage: Mapping[str, str]) -> str:
         """The login in what a browser window left, or nothing when nobody signed in."""
+        if self.storage_key:
+            return local_storage.get(self.storage_key, "")
         if not self.storage:
             return cookies.get(self.cookie, "")
         for key, value in local_storage.items():

@@ -138,7 +138,7 @@ class BrowserLoginService:
                 timeout=SIGN_IN_TIMEOUT,
                 done=attempt.done,
                 signal=attempt.cancelled,
-                local_storage=bool(page.storage),
+                local_storage=page.in_local_storage,
             )
             password = page.password(found, found.local_storage)
             if attempt.cancelled.is_set():
