@@ -59,6 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Mails about a request come only once**, and also for one that was canceled.
 - **Soft Restart starts everything again.** Before, no mails were sent after it, sponsorships were not read, and the translator stopped working.
 - **Soft Restart no longer leaves old threads behind.** Those that count visits and send mails went on, and with the old number of runners.
+- **Every visit counts when a user opens the same page several times at once**, also for the popularity of a novel. Before, some were lost.
 - **A wrong current password no longer signs you out**, and neither does a page about a user who was deleted.
 - **Only administrators get the stack trace of a failed request** from the API.
 - **A server without mail says so** when somebody asks for a code or sends an invitation. Before, it reported a success.

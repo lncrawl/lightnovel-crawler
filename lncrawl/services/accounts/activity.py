@@ -1,3 +1,4 @@
+from sqlalchemy.exc import IntegrityError
 import sqlmodel as sq
 
 from ...context import ctx
@@ -27,33 +28,55 @@ class UserActivityService:
         )
 
     def _record(self, user_id: str, activity_type: ActivityType, target_id: str) -> None:
+        # The insert fails when another thread was first, and then the second try finds its row.
+        # It fails again only for a user who was deleted, whose visits do not count.
+        for _ in range(2):
+            with ctx.db.session() as sess:
+                try:
+                    self._count_visit(sess, user_id, activity_type, target_id)
+                    sess.commit()
+                    return
+                except IntegrityError:
+                    sess.rollback()
+
+    def _count_visit(
+        self,
+        sess: sq.Session,
+        user_id: str,
+        activity_type: ActivityType,
+        target_id: str,
+    ) -> None:
         ts = current_timestamp()
-        with ctx.db.session() as sess:
-            activity = sess.get(UserActivity, (user_id, activity_type, target_id))
-            if activity is None:
-                activity = UserActivity(
+        counted = sess.exec(
+            sq.update(UserActivity)
+            .where(
+                sq.col(UserActivity.user_id) == user_id,
+                sq.col(UserActivity.activity_type) == activity_type,
+                sq.col(UserActivity.target_id) == target_id,
+            )
+            .values(visit_count=sq.col(UserActivity.visit_count) + 1, updated_at=ts)
+        )
+        if counted.rowcount == 0:
+            sess.add(
+                UserActivity(
                     user_id=user_id,
                     activity_type=activity_type,
                     target_id=target_id,
                     updated_at=ts,
                 )
-                sess.add(activity)
-            else:
-                activity.visit_count += 1
-                activity.updated_at = ts
+            )
+            sess.flush()
 
-            # Keep a live, retention-independent popularity counter on the novel
-            # so the novel list can sort by it without touching this table.
-            # A Core UPDATE avoids the BaseTable before_update hook (so it does
-            # not bump updated_at) and increments atomically.
-            if activity_type in (ActivityType.NOVEL, ActivityType.NOVEL_TRANSLATION):
-                sess.exec(
-                    sq.update(Novel)
-                    .where(sq.col(Novel.id) == target_id)
-                    .values(popularity=sq.col(Novel.popularity) + 1)
-                )
-
-            sess.commit()
+        # Keep a live, retention-independent popularity counter on the novel
+        # so the novel list can sort by it without touching this table.
+        # A Core UPDATE avoids the BaseTable before_update hook (so it does
+        # not bump updated_at) and increments atomically.
+        if activity_type in (ActivityType.NOVEL, ActivityType.NOVEL_TRANSLATION):
+            sess.exec(
+                sq.update(Novel)
+                .where(sq.col(Novel.id) == target_id)
+                .values(popularity=sq.col(Novel.popularity) + 1)
+            )
 
     def get_user_stats(self, user_id: str) -> UserActivityStats:
         with ctx.db.session() as sess:
