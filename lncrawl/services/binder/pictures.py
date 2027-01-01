@@ -6,6 +6,8 @@ from ...context import ctx
 from ...dao import Artifact, ChapterImage, Volume
 
 _REFERENCE = re.compile(r"\bimages/([\w\-]+)\.jpg")
+_PICTURE = re.compile(r'<img\b[^>]*\bsrc="images/([\w\-]+)\.jpg"[^>]*>')
+_PARAGRAPH = re.compile(rf"<p\b[^>]*>\s*{_PICTURE.pattern}\s*</p>")
 
 
 class BookPictures:
@@ -23,5 +25,10 @@ class BookPictures:
         self._kept = {image.id: by_url[image.url].id for image in found if image.url in by_url}
 
     def point(self, text: str) -> str:
-        """Lead every picture in the text of a chapter to the one that the book holds."""
+        """Lead every picture in the text of a chapter to the one that the book holds.
+
+        One that was not downloaded is left out, with the paragraph that held nothing else.
+        """
+        for pattern in (_PARAGRAPH, _PICTURE):
+            text = pattern.sub(lambda m: m[0] if m[1] in self._kept else "", text)
         return _REFERENCE.sub(lambda m: f"images/{self._kept.get(m[1], m[1])}.jpg", text)

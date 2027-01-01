@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - **A site that refuses the server's own address is asked through your proxies.** Before, the request failed at once, and a tor-pool beside the direct connection was never tried.
+- **An emoji that a WordPress site shows as a picture is text in the chapter.** Before, it was a picture that could not be downloaded. A chapter that is in the library already has to be downloaded again.
+- **An e-book leaves out a picture that could not be downloaded.** Before, it showed a broken image with a code as its text.
 
 ## [4.19.1] - 2027-01-01
 

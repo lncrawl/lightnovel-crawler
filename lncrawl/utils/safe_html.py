@@ -10,6 +10,7 @@ Everything is written out again from an allow-list, never edited in place:
 - a tag that formats text is kept, with the few attributes that mean something;
 - a tag that runs, loads or posts something is dropped with what is inside it;
 - any other tag is dropped and its text kept;
+- a picture that WordPress put in place of an emoji is the emoji again;
 - text is escaped, so a stray ``<`` cannot become a tag in a browser.
 
 The page is read in one walk whose cost does not grow with how deeply it is
@@ -20,7 +21,7 @@ busy.
 from __future__ import annotations
 
 from collections.abc import Iterator
-from html import escape
+from html import escape, unescape
 import re
 
 from bs4 import BeautifulSoup, Tag
@@ -77,6 +78,22 @@ _STYLE_VALUE = re.compile(r"[a-z0-9 \-]{1,40}", re.IGNORECASE)
 _IGNORED_IN_SCHEME = re.compile(r"[\x00-\x20]+")
 _SCHEME = re.compile(r"([a-z][a-z0-9+.\-]*):", re.IGNORECASE)
 _INLINE_IMAGE = re.compile(r"data:image/(png|jpe?g|gif|webp|avif|bmp);base64,", re.IGNORECASE)
+
+#: The file is named after the code points of the character: `/emoji/11/svg/21a9.svg`.
+_EMOJI = re.compile(
+    r"(?:/emoji/|twemoji)[^?#]{0,60}/(?:svg|\d{2,3}x\d{2,3})/"
+    r"([0-9a-f]{2,5}(?:-[0-9a-f]{2,5}){0,15})\.(?:svg|png)",
+    re.IGNORECASE,
+)
+
+
+def _emoji(tag: Tag) -> str:
+    """The character that *tag* is a picture of, or nothing."""
+    found = _EMOJI.search(str(tag.get("src") or "")) if tag.name == "img" else None
+    if found is None:
+        return ""
+    # Not `chr`, which makes a text of half a character that cannot be saved.
+    return unescape("".join(f"&#x{code};" for code in found[1].split("-")))
 
 
 def _safe_address(value: str, *, image: bool) -> bool:
@@ -180,6 +197,9 @@ def _write_again(html: str | None, *, in_book: bool, images: bool) -> str:
             if child.strip():
                 last_content = len(parts)
             parts.append(escape(str(child), quote=False))
+        elif isinstance(child, Tag) and (emoji := _emoji(child)):
+            last_content = len(parts)
+            parts.append(escape(emoji, quote=False))
         elif not isinstance(child, Tag) or child.name in dropped:
             pass
         elif child.name not in _KEPT_TAGS:
