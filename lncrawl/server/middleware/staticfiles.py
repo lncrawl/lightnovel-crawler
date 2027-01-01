@@ -8,7 +8,7 @@ from starlette.staticfiles import StaticFiles
 from ...context import ctx
 from ...dao import ActivityType, User
 from ...exceptions import ServerError, ServerErrors
-from ...services.users import URL_TOKEN_STATIC
+from ...services.accounts.users import URL_TOKEN_STATIC
 
 _WHITELIST = frozenset(["novels", "sources"])
 

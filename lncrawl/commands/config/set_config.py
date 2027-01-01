@@ -30,7 +30,7 @@ def set_config(
         lncrawl config set mail smtp_port "587"
     """
     from ...exceptions import ServerError
-    from ...services.admin.config import update_config
+    from ...services.system.admin.config import update_config
     from .prompts import prompt_key, prompt_section, prompt_value
 
     if not section:

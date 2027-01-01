@@ -13,7 +13,7 @@ from fastapi.security import (
 from ..context import ctx
 from ..dao.user import User, UserRole
 from ..exceptions import ServerErrors
-from ..services.users import URL_TOKEN_STATIC
+from ..services.accounts.users import URL_TOKEN_STATIC
 from .models import LoginRequest
 
 basic_auth = HTTPBasic(auto_error=False)

@@ -44,7 +44,7 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
 - `add-api-endpoint`: `server/`, security, errors
 - `add-job-type`: `services/jobs/`, `services/scheduler/`
 - `db-migration`: `dao/`, `migrations/`
-- `output-and-translation`: `services/binder/`, `services/translators.py`
+- `output-and-translation`: `services/binder/`, `services/content/translators.py`
 - `releasing`: versions, CI, installers
 - `triage-source-issues`: the backlog of source issues
 
@@ -59,8 +59,8 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
   `ctx.setup()`. Background work of the server starts in `ctx.start()`, also after a Soft Restart.
 - What `ctx.setup()` loads imports FastAPI, `jwt`, `httpx` and Alembic inside functions, since every command
   waits for it. `python -X importtime -m lncrawl sources list` shows what a change added.
-- Work through many files goes in a process of its own, with `run_apart` (`utils/folder_worker.py`). Delete a
-  folder with `ctx.files.remove_folders`, not `shutil.rmtree`.
+- Work through many files goes in a process of its own, with `run_apart` (`services/system/folder_worker.py`).
+  Delete a folder with `ctx.files.remove_folders`, not `shutil.rmtree`.
 
 ### Requests
 
@@ -71,7 +71,7 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
 
 ### Tiers and accounts
 
-- Every limit is a check of `ctx.tier` (`services/access.py`), where `None` means no limit. A user has the
+- Every limit is a check of `ctx.tier` (`services/accounts/access.py`), where `None` means no limit. A user has the
   higher of `tier` and `sponsor_tier`, so ask `tier_of` and never read `user.tier`. Compare tiers with
   `rank`, since their numbers are not their order.
 - A refusal for the tier is made there too (`job_limit_reached`, ...), not raised from `ServerErrors`. It
@@ -85,7 +85,7 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
   what to do (`commands/recovery.py`), calls `ctx.forget()` and runs the command again.
 - `config`, `profile` and `version` must work without the database, the last two without the settings too.
 - The data folder can change in a running process: call `profiles.current()` where you need it, never at import.
-- Desktop app (`server/desktop/`, start at the docstring of its `__init__.py`): `AppWindow._tell` and `receive`
+- Desktop app (`desktop/`, start at the docstring of its `__init__.py`): `AppWindow._tell` and `receive`
   in `assets/pages/loading.html` have to agree on the keys, and every choice on that page needs a message back.
   The installer starts only after the window is closed, as it replaces the files the app runs from.
 - Only the desktop app refuses the default admin password. `lncrawl server` takes it, which is accepted
@@ -102,11 +102,11 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
 - **No source is written here.** They are definitions in `lncrawl/sources`, with skills there. `make setup`
   clones it to `../sources`. A redesigned site needs a fix there too, not an entry in `disabled/`.
 - `sources/` in this repository is the last index for version 4.14 and older. Leave it where it is.
-- [`Crawler`](lncrawl/core/crawler.py) is the only class around `sourcelib`. `Chapter.id` is the number of the
-  chapter. An `id` of the definition is in `extras`.
+- [`Crawler`](lncrawl/services/crawling/crawler.py) is the only class around `sourcelib`.
+  `Chapter.id` is the number of the chapter. An `id` of the definition is in `extras`.
 - A source never drives a browser. The scraper does that by itself, and a definition can ask with `render`.
 - Content of the old Python crawlers is stamped `legacy` or not at all. Never compare its version with that of
-  a definition (`core/tiers.py`), or whole libraries are downloaded again.
+  a definition (`services/crawling/tiers.py`), or whole libraries are downloaded again.
 - A site without a definition is refused, unless `generic_fallback` is on. What reads it then is never
   registered as a source.
 - A source that an administrator turned off has `disabled_here`. Look it up with `known_source`, not in

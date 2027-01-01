@@ -21,7 +21,7 @@ def import_old(
         help="The old output folder, such as `Lightnovels`, or the folder of one novel.",
     ),
 ):
-    from ..services.old_library import find_novel_folders, import_library
+    from ..services.content.old_library import find_novel_folders, import_library
 
     ctx.setup(sync_remote_index=False)
 

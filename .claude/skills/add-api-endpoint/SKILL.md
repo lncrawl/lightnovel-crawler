@@ -68,7 +68,7 @@ Guessing and telling:
   an error of the mail server. See `verify`, `send_password_reset_link` and `invite`. `signup` is the
   exception, since it needs an invitation.
 
-GitHub, with the server's token (`services/github.py`, `utils/github.py`), in public repositories:
+GitHub, with the server's token (`services/sources/github.py`, `utils/github.py`), in public repositories:
 
 - Name a branch by the normalised host (`_source_branch`), never by the path parameter.
 - A commit gets the user's name and `user-<hash>@users.lncrawl.invalid`, never their address.

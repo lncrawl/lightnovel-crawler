@@ -2,8 +2,8 @@ from pathlib import Path
 
 from scraper import extract_host
 
-from ...core import Crawler
 from ...server.models import CrawlerInfo, SourceItem
+from ..crawling.crawler import Crawler
 
 
 def create_crawler_info(crawler: type[Crawler]) -> CrawlerInfo:

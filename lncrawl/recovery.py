@@ -1,6 +1,6 @@
 """What helps after a start that failed.
 
-The window of the desktop app (`server/desktop/recovery.py`) and a terminal
+The window of the desktop app (`desktop/recovery.py`) and a terminal
 (`commands/recovery.py`) offer the same, each in its own way.
 """
 
@@ -29,7 +29,7 @@ ABOUT_CREATE = "A new profile is an empty library in a folder of its own. This o
 
 def choices_after(error: Exception) -> list[Choice]:
     """What helps against *error*, the best one first."""
-    from .services.updates import download_url
+    from .services.system.updates import download_url
 
     choices = [RETRY]
     if isinstance(error, DatabaseTooNew) and download_url():

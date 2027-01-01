@@ -18,7 +18,6 @@ from scraper import extract_base
 import yaml
 
 from ...context import ctx
-from ...core.diagnosis import explain
 from ...exceptions import ServerErrors
 from ...server.models import (
     PageDigest,
@@ -27,6 +26,7 @@ from ...server.models import (
     SourceTrial,
     TrialFinding,
 )
+from ..network.diagnosis import explain
 from .bases import base_file, open_repository, open_with_base, refuse_early, spec_root
 from .local import spec_file
 

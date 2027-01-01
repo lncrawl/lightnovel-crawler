@@ -121,7 +121,7 @@ def _select(message: str, choices: list[questionary.Choice]) -> str | Path | Non
 
 def _hint_after(error: StartProblem) -> str:
     """The command that helps against *error*, if there is one."""
-    from ..services.updates import UPGRADE_COMMAND, download_url
+    from ..services.system.updates import UPGRADE_COMMAND, download_url
 
     if isinstance(error, DatabaseTooNew):
         return "" if download_url() else f"To update it: {UPGRADE_COMMAND}"
@@ -131,7 +131,7 @@ def _hint_after(error: StartProblem) -> str:
 
 
 def _download_update() -> None:
-    from ..services.updates import download_url
+    from ..services.system.updates import download_url
 
     url = download_url() or ""
     typer.launch(url)

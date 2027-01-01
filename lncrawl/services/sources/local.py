@@ -18,10 +18,10 @@ from typing import Any
 from scraper import extract_base, extract_host
 
 from ...context import ctx
-from ...core import Crawler
-from ...core.diagnosis import explain
 from ...exceptions import ServerErrors
 from ...server.models import SourceDraft, SourceProblem
+from ..crawling.crawler import Crawler
+from ..network.diagnosis import explain
 from .bases import (
     base_files,
     open_repository,

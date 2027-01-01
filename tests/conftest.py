@@ -76,7 +76,7 @@ def clean(app):
 @pytest.fixture(autouse=True)
 def sites(app, monkeypatch):
     """Sites that answer at once. What is in this dict is the requests in a second of a site."""
-    from lncrawl.core import Crawler
+    from lncrawl.services.crawling.crawler import Crawler
 
     rates: dict[str, float] = {}
 

@@ -1,6 +1,6 @@
 """Finding the declarative specs and turning each into a crawler for its host.
 
-What such a crawler does is in core/crawler.py. This module decides which there are, and gives each
+What such a crawler does is in crawling/crawler.py. This module decides which there are, and gives each
 one what the registry reads from a class.
 """
 
@@ -11,8 +11,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from ...core import Crawler
-from ...core.tiers import SPEC
+from ..crawling.crawler import Crawler
+from ..crawling.tiers import SPEC
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +51,7 @@ def build_crawler(
             "__file__": str(path),
             # An integer, because the index casts it. A content digest arrives with the manifest,
             # and the value stamped on stored content is already normalised to a string in
-            # core/tiers.py.
+            # crawling/tiers.py.
             "version": _mtime(path) if version is None else version,
             "tier": SPEC,
         },

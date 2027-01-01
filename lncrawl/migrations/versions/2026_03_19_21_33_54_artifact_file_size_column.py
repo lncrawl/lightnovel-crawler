@@ -11,7 +11,7 @@ from alembic import op
 import sqlmodel as sa
 
 from lncrawl.context import ctx
-from lncrawl.core import TaskManager
+from lncrawl.services.system.taskman import TaskManager
 
 # revision identifiers, used by Alembic.
 revision: str = "16272c44ed84"

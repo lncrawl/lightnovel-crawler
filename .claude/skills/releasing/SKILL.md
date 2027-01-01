@@ -25,7 +25,7 @@ and Linux, publishes to PyPI, and publishes the draft.
 ## What must not change
 
 - **The names `lncrawl.exe`, `lncrawl.dmg`, `lncrawl-mac` and `lncrawl-linux`, and the tag `vX.Y.Z`.** Installed
-  apps look for their update by these (`_asset_name` in `services/updates.py`).
+  apps look for their update by these (`_asset_name` in `services/system/updates.py`).
 - **The AppId in `installer/installer.iss`**, which is how Windows knows an upgrade. Its doubled `{{` is right.
 
 ## Packaging (`setup_pyi.py`)
@@ -35,4 +35,4 @@ and Linux, publishes to PyPI, and publishes the draft.
   for the app. The script writes a spec file, since the command line of PyInstaller makes only one.
 - macOS gets a second, windowed build for the `.app`. It is signed again after `Info.plist` changes, or Apple
   Silicon refuses to start it. It is not notarized. It has no console, so what it tells or asks goes through
-  `dialog` in `server/desktop/console.py`.
+  `dialog` in `desktop/console.py`.

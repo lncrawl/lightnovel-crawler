@@ -7,11 +7,11 @@ from typing import Any
 from scraper import extract_host, failure_kind
 
 from ....context import ctx
-from ....core.diagnosis import describe, diagnosis_extra, explain, over_limit
 from ....dao import Job, JobStatus
 from ....exceptions import AbortedException, LNException, ScraperErrorGroup, ServerError
 from ....utils.error_tools import full_traceback, unexpected_message
 from ....utils.time_utils import current_timestamp
+from ...network.diagnosis import describe, diagnosis_extra, explain, over_limit
 
 # Steps of a batch that are added in one transaction. The others under the same request wait for it.
 _STEPS_AT_ONCE = 500

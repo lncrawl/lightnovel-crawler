@@ -4,12 +4,12 @@ import json
 from threading import Event
 from typing import Any
 
-from scraper import extract_base
+from scraper import PageSoup, extract_base
 from sourcelib.models import Chapter, Novel
 import yaml
 
 from lncrawl.context import ctx
-from lncrawl.core import Crawler, PageSoup
+from lncrawl.services.crawling.crawler import Crawler
 from lncrawl.services.sources.bases import crawler_with_base
 from lncrawl.services.sources.spec_tier import parse_spec
 

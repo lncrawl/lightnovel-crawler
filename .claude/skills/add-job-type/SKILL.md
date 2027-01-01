@@ -67,11 +67,11 @@ locks, how a job ends), `overview.py` (the admin pages), and they share `queries
 - `JobScheduler.stop()` keeps the claim of a job whose worker is still busy, or it would run twice after a Soft
   Restart.
 - A source whose site was asked too much is paused (`ctx.pauses`, in memory; `over_limit` in
-  `core/diagnosis.py`). The lengths are ours, never the `Retry-After` of the site. Jobs for which `can_wait` is
+  `services/network/diagnosis.py`). The lengths are ours, never the `Retry-After` of the site. Jobs for which `can_wait` is
   true stay in the queue, the others fail with the reason.
 - Before deleting a job, call `ctx.jobs.let_go` as `ctx.jobs.delete` does, or those that `depends_on` it go too.
 - Old jobs are deleted only when an administrator starts the cleanup on the Storage page
-  (`services/scrubber.py`). So the table keeps growing, and a query over it has to stay fast.
+  (`services/system/scrubber.py`). So the table keeps growing, and a query over it has to stay fast.
 
 ## A new kind of email
 

@@ -12,7 +12,7 @@
 #define MyAppExeName   "lncrawl.exe"
 ; Opens the app without a console. `lncrawl.exe` is for the command line and always has one.
 #define MyAppGuiName   "lncrawlw.exe"
-; The taskbar identity, which the app gives its window too (lncrawl/utils/taskbar.py). With the
+; The taskbar identity, which the app gives its window too (lncrawl/desktop/taskbar.py). With the
 ; same one on the shortcuts, a pinned shortcut and the open window are one button.
 #define MyAppModelID   "LNCrawl.LightnovelCrawler"
 ; Stable AppId — never change this GUID, it identifies the app for upgrades/uninstalls

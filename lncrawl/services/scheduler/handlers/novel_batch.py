@@ -1,8 +1,8 @@
 from ....context import ctx
-from ....core.diagnosis import explain
 from ....dao import Job
 from ....enums import JobType
 from ....exceptions import LNException
+from ...network.diagnosis import explain
 from ._base import ItemBatchHandler
 
 

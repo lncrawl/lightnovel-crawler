@@ -6,7 +6,7 @@ import sqlmodel as sq
 
 from lncrawl.context import ctx
 from lncrawl.dao import Job, JobStatus, UserTier
-from lncrawl.services.scrubber import cleanup_tasks
+from lncrawl.services.system.scrubber import cleanup_tasks
 from lncrawl.utils.time_utils import current_timestamp
 
 HOUR = 3600 * 1000

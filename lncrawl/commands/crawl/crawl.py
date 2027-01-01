@@ -108,9 +108,9 @@ def crawl(
     from rich.console import Console
     from rich.panel import Panel
 
-    from ...core.diagnosis import explain
     from ...dao import Artifact
     from ...exceptions import ServerError
+    from ...services.network.diagnosis import explain
     from ...utils.file_tools import format_size, open_folder
     from .prompts import (
         prompt_format_selection,

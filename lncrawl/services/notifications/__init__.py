@@ -1,6 +1,6 @@
 from ...context import ctx
-from ...core import TaskManager
 from ...dao import Job, NotificationItem, User
+from ..system.taskman import TaskManager
 from ._base import MailNotification
 from .artifact_success import ArtifactSuccessMail
 from .job_canceled import JobCanceledMail

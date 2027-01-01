@@ -45,7 +45,7 @@ def perform_search(
     timeout: float,
 ) -> list[CombinedSearchResult]:
     """Perform the actual search across sources."""
-    from ...core import TaskManager
+    from ...services.system.taskman import TaskManager
 
     signal = Event()
     taskman = TaskManager(concurrency, signal=signal)

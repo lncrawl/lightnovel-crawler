@@ -14,43 +14,43 @@ class __AppContext__:
 
     @cached_property
     def activity(self):
-        from .services.activity import UserActivityService
+        from .services.accounts.activity import UserActivityService
 
         return UserActivityService()
 
     @cached_property
     def admin(self):
-        from .services.admin import AdminService
+        from .services.system.admin import AdminService
 
         return AdminService()
 
     @cached_property
     def github(self):
-        from .services.github import GitHubService
+        from .services.sources.github import GitHubService
 
         return GitHubService()
 
     @cached_property
     def github_login(self):
-        from .services.github_login import GithubLoginService
+        from .services.accounts.github_login import GithubLoginService
 
         return GithubLoginService()
 
     @cached_property
     def health(self):
-        from .services.health import SourceHealth
+        from .services.sources.health import SourceHealth
 
         return SourceHealth()
 
     @cached_property
     def pauses(self):
-        from .services.pauses import SourcePauses
+        from .services.sources.pauses import SourcePauses
 
         return SourcePauses()
 
     @cached_property
     def logger(self):
-        from .services.logger import Logger
+        from .services.system.logger import Logger
 
         return Logger()
 
@@ -62,25 +62,25 @@ class __AppContext__:
 
     @cached_property
     def mail(self):
-        from .services.mail import MailService
+        from .services.system.mail import MailService
 
         return MailService()
 
     @cached_property
     def http(self):
-        from .services.fetch import FetchService
+        from .services.network.fetch import FetchService
 
         return FetchService()
 
     @cached_property
     def files(self):
-        from .services.file import FileService
+        from .services.system.file import FileService
 
         return FileService()
 
     @cached_property
     def scraper(self):
-        from .services.scraper import ScraperService
+        from .services.network.scraper import ScraperService
 
         return ScraperService()
 
@@ -92,79 +92,79 @@ class __AppContext__:
 
     @cached_property
     def users(self):
-        from .services.users import UserService
+        from .services.accounts.users import UserService
 
         return UserService()
 
     @cached_property
     def novels(self):
-        from .services.novels import NovelService
+        from .services.content.novels import NovelService
 
         return NovelService()
 
     @cached_property
     def recommendations(self):
-        from .services.recommendations import RecommendationService
+        from .services.content.recommendations import RecommendationService
 
         return RecommendationService()
 
     @cached_property
     def tags(self):
-        from .services.tags import TagService
+        from .services.content.tags import TagService
 
         return TagService()
 
     @cached_property
     def secrets(self):
-        from .services.secrets import SecretService
+        from .services.accounts.secrets import SecretService
 
         return SecretService()
 
     @cached_property
     def sponsors(self):
-        from .services.sponsors import SponsorService
+        from .services.accounts.sponsors import SponsorService
 
         return SponsorService()
 
     @cached_property
     def site_logins(self):
-        from .services.site_logins import SiteLoginService
+        from .services.crawling.site_logins import SiteLoginService
 
         return SiteLoginService()
 
     @cached_property
     def browser_login(self):
-        from .services.browser_login import BrowserLoginService
+        from .services.crawling.browser_login import BrowserLoginService
 
         return BrowserLoginService()
 
     @cached_property
     def volumes(self):
-        from .services.volumes import VolumeService
+        from .services.content.volumes import VolumeService
 
         return VolumeService()
 
     @cached_property
     def chapters(self):
-        from .services.chapters import ChapterService
+        from .services.content.chapters import ChapterService
 
         return ChapterService()
 
     @cached_property
     def images(self):
-        from .services.images import ChapterImageService
+        from .services.content.images import ChapterImageService
 
         return ChapterImageService()
 
     @cached_property
     def artifacts(self):
-        from .services.artifacts import ArtifactService
+        from .services.content.artifacts import ArtifactService
 
         return ArtifactService()
 
     @cached_property
     def storage(self):
-        from .services.storage import StorageService
+        from .services.system.storage import StorageService
 
         return StorageService()
 
@@ -176,31 +176,31 @@ class __AppContext__:
 
     @cached_property
     def history(self):
-        from .services.history import ReadHistoryService
+        from .services.content.history import ReadHistoryService
 
         return ReadHistoryService()
 
     @cached_property
     def libraries(self):
-        from .services.libraries import LibraryService
+        from .services.content.libraries import LibraryService
 
         return LibraryService()
 
     @cached_property
     def announcements(self):
-        from .services.announcements import AnnouncementService
+        from .services.system.announcements import AnnouncementService
 
         return AnnouncementService()
 
     @cached_property
     def translator(self):
-        from .services.translators import TranslationService
+        from .services.content.translators import TranslationService
 
         return TranslationService()
 
     @cached_property
     def crawler(self):
-        from .services.crawler import CrawlerService
+        from .services.crawling.service import CrawlerService
 
         return CrawlerService()
 
@@ -212,7 +212,7 @@ class __AppContext__:
 
     @cached_property
     def tier(self):
-        from .services.access import AccessManager
+        from .services.accounts.access import AccessManager
 
         return AccessManager()
 
@@ -230,7 +230,7 @@ class __AppContext__:
 
     @cached_property
     def updates(self):
-        from .services.updates import UpdateService
+        from .services.system.updates import UpdateService
 
         return UpdateService()
 

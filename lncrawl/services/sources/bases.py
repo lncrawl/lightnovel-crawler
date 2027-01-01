@@ -15,9 +15,9 @@ from typing import Any, NamedTuple
 import yaml
 
 from ...context import ctx
-from ...core import Crawler
 from ...exceptions import ServerErrors
 from ...server.models import SourceBase, SourceProblem
+from ..crawling.crawler import Crawler
 from .spec_tier import build_crawler
 
 logger = logging.getLogger(__name__)

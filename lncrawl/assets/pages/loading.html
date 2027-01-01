@@ -399,7 +399,7 @@
       // A page opened from a file can ask nothing of the app, but it can load a script from
       // its own folder. So the app writes its messages next to the copy, as `message-1.js`,
       // `message-2.js` and so on, and each calls `receive`. This page asks for them in
-      // order. See `AppWindow` in lncrawl/server/desktop/window.py.
+      // order. See `AppWindow` in lncrawl/desktop/window.py.
       const SHOWN_LINES = 400;
 
       let opened = Date.now();
@@ -531,7 +531,7 @@
 
       // The app takes a choice as a visit to an address of its own. It answers without a page,
       // so this one stays, and says what comes of it in its next message. Until then nothing
-      // else can be chosen. See `ChoiceServer` in lncrawl/server/desktop/choices.py.
+      // else can be chosen. See `ChoiceServer` in lncrawl/desktop/choices.py.
       function makeButton(kind, address) {
         const button = document.createElement("button");
         button.type = "button";

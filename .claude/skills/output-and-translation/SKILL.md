@@ -1,6 +1,6 @@
 ---
 name: output-and-translation
-description: E-book formats and novel translation in lncrawl. Use when working in services/binder/ or services/translators.py.
+description: E-book formats and novel translation in lncrawl. Use when working in services/binder/ or services/content/translators.py.
 ---
 
 # Binder (`lncrawl/services/binder/`)
@@ -27,7 +27,7 @@ or the local `ebook-convert`. Options are `(flag, value)` pairs that fit both.
 
 **Files**: chapters on disk are compressed. Read and write them with `ctx.files.load_text` and `save_text`.
 
-# Translation (`lncrawl/services/translators.py`)
+# Translation (`lncrawl/services/content/translators.py`)
 
 `ctx.translator` keeps the glossary and stores results. Engines, prompts, chunks, limits and retries belong to the
 `lncrawl-translator` package (sibling repository): change them there, and raise its version in `pyproject.toml`.
@@ -42,4 +42,4 @@ or the local `ebook-convert`. Options are `(flag, value)` pairs that fit both.
   glossary terms. Anything new in a request has to pass through `_limit` or `_terms_in`.
 - A glossary term that is stored keeps its translation. New ones are merged in after each call.
 - `detect_language(text)` is local and free, and gives an ISO 639-1 code or None. `_normalize_language` in
-  `services/crawler.py` cleans what a source says.
+  `services/crawling/service.py` cleans what a source says.

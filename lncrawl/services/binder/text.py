@@ -5,10 +5,10 @@ import zipfile
 from ...context import ctx
 from ...dao import Artifact, LanguageCode
 from ...exceptions import AbortedException
-from ...utils.html_tools import extract_text
 from ...utils.live_progress import Report, no_report
 from .chapter_count import ChapterCount
 from .details import novel_details
+from .html_tools import extract_text
 from .pictures import BookPictures
 from .scope import book_title, single_volume
 

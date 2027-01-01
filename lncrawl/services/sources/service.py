@@ -12,7 +12,6 @@ from zlib import crc32
 from scraper import LAYERS, extract_host
 
 from ...context import ctx
-from ...core import Crawler
 from ...exceptions import AbortedException, ServerError, ServerErrors
 from ...server.models import (
     CrawlerInfo,
@@ -22,10 +21,11 @@ from ...server.models import (
     SourceRelease,
 )
 from ...utils.event_lock import EventLock
-from ...utils.fts_store import FTSStore
 from ...utils.text_tools import normalize
 from ...utils.url_tools import normalize_url
+from ..crawling.crawler import Crawler
 from .bases import get_base, prune_bases, remove_base, save_base
+from .fts_store import FTSStore
 from .helper import create_crawler_info, create_disabled_item, create_source_item
 from .local import (
     load_disabled_here,

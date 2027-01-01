@@ -16,8 +16,8 @@ from scraper import extract_base, failure_kind
 from scraper.failure import BLOCKED, EXHAUSTED, UNREACHABLE, status_code
 
 from ...context import ctx
-from ...core import Crawler
 from ...exceptions import AbortedException
+from ..crawling.crawler import Crawler
 from .spec_tier import parse_spec
 
 logger = logging.getLogger(__name__)
