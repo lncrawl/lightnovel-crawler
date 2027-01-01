@@ -142,6 +142,12 @@ class __AppContext__:
         return BrowserLoginService()
 
     @cached_property
+    def user_browsers(self):
+        from .services.network.user_browsers import UserBrowserService
+
+        return UserBrowserService()
+
+    @cached_property
     def volumes(self):
         from .services.content.volumes import VolumeService
 

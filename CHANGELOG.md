@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **The card of a novel shows how many chapters are unread**, in a library and on the Novels page while it lists only the unread ones. In a library, one that you have read to the end says so.
 - **You can sign in to cindertl.com in a browser window**, instead of copying a token. Any site that keeps a bare token in its local storage can now offer this.
 - **You can sign in to a site from your own browser when the server runs somewhere else**, with the new browser extension (experimental, in `extension/` of lncrawl-web). It hands over the one cookie or token that is the login, so nobody has to copy it out of the developer tools.
+- **The browser of a user can open the pages that a site refuses the server**, with the same extension (experimental). It works for the downloads of that user, only on sites they allowed, and only while the web app is open. Turn on User Browsers in the settings for it. It is off by default, as everybody reads what a browser sends, and a user could send something false.
 
 ### Changed
 

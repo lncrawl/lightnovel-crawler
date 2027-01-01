@@ -86,6 +86,41 @@ class BrowserLogin(BaseModel):
     error: str = Field(default="", description="Why it failed")
 
 
+class BrowserSites(BaseModel):
+    sites: list[str] = Field(
+        default=[],
+        max_length=1000,
+        description="The sites that the user lets this browser open, such as `https://example.com`",
+    )
+
+
+class BrowserErrand(BaseModel):
+    """A page that a user's browser should open for a download of that user."""
+
+    id: str
+    url: str
+    accept: str = Field(..., description="The `Accept` header to ask with")
+
+
+class BrowserNews(BaseModel):
+    enabled: bool = Field(..., description="False while User Browsers is off. Do not ask again")
+    errand: BrowserErrand | None = None
+    wanted: list[str] = Field(
+        default=[],
+        description="Sites that refused this server, and that the browser may not open yet",
+    )
+
+
+class BrowserPage(BaseModel):
+    """What a user's browser got for an errand."""
+
+    status: int = Field(default=0, ge=0, le=599)
+    url: str = Field(default="", description="Where it ended, after redirects")
+    headers: dict[str, str] = {}
+    body: str = Field(default="", max_length=28_000_000, description="In base64")
+    error: str = Field(default="", max_length=500, description="Why there is no page")
+
+
 class ProxyItem(BaseModel):
     """One configured proxy, and what it is doing right now.
 
