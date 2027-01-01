@@ -409,7 +409,7 @@ class CrawlerService:
         # get crawler
         source = ctx.sources.get_source(domain)
         with self.prepare_crawler(user_id, source.url, signal, custom, probe) as crawler:
-            logger.info(f"Using {_origin_of(crawler)} to search {domain}")
+            logger.debug(f"Using {_origin_of(crawler)} to search {domain}")
             results = crawler.search(query)
             results.sort(key=lambda x: -SequenceMatcher(a=x.title, b=query).ratio())
             return results

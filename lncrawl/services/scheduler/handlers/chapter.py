@@ -1,9 +1,9 @@
 from ....context import ctx
 from ....enums import JobType
-from ._base import BatchHandler, HandlerException
+from ._base import BaseHandler, HandlerException
 
 
-class ChapterHandler(BatchHandler):
+class ChapterHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.CHAPTER
@@ -13,14 +13,10 @@ class ChapterHandler(BatchHandler):
         if not chapter_id:
             raise HandlerException("No chapter id")
 
-        added_types = {}
-        if self.job.is_running:
-            added_types = {job.type: job.id for job in self.children}
-        else:
-            self._set_running()
+        added_types = {job.type: job.id for job in self.children}
 
         chapter = ctx.crawler.fetch_chapter(
-            self.user.id,
+            self.job.user_id,
             chapter_id,
             self.signal,
             refresh=(not self.job.parent_job_id),

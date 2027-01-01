@@ -38,9 +38,9 @@ class AccessManager:
     _JOB_PRIORITY = {
         UserTier.READER: JobPriority.LOW,
         UserTier.BOOKWORM: JobPriority.NORMAL,
-        UserTier.COLLECTOR: JobPriority.NORMAL,
-        UserTier.SCHOLAR: JobPriority.HIGH,
-        UserTier.SAGE: JobPriority.HIGH,
+        UserTier.COLLECTOR: JobPriority.HIGH,
+        UserTier.SCHOLAR: JobPriority.VERY_HIGH,
+        UserTier.SAGE: JobPriority.HIGHEST,
     }
     _FULL_NOVEL_BATCH_ALLOWED = {
         UserTier.READER: True,
@@ -72,10 +72,17 @@ class AccessManager:
     }
     # None = unlimited
     _MAX_ACTIVE_JOBS = {
-        UserTier.READER: 10,
-        UserTier.BOOKWORM: 100,
-        UserTier.COLLECTOR: 250,
-        UserTier.SCHOLAR: 1000,
+        UserTier.READER: 3,
+        UserTier.BOOKWORM: 10,
+        UserTier.COLLECTOR: 25,
+        UserTier.SCHOLAR: 100,
+        UserTier.SAGE: None,
+    }
+    _MAX_RUNNING_JOBS = {
+        UserTier.READER: 1,
+        UserTier.BOOKWORM: 2,
+        UserTier.COLLECTOR: 3,
+        UserTier.SCHOLAR: 5,
         UserTier.SAGE: None,
     }
     _MAX_ACTIVE_SEARCH_JOBS = {
@@ -86,15 +93,15 @@ class AccessManager:
         UserTier.SAGE: None,
     }
     _MAX_LIBRARIES = {
-        UserTier.READER: 25,
-        UserTier.BOOKWORM: 250,
+        UserTier.READER: 15,
+        UserTier.BOOKWORM: 100,
         UserTier.COLLECTOR: 500,
         UserTier.SCHOLAR: 2500,
         UserTier.SAGE: None,
     }
     _MAX_NOVELS_PER_LIBRARY = {
-        UserTier.READER: 100,
-        UserTier.BOOKWORM: 500,
+        UserTier.READER: 50,
+        UserTier.BOOKWORM: 250,
         UserTier.COLLECTOR: 1000,
         UserTier.SCHOLAR: 5000,
         UserTier.SAGE: None,
@@ -144,6 +151,18 @@ class AccessManager:
 
     def max_active_jobs(self, user: User) -> int | None:
         return self._MAX_ACTIVE_JOBS[self.tier_of(user)]
+
+    @property
+    def max_running_jobs(self) -> dict[JobPriority, int]:
+        """Requests of a user that run side by side. One without a limit is left out.
+
+        By priority, so that the queue has no tier to look up.
+        """
+        return {
+            self._JOB_PRIORITY[tier]: limit
+            for tier, limit in self._MAX_RUNNING_JOBS.items()
+            if limit is not None
+        }
 
     def max_active_search_jobs(self, user: User) -> int | None:
         return self._MAX_ACTIVE_SEARCH_JOBS[self.tier_of(user)]

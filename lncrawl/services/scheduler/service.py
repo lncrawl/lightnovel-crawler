@@ -26,6 +26,7 @@ def run_artifact_maker(signal: Event):
 
 def reset_runner(signal: Event):
     JobRunner.reset_stale(ctx.config.scheduler.runner_reset_interval)
+    JobRunner.recover()
 
 
 class JobScheduler:
@@ -88,6 +89,9 @@ class JobScheduler:
 
     def stop_job(self, job_id: str):
         JobRunner.cancel(job_id)
+
+    def wake(self) -> None:
+        JobRunner.wake()
 
     def _thread(self, run: Callable[[Event], None], interval: int, name: str) -> None:
         t = Thread(

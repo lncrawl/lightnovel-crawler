@@ -5,8 +5,10 @@ The recursive ones keep their `WITH` inside (`nesting`), so that an update with 
 committed by itself.
 """
 
+from collections.abc import Iterable
 from typing import Any
 
+from sqlalchemy.orm import aliased
 import sqlmodel as sq
 
 from ...dao import Job, JobPriority, JobStatus, JobType
@@ -41,6 +43,22 @@ def matching(
     ]
 
 
+def select_full_users(limit: int, uncounted: Iterable[JobType]):
+    """The users with *limit* or more requests running, those of the types *uncounted* aside."""
+    running = aliased(Job)
+    return (
+        sq.select(running.user_id)
+        .where(
+            running.status == JobStatus.RUNNING,
+            sq.col(running.parent_job_id).is_(None),
+            sq.col(running.is_done).is_(False),
+            sq.col(running.type).not_in(uncounted),
+        )
+        .group_by(sq.col(running.user_id))
+        .having(sq.func.count() >= limit)
+    )
+
+
 def failed_lately(hours: int) -> list[Any]:
     """Conditions for what failed in the last *hours* and was not tried again since."""
     return [
@@ -50,12 +68,18 @@ def failed_lately(hours: int) -> list[Any]:
     ]
 
 
-def select_ancestors(job_id: str, inclusive: bool = False):
-    """The ids of the jobs above a job, up to its request. *inclusive* adds the job itself."""
+def select_ancestors(job_id: str, inclusive: bool = False, only_open: bool = False):
+    """The ids of the jobs above a job, up to its request. *inclusive* adds the job itself.
+
+    With *only_open* there are none when the job is settled.
+    """
     first = Job.id if inclusive else Job.parent_job_id
+    conditions: list[Any] = [Job.id == job_id]
+    if only_open:
+        conditions.append(sq.col(Job.is_done).is_(False))
     above = (
         sq.select(sq.col(first).label("id"))
-        .where(Job.id == job_id)
+        .where(*conditions)
         .cte("ancestors", recursive=True, nesting=True)
     )
     above = above.union_all(
@@ -78,3 +102,38 @@ def select_descendants(job_id: str, inclusive: bool = False):
         sq.select(sq.col(Job.id)).join(under, sq.col(Job.parent_job_id) == under.c.id)
     )
     return sq.select(under.c.id)
+
+
+def select_unnamed():
+    """The id of every open job that has no `request_id` from an older version, and what it is."""
+    above = (
+        sq.select(
+            sq.col(Job.id).label("id"),
+            sq.col(Job.id).label("request_id"),
+            sq.col(Job.parent_job_id).label("parent_id"),
+        )
+        .where(
+            sq.col(Job.is_done).is_(False),
+            sq.col(Job.request_id).is_(None),
+        )
+        .cte("above", recursive=True)
+    )
+    above = above.union_all(
+        sq.select(above.c.id, Job.id, Job.parent_job_id).join(
+            above, sq.col(Job.id) == above.c.parent_id
+        )
+    )
+    return sq.select(above.c.id, above.c.request_id).where(above.c.parent_id.is_(None))
+
+
+def select_orphans():
+    """The ids of the steps that are still open under a request that ended."""
+    step, request = aliased(Job), aliased(Job)
+    return (
+        sq.select(step.id)
+        .join(request, sq.col(request.id) == step.request_id)
+        .where(
+            sq.col(step.is_done).is_(False),
+            sq.col(request.is_done).is_(True),
+        )
+    )

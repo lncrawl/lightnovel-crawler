@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- The source of job-queue.png. After a change, take a screenshot of it again, 1400 x 1092 at twice the scale:
+     chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1400,1092 --screenshot=job-queue.png job-queue.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the job queue picks the next job</title>
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1400" height="1092" viewBox="0 0 1400 1092">
+<defs><marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2333"/></marker><marker id="warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4471f"/></marker></defs>
+<text x="88" y="54" font-size="30" fill="#1c2333" font-weight="700" text-anchor="start" >How the job queue picks the next job</text>
+<!-- 1. A request gets the priority of its user's tier -->
+<circle cx="101" cy="98" r="13" fill="#1c2333"/>
+<text x="101" y="103" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >1</text>
+<text x="124" y="104" font-size="19" fill="#1c2333" font-weight="600" text-anchor="start" >A request gets the priority of its user's tier</text>
+<rect x="88" y="124" width="232" height="84" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="204.0" y="150" font-size="17" fill="#1c2333" font-weight="600" text-anchor="middle" >Sage</text>
+<text x="204.0" y="183" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >no limit</text>
+<text x="204.0" y="194" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" ></text>
+<rect x="336" y="124" width="232" height="84" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="452.0" y="150" font-size="17" fill="#1c2333" font-weight="600" text-anchor="middle" >Scholar</text>
+<text x="452.0" y="173" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >100 open requests</text>
+<text x="452.0" y="194" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >5 of them running</text>
+<rect x="584" y="124" width="232" height="84" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="700.0" y="150" font-size="17" fill="#1c2333" font-weight="600" text-anchor="middle" >Collector</text>
+<text x="700.0" y="173" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >25 open requests</text>
+<text x="700.0" y="194" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >3 of them running</text>
+<rect x="832" y="124" width="232" height="84" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="948.0" y="150" font-size="17" fill="#1c2333" font-weight="600" text-anchor="middle" >Bookworm</text>
+<text x="948.0" y="173" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >10 open requests</text>
+<text x="948.0" y="194" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >2 of them running</text>
+<rect x="1080" y="124" width="232" height="84" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="1196.0" y="150" font-size="17" fill="#1c2333" font-weight="600" text-anchor="middle" >Reader (free)</text>
+<text x="1196.0" y="173" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >3 open requests</text>
+<text x="1196.0" y="194" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="middle" >1 of them running</text>
+<rect x="88" y="216" width="232" height="32" rx="6" fill="#c2410c" stroke="#c2410c" stroke-width="1.5" />
+<text x="204.0" y="238" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle" >First class</text>
+<rect x="336" y="216" width="232" height="32" rx="6" fill="#e0a21a" stroke="#e0a21a" stroke-width="1.5" />
+<text x="452.0" y="238" font-size="16" fill="#1c2333" font-weight="600" text-anchor="middle" >Priority</text>
+<rect x="584" y="216" width="232" height="32" rx="6" fill="#2563c9" stroke="#2563c9" stroke-width="1.5" />
+<text x="700.0" y="238" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle" >Express</text>
+<rect x="832" y="216" width="232" height="32" rx="6" fill="#3f8f3a" stroke="#3f8f3a" stroke-width="1.5" />
+<text x="948.0" y="238" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle" >Swift</text>
+<rect x="1080" y="216" width="232" height="32" rx="6" fill="#dfe3ea" stroke="#dfe3ea" stroke-width="1.5" />
+<text x="1196.0" y="238" font-size="16" fill="#1c2333" font-weight="600" text-anchor="middle" >Standard</text>
+<text x="88" y="274" font-size="15" fill="#5a6478" font-weight="400" text-anchor="start" >Each step of a request, such as one chapter, has the priority of the request. A chapter that is opened to read does not count toward the limits.</text>
+<path d="M 250 290 L 250 377" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<text x="264" y="362" font-size="15" fill="#1c2333" font-weight="600" text-anchor="start" >waits as pending</text>
+<path d="M 250 323 L 574 323" fill="none" stroke="#b4471f" stroke-width="2" marker-end="url(#warn)" stroke-dasharray="6 5"/>
+<text x="412" y="313" font-size="14.5" fill="#b4471f" font-weight="600" text-anchor="middle" >refused with the reason</text>
+<rect x="586" y="292" width="726" height="62" rx="8" fill="#ffffff" stroke="#b4471f" stroke-width="1.5" />
+<text x="606" y="318" font-size="15" fill="#1c2333" font-weight="400" text-anchor="start" >Any request over the open limit of the tier, or a search over its limit of 1, 10, 25 or 100</text>
+<text x="606" y="341" font-size="15" fill="#1c2333" font-weight="400" text-anchor="start" >A single chapter, a single novel or a search, while its site is paused</text>
+<g transform="translate(0 32)">
+<rect x="88" y="354" width="1224" height="464" rx="12" fill="#f4f6fa" stroke="#9aa3b5" stroke-width="1.5" />
+<!-- 2. The queue: every pending job -->
+<circle cx="125" cy="386" r="13" fill="#1c2333"/>
+<text x="125" y="391" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >2</text>
+<text x="148" y="392" font-size="19" fill="#1c2333" font-weight="600" text-anchor="start" >The queue: every pending job</text>
+<text x="112" y="430" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >Left out until it can start</text>
+<rect x="112" y="446" width="290" height="80" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="130" y="470" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >User has enough running</text>
+<text x="130" y="492" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >As many requests as the tier</text>
+<text x="130" y="511" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >allows. Steps go on.</text>
+<rect x="112" y="536" width="290" height="80" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="130" y="560" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >Site is busy</text>
+<text x="130" y="582" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >It already runs as many jobs</text>
+<text x="130" y="601" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >as its source allows.</text>
+<rect x="112" y="626" width="290" height="80" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="130" y="650" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >Site is paused</text>
+<text x="130" y="672" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >It said it was asked too much.</text>
+<text x="130" y="691" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Lasts 5 to 60 minutes.</text>
+<rect x="112" y="716" width="290" height="80" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="130" y="740" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >Waits for another job</text>
+<text x="130" y="762" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Such as an e-book, until the</text>
+<text x="130" y="781" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >chapters are done.</text>
+<text x="442" y="430" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >The others, in this order</text>
+<rect x="442" y="446" width="142" height="36" rx="18" fill="#1c2333" stroke="#1c2333" stroke-width="1.5" />
+<text x="513.0" y="469" font-size="14.5" fill="#fff" font-weight="600" text-anchor="middle" >Highest priority</text>
+<path d="M 597 458 L 603 464 L 597 470" fill="none" stroke="#5a6478" stroke-width="2"  />
+<rect x="616" y="446" width="208" height="36" rx="18" fill="#1c2333" stroke="#1c2333" stroke-width="1.5" />
+<text x="720.0" y="469" font-size="14.5" fill="#fff" font-weight="600" text-anchor="middle" >User with nothing running</text>
+<path d="M 837 458 L 843 464 L 837 470" fill="none" stroke="#5a6478" stroke-width="2"  />
+<rect x="856" y="446" width="262" height="36" rx="18" fill="#1c2333" stroke="#1c2333" stroke-width="1.5" />
+<text x="987.0" y="469" font-size="14.5" fill="#fff" font-weight="600" text-anchor="middle" >Request with the fewest steps left</text>
+<path d="M 1131 458 L 1137 464 L 1131 470" fill="none" stroke="#5a6478" stroke-width="2"  />
+<rect x="1150" y="446" width="138" height="36" rx="18" fill="#1c2333" stroke="#1c2333" stroke-width="1.5" />
+<text x="1219.0" y="469" font-size="14.5" fill="#fff" font-weight="600" text-anchor="middle" >Its oldest step</text>
+<text x="504" y="514" font-size="14" fill="#5a6478" font-weight="600" text-anchor="start" >Priority</text>
+<text x="608" y="514" font-size="14" fill="#5a6478" font-weight="600" text-anchor="start" >User</text>
+<text x="738" y="514" font-size="14" fill="#5a6478" font-weight="600" text-anchor="start" >User has running</text>
+<text x="872" y="514" font-size="14" fill="#5a6478" font-weight="600" text-anchor="start" >Steps left</text>
+<text x="1042" y="514" font-size="14" fill="#5a6478" font-weight="600" text-anchor="start" >Next of this request</text>
+<text x="442" y="514" font-size="14" fill="#5a6478" font-weight="600" text-anchor="start" >Next</text>
+<rect x="442" y="524" width="846" height="34" fill="#fff"/>
+<text x="466" y="547" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >1</text>
+<rect x="504" y="529" width="84" height="24" rx="12" fill="#c2410c" stroke="#c2410c" stroke-width="1.5" />
+<text x="546" y="546" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" >First class</text>
+<text x="608" y="547" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Cleo (Sage)</text>
+<text x="738" y="547" font-size="15.5" fill="#5a6478" font-weight="400" text-anchor="start" >nothing</text>
+<text x="872" y="547" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >1</text>
+<text x="1042" y="547" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="start" >The request itself</text>
+<text x="466" y="581" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >2</text>
+<rect x="504" y="563" width="84" height="24" rx="12" fill="#c2410c" stroke="#c2410c" stroke-width="1.5" />
+<text x="546" y="580" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" >First class</text>
+<text x="608" y="581" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Cleo (Sage)</text>
+<text x="738" y="581" font-size="15.5" fill="#5a6478" font-weight="400" text-anchor="start" >nothing</text>
+<text x="872" y="581" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >320</text>
+<text x="1042" y="581" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Chapter 81</text>
+<rect x="442" y="592" width="846" height="34" fill="#fff"/>
+<text x="466" y="615" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >3</text>
+<rect x="504" y="597" width="84" height="24" rx="12" fill="#e0a21a" stroke="#e0a21a" stroke-width="1.5" />
+<text x="546" y="614" font-size="14" fill="#1c2333" font-weight="600" text-anchor="middle" >Priority</text>
+<text x="608" y="615" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Ana (Scholar)</text>
+<text x="738" y="615" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="start" >2 jobs</text>
+<text x="872" y="615" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >1</text>
+<text x="1042" y="615" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="start" >The request itself</text>
+<text x="466" y="649" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >4</text>
+<rect x="504" y="631" width="84" height="24" rx="12" fill="#e0a21a" stroke="#e0a21a" stroke-width="1.5" />
+<text x="546" y="648" font-size="14" fill="#1c2333" font-weight="600" text-anchor="middle" >Priority</text>
+<text x="608" y="649" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Ana (Scholar)</text>
+<text x="738" y="649" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="start" >2 jobs</text>
+<text x="872" y="649" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >64</text>
+<text x="1042" y="649" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Chapter 37</text>
+<rect x="442" y="660" width="846" height="34" fill="#fff"/>
+<text x="466" y="683" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >5</text>
+<rect x="504" y="665" width="84" height="24" rx="12" fill="#dfe3ea" stroke="#dfe3ea" stroke-width="1.5" />
+<text x="546" y="682" font-size="14" fill="#1c2333" font-weight="600" text-anchor="middle" >Standard</text>
+<text x="608" y="683" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Fay (Reader)</text>
+<text x="738" y="683" font-size="15.5" fill="#5a6478" font-weight="400" text-anchor="start" >nothing</text>
+<text x="872" y="683" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >12</text>
+<text x="1042" y="683" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Chapter 4</text>
+<text x="466" y="717" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >6</text>
+<rect x="504" y="699" width="84" height="24" rx="12" fill="#dfe3ea" stroke="#dfe3ea" stroke-width="1.5" />
+<text x="546" y="716" font-size="14" fill="#1c2333" font-weight="600" text-anchor="middle" >Standard</text>
+<text x="608" y="717" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Gil (Reader)</text>
+<text x="738" y="717" font-size="15.5" fill="#5a6478" font-weight="400" text-anchor="start" >nothing</text>
+<text x="872" y="717" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >500</text>
+<text x="1042" y="717" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Chapter 120</text>
+<rect x="442" y="728" width="846" height="34" fill="#fff"/>
+<text x="466" y="751" font-size="16" fill="#1c2333" font-weight="700" text-anchor="middle" >7</text>
+<rect x="504" y="733" width="84" height="24" rx="12" fill="#dfe3ea" stroke="#dfe3ea" stroke-width="1.5" />
+<text x="546" y="750" font-size="14" fill="#1c2333" font-weight="600" text-anchor="middle" >Standard</text>
+<text x="608" y="751" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Ben (Reader)</text>
+<text x="738" y="751" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="start" >1 job</text>
+<text x="872" y="751" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >8</text>
+<text x="1042" y="751" font-size="15.5" fill="#1c2333" font-weight="400" text-anchor="start" >Chapter 93</text>
+<text x="442" y="789" font-size="15" fill="#5a6478" font-weight="400" text-anchor="start" >A new request has one step until it starts, so it goes first. A search is a request as any other.</text>
+<path d="M 491 818 L 491 884" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<text x="505" y="857" font-size="15" fill="#1c2333" font-weight="600" text-anchor="start" >a free runner takes the first one and marks it running</text>
+<path d="M 1156 818 L 1156 884" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<text x="1170" y="857" font-size="15" fill="#1c2333" font-weight="600" text-anchor="start" >e-books only</text>
+<!-- 3. Runners, 5 by default -->
+<circle cx="101" cy="851" r="13" fill="#1c2333"/>
+<text x="101" y="856" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >3</text>
+<text x="124" y="857" font-size="19" fill="#1c2333" font-weight="600" text-anchor="start" >Runners, 5 by default</text>
+<rect x="88" y="892" width="142" height="46" rx="8" fill="#ffffff" stroke="#1c2333" stroke-width="1.5" />
+<text x="159" y="921" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="middle" >Runner 1</text>
+<rect x="254" y="892" width="142" height="46" rx="8" fill="#ffffff" stroke="#1c2333" stroke-width="1.5" />
+<text x="325" y="921" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="middle" >Runner 2</text>
+<rect x="420" y="892" width="142" height="46" rx="8" fill="#ffffff" stroke="#1c2333" stroke-width="1.5" />
+<text x="491" y="921" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="middle" >Runner 3</text>
+<rect x="586" y="892" width="142" height="46" rx="8" fill="#ffffff" stroke="#1c2333" stroke-width="1.5" />
+<text x="657" y="921" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="middle" >Runner 4</text>
+<rect x="752" y="892" width="142" height="46" rx="8" fill="#ffffff" stroke="#1c2333" stroke-width="1.5" />
+<text x="823" y="921" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="middle" >Runner 5</text>
+<rect x="1000" y="892" width="312" height="46" rx="8" fill="#ffffff" stroke="#1c2333" stroke-width="1.5" />
+<text x="1156" y="921" font-size="15.5" fill="#1c2333" font-weight="600" text-anchor="middle" >E-book runner, one at a time</text>
+<path d="M 491 938 L 491 966 M 1156 938 L 1156 966" fill="none" stroke="#1c2333" stroke-width="2"  />
+<path d="M 491 966 L 1350 966 L 1350 586 L 1322 586" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<text x="1372" y="776" font-size="15" fill="#1c2333" font-weight="600" text-anchor="middle" transform="rotate(-90 1372 776)">new steps and interrupted jobs</text>
+<text x="88" y="1004" font-size="15" fill="#5a6478" font-weight="400" text-anchor="start" >A lower tier gets the runners that no higher one has a job for. Free runners look again when a job is added or ends, or after 10 seconds.</text>
+<text x="88" y="1028" font-size="15" fill="#1c2333" font-weight="600" text-anchor="start" >The second picture shows what happens to a running job.</text>
+</g>
+</svg>
+</body>
+</html>

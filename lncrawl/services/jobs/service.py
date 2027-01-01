@@ -3,6 +3,7 @@ from __future__ import annotations
 import builtins
 from typing import Any
 
+from sqlalchemy.orm import aliased
 import sqlmodel as sq
 
 from ...context import ctx
@@ -21,7 +22,6 @@ from ...utils.time_utils import current_timestamp
 from .create import JobCreator
 from .overview import JobOverview
 from .queries import failed_lately, matching, select_ancestors, select_descendants
-from .queue import JobQueue
 
 # How long after a job for one chapter ended the reader gets that job rather than a new one.
 _RETRY_AFTER = 5 * 60 * 1000
@@ -51,7 +51,7 @@ _OUTCOME_KEYS = frozenset(
 )
 
 
-class JobService(JobCreator, JobQueue, JobOverview):
+class JobService(JobCreator, JobOverview):
     # -------------------------------------------------------------------------
     #                               GET Jobs
     # -------------------------------------------------------------------------
@@ -108,9 +108,13 @@ class JobService(JobCreator, JobQueue, JobOverview):
             raise ServerErrors.forbidden
         return user_id
 
-    def get_children_ids(self, parent_job_id: str) -> builtins.list[str]:
+    def find_under(self, job_id: str, among: builtins.list[str]) -> builtins.list[str]:
+        """Those of the jobs in *among* that are the job itself or under it."""
         with ctx.db.session() as sess:
-            stmt = sq.select(Job.id).where(Job.parent_job_id == parent_job_id)
+            stmt = sq.select(Job.id).where(
+                sq.col(Job.id).in_(among),
+                sq.col(Job.id).in_(select_descendants(job_id, inclusive=True)),
+            )
             return list(sess.exec(stmt).all())
 
     def get_children(self, parent_job_id: str) -> builtins.list[Job]:
@@ -154,14 +158,15 @@ class JobService(JobCreator, JobQueue, JobOverview):
         with ctx.db.session() as sess:
             return list(sess.exec(select_ancestors(job_id, inclusive=True)).all())
 
-    def get_root(self, job_id: str) -> Job | None:
-        """The request that the job is a step of, or None when it is a request itself."""
+    def get_request_and_user(self, job_id: str) -> tuple[Job, User] | None:
+        """The request that a job belongs to, or the job itself, and the user who made it."""
+        _Job = aliased(Job)
         with ctx.db.session() as sess:
             return sess.exec(
-                sq.select(Job).where(
-                    sq.col(Job.parent_job_id).is_(None),
-                    sq.col(Job.id).in_(select_ancestors(job_id)),
-                )
+                sq.select(Job, User)
+                .join(User, sq.col(User.id) == Job.user_id)
+                .join(_Job, sq.col(_Job.request_id) == Job.id)
+                .where(_Job.id == job_id)
             ).first()
 
     def _oldest_ids(self, **wanted: Any) -> builtins.list[str]:
@@ -254,16 +259,15 @@ class JobService(JobCreator, JobQueue, JobOverview):
         as failed anywhere: nothing went wrong with it. A job that ended already stays as it is.
         """
         with ctx.db.session() as sess:
-            pending = self._count_pending(sess, job_id)
-            if pending is None:
+            job = self._lock_open(sess, job_id)
+            if not job:
                 return
-            self._update_up(sess, job_id, done=pending)
+            self._update_up(sess, job_id, done=job.total - job.done)
             self._cancel_down(sess, job_id, inclusive=True)
             self._update(sess, job_id, error=f"Canceled by {who}")
             sess.commit()
-            job = sess.get_one(Job, job_id)
 
-        ctx.job_notifier.notify(ctx.users.get(job.user_id), job)
+        ctx.job_notifier.notify(job_id)
 
     def cancel_many(
         self,
@@ -284,28 +288,6 @@ class JobService(JobCreator, JobQueue, JobOverview):
             self.cancel(job_id)
             ctx.scheduler.stop_job(job_id)
         return len(job_ids)
-
-    def cancel_if_dangling(self, job: Job) -> bool:
-        """Cancel a step that is still open under a request that ended, with all others there."""
-        with ctx.db.session() as sess:
-            root = sess.exec(
-                sq.select(Job.id, Job.is_done).where(
-                    sq.col(Job.parent_job_id).is_(None),
-                    sq.col(Job.id).in_(select_ancestors(job.id)),
-                )
-            ).first()
-        root_id, is_done = root or (None, True)
-        if not is_done:
-            return False
-
-        self.cancel(job.id)
-        if root_id:
-            # Only what is under it: the root is settled, and keeps who canceled it
-            with ctx.db.session() as sess:
-                self._lock(sess, root_id)
-                self._cancel_down(sess, root_id)
-                sess.commit()
-        return True
 
     # -------------------------------------------------------------------------
     #                           Retry and reorder

@@ -13,11 +13,8 @@ class ImageHandler(BaseHandler):
         if not image_id:
             raise HandlerException("No image id")
 
-        if not self.job.is_running:
-            self._set_running()
-
         image = ctx.crawler.fetch_image(
-            self.user.id,
+            self.job.user_id,
             image_id,
             self.signal,
             refresh=(not self.job.parent_job_id),

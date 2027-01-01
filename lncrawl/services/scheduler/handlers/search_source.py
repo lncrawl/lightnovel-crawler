@@ -4,7 +4,7 @@ from typing import Any
 
 from ....context import ctx
 from ....enums import JobType
-from ._base import AbortedException, BatchHandler, HandlerException
+from ._base import AbortedException, BaseHandler, HandlerException
 
 
 @lru_cache(maxsize=10_000)
@@ -13,7 +13,7 @@ def _likeness(title: str, query: str) -> float:
     return -SequenceMatcher(a=title, b=query).ratio()
 
 
-class SearchSourceHandler(BatchHandler):
+class SearchSourceHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.SEARCH_SOURCE
@@ -26,9 +26,6 @@ class SearchSourceHandler(BatchHandler):
         query = self.job.extra.get("query") or ""
         if not query or len(query) < 2:
             raise HandlerException("Search query must be at least 2 characters long")
-
-        if not self.job.is_running:
-            self._set_running()
 
         results = self._get_search_results(query, domain)
         if not results:
@@ -56,7 +53,7 @@ class SearchSourceHandler(BatchHandler):
 
         # get search results
         found = ctx.crawler.search_novel(
-            user_id=self.user.id,
+            user_id=self.job.user_id,
             query=query,
             domain=domain,
             signal=self.signal,
@@ -80,13 +77,13 @@ class SearchSourceHandler(BatchHandler):
         if self.signal.is_set():
             raise AbortedException()
 
-        # aggregate search results in the root job (atomic read-modify-write)
+        # aggregate search results in the request (atomic read-modify-write)
         self._aggregate_results(query, results)
         return results
 
     def _aggregate_results(self, query: str, results: list[dict[str, Any]]) -> None:
-        root = ctx.jobs.get_root(self.job.id)
-        if not root or root.id == self.job.id:
+        request_id = self.job.request_id
+        if not request_id or request_id == self.job.id:
             return
 
         def inject_new_results(extra: dict):
@@ -99,4 +96,4 @@ class SearchSourceHandler(BatchHandler):
 
             extra["search_results"] = combined
 
-        ctx.jobs.update_extra(root.id, inject_new_results)
+        ctx.jobs.update_extra(request_id, inject_new_results)

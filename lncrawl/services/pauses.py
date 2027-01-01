@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import logging
+import math
 from threading import Lock
 import time
 
@@ -52,6 +53,11 @@ class SourcePauses:
         with self._lock:
             pause = self._pauses.get(domain or "")
             return max(0.0, pause.until - time.monotonic()) if pause else 0.0
+
+    def reason(self, domain: str) -> str:
+        """What a job of *domain* fails with that does not wait for the end of the pause."""
+        minutes = max(1, math.ceil(self.left(domain) / 60))
+        return f"{domain} gives no more pages for now. Try again in {minutes} min."
 
     def worth_waiting(self) -> set[str]:
         """The paused sources whose jobs stay in the queue.

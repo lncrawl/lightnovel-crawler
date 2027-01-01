@@ -37,12 +37,18 @@ make install       # setup + uv sync --all-extras --all-groups
 make start         # run the server (make dev = with auto-reload)
 make lint          # pyright lncrawl + ruff format --check + ruff check — run before finishing
 make lint-fix      # ruff check --fix + ruff format
+make test          # pytest — run after a change to the jobs or the scheduler
 ```
 
 Run without make: `uv run python -m lncrawl [args]`.
 
-**No automated test suite** — `test.py` is a scratchpad. Validate with lint, then exercise the
-real thing, e.g.:
+**The tests cover only the job queue**: who waits for whom, the limits of the tiers, and how requests
+end. [tests/](tests/) runs the real scheduler and handlers on a data folder and a database of its own,
+and replaces what reads a site or makes an e-book. `Runners` in `tests/helpers.py` stands in for the
+threads, and counts time in jobs that ended, so a test never waits and never depends on the speed of a
+machine. Set `TEST_DATABASE_URL` to a PostgreSQL server to run them there, as CI does. A rule that the
+README or the changelog promises gets a test. For everything else `test.py` is a scratchpad. Validate
+with lint, then exercise the real thing, e.g.:
 
 ```bash
 uv run python -m lncrawl crawl "https://site.com/novel/url" --first 3 -f epub
@@ -145,11 +151,15 @@ each other the same way).
 worker threads: general job runners, a dedicated artifact-only worker, and a stale-job reset
 loop. Old records are deleted only when an administrator starts the cleanup on the Storage page
 (`services/scrubber.py`). `JobRunner._claim_next()` does find-and-claim under a
-module-level `EventLock` (fairness: free users take turns, of the same priority the oldest job
-goes first, and a source domain never runs more than its `max_jobs()`);
+module-level `EventLock` (the request with the highest priority, then of a user with nothing
+running, then with the fewest steps left, and of that its oldest step. One of three or more runners
+leaves the priority out, so that every tier goes on. A source domain never runs more than its
+`max_jobs()`, and a user not more requests than `ctx.tier.max_running_jobs`);
 `run_job()` executes outside the lock, dispatching to the first matching handler in
 `_HANDLER_REGISTRY`. Cancellation is **cooperative** — a per-claim `Event` that handlers
 poll; nothing kills threads. Job status is polled via REST; there is no WebSocket.
+[docs/job-queue.md](docs/job-queue.md) shows all of this in two pictures. Change `job-queue.html` and
+`running-job.html` in `res/diagrams/` with the rules or the limits, and take the pictures again.
 Full contracts and the add-a-job-type recipe: **`add-job-type` skill**.
 
 ### Source crawlers

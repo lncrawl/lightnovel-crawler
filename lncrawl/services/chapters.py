@@ -13,7 +13,7 @@ import sqlmodel as sq
 
 from ..context import ctx
 from ..core import PageSoup
-from ..dao import Chapter, Job, LanguageCode, User, Volume
+from ..dao import Chapter, Job, JobStatus, LanguageCode, User, Volume
 from ..dao.chapter import ChapterTranslation
 from ..exceptions import ServerErrors
 from ..server.models import Paginated, ReadChapterResponse
@@ -327,7 +327,7 @@ class ChapterService:
                     translate_job = ctx.jobs.translate_chapter(
                         user, chapter_id, language, depends_on=fetch_job_id
                     )
-                if not job or job.is_done:
+                if not job or job.status == JobStatus.SUCCESS:
                     job = translate_job
 
         word_count: int | None = None

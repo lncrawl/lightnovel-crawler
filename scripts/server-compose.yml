@@ -37,7 +37,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "3.0"
+          cpus: "3.5"
           memory: "2G"
 
   calibre-api:

@@ -1,9 +1,9 @@
 from ....context import ctx
 from ....enums import JobType
-from ._base import AbortedException, BatchHandler, HandlerException
+from ._base import AbortedException, BaseHandler, HandlerException
 
 
-class FetchMissingHandler(BatchHandler):
+class FetchMissingHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.FETCH_MISSING
@@ -13,11 +13,7 @@ class FetchMissingHandler(BatchHandler):
         if not novel_id:
             raise HandlerException("No novel id")
 
-        added_types = {}
-        if self.job.is_running:
-            added_types = {job.type: job.id for job in self.children}
-        else:
-            self._set_running()
+        added_types = {job.type: job.id for job in self.children}
 
         if self.signal.is_set():
             raise AbortedException()

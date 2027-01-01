@@ -1,9 +1,9 @@
 from ....context import ctx
 from ....enums import JobType, OutputFormat
-from ._base import AbortedException, BatchHandler, HandlerException
+from ._base import AbortedException, BaseHandler, HandlerException
 
 
-class NovelHandler(BatchHandler):
+class NovelHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.NOVEL or job.type == JobType.FULL_NOVEL
@@ -13,14 +13,10 @@ class NovelHandler(BatchHandler):
         if not url:
             raise HandlerException("No novel url")
 
-        added_types = {}
-        if self.job.is_running:
-            added_types = {job.type: job.id for job in self.children}
-        else:
-            self._set_running()
+        added_types = {job.type: job.id for job in self.children}
 
         novel = ctx.crawler.fetch_novel(
-            user_id=self.user.id,
+            user_id=self.job.user_id,
             url=url,
             signal=self.signal,
         )

@@ -5,7 +5,6 @@ import time
 
 from ...context import ctx
 from ...dao import Job
-from ...exceptions import AbortedException
 from ...utils.event_lock import EventLock
 from ...utils.time_utils import current_timestamp
 from .handlers import run_job
@@ -27,6 +26,13 @@ _queue: dict[str, _Claim] = {}
 # Until when there is nothing to run, for artifacts and for the rest. One runner found that
 # out, and the others need not ask the database again.
 _idle_until: dict[bool, float] = {}
+
+# How long that holds, in seconds, unless a job is added or let go here. So it is only for the
+# end of a pause, and for the jobs of another process.
+_IDLE_TIME = 10
+
+# Jobs that ended while the database was down, so that it still has them as running.
+_unsaved: set[str] = set()
 
 # Set while no runner may take a job. What a runner holds already runs to its end.
 _paused = Event()
@@ -53,8 +59,6 @@ class JobRunner:
             job, job_signal = claimed
             try:
                 run_job(job, job_signal)
-            except AbortedException:
-                logger.debug(f"Deleted while it ran: [b]{job.id}[/b]")
             except Exception:
                 # handlers normally mark their own failures; this is a safety
                 # net for errors escaping run_job
@@ -71,39 +75,30 @@ class JobRunner:
     @staticmethod
     def _claim_next(signal: Event, artifact: bool) -> tuple[Job, Event] | None:
         with _lock.using(signal):
-            while not signal.is_set():
-                if _paused.is_set():
-                    return None
-                if time.monotonic() < _idle_until.get(artifact, 0):
-                    return None
+            if _paused.is_set() or time.monotonic() < _idle_until.get(artifact, 0):
+                return None
+            if _unsaved:
+                ctx.jobs.put_back(_unsaved)
+                _unsaved.clear()
 
-                # The domain cap stays hard at the source's derived concurrency:
-                # one more same-domain job would only block on that source's
-                # shared request limiter, wasting a worker.
-                job = ctx.jobs._pending(
-                    artifact,
-                    held_ids=_queue.keys(),
-                    busy_users={c.user_id for c in _queue.values()},
-                    busy_domains=JobRunner._saturated_domains(),
-                    paused_domains=ctx.pauses.worth_waiting(),
-                )
-                if not job:
-                    _idle_until[artifact] = time.monotonic() + ctx.config.scheduler.runner_cooldown
-                    return None
+            # The domain cap stays hard at the source's derived concurrency:
+            # one more same-domain job would only block on that source's
+            # shared request limiter, wasting a worker.
+            job = ctx.jobs.claim(
+                artifact,
+                busy_users={c.user_id for c in _queue.values()},
+                blocked_domains=JobRunner._saturated_domains() | ctx.pauses.worth_waiting(),
+            )
+            if not job:
+                _idle_until[artifact] = time.monotonic() + _IDLE_TIME
+                return None
 
-                # if it is an internal job, cancel it if it is part of a finished job
-                if job.parent_job_id and ctx.jobs.cancel_if_dangling(job):
-                    logger.debug(f"Dangling job [b]{job.id}[/b] | {job.job_title}")
-                    continue  # dangling job is cancelled; try the next one
-
-                # add the job to queue
-                job_signal = Event()
-                _queue[job.id] = _Claim(job_signal, job.user_id, job.domain, current_timestamp())
-                return job, job_signal
-        return None
+            job_signal = Event()
+            _queue[job.id] = _Claim(job_signal, job.user_id, job.domain, current_timestamp())
+            return job, job_signal
 
     @staticmethod
-    def _saturated_domains() -> set:
+    def _saturated_domains() -> set[str]:
         """Domains already running as many jobs as their source allows.
         Caller must hold _lock."""
         counts: dict[str, int] = {}
@@ -129,6 +124,7 @@ class JobRunner:
                 sess.commit()
         except Exception:
             logger.error(f"Failed to mark job {job_id} as failed", exc_info=True)
+            _unsaved.add(job_id)
 
     @staticmethod
     def pause(paused: bool) -> None:
@@ -151,15 +147,23 @@ class JobRunner:
             return len(_queue)
 
     @staticmethod
-    def cancel(job_id: str, cancel_children: bool = True):
-        # release from queue and set the signal
+    def wake() -> None:
+        """Look for a job again, as there may be one now."""
         with _lock:
-            _release(job_id)
+            _idle_until.clear()
 
-        # recursively cancel all children as well
-        if cancel_children:
-            for child_id in ctx.jobs.get_children_ids(job_id):
-                JobRunner.cancel(child_id)
+    @staticmethod
+    def cancel(job_id: str) -> None:
+        """Stop the workers that hold the job or one under it."""
+        with _lock:
+            _idle_until.clear()  # what waited for it may be free now
+            held = list(_queue)
+        if not held:
+            return
+        stopped = {job_id, *ctx.jobs.find_under(job_id, held)}
+        with _lock:
+            for id in stopped:
+                _release(id)
 
     @staticmethod
     def cancel_all():
@@ -181,3 +185,10 @@ class JobRunner:
         for job_id in stale:
             logger.warning(f"Resetting stale job [b]{job_id}[/b]")
             JobRunner.cancel(job_id)
+
+    @staticmethod
+    def recover() -> None:
+        """Take up the jobs that a restart interrupted."""
+        with _lock:
+            ctx.jobs.recover(_queue)
+            _idle_until.clear()

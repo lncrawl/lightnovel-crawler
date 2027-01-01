@@ -77,9 +77,13 @@ class JobStatus(IntEnum):
 
 
 class JobPriority(IntEnum):
+    """One for each `UserTier`. The queue sorts by the number, so a higher one goes first."""
+
     LOW = 0
     NORMAL = 1
     HIGH = 2
+    VERY_HIGH = 3
+    HIGHEST = 4
 
 
 class OutputFormat(str, Enum):

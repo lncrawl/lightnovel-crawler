@@ -144,13 +144,16 @@ that time, and for the servers.
 A sponsorship on GitHub also gives you a rank on the public server for as long as it lasts. Connect your GitHub account
 on the **Account** page there.
 
-| Rank          | A month | On the public server                                                              |
-| ------------- | ------: | --------------------------------------------------------------------------------- |
-| Reader        |    free | EPUB files, 10 requests at a time                                                 |
-| **Bookworm**  |      $5 | Kindle and Kobo files, translation of whole novels, 100 requests at a time        |
-| **Collector** |     $10 | All 18 formats, chapters that download when you open them, 250 requests at a time |
-| **Scholar**   |     $20 | Your requests go first, 1,000 at a time, and your name is listed here             |
-| **Sage**      |    $100 | No limits, and your name or logo is listed here with a link                       |
+| Rank          | A month | Requests |  Running | Also on the public server                                            |
+| ------------- | ------: | -------: | -------: | -------------------------------------------------------------------- |
+| Reader        |    free |        3 |        1 | EPUB files                                                           |
+| **Bookworm**  |      $5 |       10 |        2 | Kindle and Kobo files, translation of whole novels                   |
+| **Collector** |     $10 |       25 |        3 | All 18 formats, chapters that download when you open them            |
+| **Scholar**   |     $20 |      100 |        5 | High priority requests, 2,500 libraries with up to 5,000 novels each |
+| **Sage**      |    $100 | no limit | no limit | First in line, no limit on anything                                  |
+
+**Requests** is how many you can have open at a time, and **Running** how many of them run side by side while the others
+wait. A chapter that you open to read does not count. Requests of a higher rank go first.
 
 No money to spare? These help just as much:
 

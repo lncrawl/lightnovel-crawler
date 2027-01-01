@@ -1,12 +1,14 @@
 from ....context import ctx
 from ....dao import Job
 from ....enums import JobType
+from ....exceptions import ServerErrors
 from ._base import ItemBatchHandler
 
 
 class NovelTranslationBatchHandler(ItemBatchHandler):
     batch_key = "novel_ids"
     child_key = "novel_id"
+    gone = ServerErrors.no_such_novel
 
     @staticmethod
     def can_activate(job) -> bool:

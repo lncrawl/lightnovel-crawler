@@ -1,9 +1,9 @@
 from ....context import ctx
 from ....enums import JobType, OutputFormat
-from ._base import AbortedException, BatchHandler, HandlerException
+from ._base import AbortedException, BaseHandler, HandlerException
 
 
-class NovelTranslationHandler(BatchHandler):
+class NovelTranslationHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.NOVEL_TRANSLATION or job.type == JobType.FULL_NOVEL_TRANSLATION
@@ -17,11 +17,7 @@ class NovelTranslationHandler(BatchHandler):
         if not language:
             raise HandlerException("No target language")
 
-        added_types = {}
-        if self.job.is_running:
-            added_types = {job.type: job.id for job in self.children}
-        else:
-            self._set_running()
+        added_types = {job.type: job.id for job in self.children}
 
         novel = ctx.novels.get(novel_id)
         ctx.translator.translate_novel(novel, language, self.signal)

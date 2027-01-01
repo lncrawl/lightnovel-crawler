@@ -3,12 +3,14 @@ from collections.abc import Iterable
 from ....context import ctx
 from ....dao import Job
 from ....enums import JobType, OutputFormat
+from ....exceptions import ServerErrors
 from ._base import ItemBatchHandler
 
 
 class ArtifactBatchHandler(ItemBatchHandler):
     batch_key = "formats"
     child_key = "format"
+    gone = ServerErrors.no_such_novel
 
     @staticmethod
     def can_activate(job) -> bool:

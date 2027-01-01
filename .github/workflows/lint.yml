@@ -14,6 +14,7 @@ on:
       - dev
     paths:
       - "lncrawl/**"
+      - "tests/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/lint.yml"
@@ -22,6 +23,7 @@ on:
       - dev
     paths:
       - "lncrawl/**"
+      - "tests/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/lint.yml"
@@ -40,6 +42,18 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     name: Python ${{ matrix.python-version }}
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
@@ -59,6 +73,14 @@ jobs:
           uv run ruff format --diff --check
           uv run ruff check
           git diff --name-only -- "*.py" | xargs -r pyright
+
+      - name: 🧪 Test on SQLite
+        run: uv run pytest
+
+      - name: 🧪 Test on PostgreSQL
+        run: uv run pytest
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
 
       - name: 🏗️ Build Wheel
         run: uv run python -m build --wheel --no-isolation

@@ -21,9 +21,6 @@ class ChapterTranslationHandler(BaseHandler):
         if not chapter.is_available:
             raise HandlerException("No chapter content")
 
-        if not self.job.is_running:
-            self._set_running()
-
         ctx.translator.translate_chapter(
             chapter=chapter,
             target=language,

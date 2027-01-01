@@ -46,6 +46,7 @@ make dev              # run the server and reload it on changes
 make app              # open the desktop app
 make lint             # check types and style
 make lint-fix         # fix style problems
+make test             # run the tests of the job queue
 
 # version, written to lncrawl/VERSION
 make patch            # or: make minor, make major
@@ -140,7 +141,7 @@ start, or when an admin presses **Update**:
 ## Opening a PR
 
 - **One logical change per PR.** If you are fixing a bug and adding a source, open two PRs.
-- Run `make lint` and fix all errors before pushing.
+- Run `make lint` and `make test`, and fix all errors before pushing.
 - For source PRs: include a novel URL you tested against in the PR description.
 - For bug fixes: describe what was wrong and how you verified the fix.
 

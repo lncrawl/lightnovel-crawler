@@ -1,9 +1,9 @@
 from ....context import ctx
 from ....enums import JobType, OutputFormat
-from ._base import AbortedException, BatchHandler, HandlerException
+from ._base import AbortedException, BaseHandler, HandlerException
 
 
-class FetchLatestHandler(BatchHandler):
+class FetchLatestHandler(BaseHandler):
     @staticmethod
     def can_activate(job) -> bool:
         return job.type == JobType.FETCH_LATEST
@@ -14,11 +14,7 @@ class FetchLatestHandler(BatchHandler):
         if not novel_id:
             raise HandlerException("No novel id")
 
-        added_types = {}
-        if self.job.is_running:
-            added_types = {job.type: job.id for job in self.children}
-        else:
-            self._set_running()
+        added_types = {job.type: job.id for job in self.children}
 
         # Step 1: Refresh metadata to pick up any new chapters
         if JobType.NOVEL not in added_types:

@@ -68,23 +68,20 @@ def _old_steps() -> list[Any]:
 
 def _stuck_requests() -> list[Any]:
     since = current_timestamp() - 16 * _hour
-    # The jobs that started or finished since then, and every job above them
-    active = (
-        sq.select(Job.id, Job.parent_job_id)
-        .where(sq.or_(sq.col(Job.started_at) >= since, sq.col(Job.finished_at) >= since))
-        .cte("active", recursive=True)
-    )
-    above = aliased(Job)
-    active = active.union(
-        sq.select(above.id, above.parent_job_id).join(
-            active, sq.col(above.id) == active.c.parent_job_id
-        )
+    job = aliased(Job)
+    going_on = sq.select(job.request_id).where(
+        sq.col(job.request_id).is_not(None),
+        sq.or_(
+            sq.col(job.started_at) >= since,
+            sq.col(job.finished_at) >= since,
+            sq.col(job.status) == JobStatus.PENDING,  # it only waits for its turn
+        ),
     )
     return [
         sq.col(Job.parent_job_id).is_(None),
         sq.col(Job.status) == JobStatus.RUNNING,
         sq.col(Job.updated_at) < since,
-        sq.col(Job.id).not_in(sq.select(active.c.id)),
+        sq.col(Job.id).not_in(going_on),
     ]
 
 

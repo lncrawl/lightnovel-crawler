@@ -1,5 +1,7 @@
 from collections.abc import Callable
+from typing import Any
 
+from sqlalchemy.orm import aliased
 import sqlmodel as sq
 from sqlmodel import Session
 
@@ -30,29 +32,33 @@ class JobProgress:
         self._update(sess, job_id, error=Job.error)
 
     def _lock_parents(self, sess: Session, job_id: str) -> None:
-        """Lock the topmost parent, or the job if it has none, before changing counts under it.
+        """Lock the request that the job belongs to, before changing counts under it.
 
         A finished step updates the jobs above it, and a cancel the jobs below. Without one lock
         that both take first, each could hold a row that the other waits for.
         """
+        job = aliased(Job)
         sess.exec(
             sq.update(Job)
             .where(
-                sq.col(Job.parent_job_id).is_(None),
-                sq.col(Job.id).in_(select_ancestors(job_id, inclusive=True)),
+                sq.col(Job.id).in_(
+                    sq.select(job.request_id).where(job.id == job_id),
+                ),
             )
             .values(error=Job.error)
         )
 
-    def _count_pending(self, sess: Session, job_id: str) -> int | None:
-        """How much of the job is not counted yet, or None when it is settled or deleted.
-
-        A job that was canceled or closed by a failed parent can still be in a worker's hands.
-        What it reports when it ends has been counted, so it must not be counted again.
-        """
+    def _lock_open(self, sess: Session, job_id: str) -> Any:
+        """Lock a job and its parents, and read it. None when it is settled or deleted."""
         self._lock_parents(sess, job_id)  # so that two that end the job do not both see it open
         return sess.exec(
-            sq.select(Job.total - Job.done).where(
+            sq.select(  # type: ignore[call-overload]
+                Job.total,
+                Job.done,
+                Job.priority,
+                Job.request_id,
+                Job.extra,
+            ).where(
                 Job.id == job_id,
                 sq.col(Job.is_done).is_(False),
             )
@@ -67,14 +73,18 @@ class JobProgress:
         total: int = 0,
         failed: int = 0,
         inclusive: bool = False,
+        only_open: bool = False,
     ) -> None:
-        """Add to the counts of every open job above this one, and end those that are complete."""
+        """Add to the counts of every open job above this one, and end those that are complete.
+
+        With *only_open* nothing is counted when this one is settled already.
+        """
         now = current_timestamp()
         is_done = Job.done + done == Job.total + total
         sess.exec(
             sq.update(Job)
             .where(
-                sq.col(Job.id).in_(select_ancestors(job_id, inclusive)),
+                sq.col(Job.id).in_(select_ancestors(job_id, inclusive, only_open)),
                 sq.col(Job.is_done).is_(False),
             )
             .values(
@@ -89,11 +99,14 @@ class JobProgress:
         )
 
     def _cancel_down(self, sess: Session, job_id: str, inclusive: bool = False) -> None:
+        self._cancel_steps(sess, select_descendants(job_id, inclusive))
+
+    def _cancel_steps(self, sess: Session, job_ids: Any) -> None:
         now = current_timestamp()
         sess.exec(
             sq.update(Job)
             .where(
-                sq.col(Job.id).in_(select_descendants(job_id, inclusive)),
+                sq.col(Job.id).in_(job_ids),
                 sq.col(Job.is_done).is_(False),
             )
             .values(
@@ -105,31 +118,34 @@ class JobProgress:
             )
         )
 
-    def _start(self, sess: Session, job_id: str, now: int) -> bool:
-        """Mark the job running, unless it is settled or deleted already.
-
-        It can be canceled after a worker picked it up and before it gets here. The check is part
-        of the update, so a cancel cannot come between the two and be written over.
-        """
+    def _start(self, sess: Session, job_id: str) -> bool:
+        """Mark a job running, unless it was canceled, deleted or started since it was read."""
         result = sess.exec(
             sq.update(Job)
             .where(
                 sq.col(Job.id) == job_id,
-                sq.col(Job.is_done).is_(False),
+                sq.col(Job.status) == JobStatus.PENDING,
             )
-            .values(started_at=now, status=JobStatus.RUNNING)
+            .values(
+                status=JobStatus.RUNNING,
+                started_at=sq.func.coalesce(Job.started_at, current_timestamp()),
+            )
         )
         return result.rowcount > 0
 
-    def _increment_up(self, sess: Session, job_id: str) -> None:
-        """Count the own step of a job that has others under it."""
-        if self._count_pending(sess, job_id) is not None:
-            self._update_up(sess, job_id, done=1, inclusive=True)
+    def _count_step(self, sess: Session, job_id: str) -> None:
+        """Count the own step of a job. It ends with that, unless a job under it is still open.
 
-    def _success(self, sess: Session, job_id: str) -> None:
-        pending = self._count_pending(sess, job_id)
-        if pending is not None:
-            self._update_up(sess, job_id, done=pending, inclusive=True)
+        One that was canceled can still be in a worker's hands, and is not counted again.
+        """
+        self._lock_parents(sess, job_id)
+        self._update_up(
+            sess,
+            job_id,
+            done=1,
+            inclusive=True,
+            only_open=True,
+        )
 
     def _fail(
         self,
@@ -138,23 +154,24 @@ class JobProgress:
         reason: str,
         extra: dict | None = None,
     ) -> None:
-        pending = self._count_pending(sess, job_id)
-        if pending is None:
+        job = self._lock_open(sess, job_id)
+        if not job:
             return
         self._update_up(
             sess,
             job_id,
-            done=pending,
-            failed=pending,
+            done=job.total - job.done,
+            failed=job.total - job.done,
             inclusive=True,
         )
-        self._cancel_down(sess, job_id)
+        if job.total > 1:
+            self._cancel_down(sess, job_id)
         self._update(
             sess,
             job_id,
             error=reason,
             status=JobStatus.FAILED,
-            extra=self._get_extra(sess, job_id, extra),
+            extra={**job.extra, **(extra or {})},
         )
 
     def _get_extra(

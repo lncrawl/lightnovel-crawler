@@ -14,6 +14,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **A sponsor can always sign in with GitHub.** Without an account they get one, and can set a password for it with **Forgot password?**. An account with an unconfirmed email address is confirmed, and keeps its password.
+- **Requests use the database far less.** One for a thousand chapters is set up in a moment, and an app with nothing to do leaves the database alone.
+- **Every tier has a priority of its own**, from Standard for Reader over Swift, Express and Priority to First class for Sage. The higher it is, the finer the card of a request looks. Before, Collector had that of Bookworm, and Scholar that of Sage.
+- **The limits on requests are lower, and there is one for those that run.** Reader can have 3 open and 1 running, Bookworm 10 and 2, Collector 25 and 3, Scholar 100 and 5. The others wait as pending. Sage has no limit, and the app on your own computer has none either.
+- **Reader and Bookworm can have fewer libraries.** Reader can have 15 with 50 novels each, and Bookworm 100 with 250. Nothing is taken away from those who have more.
+- **Reaching a limit always opens the upgrade dialog.** Before, it opened only where a sponsorship gives a tier. On other servers it now says that an administrator can give one.
+- **A chapter that you open to read never waits for your other requests**, and is not refused because of them.
+- **A new request no longer waits for a long one of the same user or tier to end.** It starts when the next runner is free, and the one with the fewest chapters left goes on first. Before, a novel with hundreds of chapters held up everything after it.
+- **Finding the next job stays quick when hundreds of thousands wait.** The first start after the update can take a minute longer on such a server.
+- **A request that waits for a paused site shows as pending**, and not as running.
 
 ### Fixed
 
@@ -33,7 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Commands that start at the same time no longer crash on Windows**, and a settings file that cannot be written is named.
 - **The reading history survives an update that is interrupted.**
 - **A request always ends after one of its steps was canceled or deleted.** Before, it could go on forever. **Stuck requests** in the cleanup ends those.
-- **The cleanup leaves long requests alone.** It takes a request as stuck only when nothing in it started or ended for 16 hours, and deletes old steps only from requests that ended.
+- **The cleanup leaves long requests alone.** It takes a request as stuck only when nothing in it started or ended for 16 hours and no step of it is in the queue, and deletes old steps only from requests that ended.
 - **Canceling a finished request no longer changes how it ended**, and deleting a request keeps others that were repeated from its steps.
 - **A request for many chapters, volumes or novels goes on when one of them is gone.** Before, all of it failed.
 - **Soft Restart no longer makes the same e-book twice at the same time.**

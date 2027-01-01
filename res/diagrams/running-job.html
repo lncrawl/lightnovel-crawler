@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- The source of running-job.png. After a change, take a screenshot of it again, 1400 x 1212 at twice the scale:
+     chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1400,1212 --screenshot=running-job.png running-job.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What happens to a running job</title>
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1400" height="1212" viewBox="0 0 1400 1212">
+<defs><marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c2333"/></marker><pattern id="wait" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><rect width="2" height="9" fill="#bfe3ec"/></pattern></defs>
+<text x="88.0" y="54.0" font-size="30" fill="#1c2333" font-weight="700" text-anchor="start" >What happens to a running job</text>
+<!-- 1. A runner does the job's own part, and lets go of it -->
+<circle cx="101" cy="98" r="13" fill="#1c2333"/>
+<text x="101.0" y="103.0" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >1</text>
+<text x="124.0" y="104.0" font-size="19" fill="#1c2333" font-weight="600" text-anchor="start" >A runner does the job's own part, and lets go of it</text>
+<rect x="456.0" y="128.0" width="856.0" height="76.0" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="476.0" y="162.0" font-size="16.5" fill="#1c2333" font-weight="600" text-anchor="start" >It has no steps</text>
+<text x="476.0" y="184.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Such as one chapter</text>
+<rect x="762.0" y="152.0" width="104.0" height="28.0" rx="14" fill="#e2f3df" stroke="#7fbf78" stroke-width="1.5" />
+<text x="814.0" y="171.5" font-size="15" fill="#2a6a26" font-weight="600" text-anchor="middle" >Completed</text>
+<text x="888.0" y="161.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >The job above it counts it, and is completed</text>
+<text x="888.0" y="182.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >with its last step.</text>
+<rect x="456.0" y="216.0" width="856.0" height="148.0" rx="8" fill="#ffffff" stroke="#58b4cc" stroke-width="2.5" />
+<text x="476.0" y="250.0" font-size="16.5" fill="#1c2333" font-weight="600" text-anchor="start" >It has steps</text>
+<text x="476.0" y="272.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Such as a whole novel</text>
+<rect x="762.0" y="240.0" width="104.0" height="28.0" rx="14" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<text x="814.0" y="259.5" font-size="15" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<text x="888.0" y="249.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >It stays running, but no runner holds it. Its steps wait</text>
+<text x="888.0" y="270.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >in the queue, each with the priority of the request.</text>
+<rect x="476.0" y="304.0" width="138.0" height="28.0" rx="6" fill="#e2f3df" stroke="#7fbf78" stroke-width="1.5" />
+<text x="545.0" y="323.0" font-size="14" fill="#2a6a26" font-weight="600" text-anchor="middle" >Step 1: completed</text>
+<rect x="622.0" y="304.0" width="112.0" height="28.0" rx="6" fill="#fde6e2" stroke="#e59384" stroke-width="1.5" />
+<text x="678.0" y="323.0" font-size="14" fill="#a02617" font-weight="600" text-anchor="middle" >Step 2: failed</text>
+<rect x="742.0" y="304.0" width="128.0" height="28.0" rx="6" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<text x="806.0" y="323.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Step 3: running</text>
+<rect x="878.0" y="304.0" width="132.0" height="28.0" rx="6" fill="#fff3d6" stroke="#e0b04a" stroke-width="1.5" />
+<text x="944.0" y="323.0" font-size="14" fill="#7a5200" font-weight="600" text-anchor="middle" >Step 4: pending</text>
+<path d="M 1018 318 L 1048 318" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<text x="1058.0" y="323.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >after the last step</text>
+<rect x="1184.0" y="304.0" width="104.0" height="28.0" rx="14" fill="#e2f3df" stroke="#7fbf78" stroke-width="1.5" />
+<text x="1236.0" y="323.5" font-size="15" fill="#2a6a26" font-weight="600" text-anchor="middle" >Completed</text>
+<text x="476.0" y="352.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >A failed step is counted, and does not stop the others.</text>
+<rect x="456.0" y="376.0" width="856.0" height="76.0" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="476.0" y="410.0" font-size="16.5" fill="#1c2333" font-weight="600" text-anchor="start" >It is interrupted</text>
+<text x="476.0" y="432.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >By a restart, or its site asks for a pause</text>
+<rect x="762.0" y="400.0" width="104.0" height="28.0" rx="14" fill="#fff3d6" stroke="#e0b04a" stroke-width="1.5" />
+<text x="814.0" y="419.5" font-size="15" fill="#7a5200" font-weight="600" text-anchor="middle" >Pending</text>
+<text x="888.0" y="409.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >Back into the queue, where it keeps its place. In a pause,</text>
+<text x="888.0" y="430.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >a single chapter, a single novel or a search fails instead.</text>
+<rect x="456.0" y="464.0" width="856.0" height="76.0" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="476.0" y="498.0" font-size="16.5" fill="#1c2333" font-weight="600" text-anchor="start" >It goes wrong</text>
+<text x="476.0" y="520.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Such as a page that is gone</text>
+<rect x="762.0" y="488.0" width="104.0" height="28.0" rx="14" fill="#fde6e2" stroke="#e59384" stroke-width="1.5" />
+<text x="814.0" y="507.5" font-size="15" fill="#a02617" font-weight="600" text-anchor="middle" >Failed</text>
+<text x="888.0" y="497.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >Its open steps are canceled. The job above it counts</text>
+<text x="888.0" y="518.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >the failure and goes on with the others.</text>
+<rect x="456.0" y="552.0" width="856.0" height="76.0" rx="8" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="476.0" y="586.0" font-size="16.5" fill="#1c2333" font-weight="600" text-anchor="start" >Somebody cancels it</text>
+<text x="476.0" y="608.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Or the request that it is a step of</text>
+<rect x="762.0" y="576.0" width="104.0" height="28.0" rx="14" fill="#eceff4" stroke="#aab3c2" stroke-width="1.5" />
+<text x="814.0" y="595.5" font-size="15" fill="#4a5366" font-weight="600" text-anchor="middle" >Canceled</text>
+<text x="888.0" y="585.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >Its runner stops, and its open steps are</text>
+<text x="888.0" y="606.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >canceled as well.</text>
+<rect x="88.0" y="286.0" width="300.0" height="160.0" rx="8" fill="#ffffff" stroke="#58b4cc" stroke-width="2.5" />
+<rect x="108.0" y="302.0" width="104.0" height="28.0" rx="14" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<text x="160.0" y="321.5" font-size="15" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<text x="222.0" y="322.0" font-size="15" fill="#1c2333" font-weight="600" text-anchor="start" >held by a runner</text>
+<text x="108.0" y="360.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >The own part of a chapter is to get its</text>
+<text x="108.0" y="382.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >page. That of a whole novel is to read</text>
+<text x="108.0" y="404.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >its list of chapters and to add a step</text>
+<text x="108.0" y="426.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >for each part.</text>
+<rect x="88.0" y="138.0" width="104.0" height="28.0" rx="14" fill="#fff3d6" stroke="#e0b04a" stroke-width="1.5" />
+<text x="140.0" y="157.5" font-size="15" fill="#7a5200" font-weight="600" text-anchor="middle" >Pending</text>
+<text x="202.0" y="158.0" font-size="15" fill="#1c2333" font-weight="600" text-anchor="start" >waits in the queue</text>
+<path d="M 140 168 L 140 276.0" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<text x="154.0" y="228.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >a free runner takes it</text>
+<path d="M 388 378.0 L 420 378.0 M 420 166.0 L 420 590.0" fill="none" stroke="#1c2333" stroke-width="2"  />
+<path d="M 420 166.0 L 447 166.0" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<path d="M 420 290.0 L 447 290.0" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<path d="M 420 414.0 L 447 414.0" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<path d="M 420 502.0 L 447 502.0" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<path d="M 420 590.0 L 447 590.0" fill="none" stroke="#1c2333" stroke-width="2" marker-end="url(#ink)" />
+<!-- 2. When a request with a higher priority arrives -->
+<circle cx="101" cy="676" r="13" fill="#1c2333"/>
+<text x="101.0" y="681.0" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >2</text>
+<text x="124.0" y="682.0" font-size="19" fill="#1c2333" font-weight="600" text-anchor="start" >When a request with a higher priority arrives</text>
+<text x="88.0" y="712.0" font-size="15" fill="#1c2333" font-weight="400" text-anchor="start" >No runner stops halfway. It finishes the step that it holds, and then takes the one with the highest priority. So a lower</text>
+<text x="88.0" y="734.0" font-size="15" fill="#1c2333" font-weight="400" text-anchor="start" >request is put on hold step by step, and goes on as soon as a runner finds no step with a higher priority.</text>
+<rect x="88.0" y="756.0" width="596.0" height="366.0" rx="12" fill="#f4f6fa" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="108.0" y="788.0" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >Both novels on the same site, which allows 3 jobs at a time</text>
+<rect x="172.0" y="830.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="172.0" y="862.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="172.0" y="894.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="172.0" y="926.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="172.0" y="958.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<text x="108.0" y="912.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Runners</text>
+<rect x="173.4" y="832.0" width="12.5" height="22.0" rx="3" fill="#8791a5" stroke="#8791a5" stroke-width="1" />
+<rect x="189.6" y="832.0" width="37.0" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="191.0" y="864.0" width="34.2" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="191.0" y="896.0" width="41.0" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="228.9" y="832.0" width="35.6" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="230.3" y="864.0" width="32.9" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="238.4" y="896.0" width="39.7" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="266.9" y="832.0" width="50.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="268.3" y="864.0" width="47.7" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="281.8" y="896.0" width="47.7" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="319.7" y="832.0" width="13.9" height="22.0" rx="3" fill="#8f330b" stroke="#8f330b" stroke-width="1" />
+<rect x="325.2" y="864.0" width="35.6" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="337.3" y="832.0" width="43.8" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="341.4" y="896.0" width="37.0" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="364.5" y="864.0" width="35.6" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="382.1" y="832.0" width="34.2" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="384.8" y="896.0" width="37.0" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="403.8" y="864.0" width="50.5" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="421.4" y="832.0" width="49.1" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="428.1" y="896.0" width="49.1" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="459.4" y="864.0" width="47.7" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="474.3" y="832.0" width="35.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="481.1" y="896.0" width="38.3" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="512.2" y="832.0" width="45.1" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="513.6" y="864.0" width="46.4" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="523.0" y="896.0" width="50.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="559.6" y="832.0" width="50.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="563.7" y="864.0" width="34.2" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="575.9" y="896.0" width="45.1" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="601.6" y="864.0" width="46.4" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="613.9" y="832.0" width="42.4" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="626.1" y="896.0" width="35.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<text x="319.6" y="944.0" font-size="14" fill="#5a6478" font-weight="400" text-anchor="start" >Nothing to do for these two: the site is busy</text>
+<text x="108.0" y="1025.0" font-size="14.5" fill="#1c2333" font-weight="600" text-anchor="start" >Reader</text>
+<rect x="173.4" y="1006.0" width="490.6" height="28.0" rx="5" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<rect x="361.8" y="1006.0" width="112.5" height="28.0" rx="0" fill="url(#wait)" stroke="#58b4cc" stroke-width="1.5" />
+<text x="418.0" y="1025.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >its steps wait</text>
+<text x="240.5" y="1025.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<text x="569.1" y="1025.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<text x="108.0" y="1061.0" font-size="14.5" fill="#1c2333" font-weight="600" text-anchor="start" >Sage</text>
+<rect x="307.6" y="1042.0" width="203.2" height="28.0" rx="5" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<text x="409.2" y="1061.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<path d="M 307.6 820 L 307.6 1072" fill="none" stroke="#8f330b" stroke-width="2"  stroke-dasharray="5 4"/>
+<text x="307.6" y="814.0" font-size="14" fill="#8f330b" font-weight="600" text-anchor="middle" >the Sage's request arrives</text>
+<text x="108.0" y="1098.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >The Reader's request still shows as running, though nothing of it runs.</text>
+<rect x="716.0" y="756.0" width="596.0" height="366.0" rx="12" fill="#f4f6fa" stroke="#9aa3b5" stroke-width="1.5" />
+<text x="736.0" y="788.0" font-size="16" fill="#1c2333" font-weight="600" text-anchor="start" >The novels on different sites, which allow 3 jobs each</text>
+<rect x="800.0" y="830.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="800.0" y="862.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="800.0" y="894.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="800.0" y="926.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<rect x="800.0" y="958.0" width="492.0" height="26.0" rx="4" fill="#ffffff" stroke="#dfe4ec" stroke-width="1" />
+<text x="736.0" y="912.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >Runners</text>
+<rect x="801.3" y="832.0" width="12.6" height="22.0" rx="3" fill="#8791a5" stroke="#8791a5" stroke-width="1" />
+<rect x="819.0" y="832.0" width="34.2" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="819.0" y="864.0" width="36.9" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="820.3" y="896.0" width="39.7" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="856.9" y="832.0" width="34.2" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="859.6" y="864.0" width="32.9" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="862.4" y="896.0" width="41.0" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="894.9" y="832.0" width="51.8" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="896.2" y="864.0" width="49.1" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="905.7" y="896.0" width="49.1" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="938.3" y="928.0" width="12.5" height="22.0" rx="3" fill="#8f330b" stroke="#8f330b" stroke-width="1" />
+<rect x="949.1" y="832.0" width="36.9" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="950.4" y="864.0" width="43.8" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="953.1" y="928.0" width="42.4" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="955.9" y="896.0" width="38.3" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="958.6" y="960.0" width="35.6" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1003.3" y="832.0" width="35.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1006.0" y="864.0" width="51.8" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1007.3" y="896.0" width="49.2" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1007.3" y="928.0" width="49.2" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1008.7" y="960.0" width="49.1" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1043.9" y="832.0" width="35.6" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1062.9" y="864.0" width="38.3" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1064.3" y="896.0" width="45.1" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1065.6" y="928.0" width="46.4" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1068.4" y="960.0" width="49.1" height="22.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<rect x="1083.2" y="832.0" width="50.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1107.7" y="864.0" width="32.8" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1117.1" y="896.0" width="45.1" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1137.4" y="832.0" width="46.4" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1144.3" y="864.0" width="42.4" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<rect x="1166.0" y="896.0" width="35.5" height="22.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<text x="736.0" y="1025.0" font-size="14.5" fill="#1c2333" font-weight="600" text-anchor="start" >Reader</text>
+<rect x="801.3" y="1006.0" width="402.6" height="28.0" rx="5" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<text x="868.4" y="1025.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<text x="1069.7" y="1025.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running, fewer steps at a time</text>
+<text x="736.0" y="1061.0" font-size="14.5" fill="#1c2333" font-weight="600" text-anchor="start" >Sage</text>
+<rect x="935.5" y="1042.0" width="184.3" height="28.0" rx="5" fill="#dff3f8" stroke="#58b4cc" stroke-width="1.5" />
+<text x="1027.7" y="1061.0" font-size="14" fill="#0b5c74" font-weight="600" text-anchor="middle" >Running</text>
+<path d="M 935.5 820 L 935.5 1072" fill="none" stroke="#8f330b" stroke-width="2"  stroke-dasharray="5 4"/>
+<text x="935.5" y="814.0" font-size="14" fill="#8f330b" font-weight="600" text-anchor="middle" >the Sage's request arrives</text>
+<text x="736.0" y="1098.0" font-size="14.5" fill="#1c2333" font-weight="400" text-anchor="start" >The Reader only uses runners that the Sage has no use for.</text>
+<rect x="88.0" y="1137.0" width="26.0" height="17.0" rx="3" fill="#ccd3df" stroke="#8791a5" stroke-width="1" />
+<text x="123.0" y="1151.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >A step of the Reader's novel</text>
+<rect x="338.0" y="1137.0" width="26.0" height="17.0" rx="3" fill="#d9571b" stroke="#8f330b" stroke-width="1" />
+<text x="373.0" y="1151.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >A step of the Sage's novel</text>
+<rect x="574.0" y="1137.0" width="11.0" height="17.0" rx="2" fill="#8791a5" stroke="#8791a5" stroke-width="1" />
+<rect x="589.0" y="1137.0" width="11.0" height="17.0" rx="2" fill="#8f330b" stroke="#8f330b" stroke-width="1" />
+<text x="609.0" y="1151.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="start" >The own part of each request, which adds the steps</text>
+<text x="1312.0" y="1151.0" font-size="14.5" fill="#5a6478" font-weight="400" text-anchor="end" >Recorded from the scheduler, with test steps</text>
+<text x="88.0" y="1180.0" font-size="15" fill="#1c2333" font-weight="400" text-anchor="start" >An e-book has a runner of its own. One that is being made is finished first, whatever arrives.</text>
+</svg>
+</body>
+</html>

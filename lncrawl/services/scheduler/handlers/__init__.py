@@ -49,8 +49,7 @@ _HANDLER_REGISTRY: list[type[BaseHandler]] = [
 ]
 
 
-def run_job(job: Job, signal: Event) -> bool:
+def run_job(job: Job, signal: Event) -> None:
     for handler in _HANDLER_REGISTRY:
         if handler.can_activate(job):
             return handler(job, signal).process()
-    return False

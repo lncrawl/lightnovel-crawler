@@ -5,7 +5,7 @@
 .PHONY: all \
 	version clean ensure-uv clone-sources setup sync install upgrade \
 	major minor patch \
-	lint lint-fix start dev watch app \
+	lint lint-fix test start dev watch app \
 	fetch-specs build-wheel build-exe build-installer build \
     docker-build docker-up docker-down docker-logs \
 	remove-tag push-tag push-tag-force \
@@ -120,6 +120,9 @@ lint:
 lint-fix:
 	@$(UV) run ruff check --fix
 	@$(UV) run ruff format
+
+test:
+	@$(UV) run pytest
 
 start:
 	$(UV) run python -m lncrawl -ll server

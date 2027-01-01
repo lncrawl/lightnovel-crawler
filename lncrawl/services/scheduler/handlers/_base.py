@@ -1,12 +1,10 @@
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from functools import cached_property
-import math
 from threading import Event
 from typing import Any
 
 from scraper import extract_host, failure_kind
-from sqlmodel import Session
 
 from ....context import ctx
 from ....core.diagnosis import describe, diagnosis_extra, explain, over_limit
@@ -14,6 +12,9 @@ from ....dao import Job, JobStatus
 from ....exceptions import AbortedException, LNException, ScraperErrorGroup, ServerError
 from ....utils.error_tools import full_traceback, unexpected_message
 from ....utils.time_utils import current_timestamp
+
+# Steps of a batch that are added in one transaction. The others under the same request wait for it.
+_STEPS_AT_ONCE = 500
 
 
 # ------------------------------------------------------------------ #
@@ -33,6 +34,7 @@ class BaseHandler(ABC):
     ) -> None:
         self.job = job
         self.signal = signal or Event()
+        self.children: list[Job] = []  # those from before it was interrupted
 
     @staticmethod
     @abstractmethod
@@ -43,9 +45,18 @@ class BaseHandler(ABC):
     def run(self) -> None:
         raise NotImplementedError()
 
-    def process(self) -> bool:
+    def process(self) -> None:
         self._log_entry()
-        return self._guarded(self._set_success)
+        self.job.status = JobStatus.RUNNING
+        if self.job.started_at:
+            # It runs again whatever its children say, because they do not tell whether it got
+            # around to creating all of them.
+            self.children = ctx.jobs.get_children(self.job.id)
+        else:
+            self.job.started_at = current_timestamp()
+            if not self.job.parent_job_id:
+                ctx.job_notifier.notify(self.job.id)
+        self._guarded()
 
     # ------------------------------------------------------------------ #
     #                               Helpers                              #
@@ -65,84 +76,53 @@ class BaseHandler(ABC):
     def _set_extra(self, **values: Any) -> None:
         ctx.jobs.update_extra(self.job, values)
 
-    def _reload(self, sess: Session) -> None:
-        job = sess.get(Job, self.job.id)
-        if not job:
-            raise AbortedException()  # deleted while it ran
-        self.job = job
-
-    def _set_running(self) -> None:
+    def _set_success(self) -> None:
         with ctx.db.session() as sess:
-            now = current_timestamp()
-            if not ctx.jobs._start(sess, self.job.id, now):
-                raise AbortedException()
+            ctx.jobs._count_step(sess, self.job.id)
             sess.commit()
-            self.job.started_at = now
-            self.job.status = JobStatus.RUNNING
-
-        ctx.job_notifier.notify(self.user, self.job)
-
-    def _increment(self) -> bool:
-        with ctx.db.session() as sess:
-            ctx.jobs._increment_up(sess, self.job.id)
-            sess.commit()
-            self._reload(sess)
-
-        ctx.job_notifier.notify(self.user, self.job)
-        return True
-
-    def _set_success(self) -> bool:
-        with ctx.db.session() as sess:
-            ctx.jobs._success(sess, self.job.id)
-            sess.commit()
-            self._reload(sess)
-
-        ctx.job_notifier.notify(self.user, self.job)
-        return True
+        ctx.job_notifier.notify(self.job.id)
 
     def _set_failure(
         self,
         error: str = "",
         err_source: BaseException | None = None,
         **extra: Any,
-    ) -> bool:
+    ) -> None:
         if err_source is not None:
             extra["traceback"] = full_traceback(err_source)
 
         with ctx.db.session() as sess:
             ctx.jobs._fail(sess, self.job.id, error.strip(), extra)
             sess.commit()
-            self._reload(sess)
+        ctx.job_notifier.notify(self.job.id)
 
-        ctx.job_notifier.notify(self.user, self.job)
-        return False
-
-    def _guarded(self, on_success: Callable[[], bool]) -> bool:
+    def _guarded(self) -> None:
         if ctx.pauses.left(self.job.domain):
             return self._hold_off()
         try:
             self.run()
-            result = on_success()
+            self._set_success()
             if self.job.domain:
                 ctx.pauses.worked(self.job.domain)
-            return result
         except AbortedException:
-            return False  # ignore error
+            ctx.jobs.put_back([self.job.id])  # unless it was canceled, it was only interrupted
         except HandlerException as e:
-            return self._set_failure(e.message, e)
+            self._set_failure(e.message, e)
         except ScraperErrorGroup as e:
             if limit := self._limit_behind(e):
-                return self._hold_off(limit)
-            return self._set_diagnosed(e)
+                self._hold_off(limit)
+            else:
+                self._set_diagnosed(e)
         except LNException as e:
             # Raised on purpose and worded for a reader, such as a chapter that needs a
             # membership, so the message is the explanation.
-            return self._set_failure(explain(e) or unexpected_message(e), e)
+            self._set_failure(explain(e) or unexpected_message(e), e)
         except Exception as e:
             if limit := self._limit_behind(e):
-                return self._hold_off(limit)
-            action = self.job.type.name.lower().replace("_", " ")
-            return self._set_failure(unexpected_message(e, action), e)
+                self._hold_off(limit)
+            else:
+                action = self.job.type.name.lower().replace("_", " ")
+                self._set_failure(unexpected_message(e, action), e)
 
     def _limit_behind(self, error: Exception) -> BaseException | None:
         """The refusal of the source of this job for asking too much, not of a host of its images."""
@@ -151,29 +131,26 @@ class BaseHandler(ABC):
         host = extract_host(getattr(limit, "url", "") or "")
         return limit if not host or host == domain or host.endswith(f".{domain}") else None
 
-    def _hold_off(self, error: BaseException | None = None) -> bool:
-        """Leave the job until its source may be asked again, or fail it where that is no use.
-
-        A job that is left is picked up again like one that a restart interrupted.
-        """
+    def _hold_off(self, error: BaseException | None = None) -> None:
+        """Leave the job until its source may be asked again, or fail it where that is no use."""
         domain = self.job.domain or ""
         if error is not None:
             ctx.health.record(domain, "over_limit", str(error))
             ctx.pauses.start(domain)
+            ctx.jobs.refuse_waiting(domain)
         if ctx.jobs.can_wait(self.job) and domain in ctx.pauses.worth_waiting():
             ctx.logger.debug(f"Left for later: [b]{self.job.id}[/b] | {self.job.job_title}")
-            return False
-        minutes = max(1, math.ceil(ctx.pauses.left(domain) / 60))
-        message = f"{domain} gives no more pages for now. Try again in {minutes} min."
+            return ctx.jobs.put_back([self.job.id])
+        message = ctx.pauses.reason(domain)
         if error is None:
             return self._set_failure(message)
-        return self._set_failure(
+        self._set_failure(
             describe(error, opening=message, advise=ctx.scraper.advice),
             error,
             **diagnosis_extra(error),
         )
 
-    def _set_diagnosed(self, error: Exception) -> bool:
+    def _set_diagnosed(self, error: Exception) -> None:
         """Fail the job with what the retrieval concluded, not with a stack.
 
         Every member of the group is the site's answer being unusable rather than our
@@ -188,7 +165,7 @@ class BaseHandler(ABC):
         )
         if self.job.domain:
             ctx.health.record(self.job.domain, reason, str(error))
-        return self._set_failure(
+        self._set_failure(
             describe(error, advise=ctx.scraper.advice),
             error,
             **diagnosis_extra(error),
@@ -198,27 +175,7 @@ class BaseHandler(ABC):
 # ------------------------------------------------------------------ #
 #                           Batch Requests                           #
 # ------------------------------------------------------------------ #
-class BatchHandler(BaseHandler):
-    def __init__(
-        self,
-        job: Job,
-        signal: Event | None = None,
-    ) -> None:
-        self.children: list[Job] = []
-        super().__init__(job, signal)
-
-    def process(self) -> bool:
-        self._log_entry()
-
-        # A job that is running already was interrupted. It runs again whatever its children
-        # say, because they do not tell whether it got around to creating all of them.
-        if self.job.is_running:
-            self.children = ctx.jobs.get_children(self.job.id)
-
-        return self._guarded(self._increment)
-
-
-class ItemBatchHandler(BatchHandler):
+class ItemBatchHandler(BaseHandler):
     """A batch that makes one job for each of its items, which are ids most of the time."""
 
     batch_key: str
@@ -227,9 +184,21 @@ class ItemBatchHandler(BatchHandler):
     child_key: str
     """Where the `extra` of a child names its item."""
 
-    @abstractmethod
+    gone: ServerError
+    """The error when none of the items is there any more."""
+
     def create(self, item: str) -> Job:
+        """Add the job of one item, for a batch that does not add all of them at once."""
         raise NotImplementedError()
+
+    def create_many(self, items: list[str]) -> Iterable[Job]:
+        """Add a job for each of *items*, without those that are gone."""
+        for item in items:
+            try:
+                yield self.create(item)
+            except ServerError as e:
+                if e.status_code != 404:
+                    raise
 
     def items(self) -> Iterable[str]:
         return self.job.extra.get(self.batch_key) or []
@@ -242,26 +211,23 @@ class ItemBatchHandler(BatchHandler):
         return value
 
     def run(self) -> None:
-        if not self.job.is_running:
-            self._set_running()
-
         added = {job.extra.get(self.child_key) for job in self.children}
-        gone: ServerError | None = None
-        for item in self.items():
-            if item in added:
-                continue
+        items = [item for item in self.items() if item not in added]
+        for start in range(0, len(items), _STEPS_AT_ONCE):
             if self.signal.is_set():
                 raise AbortedException()
-            try:
-                self.children.append(self.create(item))
-            except ServerError as e:
-                if e.status_code != 404:
-                    raise
-                # Deleted since the request was made, which is no reason to stop the others
-                ctx.logger.warn(f"Left out of [b]{self.job.id}[/b]: {e.plain()} ({item})")
-                gone = e
-        if gone and not self.children:
-            raise gone
+            for job in self.create_many(items[start : start + _STEPS_AT_ONCE]):
+                self.children.append(job)
+                if self.signal.is_set():
+                    raise AbortedException()
+
+        # Deleted since the request was made, which is no reason to stop the others
+        added = {job.extra.get(self.child_key) for job in self.children}
+        gone = [item for item in items if item not in added]
+        if gone:
+            ctx.logger.warn(f"Left out of [b]{self.job.id}[/b], as they are gone: {gone}")
+            if not self.children:
+                raise self.gone
 
 
 # ------------------------------------------------------------------ #

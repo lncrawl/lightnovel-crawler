@@ -26,9 +26,6 @@ class ArtifactHandler(BaseHandler):
         if format not in _ALL_OUTPUT_FORMATS:
             raise HandlerException(f"Invalid format: {format}")
 
-        if not self.job.is_running:
-            self._set_running()
-
         novel_title = self.job.extra.get("novel_title")
         if not novel_title:
             novel_title = ctx.novels.get(novel_id).title
@@ -49,7 +46,7 @@ class ArtifactHandler(BaseHandler):
                 novel_id=novel_id,
                 novel_title=novel_title,
                 job_id=self.job.id,
-                user_id=self.user.id,
+                user_id=self.job.user_id,
                 epub=epub,
                 language=language,
                 volume=volume,

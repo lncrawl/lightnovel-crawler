@@ -10,6 +10,10 @@ _LANGUAGE_CODES = frozenset(LanguageCode)
 
 _IS_REQUEST = sa.text("parent_job_id IS NULL")
 
+# As the queries write it on each of the two, or the index is not used
+_IS_OPEN = sa.text("is_done IS false")
+_IS_OPEN_SQLITE = sa.text("is_done IS 0")
+
 
 class Job(BaseTable, table=True):
     __tablename__ = "jobs"  # type: ignore
@@ -30,8 +34,22 @@ class Job(BaseTable, table=True):
             sqlite_where=_IS_REQUEST,
         ),
         sa.Index("ix_jobs_depends_on", "depends_on", "is_done"),
-        sa.Index("ix_jobs_scheduler", "status", "done", "type"),
-        sa.Index("ix_jobs_ordering", "priority", "user_id", "updated_at"),
+        sa.Index("ix_jobs_queue", "status", "type"),
+        sa.Index(
+            "ix_jobs_open_requests",
+            "status",
+            "user_id",
+            postgresql_where=sa.and_(_IS_REQUEST, _IS_OPEN),
+            sqlite_where=sa.and_(_IS_REQUEST, _IS_OPEN_SQLITE),
+        ),
+        sa.Index(
+            "ix_jobs_open_steps",
+            "request_id",
+            "status",
+            "type",
+            postgresql_where=_IS_OPEN,
+            sqlite_where=_IS_OPEN_SQLITE,
+        ),
         sa.Index("ix_jobs_domain", "domain"),
     )
 
@@ -47,6 +65,11 @@ class Job(BaseTable, table=True):
         foreign_key="jobs.id",
         ondelete="CASCADE",
         nullable=True,
+    )
+    request_id: str | None = sa.Field(
+        default=None,
+        nullable=True,
+        description="The request that the job belongs to, which is the job itself when it is one",
     )
 
     type: JobType = sa.Field(
