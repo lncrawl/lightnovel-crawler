@@ -24,9 +24,9 @@ All workflows are designed to provide full validation on forks, following the pr
 
 These workflows run automatically on pushes and pull requests:
 
-| Workflow             | File       | Description                                                                                                       |
-| -------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| Lint & Test (Python) | `lint.yml` | pyright + ruff on every supported Python version, then builds the wheel, installs it, and checks for schema drift |
+| Workflow             | File       | Description                                                                                                                                                                                   |
+| -------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lint & Test (Python) | `lint.yml` | Side by side: pyright + ruff, the tests on SQLite, PostgreSQL and MySQL, and on every supported Python version a build of the wheel, which is installed, started and checked for schema drift |
 
 The live crawl test is off by default; it runs when the workflow is dispatched manually or a
 caller asks for it.
