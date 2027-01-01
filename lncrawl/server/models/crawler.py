@@ -29,6 +29,19 @@ class LoginChoice(BaseModel):
     label: str = Field(..., description="What a login with this username does")
 
 
+class SignInPage(BaseModel):
+    """Where to sign in to a site, and what the browser extension reads there as the login."""
+
+    url: str
+    cookie: str = Field(default="", description="The cookie whose value is the login")
+    storage: str = Field(default="", description="How the key in local storage starts")
+    field: str = Field(default="", description="The name of the login in the JSON of that key")
+    storage_key: str = Field(
+        default="",
+        description="The whole key in local storage, where the login is kept as it is",
+    )
+
+
 class LoginSite(BaseModel):
     """A site that can use a login, and the logins that a user has for it."""
 
@@ -45,6 +58,10 @@ class LoginSite(BaseModel):
     note: str = Field(default="", description="What to know before using a login of it")
     choices: list[LoginChoice] = Field(
         default=[], description="The only usernames it takes. Empty if any will do"
+    )
+    sign_in: SignInPage | None = Field(
+        default=None,
+        description="For the browser extension. None if the login has to be entered by hand",
     )
     logins: list[SiteLogin] = Field(default=[], description="Yours, of which one is in use")
 

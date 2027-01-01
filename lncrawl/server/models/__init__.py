@@ -19,6 +19,7 @@ if TYPE_CHECKING:
         LoginSite,
         LoginTest,
         ProxyItem,
+        SignInPage,
         SiteLogin,
     )
     from .history import ContinueReadingResponse, ReadHistoryNovel
@@ -146,6 +147,7 @@ __all__ = [
     "LoginData",
     "LoginSite",
     "LoginTest",
+    "SignInPage",
     "ProxyItem",
     "SiteLogin",
     # job
@@ -224,6 +226,7 @@ _LAZY: dict[str, str] = {
     "LoginData": ".crawler",
     "LoginSite": ".crawler",
     "LoginTest": ".crawler",
+    "SignInPage": ".crawler",
     "ProxyItem": ".crawler",
     "SiteLogin": ".crawler",
     "ContinueReadingResponse": ".history",
