@@ -6,7 +6,7 @@ description: Change the database schema of lncrawl. Use when adding or changing 
 # Schema changes
 
 Models are in `lncrawl/dao/`, scripts in `lncrawl/migrations/versions/`. At each start `ctx.db.bootstrap()`
-(`services/db.py`) brings a database up to date, in one of three ways:
+(`services/db/`) brings a database up to date, in one of three ways:
 
 | Database                | What happens                                                                        |
 | ----------------------- | ----------------------------------------------------------------------------------- |
@@ -18,10 +18,10 @@ So every model change needs a script (CI checks), and has to work on SQLite with
 
 - **A new column is nullable or has a `server_default`.**
 - A rename, a split or a backfill does not reach SQLite. To carry data over there, share the conversion between the
-  script and `_bootstrap_sqlite`, as `migrations/read_history.py` does, and add a line to `parts` in
-  `_schema_fingerprint`, or it does not run.
+  script and `update_sqlite` (`services/db/sqlite.py`), as `migrations/read_history.py` does, and add a line to
+  `parts` in `_fingerprint`, or it does not run.
 - A NOT NULL column without a `server_default` stays in old SQLite files after it left the model, and every insert
-  fails. Drop it in `_bootstrap_sqlite` as well.
+  fails. Drop it in `update_sqlite` as well.
 
 ## Recipe
 
@@ -33,7 +33,7 @@ So every model change needs a script (CI checks), and has to work on SQLite with
    `dev migrate up`, `down` and `status` work on the local database.
 
 Keep `revision` and `down_revision` as plain strings in double quotes, as the template writes them:
-`_newest_revision` reads them from the text.
+`latest_in_text` reads them from the text.
 
 ## Models
 

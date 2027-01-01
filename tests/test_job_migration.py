@@ -18,7 +18,7 @@ def before_the_update() -> None:
     else:
         from alembic import command
 
-        command.downgrade(ctx.db.alembic_config, "3f6d81c0a5e9")
+        command.downgrade(ctx.db.revisions.config, "3f6d81c0a5e9")
 
 
 def request_ids() -> dict[str, str | None]:

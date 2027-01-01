@@ -11,7 +11,7 @@ app = typer.Typer(
 
 @app.callback()
 def migrate():
-    ctx.db._ensure_database()
+    ctx.db.create_missing()
 
 
 @app.command("add", help="Create a new revision file.")
@@ -30,7 +30,7 @@ def app_add(
     from alembic import command
 
     command.revision(
-        config=ctx.db.alembic_config,
+        config=ctx.db.revisions.config,
         autogenerate=not disable_auto,
         message=message,
     )
@@ -46,7 +46,7 @@ def app_upgrade(
     from alembic import command
 
     command.upgrade(
-        config=ctx.db.alembic_config,
+        config=ctx.db.revisions.config,
         revision=revision,
     )
     app_status()
@@ -61,12 +61,11 @@ def app_downgrade(
 ):
     from alembic import command
 
-    current = ctx.db.current_revision()
-    if not current:
+    if not ctx.db.revisions.current:
         print("[red]No revisions to downgrade.[/red]")
     else:
         command.downgrade(
-            config=ctx.db.alembic_config,
+            config=ctx.db.revisions.config,
             revision=revision,
         )
     app_status()
@@ -74,19 +73,14 @@ def app_downgrade(
 
 @app.command("verify", help="Strictly verify the schema matches the models (for CI).")
 def app_verify():
-    from alembic import command
-
-    command.upgrade(config=ctx.db.alembic_config, revision="head")
-    ctx.db._verify_schema()
-    if ctx.db._newest_revision() != ctx.db.latest_revision():
-        raise ValueError("A start reads another newest revision from the scripts than Alembic.")
+    ctx.db.revisions.verify()
     print("[green]Schema is valid.[/green]")
 
 
 @app.command("status", help="Display the current revision.")
 def app_status():
-    latest = ctx.db.latest_revision()
-    current = ctx.db.current_revision()
+    latest = ctx.db.revisions.latest
+    current = ctx.db.revisions.current
     print(f"Current: [yellow]{current}[/yellow]", end=" ")
     if latest == current:
         print("(latest)")

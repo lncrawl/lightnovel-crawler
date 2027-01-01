@@ -20,6 +20,12 @@ def full_traceback(error: BaseException) -> str:
     return "".join(lines).strip()
 
 
+def first_line(error: BaseException) -> str:
+    """What *error* says, and of one from the database only the words of its driver."""
+    text = str(getattr(error, "orig", None) or error).strip()
+    return text.splitlines()[0] if text else type(error).__name__
+
+
 def unexpected_message(error: BaseException, kind: str | None = None) -> str:
     """A plain-language line for a failure nothing anticipated.
 
