@@ -244,7 +244,8 @@ class __AppContext__:
     def __init__(self) -> None:
         self.__ready = False
 
-    def destroy(self):
+    def destroy(self, restarting: bool = False):
+        """Close what is open. Mails that wait are still sent if it is only *restarting*."""
         self.__ready = False
         if "updates" in self.__dict__:
             self.updates.cancel()
@@ -259,7 +260,7 @@ class __AppContext__:
         if "sources" in self.__dict__:
             self.sources.close()
         if "mail" in self.__dict__:
-            self.mail.close()
+            self.mail.close(restarting)
         if "db" in self.__dict__:
             self.db.close()
         if "translator" in self.__dict__:

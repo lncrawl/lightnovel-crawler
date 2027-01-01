@@ -35,6 +35,7 @@ class MailSender:
 
     def __init__(self) -> None:
         self._smtp_lock = EventLock()
+        self._reconnect = False
 
     @property
     def sender(self) -> str:
@@ -78,6 +79,9 @@ class MailSender:
     def _ensure_connection(self) -> SMTP:
         # SMTP servers drop idle connections; probe the cached one and
         # reconnect if it went stale
+        if self._reconnect:
+            self._reconnect = False
+            self._drop_connection()
         server = self.server
         try:
             status, _ = server.noop()

@@ -16,9 +16,11 @@ ifeq ($(OS),Windows_NT)
   PS := powershell -NoProfile -Command
   VERSION := $(shell $(PS) "(Get-Content lncrawl/VERSION).Trim()")
   UV := $(subst \,/,$(or $(firstword $(shell where.exe uv)),$(USERPROFILE)/.local/bin/uv.exe))
+  COMPOSE := docker compose -f compose.yml -f compose.windows.yml
 else
   VERSION := $(shell cat lncrawl/VERSION | tr -d '\n')
   UV := $(shell command -v uv 2>/dev/null || echo "$(HOME)/.local/bin/uv")
+  COMPOSE := docker compose
 endif
 
 # Same flags everywhere so `add-dep` / `install` / `sync` match.
@@ -170,13 +172,13 @@ docker-build:
 	docker build -t lncrawl .
 
 docker-up:
-	docker compose up -d
+	$(COMPOSE) up -d
 
 docker-down:
-	docker compose down
+	$(COMPOSE) down
 
 docker-logs:
-	docker compose logs -f
+	$(COMPOSE) logs -f
 
 # =============================================================================
 # Dependencies — usage: make add-dep <package>

@@ -36,7 +36,9 @@ class MailService(MailSender):
         self._imap_listener: Thread
 
     def start(self):
-        self._smtp_lock = EventLock()  # `close` ends the one before for good
+        if self._smtp_lock.is_aborted:
+            self._smtp_lock = EventLock()
+        self._reconnect = True  # the settings may be others now
         if ctx.config.mail.imap_enabled:
             logger.info("Starting Mailbox listener...")
             self._imap_lock = Event()
@@ -47,11 +49,13 @@ class MailService(MailSender):
             )
             self._imap_listener.start()
 
-    def close(self):
-        self._smtp_lock.abort()
+    def close(self, restarting: bool = False):
+        """Stop the listener. Mails that wait are given up, unless the app is only *restarting*."""
+        if not restarting:
+            self._smtp_lock.abort()
+            self._drop_connection()
         if hasattr(self, "_imap_lock"):
             self._imap_lock.set()
-        self._drop_connection()
         if hasattr(self, "_imap_listener"):
             self._imap_listener.join(timeout=5)
 

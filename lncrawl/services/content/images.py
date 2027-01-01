@@ -60,6 +60,25 @@ class ChapterImageService:
             items = sess.exec(stmt).all()
             return list(items)
 
+    def keep_ids(
+        self,
+        chapter: Chapter,
+        body: str,
+        images: dict[str, str],
+    ) -> tuple[str, dict[str, str]]:
+        """The text and the pictures of a chapter, with the ids that its pictures have already.
+
+        Until 4.18 an id was made in another way. The translations of the chapter name the old ones,
+        and a text that did not change is not translated again.
+        """
+        known = {image.url: image.id for image in self.list(chapter_id=chapter.id)}
+        kept: dict[str, str] = {}
+        for id, url in images.items():
+            kept_id = known.get(url, id)
+            body = body.replace(id, kept_id)
+            kept[kept_id] = url
+        return body, kept
+
     def sync(self, chapter: Chapter, images: dict[str, str]):
         with ctx.db.session() as sess:
             existing = {

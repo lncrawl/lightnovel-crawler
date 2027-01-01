@@ -75,7 +75,7 @@ class FetchService:
             except AbortedException as e:
                 if signal is not None and signal.is_set():
                     raise
-                raise TimeoutError(f"no answer from {extract_host(url)}") from e
+                raise requests.Timeout(f"no answer from {extract_host(url)}") from e
         resp.raise_for_status()
         return resp.content
 

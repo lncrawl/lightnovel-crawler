@@ -1,0 +1,9 @@
+# What compose.yml gets on Windows (`make docker-up` adds it). Other systems have no such device, and
+# Docker starts no container without it.
+services:
+  solver:
+    # The graphics card, as Docker Desktop hands it over.
+    devices:
+      - /dev/dxg
+    volumes:
+      - /usr/lib/wsl:/usr/lib/wsl:ro

@@ -49,3 +49,38 @@ def test_open_jobs_go_on_after_the_update(runners):
     pool.run()
     for job in map(get, (running, waiting)):
         assert (job.status, job.failed) == (JobStatus.SUCCESS, 0)
+
+
+def count_once_too_often(job: Job) -> None:
+    """Leave a request as 4.18 did when a step was canceled just as a chapter in it ended."""
+    with ctx.db.session() as sess:
+        for id in (job.id, steps_of(job)[0].id):
+            total = ctx.jobs.get(id).total
+            sess.exec(
+                sq.update(Job)
+                .where(sq.col(Job.id) == id)
+                .values(status=JobStatus.RUNNING, is_done=False, done=total + 1)
+            )
+        sess.commit()
+
+
+def test_a_request_that_never_ended_does_not_hold_up_the_next(runners):
+    pool, user = runners(), add_user(UserTier.READER)
+    volumes = [volume.id for volume in ctx.volumes.list(novel_id=add_novel(3, volumes=2).id)]
+    hanging = ctx.jobs.fetch_many_volumes(user, *volumes)
+    pool.run()
+    count_once_too_often(hanging)
+
+    ctx.jobs.recover([])
+    for job in (get(hanging), *steps_of(hanging)):
+        assert (job.is_done, job.status, job.done) == (True, JobStatus.SUCCESS, job.total)
+    pool.assert_each_ran_once(hanging, request(user))
+
+
+def test_a_request_that_goes_on_is_left_open(runners):
+    pool, user = runners(), add_user(UserTier.READER)
+    running = request(user, add_novel(12, volumes=2))
+    pool.run(lambda: get(running).done > 5)
+    before = [(job.id, job.status, job.done) for job in (get(running), *steps_of(running))]
+    ctx.jobs.recover([job.id for job, *_ in pool.held])
+    assert [(job.id, job.status, job.done) for job in (get(running), *steps_of(running))] == before

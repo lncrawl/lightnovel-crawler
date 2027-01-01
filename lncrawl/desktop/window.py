@@ -47,7 +47,7 @@ FORGET_AFTER = 10.0
 QUIT_TIMEOUT = 5.0
 
 # A folder of a page this old was left behind by a start that was killed. One in use is
-# needed only until its server is up.
+# needed only until its server is up, and `wait_choice` keeps it young.
 STALE_AFTER = 300.0
 
 
@@ -237,6 +237,8 @@ class AppWindow:
         The page takes no other choice until it is answered with one of the methods above.
         """
         while self._choices is not None and not self._is_gone():
+            with suppress(OSError):
+                os.utime(self._folder)
             choice = self._choices.take(timeout=0.2)
             if choice is not None:
                 return choice

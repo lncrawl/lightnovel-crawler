@@ -3,10 +3,10 @@ from secrets import token_bytes
 from typing import Any
 
 from cryptography.fernet import Fernet
-from sqlmodel import and_, col, func, select
+import sqlmodel as sq
 
 from ...context import ctx
-from ...dao import Secret
+from ...dao import Secret, User, UserRole
 from ...exceptions import ServerErrors
 from ...server.models import Paginated
 
@@ -47,9 +47,39 @@ class SecretService:
                 )
                 sess.add(token_key)
                 sess.commit()
+            # The admin can be another one now, and whoever had them may be deleted
+            secret.user_id = token_key.user_id = admin.id
+            sess.commit()
             self._secret_key = secret.value
             self._token_key = token_key.value
         ctx.site_logins.adopt_shared(admin.id)
+
+    def hand_over(self, sess: sq.Session, user_id: str) -> None:
+        """Give the keys of the server to another administrator, as *user_id* is about to go.
+
+        They would be deleted along, and nothing encrypted or signed with them could be read again.
+        """
+        heir = sess.exec(
+            sq.select(User.id)
+            .where(
+                User.role == UserRole.ADMIN,
+                User.id != user_id,
+            )
+            .order_by(
+                sq.col(User.is_active).desc(),
+                sq.col(User.created_at),
+            )
+            .limit(1)
+        ).first()
+        if heir:
+            sess.exec(
+                sq.update(Secret)
+                .where(
+                    sq.col(Secret.user_id) == user_id,
+                    sq.col(Secret.name).in_(_SERVER_KEYS),
+                )
+                .values(user_id=heir)
+            )
 
     def get_secret_key(self) -> bytes:
         if not self._secret_key:
@@ -79,23 +109,23 @@ class SecretService:
         search: str = "",
     ) -> Paginated[Secret]:
         with ctx.db.session() as sess:
-            stmt = select(Secret)
-            cnt = select(func.count()).select_from(Secret)
+            stmt = sq.select(Secret)
+            cnt = sq.select(sq.func.count()).select_from(Secret)
 
             # Apply filter
             conditions: list[Any] = []
             conditions.append(Secret.user_id == user_id)
-            conditions.append(col(Secret.name).not_in(_SERVER_KEYS))
+            conditions.append(sq.col(Secret.name).not_in(_SERVER_KEYS))
             if search:
-                conditions.append(col(Secret.name).ilike(f"%{search}%"))
+                conditions.append(sq.col(Secret.name).ilike(f"%{search}%"))
 
             if conditions:
-                cnd = and_(*conditions)
+                cnd = sq.and_(*conditions)
                 stmt = stmt.where(cnd)
                 cnt = cnt.where(cnd)
 
             # Apply sorting
-            stmt = stmt.order_by(col(Secret.created_at).desc())
+            stmt = stmt.order_by(sq.col(Secret.created_at).desc())
 
             # Apply pagination
             stmt = stmt.offset(offset).limit(limit)

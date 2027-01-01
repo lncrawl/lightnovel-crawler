@@ -4,7 +4,7 @@ from ...context import ctx
 from ...dao import ActivityType, Chapter, ChapterImage, Job, LanguageCode, User
 from ...exceptions import ServerErrors
 from ..models import ReadChapterResponse
-from ..security import ensure_user
+from ..security import ensure_user, hide_traceback
 
 # The root router
 router = APIRouter()
@@ -48,12 +48,15 @@ def read_chapter(
     ctx.activity.record(user.id, ActivityType.CHAPTER, chapter_id)
     if language:
         ctx.activity.record(user.id, ActivityType.CHAPTER_TRANSLATION, chapter_id)
-    return ctx.chapters.read(
+    response = ctx.chapters.read(
         user,
         chapter_id,
         language=language,
         auto_fetch=auto_fetch,
     )
+    if response.job:
+        hide_traceback(user, response.job)
+    return response
 
 
 @router.get("/{chapter_id}/fetch", summary="Create a job to fetch chapter content")
@@ -64,6 +67,7 @@ def fetch_chapter(
     job = ctx.jobs.get_chapter_job(user.id, chapter_id)
     if not job:
         job = ctx.jobs.fetch_chapter(user, chapter_id)
+    hide_traceback(user, job)
     return job
 
 
@@ -80,4 +84,5 @@ def translate_chapter(
     job = ctx.jobs.get_chapter_job(user.id, chapter_id, language)
     if not job:
         job = ctx.jobs.translate_chapter(user, chapter_id, language)
+    hide_traceback(user, job)
     return job

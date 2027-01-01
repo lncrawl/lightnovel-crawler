@@ -131,19 +131,33 @@ class JobQueue(JobProgress):
 
         A step under a request that ended is canceled. A job that was interrupted waits again. Open
         jobs from an older version get their `request_id`, as `claim` does not find them without.
+        One that it counted wrong has nothing left to do but never ended, and ends now: as long as
+        it is open, it takes the place of a request of its user.
         """
-        _Job = aliased(Job)
+        child, step = aliased(Job), aliased(Job)
         done_counter = sq.func.sum(
             sq.case(
-                (sq.col(_Job.is_done).is_(True), _Job.total),
-                else_=_Job.done,
+                (sq.col(child.is_done).is_(True), child.total),
+                else_=child.done,
             )
         )
         counted_by_children = (
             sq.select(sq.func.coalesce(done_counter, 0))
-            .where(_Job.parent_job_id == Job.id)
+            .where(child.parent_job_id == Job.id)
             .correlate(Job)
             .scalar_subquery()
+        )
+        going_on = [
+            Job.status == JobStatus.RUNNING,
+            sq.col(Job.is_done).is_(False),
+            sq.col(Job.id).not_in(list(held_ids)),
+        ]
+        never_ended = sq.select(Job.id).where(
+            *going_on,
+            sq.col(Job.done) > counted_by_children,
+            ~sq.exists(1)
+            .where(sq.col(step.parent_job_id) == Job.id)
+            .where(sq.col(step.is_done).is_(False)),
         )
         with ctx.db.session() as sess:
             unnamed = [
@@ -158,11 +172,13 @@ class JobQueue(JobProgress):
                 sess.commit()
             self._cancel_steps(sess, select_orphans())
             sess.commit()
+            while job_ids := sess.exec(never_ended).all():  # the one above may be next
+                for job_id in job_ids:
+                    self._end(sess, job_id)
+                    sess.commit()
             interrupted = sess.exec(
                 sq.select(Job.id).where(
-                    Job.status == JobStatus.RUNNING,
-                    sq.col(Job.is_done).is_(False),
-                    sq.col(Job.id).not_in(list(held_ids)),
+                    *going_on,
                     sq.col(Job.done) <= counted_by_children,  # its own step is not counted
                 )
             ).all()

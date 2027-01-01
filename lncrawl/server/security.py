@@ -11,6 +11,7 @@ from fastapi.security import (
 )
 
 from ..context import ctx
+from ..dao.job import Job
 from ..dao.user import User, UserRole
 from ..exceptions import ServerErrors
 from ..services.accounts.user_tokens import URL_TOKEN_STATIC
@@ -163,6 +164,14 @@ def ensure_admin_here(request: Request, user: User = Security(ensure_admin)) -> 
     if not is_admin_here(request, user):
         raise ServerErrors.forbidden
     return user
+
+
+def hide_traceback(user: User, *jobs: Job) -> None:
+    """Leave out what names the files of the server, unless an administrator asks."""
+    if user.is_admin:
+        return
+    for job in jobs:
+        job.extra = {k: v for k, v in job.extra.items() if k != "traceback"}
 
 
 def _address(host: str) -> IPv4Address | IPv6Address | None:

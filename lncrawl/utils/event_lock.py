@@ -12,6 +12,10 @@ class EventLock(AbstractContextManager):
     def abort(self) -> None:
         self._signal.set()
 
+    @property
+    def is_aborted(self) -> bool:
+        return self._signal.is_set()
+
     def acquire(self, signal: Event) -> None:
         while not signal.is_set():
             if self._sema.acquire(timeout=0.1):

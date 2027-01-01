@@ -27,6 +27,7 @@ prefix, tags and `dependencies=[Security(...)]`, and the whole is mounted at `/a
   do not copy that.
 - **Errors**: raise a `ServerErrors` singleton (`lncrawl/exceptions.py`), with `.with_extra(detail)` if needed.
   Add new kinds there. Never make an `HTTPException`.
+- A route that returns a job that may have failed calls `hide_traceback` (`server/security.py`) on it.
 - A header that the web UI reads from another origin must be in `expose_headers` in `app.py`.
 
 ## Security (`server/security.py`)

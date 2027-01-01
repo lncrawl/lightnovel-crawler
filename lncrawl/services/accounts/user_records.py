@@ -289,6 +289,7 @@ class UserRecords:
                     .where(sq.col(Announcement.created_by) == user_id)
                     .values(created_by=None)
                 )
+                ctx.secrets.hand_over(sess, user_id)
                 sess.delete(user)
                 sess.commit()
 

@@ -61,7 +61,7 @@ resets stale jobs.
 ## How jobs end, stop and wait
 
 - A job that is cut short goes back to PENDING (`put_back`). RUNNING without a worker means that its children are
-  going on. `recover` takes up what a crash left when the scheduler starts.
+  going on. `recover` takes up what a crash left when the scheduler starts, and ends what 4.18 counted wrong.
 - Progress rolls up the ancestors, and a parent ends when `done == total`. A step counted twice leaves its
   request running forever, so whatever counts holds the request first (`_lock_open`), always from the top.
 - Cancel sets the `Event` of the claim and marks the job and its descendants. A job that ended stays as it is.

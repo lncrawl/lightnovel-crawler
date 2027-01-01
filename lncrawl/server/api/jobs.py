@@ -18,7 +18,7 @@ from ..models import (
     TranslateNovelsRequest,
     TranslateVolumesRequest,
 )
-from ..security import ensure_user
+from ..security import ensure_user, hide_traceback
 
 # The root router
 router = APIRouter()
@@ -53,14 +53,6 @@ def _ensure_replay_allowed(user: User, job: Job) -> None:
         raise ServerErrors.full_novel_not_allowed
 
 
-def _hide_traceback(user: User, *jobs: Job) -> None:
-    """Leave out what names the files of the server, unless an administrator asks."""
-    if user.is_admin:
-        return
-    for job in jobs:
-        job.extra = {k: v for k, v in job.extra.items() if k != "traceback"}
-
-
 def _fetch_novel_urls(user: User, urls: list[str], full: bool) -> Job:
     if not urls:
         raise ServerErrors.no_novels_to_download
@@ -93,7 +85,7 @@ def list_jobs(
         priority=priority,
         parent_job_id=parent_job_id,
     )
-    _hide_traceback(user, *page.items)
+    hide_traceback(user, *page.items)
     return page
 
 
@@ -114,7 +106,7 @@ def get_job(
     job_id: str = Path(),
 ) -> Job:
     job = ctx.jobs.get(job_id)
-    _hide_traceback(user, job)
+    hide_traceback(user, job)
     return job
 
 

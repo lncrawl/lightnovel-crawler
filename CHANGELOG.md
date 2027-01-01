@@ -49,19 +49,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A novel that is refreshed while its chapters download keeps the new title, cover and chapter count.**
 - **Commands that start at the same time no longer crash on Windows**, and a settings file that cannot be written is named.
 - **The reading history survives an update that is interrupted.**
-- **A request always ends after one of its steps was canceled or deleted.** Before, it could go on forever. **Stuck requests** in the cleanup ends those.
+- **A request always ends after one of its steps was canceled or deleted.** Before, it could go on forever. Those that were left behind end at the next start, as they would keep a new request of the same user from running.
 - **The cleanup leaves long requests alone.** It takes a request as stuck only when nothing in it started or ended for 16 hours and no step of it is in the queue, and deletes old steps only from requests that ended.
 - **Canceling a finished request no longer changes how it ended**, and deleting a request keeps others that were repeated from its steps.
 - **A request for many chapters, volumes or novels goes on when one of them is gone.** Before, all of it failed.
 - **Soft Restart no longer makes the same e-book twice at the same time.**
 - **Two translations of a novel at the same time no longer fail.**
 - **E-books can be made for titles of any length**, and one that is open in another program is named as the reason.
+- **Changing the admin email and deleting the old admin account no longer signs everyone out.** The keys that protect logins and saved passwords went with the account, and nothing could read them again.
 - **Mails about a request come only once**, and also for one that was canceled.
 - **Soft Restart starts everything again.** Before, no mails were sent after it, sponsorships were not read, and the translator stopped working.
 - **Soft Restart no longer leaves old threads behind.** Those that count visits and send mails went on, and with the old number of runners.
 - **Every visit counts when a user opens the same page several times at once**, also for the popularity of a novel. Before, some were lost.
 - **A wrong current password no longer signs you out**, and neither does a page about a user who was deleted.
-- **Only administrators get the stack trace of a failed request** from the API.
+- **Only administrators get the stack trace of a failed request** from the API, also when they open a chapter.
 - **A server without mail says so** when somebody asks for a code or sends an invitation. Before, it reported a success.
 - **A full library still takes a novel that is in it already**, and novels that were deleted make room again.
 - **The library can be kept on MySQL or MariaDB**, with an address that starts with `mysql://` or `mariadb://`. Before, the driver was missing, requests failed, and a title or address could have 255 characters at most.

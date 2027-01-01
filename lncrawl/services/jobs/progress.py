@@ -157,6 +157,17 @@ class JobProgress:
             only_open=True,
         )
 
+    def _end(self, sess: Session, job_id: str) -> None:
+        """End a job that has nothing left to do, whatever was counted, and correct those above."""
+        job = self._lock_open(sess, job_id)
+        if job:
+            self._update_up(
+                sess,
+                job_id,
+                done=job.total - job.done,
+                inclusive=True,
+            )
+
     def _fail(
         self,
         sess: Session,

@@ -259,6 +259,7 @@ class CrawlerService:
                     return self._chapter_came_back_empty(chapter, novel, crawler)
 
                 # save chapter content
+                body, images = ctx.images.keep_ids(chapter, body, model.images)
                 ctx.files.save_text(chapter.content_file, body)
 
                 # detect language from chapter (strong signal)
@@ -275,7 +276,7 @@ class CrawlerService:
                         sess.commit()
 
                 # save chapter images
-                ctx.images.sync(chapter, model.images)
+                ctx.images.sync(chapter, images)
 
                 # set extras
                 extra = {**chapter.extra, **model.extras}
