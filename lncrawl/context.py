@@ -55,6 +55,12 @@ class __AppContext__:
         return Logger()
 
     @cached_property
+    def tasks(self):
+        from .services.system.taskman import TaskService
+
+        return TaskService()
+
+    @cached_property
     def db(self):
         from .services.db import DB
 
@@ -247,6 +253,8 @@ class __AppContext__:
             self.updates.cancel()
         if "scheduler" in self.__dict__:
             self.scheduler.stop()
+        if "tasks" in self.__dict__:
+            self.tasks.close()
         if "sponsors" in self.__dict__:
             self.sponsors.stop()
         if "browser_login" in self.__dict__:

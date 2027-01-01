@@ -22,11 +22,16 @@ def mails(monkeypatch):
     for item, kind in NOTIFICATIONS.items():
         monkeypatch.setattr(kind, "send", record(item))
     monkeypatch.setattr(MailConfig, "smtp_enabled", True)
-    monkeypatch.setattr(
-        ctx.job_notifier._taskman,
-        "submit_task",
-        lambda run, *args: run(*args),
-    )
+
+    background = ctx.tasks.background
+
+    def mails_at_once(name, workers, task, *args):
+        if name == "notifications":
+            task(*args)
+        else:
+            background(name, workers, task, *args)
+
+    monkeypatch.setattr(ctx.tasks, "background", mails_at_once)
     return sent
 
 

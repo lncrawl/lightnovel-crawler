@@ -13,15 +13,18 @@ from ...server.models.activity import (
     UserActivityStats,
 )
 from ...utils.time_utils import current_timestamp
-from ..system.taskman import TaskManager
 
 
 class UserActivityService:
-    def __init__(self) -> None:
-        self.taskman = TaskManager(ctx.config.scheduler.runner_concurrency)
-
     def record(self, user_id: str, activity_type: ActivityType, target_id: str) -> None:
-        self.taskman.submit_task(self._record, user_id, activity_type, target_id)
+        ctx.tasks.background(
+            "activity",
+            ctx.config.scheduler.runner_concurrency,
+            self._record,
+            user_id,
+            activity_type,
+            target_id,
+        )
 
     def _record(self, user_id: str, activity_type: ActivityType, target_id: str) -> None:
         ts = current_timestamp()

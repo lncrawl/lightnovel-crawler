@@ -61,6 +61,8 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
   `crawling/` and `system/` stays empty, or every command loads the whole area.
 - `network/` gets a page and knows nothing of novels. `crawling/` gets a novel.
 - A helper that one area uses is in the folder of that area. `utils/` is for what several share.
+- Threads for many small tasks come from `ctx.tasks`: `open()` for a crawl or a search, `background()` for what
+  nobody waits for. No service keeps a pool, as a Soft Restart closes them but keeps the services.
 - What `ctx.setup()` loads imports FastAPI, `jwt`, `httpx` and Alembic inside functions, since every command
   waits for it. `python -X importtime -m lncrawl sources list` shows what a change added.
 - Work through many files goes in a process of its own, with `run_apart` (`services/system/folder_worker.py`).

@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable, Generator, Iterable
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 import re
-from threading import Event, Semaphore, Thread
+from threading import Event, Lock, Semaphore, Thread
 from typing import Any, TypeVar
 
 from tqdm import tqdm
@@ -56,6 +56,11 @@ class TaskManager:
         if hasattr(self, "_executor"):
             self._submit = None
             self._executor.shutdown(wait)
+
+    def finish(self) -> None:
+        """Take nothing new, but let what is queued run to its end. `close` cancels it."""
+        self._submit = None
+        self._executor.shutdown(wait=False)
 
     def init_executor(self, workers: int | None = None, *args: Any, **kwargs: Any):
         """Initializes a new executor.
@@ -269,3 +274,39 @@ class TaskManager:
             for future in futures
             if future.done() and not future.cancelled()
         ]
+
+
+class TaskService:
+    """Where the threads come from that run many small tasks."""
+
+    def __init__(self) -> None:
+        self._lock = Lock()
+        self._background: dict[str, TaskManager] = {}
+
+    def open(self, workers: int | None = None, signal: Event | None = None) -> TaskManager:
+        """Threads for one crawl or one search. Whoever opens them closes them."""
+        return TaskManager(workers, signal)
+
+    def background(
+        self,
+        name: str,
+        workers: int,
+        task: Callable[..., Any],
+        *args: Any,
+    ) -> None:
+        """Run a task that nobody waits for, on the threads that all tasks of *name* share.
+
+        The threads are not handed out, as a service that kept them would be left with closed ones
+        after a Soft Restart.
+        """
+        with self._lock:
+            if name not in self._background:
+                self._background[name] = TaskManager(workers)
+            self._background[name].submit_task(task, *args)
+
+    def close(self) -> None:
+        """End the background threads once they did what is queued. The next task gets new ones."""
+        with self._lock:
+            for manager in self._background.values():
+                manager.finish()
+            self._background.clear()

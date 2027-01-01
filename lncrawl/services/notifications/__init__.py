@@ -1,6 +1,5 @@
 from ...context import ctx
 from ...dao import Job, NotificationItem, User
-from ..system.taskman import TaskManager
 from ._base import MailNotification
 from .artifact_success import ArtifactSuccessMail
 from .job_canceled import JobCanceledMail
@@ -25,12 +24,6 @@ NOTIFICATIONS: dict[NotificationItem, type[MailNotification]] = {
 
 
 class JobNotificationService:
-    def __init__(self) -> None:
-        self._taskman = TaskManager(5)
-
-    def close(self):
-        self._taskman.close()
-
     def notify(self, job_id: str) -> None:
         """Mail the user what became of the request that a job belongs to.
 
@@ -68,7 +61,14 @@ class JobNotificationService:
             if not NOTIFICATIONS[item].can_activate(job):
                 continue
 
-            self._taskman.submit_task(self._deliver, item, user, job)
+            ctx.tasks.background(
+                "notifications",
+                5,
+                self._deliver,
+                item,
+                user,
+                job,
+            )
 
     def _deliver(self, item: NotificationItem, user: User, job: Job) -> None:
         try:

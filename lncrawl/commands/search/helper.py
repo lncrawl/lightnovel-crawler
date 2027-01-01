@@ -45,10 +45,8 @@ def perform_search(
     timeout: float,
 ) -> list[CombinedSearchResult]:
     """Perform the actual search across sources."""
-    from ...services.system.taskman import TaskManager
-
     signal = Event()
-    taskman = TaskManager(concurrency, signal=signal)
+    taskman = ctx.tasks.open(concurrency, signal)
 
     logger.info(f'Searching {len(sources)} sources for "{query}"')
     futures = [

@@ -137,10 +137,8 @@ class Crawler:
 
     def __init__(self, scraper: Scraper) -> None:
         """*scraper* is the session to read with. Every session shares what is known of a site."""
-        from ..system.taskman import TaskManager
-
         self.scraper = scraper
-        self.taskman = TaskManager(workers=self.max_workers())
+        self.taskman = ctx.tasks.open(self.max_workers())
         self._reader: Any | None = None
 
     def close(self) -> None:
