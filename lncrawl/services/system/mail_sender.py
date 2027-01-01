@@ -10,24 +10,12 @@ from threading import Thread
 
 import lxml.etree
 import lxml.html
-from markupsafe import Markup
 
-from ...assets import emails
 from ...context import ctx
-from ...dao import Job, JobStatus, User
 from ...exceptions import ServerError, ServerErrors
 from ...utils.event_lock import EventLock
-from ...utils.file_tools import format_size
 
 logger = logging.getLogger(__name__)
-
-
-def _reply_subject(received: str | None, default: str) -> str:
-    """The subject of an answer to a mail with subject *received*, or *default* when it is ours."""
-    subject = (received or "").strip()
-    if not subject:
-        return default
-    return subject if subject.lower().startswith("re:") else f"Re: {subject}"
 
 
 def _header_safe(value: str, *, max_length: int = 998) -> str:
@@ -158,131 +146,3 @@ class MailSender:
                 logger.error(f"Failed to send an email. {e!r}", exc_info=ctx.logger.is_debug)
 
         Thread(target=run, name="mail", daemon=True).start()
-
-    def send_invite(
-        self,
-        email: str,
-        inviter_name: str,
-        link: str,
-        *,
-        token: str = "",
-        signup_url: str = "",
-        reply_subject: str | None = None,
-        in_reply_to: str | None = None,
-        references: str | None = None,
-    ):
-        subject = _reply_subject(reply_subject, "Lightnovel Crawler Invitation")
-        body = emails.invite_template().render(
-            inviter_name=inviter_name,
-            link=link,
-            token=token,
-            signup_url=signup_url,
-        )
-        self.send(
-            email,
-            subject,
-            body,
-            in_reply_to=in_reply_to,
-            references=references,
-        )
-
-    def send_account_exists(
-        self,
-        email: str,
-        *,
-        reply_subject: str | None = None,
-        in_reply_to: str | None = None,
-        references: str | None = None,
-    ):
-        base_url = ctx.config.server.base_url
-        subject = _reply_subject(reply_subject, "Your Lightnovel Crawler account")
-        body = emails.account_exists_template().render(
-            email=email,
-            login_url=f"{base_url}/login",
-            reset_url=f"{base_url}/forgot-password",
-        )
-        self.send(
-            email,
-            subject,
-            body,
-            in_reply_to=in_reply_to,
-            references=references,
-        )
-
-    def send_otp(self, email: str, otp: str):
-        subject = f"OTP ({otp})"
-        body = emails.otp_template().render(otp=otp)
-        self.send(email, subject, body)
-
-    def send_reset_password_link(self, email: str, link: str):
-        subject = "Reset Password"
-        body = emails.repass_template().render(link=link)
-        self.send(email, subject, body)
-
-    def send_full_novel_job_success(self, user: User, job: Job):
-        novel_id = job.extra.get("novel_id")
-        if not novel_id:
-            return
-
-        novel = ctx.novels.get(novel_id)
-        latest = ctx.artifacts.list_latest(
-            novel.id,
-            language=job.extra.get("language"),
-            volume=job.extra.get("volume"),
-        )
-
-        base_url = ctx.config.server.base_url
-        job_url = f"{base_url}/job/{job.id}"
-        novel_title = novel.title or "Unknown"
-        novel_authors = novel.authors or "Unknown"
-        chapter_count = novel.chapter_count or "?"
-        volume_count = novel.volume_count or "?"
-        # A synopsis is markup. Only its text goes into the mail, cut after the tags are gone.
-        novel_synopsis = Markup(novel.synopsis or "").striptags()
-
-        token = ctx.users.generate_mail_token(user)
-        artifacts = [
-            {
-                "format": str(item.format),
-                "size": format_size(item.file_size or 0),
-                "name": ctx.files.resolve(item.output_file).name,
-                "url": f"{base_url}/static/{item.output_file}?token={token}",
-            }
-            for item in latest
-            if item.updated_at >= job.created_at
-        ]
-
-        if len(novel_synopsis) > 300:
-            novel_synopsis = f"{novel_synopsis[:300]}..."
-
-        body = emails.job_full_novel_template().render(
-            job_url=job_url,
-            artifacts=artifacts,
-            novel_title=novel_title,
-            novel_authors=novel_authors,
-            chapter_count=chapter_count,
-            volume_count=volume_count,
-            novel_synopsis=novel_synopsis,
-        )
-
-        self.send(user.email, novel_title, body)
-
-    def send_job_report(self, user: User, job: Job):
-        base_url = ctx.config.server.base_url
-        job_url = f"{base_url}/job/{job.id}"
-        error = (job.error or "").strip()
-        job_type = job.type.name.lower().replace("_", " ").title()
-        job_status = job.status.name.lower().replace("_", " ").title()
-        subject = f"{job_status}: {job_type}"
-        body = emails.job_status_template().render(
-            failure=error,
-            job_url=job_url,
-            job_type=job_type,
-            job_status=job_status,
-            job_title=job.job_title,
-            is_running=job.status == JobStatus.RUNNING,
-            is_success=job.status == JobStatus.SUCCESS,
-            is_canceled=job.status == JobStatus.CANCELED,
-            is_failed=job.status == JobStatus.FAILED,
-        )
-        self.send(user.email, subject, body)

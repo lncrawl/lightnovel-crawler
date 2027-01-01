@@ -13,6 +13,7 @@ from ...exceptions import ServerError, ServerErrors
 from ...server.models import CreateRequest, SignupRequest
 from ...utils.attempts import Attempts
 from ...utils.time_utils import current_timestamp
+from . import user_mails
 from .user_tokens import URL_TOKEN_RESET, UserTokens
 
 #: The token that goes with a code sent by mail. With the code it proves that the address
@@ -75,7 +76,7 @@ class UserService(UserTokens):
             raise ServerErrors.too_many_codes
 
         code = str(secrets.randbelow(1000000)).zfill(6)
-        ctx.mail.send_otp(user.email, code)
+        user_mails.send_otp(user.email, code)
 
         code_id = secrets.token_urlsafe(12)
         return self.encode_token(
@@ -137,7 +138,7 @@ class UserService(UserTokens):
         base_url = ctx.config.server.base_url
         link = f"{base_url}/reset-password?token={token}"
         # To the address of the account, which can differ from what was typed
-        ctx.mail.in_background(lambda: ctx.mail.send_reset_password_link(user.email, link))
+        ctx.mail.in_background(lambda: user_mails.send_reset_password_link(user.email, link))
 
     def get_user_exists(self, email: str) -> bool:
         with ctx.db.session() as sess:
@@ -153,7 +154,7 @@ class UserService(UserTokens):
         if not inviter.is_admin and not self._invitations.take(inviter.id):
             raise ServerErrors.too_many_invitations
         if self.get_user_exists(email):
-            ctx.mail.send_account_exists(email)
+            user_mails.send_account_exists(email)
         else:
             self.send_invite_email(inviter, email)
 
@@ -171,7 +172,7 @@ class UserService(UserTokens):
         search = urlencode({"referrer": token, "email": recipient_email})
         link = f"{base_url}/signup?{search}"
         inviter_name = inviter.name or inviter.email
-        ctx.mail.send_invite(
+        user_mails.send_invite(
             recipient_email,
             inviter_name,
             link,

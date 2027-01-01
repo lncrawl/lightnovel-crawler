@@ -1,12 +1,8 @@
-from ...context import ctx
 from ...enums import JobStatus
-from ._base import MailNotification
+from ._job_report import JobReportMail
 
 
-class JobFailureMail(MailNotification):
+class JobFailureMail(JobReportMail):
     @staticmethod
     def can_activate(job) -> bool:
         return job.status == JobStatus.FAILED
-
-    def send(self, user, job) -> None:
-        ctx.mail.send_job_report(user, job)

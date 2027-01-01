@@ -76,6 +76,7 @@ resets stale jobs.
 
 ## A new kind of email
 
-Subclass `MailNotification` (`services/notifications/_base.py`), add a `NotificationItem` member, and register
-it in `NOTIFICATIONS` (`services/notifications/__init__.py`). `job.extra["email_sent"]` keeps it from being sent
-twice.
+Subclass `JobReportMail`, `NovelReportMail` or, for a mail that looks different, `MailNotification`
+(`services/notifications/`). Add a `NotificationItem` member, and register it in `NOTIFICATIONS`
+(`services/notifications/__init__.py`). The mail is written there, and `ctx.mail` only sends it.
+`job.extra["email_sent"]` keeps it from being sent twice.

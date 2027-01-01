@@ -9,6 +9,7 @@ from imap_tools import AND, MailBox, MailBoxUnencrypted, MailMessage, MailMessag
 from ...context import ctx
 from ...exceptions import ServerErrors
 from ...utils.event_lock import EventLock
+from ..accounts.user_mails import send_account_exists
 from .mail_sender import MailSender
 
 logger = logging.getLogger(__name__)
@@ -123,7 +124,7 @@ class MailService(MailSender):
             message_id = (msg.obj.get("Message-ID") or "").strip() or None
             references = (msg.obj.get("References") or "").strip() or None
             if ctx.users.get_user_exists(sender):
-                self.send_account_exists(
+                send_account_exists(
                     sender,
                     reply_subject=msg.subject or None,
                     in_reply_to=message_id,
