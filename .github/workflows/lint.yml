@@ -48,6 +48,7 @@ jobs:
         with:
           python-version: "3.11"
           enable-cache: true
+          save-cache: false # the test on SQLite does, and only one job can
 
       - name: 📦 Install Dependencies
         run: uv sync --frozen --all-extras --all-groups
@@ -114,6 +115,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
+          save-cache: ${{ matrix.database == 'SQLite' }}
 
       - name: 📦 Install Dependencies
         run: uv sync --frozen --all-extras --all-groups
