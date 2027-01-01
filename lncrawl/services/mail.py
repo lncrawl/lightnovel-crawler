@@ -69,6 +69,7 @@ class MailService:
         return ctx.config.mail.smtp_sender or ctx.config.mail.smtp_username
 
     def start(self):
+        self._smtp_lock = EventLock()  # `close` ends the one before for good
         if ctx.config.mail.imap_enabled:
             logger.info("Starting Mailbox listener...")
             self._imap_lock = Event()
@@ -86,6 +87,11 @@ class MailService:
         self._drop_connection()
         if hasattr(self, "_imap_listener"):
             self._imap_listener.join(timeout=5)
+
+    def ensure_enabled(self) -> None:
+        """For a mail that somebody waits for, as `send` leaves it out without a word."""
+        if not ctx.config.mail.smtp_enabled:
+            raise ServerErrors.mail_not_set_up
 
     @cached_property
     def server(self) -> SMTP:

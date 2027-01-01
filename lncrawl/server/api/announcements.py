@@ -21,8 +21,8 @@ def list_active() -> list[Announcement]:
     dependencies=[Security(ensure_admin)],
 )
 def list_all(
-    offset: int = Query(default=0),
-    limit: int = Query(default=50, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=50, ge=0, le=100),
 ) -> list[Announcement]:
     return ctx.announcements.list_all(offset=offset, limit=limit)
 

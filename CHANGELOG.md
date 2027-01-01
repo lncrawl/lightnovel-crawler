@@ -23,6 +23,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A new request no longer waits for a long one of the same user or tier to end.** It starts when the next runner is free, and the one with the fewest chapters left goes on first. Before, a novel with hundreds of chapters held up everything after it.
 - **Finding the next job stays quick when hundreds of thousands wait.** The first start after the update can take a minute longer on such a server.
 - **A request that waits for a paused site shows as pending**, and not as running.
+- **Browser and proxy settings apply at once**, without a restart.
+- **Capitals in an email address no longer matter** when you sign in, sign up or reset a password.
+- **Each user can send 10 invitations an hour.** Administrators have no limit.
+- **A pull request from the source editor no longer carries a code made from your email address**, which could be guessed from it.
 
 ### Fixed
 
@@ -49,6 +53,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Two translations of a novel at the same time no longer fail.**
 - **E-books can be made for titles of any length**, and one that is open in another program is named as the reason.
 - **Mails about a request come only once**, and also for one that was canceled.
+- **Soft Restart starts everything again.** Before, no mails were sent after it, sponsorships were not read, and the translator stopped working.
+- **A wrong current password no longer signs you out**, and neither does a page about a user who was deleted.
+- **Only administrators get the stack trace of a failed request** from the API.
+- **A server without mail says so** when somebody asks for a code or sends an invitation. Before, it reported a success.
+- **A full library still takes a novel that is in it already**, and novels that were deleted make room again.
+- **A database address with an escaped character works**, such as a password with `%40`.
 - **A link to an unsupported site is taken with Allow Local Network on.** Before, it was refused where a VPN or DNS gives sites private addresses.
 
 ### Removed

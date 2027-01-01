@@ -8,6 +8,8 @@ from ..security import ensure_user
 # The root router
 router = APIRouter()
 
+_ITEMS = {str(item.value): item for item in NotificationItem}
+
 
 @router.put(
     "/notifications",
@@ -19,9 +21,9 @@ def put_notification_settings(
     request = UpdateRequest(
         extra={
             "email_alerts": {
-                NotificationItem(int(k)): 1 if v else 0
-                for k, v in body.email_alerts.items()
-                if v and int(k) in list(NotificationItem)
+                _ITEMS[str(key)]: 1
+                for key, is_enabled in body.email_alerts.items()
+                if is_enabled and str(key) in _ITEMS
             }
         }
     )

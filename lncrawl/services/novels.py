@@ -245,8 +245,8 @@ class NovelService:
         return True
 
     def delete_translation(self, novel_id: str, language: LanguageCode) -> bool:
-        """Remove one target language of a novel: translation rows, glossary,
-        translated chapter files, and artifacts in that language."""
+        """Remove one target language of a novel: translation rows, translated chapter files,
+        and artifacts in that language. The glossary stays for the next translation."""
         lang = language.value
         with ctx.db.session() as sess:
             chapters = sess.exec(

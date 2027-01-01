@@ -30,6 +30,13 @@ class LibraryService:
             raise ServerErrors.no_such_library
         return library
 
+    def _count_novels(self, sess: sq.Session, library_id: str) -> int:
+        return sess.exec(
+            sq.select(sq.func.count())
+            .select_from(LibraryNovel)
+            .where(LibraryNovel.library_id == library_id)
+        ).one()
+
     def _get_library_cover(self, sess: sq.Session, library_id: str) -> str | None:
         novels = sess.exec(
             sq.select(Novel)
@@ -286,11 +293,6 @@ class LibraryService:
             library = self._get_library(sess, library_id)
             self._ensure_visible(library, user)
 
-            cnt = (
-                sq.select(sq.func.count())
-                .select_from(LibraryNovel)
-                .where(LibraryNovel.library_id == library_id)
-            )
             stmt = (
                 sq.select(Novel)
                 .join(LibraryNovel, sq.col(LibraryNovel.novel_id) == sq.col(Novel.id))
@@ -300,7 +302,7 @@ class LibraryService:
                 .limit(limit)
             )
 
-            total = sess.exec(cnt).one()
+            total = self._count_novels(sess, library_id)
             items = sess.exec(stmt).all()
 
             modified = False
@@ -354,11 +356,6 @@ class LibraryService:
             if not novel:
                 raise ServerErrors.no_such_novel
 
-            limit = ctx.tier.max_novels_per_library(user)
-            count = library.extra.get("novel_count", 0)
-            if limit is not None and count >= limit:
-                raise ctx.tier.novel_limit_reached(user, count)
-
             existing = sess.scalar(
                 sq.select(LibraryNovel).where(
                     LibraryNovel.library_id == library_id,
@@ -367,6 +364,11 @@ class LibraryService:
             )
             if existing:
                 return True
+
+            limit = ctx.tier.max_novels_per_library(user)
+            count = self._count_novels(sess, library_id)
+            if limit is not None and count >= limit:
+                raise ctx.tier.novel_limit_reached(user, count)
 
             link = LibraryNovel(library_id=library_id, novel_id=novel_id)
             sess.add(link)
@@ -377,7 +379,7 @@ class LibraryService:
             if extra.get("owner_name") != owner.name:
                 extra["owner_name"] = owner.name
 
-            extra["novel_count"] = library.extra.get("novel_count", 0) + 1
+            extra["novel_count"] = count + 1
             if not library.cover_available and novel.cover_available:
                 extra["novel_cover"] = novel.cover_file
 
@@ -401,7 +403,7 @@ class LibraryService:
                 return False
 
             extra = library.extra.copy()
-            extra["novel_count"] = library.extra.get("novel_count", 0) - 1
+            extra["novel_count"] = self._count_novels(sess, library_id)
 
             if not library.cover_file or novel_id in library.cover_file:
                 extra["novel_cover"] = self._get_library_cover(sess, library_id)

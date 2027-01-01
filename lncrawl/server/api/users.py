@@ -14,8 +14,8 @@ router = APIRouter()
 @router.get("s", summary="Get list of users")
 def list_users(
     search: str = Query(default=""),
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     referrer: str | None = Query(None),
     is_verified: bool | None = Query(None),
     is_active: bool | None = Query(None),

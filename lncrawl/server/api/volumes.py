@@ -33,8 +33,8 @@ def fetch_volume(
 @router.get("/{volume_id}/chapters", summary="Gets all chapters")
 def get_volume_chapters(
     volume_id: str = Path(),
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     language: LanguageCode | None = Query(
         default=None,
         description="Target language code, e.g. 'fr', 'zh-CN'",

@@ -105,10 +105,13 @@ class ServerErrors:
         status.HTTP_401_UNAUTHORIZED,
         "Unauthorized",
     )
-    # One answer for an address without an account and for a wrong password
     wrong_login = _se(
         status.HTTP_401_UNAUTHORIZED,
         "Wrong email or password",
+    )
+    wrong_current_password = _se(
+        status.HTTP_400_BAD_REQUEST,
+        "The current password is wrong",
     )
     too_many_wrong_passwords = _se(
         status.HTTP_429_TOO_MANY_REQUESTS,
@@ -139,6 +142,10 @@ class ServerErrors:
     too_many_codes = _se(
         status.HTTP_429_TOO_MANY_REQUESTS,
         "Too many codes were sent. Try again in an hour.",
+    )
+    too_many_invitations = _se(
+        status.HTTP_429_TOO_MANY_REQUESTS,
+        "Too many invitations were sent. Try again in an hour.",
     )
     token_invalid = _se(
         status.HTTP_403_FORBIDDEN,
@@ -316,6 +323,10 @@ class ServerErrors:
     translation_quota_exhausted = _se(
         status.HTTP_503_SERVICE_UNAVAILABLE,
         "All translation engines are quota-exhausted",
+    )
+    mail_not_set_up = _se(
+        status.HTTP_501_NOT_IMPLEMENTED,
+        "This server cannot send emails, as they are not set up",
     )
     smtp_server_unavailable = _se(
         status.HTTP_503_SERVICE_UNAVAILABLE,

@@ -111,8 +111,8 @@ class GitHubService:
         title = req.title.strip().capitalize() or f"Update {subject}"
         body = req.body
 
-        user_hash = hashlib.shake_256(user.email.encode()).hexdigest(6)
-        user_label = f"user:{user_hash}"
+        user_code = _public_code(user.id)
+        user_label = f"user:{user_code}"
 
         pr = gh.find_open_pr(branch)
         if not pr:
@@ -126,7 +126,7 @@ class GitHubService:
             user_name=user.name or "Server User",
             # A commit is public and stays. It gets the name the user goes by here, and
             # in place of the address one that tells users apart and reaches nobody.
-            user_email=f"user-{user_hash}@{_NO_MAIL_DOMAIN}",
+            user_email=f"user-{user_code}@{_NO_MAIL_DOMAIN}",
         )
         if file_path.startswith("specs/"):
             # A site there is either served or turned off, never both.
@@ -145,7 +145,7 @@ class GitHubService:
                 raise identical
             pr = gh.create_pr(title, body, branch)
             labels.append(user_label)
-        elif user.is_admin or user_label in {label["name"] for label in pr.get("labels", [])}:
+        elif user.is_admin or _is_opener(user, pr):
             gh.update_pr(pr["number"], title, body)
         elif committed:
             # Somebody else opened it. The change is one more commit there, and what they
@@ -157,6 +157,16 @@ class GitHubService:
 
         gh.add_labels(pr["number"], labels)
         return _as_response(pr)
+
+
+def _public_code(name: str) -> str:
+    return hashlib.shake_256(name.encode()).hexdigest(6)
+
+
+def _is_opener(user: User, pr: dict) -> bool:
+    # Until 4.18 the code was made of the address, which can be guessed from it
+    labels = {label["name"] for label in pr.get("labels", [])}
+    return not labels.isdisjoint(f"user:{_public_code(name)}" for name in (user.id, user.email))
 
 
 def _source_branch(domain: str) -> str:

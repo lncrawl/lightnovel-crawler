@@ -53,6 +53,14 @@ def _ensure_replay_allowed(user: User, job: Job) -> None:
         raise ServerErrors.full_novel_not_allowed
 
 
+def _hide_traceback(user: User, *jobs: Job) -> None:
+    """Leave out what names the files of the server, unless an administrator asks."""
+    if user.is_admin:
+        return
+    for job in jobs:
+        job.extra = {k: v for k, v in job.extra.items() if k != "traceback"}
+
+
 def _fetch_novel_urls(user: User, urls: list[str], full: bool) -> Job:
     if not urls:
         raise ServerErrors.no_novels_to_download
@@ -63,14 +71,11 @@ def _fetch_novel_urls(user: User, urls: list[str], full: bool) -> Job:
     return ctx.jobs.fetch_many_novels(user, *urls, full=full)
 
 
-@router.get(
-    "s",
-    summary="Returns a list of jobs",
-    dependencies=[Security(ensure_user)],
-)
+@router.get("s", summary="Returns a list of jobs")
 def list_jobs(
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    user: User = Security(ensure_user),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     type: JobType | None = Query(default=None),
     user_id: str | None = Query(default=None),
     status: JobStatus | None = Query(default=None),
@@ -78,7 +83,7 @@ def list_jobs(
     parent_job_id: str | None = Query(default=None),
     is_done: bool | None = Query(default=None),
 ) -> Paginated[Job]:
-    return ctx.jobs.list(
+    page = ctx.jobs.list(
         limit=limit,
         offset=offset,
         user_id=user_id,
@@ -88,6 +93,8 @@ def list_jobs(
         priority=priority,
         parent_job_id=parent_job_id,
     )
+    _hide_traceback(user, *page.items)
+    return page
 
 
 @router.delete("/{job_id}", summary="Deletes a job")
@@ -103,9 +110,12 @@ def delete_job(
 
 @router.get("/{job_id}", summary="Gets job details")
 def get_job(
+    user: User = Security(ensure_user),
     job_id: str = Path(),
 ) -> Job:
-    return ctx.jobs.get(job_id)
+    job = ctx.jobs.get(job_id)
+    _hide_traceback(user, job)
+    return job
 
 
 @router.post("/{job_id}/cancel", summary="Cancel a job")

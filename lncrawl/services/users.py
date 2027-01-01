@@ -57,6 +57,8 @@ _CODE_MINUTES = 5
 # one chance in 40,000 an hour, and the owner of the address a mail for every code.
 _CODE_TRIES = 5
 _CODES_PER_HOUR = 5
+# From one user, as anybody's address can be given. Administrators have no limit
+_INVITATIONS_PER_HOUR = 10
 # From one address on the internet. The error says so: `too_many_wrong_passwords`
 _WRONG_PASSWORDS = 10
 _WRONG_PASSWORDS_SECONDS = 15 * 60
@@ -67,6 +69,7 @@ class UserService:
         self._admin: User | None = None
         self._default_password_refused = False
         self._codes_sent = Attempts(_CODES_PER_HOUR, 3600)
+        self._invitations = Attempts(_INVITATIONS_PER_HOUR, 3600)
         self._code_tries = Attempts(_CODE_TRIES, _CODE_MINUTES * 60 + 60)
         self._reset_mails = Attempts(_RESET_MAILS, _RESET_MAILS_SECONDS)
         self._wrong_passwords = Attempts(_WRONG_PASSWORDS, _WRONG_PASSWORDS_SECONDS)
@@ -78,11 +81,25 @@ class UserService:
         """A hash that fits no password, to check one against when there is no user."""
         return self._passwords.hash(secrets.token_urlsafe(32))
 
+    @staticmethod
+    def _find_by_email(sess: sq.Session, email: str) -> User | None:
+        """The user with that address, whatever its capitals. One written the same goes first."""
+        user = sess.exec(
+            sq.select(User).where(User.email == email),
+        ).first()
+        if user:
+            return user
+        return sess.exec(
+            sq.select(User)
+            .where(sq.func.lower(User.email) == email.lower())
+            .order_by(sq.asc(User.created_at))
+        ).first()
+
     def setup_admin(self) -> None:
         email = ctx.config.app.admin_email
         password = ctx.config.app.admin_password
         with ctx.db.session() as sess:
-            user = sess.exec(sq.select(User).where(User.email == email).limit(1)).first()
+            user = self._find_by_email(sess, email)
             if not user:
                 logger.info("Adding admin user")
                 user = User(
@@ -306,8 +323,10 @@ class UserService:
             raise ServerErrors.unauthorized
         if any(scope not in token_scopes for scope in required_scopes):
             raise ServerErrors.forbidden
-        user = self.get(user_id)
-        if not self._is_current(payload, user):
+        with ctx.db.session() as sess:
+            user = sess.get(User, user_id)
+        # Not `no_such_user`, which is about a user that a page asks for
+        if not user or not self._is_current(payload, user):
             raise ServerErrors.unauthorized
         return user
 
@@ -428,12 +447,11 @@ class UserService:
         if (
             self._default_password_refused
             and creds.password == DEFAULT_ADMIN_PASSWORD
-            and creds.email == ctx.config.app.admin_email
+            and creds.email.lower() == ctx.config.app.admin_email.lower()
         ):
             raise ServerErrors.unauthorized
         with ctx.db.session() as sess:
-            q = sq.select(User).where(User.email == creds.email)
-            user = sess.exec(q).first()
+            user = self._find_by_email(sess, creds.email)
         # The check can wait for its turn, so it holds no connection to the database
         if not user:
             # The answer of a wrong password, constant time
@@ -447,8 +465,7 @@ class UserService:
 
     def create(self, body: CreateRequest) -> User:
         with ctx.db.session() as sess:
-            q = sq.select(sq.func.count()).where(User.email == body.email)
-            if sess.exec(q).one() != 0:
+            if self._find_by_email(sess, body.email):
                 raise ServerErrors.user_exists
             user = User(
                 name=body.name,
@@ -499,7 +516,7 @@ class UserService:
         address: str | None = None,
     ) -> None:
         if not self._check_password(user.email, body.old_password, user.password, address):
-            raise ServerErrors.unauthorized
+            raise ServerErrors.wrong_current_password
         request = UpdateRequest(password=body.new_password)
         self.update(user.id, request)
 
@@ -539,6 +556,7 @@ class UserService:
         """Mail a code to the address of *user*. The token that is returned goes back with it."""
         if user.is_verified:
             raise ServerErrors.email_already_verified
+        ctx.mail.ensure_enabled()
         if not self._codes_sent.take(user.id):
             raise ServerErrors.too_many_codes
 
@@ -595,8 +613,7 @@ class UserService:
         and not by how long this takes or whether the mail could be sent.
         """
         with ctx.db.session() as sess:
-            q = sq.select(User).where(User.email == email)
-            user = sess.exec(q).first()
+            user = self._find_by_email(sess, email)
         if not user or not user.is_active:
             return
         if not self._reset_mails.take(user.id):
@@ -605,12 +622,12 @@ class UserService:
         token = self.generate_reset_token(user)
         base_url = ctx.config.server.base_url
         link = f"{base_url}/reset-password?token={token}"
-        ctx.mail.in_background(lambda: ctx.mail.send_reset_password_link(email, link))
+        # To the address of the account, which can differ from what was typed
+        ctx.mail.in_background(lambda: ctx.mail.send_reset_password_link(user.email, link))
 
     def get_user_exists(self, email: str) -> bool:
         with ctx.db.session() as sess:
-            stmt = sq.select(sq.func.count()).where(User.email == email)
-            return sess.exec(stmt).one() != 0
+            return self._find_by_email(sess, email) is not None
 
     def invite(self, inviter: User, email: str) -> None:
         """Mail an invitation of *inviter* to *email*.
@@ -618,6 +635,9 @@ class UserService:
         Who has an account already is told so, in a mail too, and the inviter is told
         nothing of it: the answer would say whose address is on this server.
         """
+        ctx.mail.ensure_enabled()
+        if not inviter.is_admin and not self._invitations.take(inviter.id):
+            raise ServerErrors.too_many_invitations
         if self.get_user_exists(email):
             ctx.mail.send_account_exists(email)
         else:

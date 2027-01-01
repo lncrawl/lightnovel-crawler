@@ -15,8 +15,8 @@ router = APIRouter()
     dependencies=[Security(ensure_user)],
 )
 def list_artifacts(
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     job_id: str | None = Query(default=None),
     user_id: str | None = Query(default=None),
     novel_id: str | None = Query(default=None),

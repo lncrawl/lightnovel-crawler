@@ -19,8 +19,8 @@ router = APIRouter()
     dependencies=[Security(ensure_admin)],
 )
 def list_all_libraries(
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     query: str = Query(default=""),
 ) -> Paginated[Library]:
     return ctx.libraries.list_page(offset, limit, query=query)
@@ -32,8 +32,8 @@ def list_all_libraries(
     dependencies=[Security(ensure_user)],
 )
 def list_public_libraries(
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     query: str = Query(default=""),
 ) -> Paginated[Library]:
     return ctx.libraries.list_page(offset, limit, public_only=True, query=query)
@@ -44,8 +44,8 @@ def list_public_libraries(
     summary="Returns current user's libraries",
 )
 def list_my_libraries(
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     user: User = Security(ensure_user),
     query: str = Query(default=""),
 ) -> Paginated[Library]:
@@ -57,8 +57,8 @@ def list_my_libraries(
     summary="Returns libraries favorited by the current user",
 )
 def list_favorite_libraries(
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     user: User = Security(ensure_user),
     query: str = Query(default=""),
 ) -> Paginated[Library]:
@@ -148,8 +148,8 @@ def delete_library(
 )
 def list_library_novels(
     library_id: str = Path(),
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     user: User = Security(ensure_user),
 ) -> Paginated[Novel]:
     return ctx.libraries.list_novels(

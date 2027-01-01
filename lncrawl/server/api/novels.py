@@ -25,8 +25,8 @@ router = APIRouter()
 )
 def list_novels(
     search: str = Query(default="", description="Search query"),
-    offset: int = Query(default=0, description="Offset"),
-    limit: int = Query(default=20, le=100, description="Limit"),
+    offset: int = Query(default=0, ge=0, description="Offset"),
+    limit: int = Query(default=20, ge=0, le=100, description="Limit"),
     domain: str = Query(default="", description="Domain name"),
     language: LanguageCode | None = Query(default=None, description="Language code"),
     tags: list[str] = Query(default=[], description="Match novels having all of these tags"),
@@ -95,8 +95,8 @@ def get_novel_volumes(
 @router.get("/{novel_id}/chapters", summary="Gets all chapters")
 def get_novel_chapters(
     novel_id: str = Path(),
-    offset: int = Query(default=0),
-    limit: int = Query(default=20, le=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=0, le=100),
     language: LanguageCode | None = Query(default=None),
 ) -> Paginated[Chapter]:
     return ctx.chapters.list_page(

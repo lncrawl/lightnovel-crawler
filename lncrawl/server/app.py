@@ -51,10 +51,7 @@ def _find_web_file(path: str) -> Path | None:
 async def lifespan(_app: FastAPI):
     try:
         ctx.setup(wait_for_sync=False)
-        ctx.mail.start()
-        ctx.scheduler.start()
-        ctx.sponsors.start()
-        ctx.recommendations.warmup()
+        ctx.start()
         yield
     finally:
         ctx.destroy()

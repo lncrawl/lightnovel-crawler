@@ -483,7 +483,7 @@ class DB:
 
         cfg = Config()
         migration_path = Path(__file__).parent.parent / "migrations"
-        cfg.set_main_option("sqlalchemy.url", ctx.config.db.url)
+        cfg.set_main_option("sqlalchemy.url", ctx.config.db.url.replace("%", "%%"))
         cfg.set_main_option("dialect", self.engine.dialect.name)
         cfg.set_main_option("script_location", migration_path.as_posix())
         cfg.set_main_option(

@@ -184,8 +184,9 @@ class SponsorService:
         """Keep the tiers up to date for as long as the server runs."""
         if self._thread:
             return
-        self._stop.clear()
-        self._thread = Thread(target=self._run, name="sponsors", daemon=True)
+        # With a signal of its own, or one that is late to stop goes on after a restart
+        self._stop = Event()
+        self._thread = Thread(target=self._run, args=[self._stop], name="sponsors", daemon=True)
         self._thread.start()
 
     def stop(self) -> None:
@@ -241,14 +242,14 @@ class SponsorService:
         if changed:
             logger.info(f"Sponsorships changed the tier of {changed} user(s).")
 
-    def _run(self) -> None:
+    def _run(self, stop: Event) -> None:
         # The settings are read each time, so the tiers follow without a restart once
         # an administrator has filled them in.
-        while not self._stop.is_set():
+        while not stop.is_set():
             if self.enabled:
                 try:
                     self.sync()
                 except Exception as e:
                     logger.warning(f"Could not read the sponsors: {e!r}")
-            if self._stop.wait(_POLL_SECONDS):
+            if stop.wait(_POLL_SECONDS):
                 return

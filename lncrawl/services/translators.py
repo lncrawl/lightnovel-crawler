@@ -131,8 +131,9 @@ class TranslationService:
         return TranslatorService(config_path=ctx.config.translator.config_file)
 
     def close(self) -> None:
-        if "engine" in self.__dict__:
-            self.engine.close()
+        engine = self.__dict__.pop("engine", None)
+        if engine:
+            engine.close()
 
     # ---------------------------------------------------------------------------------------------
     # Engine plumbing

@@ -56,7 +56,7 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
   the function, so that `lncrawl crawl` loads neither FastAPI nor the database.
 - A new service takes no arguments. If it holds threads, connections or files, close it in `ctx.destroy()`
   behind `if "<name>" in self.__dict__`, with the exact name of the property. Only what a start needs goes in
-  `ctx.setup()`. Background work of the server starts in the `lifespan` of `server/app.py`.
+  `ctx.setup()`. Background work of the server starts in `ctx.start()`, also after a Soft Restart.
 - What `ctx.setup()` loads imports FastAPI, `jwt`, `httpx` and Alembic inside functions, since every command
   waits for it. `python -X importtime -m lncrawl sources list` shows what a change added.
 - Work through many files goes in a process of its own, with `run_apart` (`utils/folder_worker.py`). Delete a

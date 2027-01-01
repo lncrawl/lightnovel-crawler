@@ -13,7 +13,7 @@ router = APIRouter()
 def list_read_history(
     user: User = Security(ensure_user),
     offset: int = Query(default=0, ge=0),
-    limit: int = Query(default=20, le=100),
+    limit: int = Query(default=20, ge=0, le=100),
 ) -> Paginated[ReadHistoryNovel]:
     return ctx.history.list_recent_novels(user.id, offset, limit)
 

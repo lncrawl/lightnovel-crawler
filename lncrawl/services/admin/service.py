@@ -10,8 +10,7 @@ class AdminService:
         ctx.destroy()
         ctx.setup(wait_for_sync=False)
         ctx.sources.ensure_load()
-        ctx.scheduler.start()
-        ctx.mail.start()
+        ctx.start()
 
     def config_sections(self):
         return list_config_sections()
@@ -23,10 +22,10 @@ class AdminService:
             update_config(change.section, change.key, change.value)
         list_config_sections.cache_clear()
 
-        # The exits, the solver and the patience settings are read once, when the shared
-        # scraper state is built, so without this a crawler setting applies only after a
-        # restart while the settings page reports it as live.
-        if any(change.section == "crawler" for change in body):
+        # The exits, the browser, the solver and the patience settings are read once, when the
+        # shared scraper state is built. Without this they apply only after a restart, while the
+        # settings page reports them as live.
+        if any(change.section in ("crawler", "browser", "proxy") for change in body):
             ctx.scraper.invalidate()
 
     def update_sources(self) -> SourceRelease:

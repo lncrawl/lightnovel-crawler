@@ -13,7 +13,9 @@ the API routes.
 """
 
 import logging
+from typing import Any
 
+from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
 from starlette.responses import Response
 from starlette.types import ASGIApp, Receive, Scope, Send
@@ -63,7 +65,7 @@ async def _authorize(request: Request) -> Response | None:
         basic = await basic_auth(request)
         bearer = await bearer_auth(request)
         # The role decides and not a scope of the token, as in `ensure_admin`
-        user = authenticate(request, basic, bearer, [])
+        user = await run_in_threadpool(authenticate, request, basic, bearer, [])
         if user.role != UserRole.ADMIN:
             raise ServerErrors.forbidden
     except ServerError as err:
@@ -76,13 +78,15 @@ async def _authorize(request: Request) -> Response | None:
 
 class TranslatorDashboard:
     def __init__(self) -> None:
+        self._engine: Any = None
         self._app: ASGIApp | None = None
 
     @property
     def app(self) -> ASGIApp:
-        if self._app is None:
-            dashboard: ASGIApp = ctx.translator.engine.create_app(auth=True)
-            self._app = dashboard
+        engine = ctx.translator.engine
+        if self._app is None or self._engine is not engine:  # Soft Restart makes a new engine
+            dashboard: ASGIApp = engine.create_app(auth=True)
+            self._engine, self._app = engine, dashboard
         return self._app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:

@@ -279,6 +279,13 @@ class __AppContext__:
         self.secrets.setup_secret()
         self.sources.load(sync_remote_index, wait_for_sync)
 
+    def start(self) -> None:
+        """Start the background work of a server, after `setup`."""
+        self.mail.start()
+        self.scheduler.start()
+        self.sponsors.start()
+        self.recommendations.warmup()
+
     def forget(self) -> None:
         """Drop every service, so that a `setup` that failed can run again.
 

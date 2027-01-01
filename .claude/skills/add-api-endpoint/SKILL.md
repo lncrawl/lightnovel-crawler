@@ -22,8 +22,8 @@ prefix, tags and `dependencies=[Security(...)]`, and the whole is mounted at `/a
 
 - **Lists** extend the prefix with a bare `"s"`: `@router.get("s")` under `/novel` is `GET /api/novels`, and
   `@router.get("/{novel_id}")` is `GET /api/novel/{id}`.
-- **Pagination**: `Paginated[T]` is `{total, offset, limit, items}`, with `offset: int = Query(default=0)` and
-  `limit: int = Query(default=20, le=100)`. Apply the filters to the `total` query too. Some services do not:
+- **Pagination**: `Paginated[T]` is `{total, offset, limit, items}`, with `offset: int = Query(default=0, ge=0)`
+  and `limit: int = Query(default=20, ge=0, le=100)`. Apply the filters to the `total` query too. Some services do not:
   do not copy that.
 - **Errors**: raise a `ServerErrors` singleton (`lncrawl/exceptions.py`), with `.with_extra(detail)` if needed.
   Add new kinds there. Never make an `HTTPException`.
