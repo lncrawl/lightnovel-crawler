@@ -26,6 +26,15 @@ def save(
     return ctx.site_logins.save(user.id, host, body)
 
 
+@router.post("/{host}/signed-in", summary="Save the login that you just signed in with")
+def signed_in(
+    host: str = _host,
+    body: LoginData = Body(description="With a username only where the site has `choices`"),
+    user: User = Security(ensure_user),
+) -> LoginSite:
+    return ctx.site_logins.signed_in(user.id, host, body)
+
+
 @router.post("/{host}/use", summary="Use this one of your logins of a site")
 def use(
     host: str = _host,

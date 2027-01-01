@@ -63,7 +63,7 @@ class BrowserLoginService:
         if not ctx.config.browser.can_use_browser or not has_display() or not pick_chromium():
             return []
         hosts = {extract_host(item.domain) for item in ctx.sources.list(can_login=True)}
-        return sorted(host for host in hosts if self._page(host))
+        return sorted(host for host in hosts if ctx.site_logins.sign_in_page(host))
 
     def current(self) -> BrowserLogin | None:
         """The sign-in that is open, or how the last one ended."""
@@ -73,7 +73,7 @@ class BrowserLoginService:
     def start(self, user_id: str, host: str, username: str = "") -> BrowserLogin:
         """Open the window. *username* says what the login is for, where the site has several."""
         host = extract_host(host.strip())
-        page = self._page(host) if ctx.config.browser.can_use_browser else None
+        page = ctx.site_logins.sign_in_page(host) if ctx.config.browser.can_use_browser else None
         if page is None:
             raise ServerErrors.invalid_input.with_extra(f"{host} has no sign-in with a browser")
         if username:
@@ -120,14 +120,6 @@ class BrowserLoginService:
             attempt.thread.join(_CLOSE_WAIT)
 
     # ------------------------------------------------------------------ #
-
-    def _page(self, host: str) -> BrowserLoginPage | None:
-        try:
-            return ctx.sources.get_crawler(host).browser_login()
-        except Exception:
-            # One hook that does not load must not hide the other sites.
-            logger.debug(f"No sign-in with a browser for {host}", exc_info=True)
-            return None
 
     def _run(self, attempt: _Attempt) -> None:
         error = ""

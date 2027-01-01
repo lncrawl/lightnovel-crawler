@@ -24,11 +24,18 @@ from sqlmodel import Session, col, select
 from ...context import ctx
 from ...dao import Secret
 from ...exceptions import ServerError, ServerErrors
-from ...server.models import LoginChoice, LoginData, LoginSite, LoginTest, SiteLogin
+from ...server.models import (
+    LoginChoice,
+    LoginData,
+    LoginSite,
+    LoginTest,
+    SignInPage,
+    SiteLogin,
+)
 from ...utils.time_utils import current_timestamp
 from ..network.diagnosis import describe
 from ..network.scraper_setup import PERSON_TIMEOUT
-from .login import LoginForm
+from .login import BrowserLoginPage, LoginForm
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +145,35 @@ class SiteLoginService:
                 kept.active = login.username
             self._store(sess, user_id, host, kept)
         return self._describe(_host(host), kept)
+
+    def signed_in(self, user_id: str, host: str, login: LoginData) -> LoginSite:
+        """Save what the browser extension read after somebody signed in to the site.
+
+        The username of *login* is empty unless the user chose what the login is for.
+        """
+        host = _host(host)
+        page = self.sign_in_page(host) if self._can_login(host) else None
+        if page is None:
+            raise ServerErrors.invalid_input.with_extra(f"{host} has no sign-in with a browser")
+        if not login.password:
+            raise ServerErrors.invalid_input
+        username = page.username
+        if login.username:
+            username = self.known_username(host, login.username)
+        return self.renew(
+            user_id,
+            host,
+            LoginData(username=username, password=login.password),
+            chosen=bool(login.username),
+        )
+
+    def sign_in_page(self, host: str) -> BrowserLoginPage | None:
+        try:
+            return ctx.sources.get_crawler(host).browser_login()
+        except Exception:
+            # One hook that does not load must not hide the other sites.
+            logger.debug(f"No sign-in with a browser for {host}", exc_info=True)
+            return None
 
     def use(self, user_id: str, host: str, username: str) -> LoginSite:
         with ctx.db.session() as sess:
@@ -310,6 +346,9 @@ class SiteLoginService:
                 LoginChoice(username=username, label=label)
                 for username, label in form.usernames.items()
             ]
+            page = self.sign_in_page(host)
+            if page:
+                site.sign_in = SignInPage(**page._asdict())
         return site
 
     def _can_login(self, host: str) -> bool:

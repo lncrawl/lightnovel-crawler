@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **You can list only the novels with unread chapters**, with a filter on the Novels page and a switch on the page of a library. The Novels page shows those that you have started, as it lists everything on the server. A library also shows those that you never opened.
 - **The card of a novel shows how many chapters are unread**, in a library and on the Novels page while it lists only the unread ones. In a library, one that you have read to the end says so.
 - **You can sign in to cindertl.com in a browser window**, instead of copying a token. Any site that keeps a bare token in its local storage can now offer this.
+- **You can sign in to a site from your own browser when the server runs somewhere else**, with the new browser extension (experimental, in `extension/` of lncrawl-web). It hands over the one cookie or token that is the login, so nobody has to copy it out of the developer tools.
 
 ### Changed
 
