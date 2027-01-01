@@ -2,7 +2,8 @@
 
 from contextlib import suppress
 import logging
-from threading import Event
+import os
+from threading import Event, Thread
 import time
 
 from .. import profiles
@@ -20,6 +21,9 @@ logger = logging.getLogger(__name__)
 # How long we allow the server to finish first-run work (migrations, seeding,
 # source loading) before giving up and showing the error to the user.
 READY_TIMEOUT = 120.0
+
+# How long Python gets to end the process, after the server was stopped.
+EXIT_TIMEOUT = 1.0
 
 
 class WindowClosed(Exception):
@@ -61,17 +65,10 @@ def start(manage_console: bool = False) -> None:
         finally:
             log.close()
 
-        if window is not None and not window.never_opened():
-            try:
-                _show_in_window(window, url, manage_console)
-                return
-            except FallbackException as e:
-                logger.info(f"App-mode window unavailable: {e}")
-            except Exception:
-                logger.exception("App window error")
-                console.restore_console()
-                console.status("Could not open the app window; using your default browser instead.")
-        _show_in_system_browser(url)
+        try:
+            _show(window, url, manage_console)
+        finally:
+            _end(server)
     finally:
         if window is not None:
             window.close()
@@ -168,6 +165,38 @@ def _show_failure(
     return True
 
 
+def _show(window: AppWindow | None, url: str, manage_console: bool) -> None:
+    """Show the app, and block until its user is done with it."""
+    if window is not None and not window.never_opened():
+        try:
+            _show_in_window(window, url, manage_console)
+            return
+        except FallbackException as e:
+            logger.info(f"App-mode window unavailable: {e}")
+        except Exception:
+            logger.exception("App window error")
+            console.restore_console()
+            console.status("Could not open the app window; using your default browser instead.")
+    _show_in_system_browser(url)
+
+
+def _end(server: LocalServer) -> None:
+    """Stop what runs, so that the process ends and the app can be opened again."""
+    server.stop()
+    try:
+        ctx.updates.run_installer()
+    except OSError as e:
+        logger.exception("Could not start the installer")
+        console.dialog(f"The installer of the new version could not start.\n\n{e}", "Close")
+    Thread(daemon=True, name="exit", target=_force_exit).start()
+
+
+def _force_exit() -> None:
+    """End the process though a thread still works. Its job goes on at the next start."""
+    time.sleep(EXIT_TIMEOUT)
+    os._exit(0)
+
+
 def _show_in_window(window: AppWindow, url: str, manage_console: bool) -> None:
     """Send the window to the app, and block until it is closed."""
     ctx.updates.attach(window.quit)
@@ -183,11 +212,6 @@ def _show_in_window(window: AppWindow, url: str, manage_console: bool) -> None:
         console.status("Keep this window open. Closing it stops the server.")
 
     window.wait_closed()
-    try:
-        ctx.updates.run_installer()
-    except OSError as e:
-        logger.exception("Could not start the installer")
-        console.dialog(f"The installer of the new version could not start.\n\n{e}", "Close")
 
 
 def _show_in_system_browser(url: str) -> None:

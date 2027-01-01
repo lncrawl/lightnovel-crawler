@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **The desktop app opens links to other sites in your own browser**, where you are signed in. Before, they opened in a window of the app, which shares nothing with your browser.
 
+### Fixed
+
+- **The desktop app ends when you close its window.** Running requests stop, and go on at the next start. Before, a busy app could run on unseen for minutes: it would not open again, as its profile was still in use, and it marked requests as failed that it could no longer run.
+
 ## [4.19.0] - 2027-01-01
 
 ### Added

@@ -18,6 +18,10 @@ logger = logging.getLogger(__name__)
 # How long an app whose window was just closed gets to end, when it is opened again at once.
 CLOSING_TIMEOUT = 5.0
 
+# How long the running requests get to stop, once the window is closed. With `EXIT_TIMEOUT` of the
+# launcher it has to be less than the above, so that the app can be opened again at once.
+STOP_TIMEOUT = 3.0
+
 
 class LocalServer:
     def __init__(self, host: str, port: int, log: StartupLog | None = None) -> None:
@@ -70,6 +74,20 @@ class LocalServer:
         if self._lock is not None:
             self._lock.release()
 
+    def stop(self) -> None:
+        """End the server and its background work, and let go of the profile.
+
+        Without this the runners take one job after another for as long as Python waits for the
+        threads of a crawl, and every new crawl fails.
+        """
+        if self._server is not None:
+            self._server.should_exit = True  # and the lifespan calls `ctx.destroy`
+        self._thread.join(STOP_TIMEOUT)
+        if self._thread.is_alive():
+            logger.warning(f"The server did not stop within {STOP_TIMEOUT:.0f}s")
+        elif self._lock is not None:
+            self._lock.release()
+
     def url(self) -> str:
         """The address of the app, with a token that signs the window in."""
         # It is on the command line of the browser and in its history, so it lasts only
@@ -96,11 +114,13 @@ class LocalServer:
         import uvicorn
 
         self._lock_profile()
-        self.port = free_port(self.host, self.port)
         ctx.setup(log_level=2, wait_for_sync=False)
 
         from ..server.app import app
         from .middleware import OwnWindowOnly
+
+        # Right before it is used, or another program can take it during the setup
+        self.port = free_port(self.host, self.port)
 
         # The window signs in with the token of `url`, and is the only thing that should ask.
         # A page of another site, open in a browser on this machine, can reach the port too.
@@ -116,6 +136,7 @@ class LocalServer:
                 access_log=ctx.logger.is_debug,
                 log_level=ctx.logger.level or "error",
                 use_colors=os.getenv("NO_COLOR") != "1",
+                timeout_graceful_shutdown=1,
             )
         )
         if self._log is not None:

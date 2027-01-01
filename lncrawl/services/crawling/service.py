@@ -125,7 +125,7 @@ class CrawlerService:
         novel_url = str(url)
 
         with self.prepare_crawler(user_id, novel_url, signal, custom) as crawler:
-            logger.info(f"Using {_origin_of(crawler)} to crawl {novel_url}")
+            logger.debug(f"Using {_origin_of(crawler)} to crawl {novel_url}")
 
             # fetch novel metadata
             model = crawler.read_novel(novel_url)

@@ -2,6 +2,7 @@ import os
 import platform
 import subprocess
 import sys
+import time
 from typing import TextIO
 
 from .common import static_cached_property
@@ -75,10 +76,29 @@ def system_env() -> dict[str, str]:
     return env
 
 
+def _pass_on_the_front() -> None:
+    """Let another program come to the front, which Windows grants only to the one in use.
+
+    An empty mouse event makes this process the one in use, and moves or clicks nothing.
+    """
+    if sys.platform != "win32":
+        return
+    import ctypes
+
+    user32 = ctypes.windll.user32
+    size = 40 if sys.maxsize > 2**32 else 28  # of an INPUT, and all zeros is an empty mouse event
+    for _ in range(10):
+        user32.SendInput(1, ctypes.create_string_buffer(size), size)
+        if user32.AllowSetForegroundWindow(-1):  # ASFW_ANY
+            return
+        time.sleep(0.02)
+
+
 def open_link(url: str) -> bool:
     """Open a web address in the default browser of this machine. False if that failed."""
     try:
         if sys.platform == "win32":
+            _pass_on_the_front()
             os.startfile(url)
             return True
         program = subprocess.Popen(
