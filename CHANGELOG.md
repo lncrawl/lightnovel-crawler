@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **The desktop app opens links to other sites in your own browser**, where you are signed in. Before, they opened in a window of the app, which shares nothing with your browser.
+
 ## [4.19.0] - 2027-01-01
 
 ### Added

@@ -1,5 +1,6 @@
 import os
 import platform
+import subprocess
 import sys
 from typing import TextIO
 
@@ -56,6 +57,42 @@ class Platform:
             with open(path, encoding="utf-8") as f:
                 if "docker" in f.read():
                     return True
+        return False
+
+
+def system_env() -> dict[str, str]:
+    """The environment for a program of the system.
+
+    PyInstaller points some variables at the libraries of this program, which others cannot use.
+    """
+    env = dict(os.environ)
+    if getattr(sys, "frozen", False):
+        for name in ("LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH"):
+            old = env.pop(f"{name}_ORIG", None)
+            env.pop(name, None)
+            if old:
+                env[name] = old
+    return env
+
+
+def open_link(url: str) -> bool:
+    """Open a web address in the default browser of this machine. False if that failed."""
+    try:
+        if sys.platform == "win32":
+            os.startfile(url)
+            return True
+        program = subprocess.Popen(
+            ["open" if sys.platform == "darwin" else "xdg-open", url],
+            env=system_env(),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        return program.wait(2) == 0
+    except subprocess.TimeoutExpired:
+        return True  # xdg-open can run for as long as the browser does
+    except OSError:
         return False
 
 

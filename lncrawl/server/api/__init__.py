@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Security
 
+from ...enums import UserRole
 from ..security import ensure_admin, ensure_admin_here, ensure_user
 from .admin import router as admin
 from .announcements import router as announcement
+from .app_links import router as app_link
 from .artifacts import router as artifact
 from .auth import router as auth
 from .browser_logins import router as browser_logins
@@ -152,7 +154,14 @@ router.include_router(
     updates,
     prefix="/app-update",
     tags=["Desktop App"],
-    dependencies=[Security(ensure_admin_here)],
+    dependencies=[Security(ensure_admin_here, scopes=[UserRole.LOCAL])],
+)
+
+router.include_router(
+    app_link,
+    prefix="/app-link",
+    tags=["Desktop App"],
+    dependencies=[Security(ensure_admin_here, scopes=[UserRole.LOCAL])],
 )
 
 

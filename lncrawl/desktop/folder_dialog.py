@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import ctypes
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 from threading import Thread
+
+from ..utils.platforms import system_env
 
 
 def pick_folder(title: str, owner_pid: int | None = None) -> Path | None:
@@ -30,15 +31,13 @@ def pick_folder(title: str, owner_pid: int | None = None) -> Path | None:
 
 
 def _run(command: list[str]) -> Path | None:
-    env = dict(os.environ)
-    if getattr(sys, "frozen", False):
-        # PyInstaller points these at the libraries of this program, which others cannot use
-        for name in ("LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH"):
-            old = env.pop(f"{name}_ORIG", None)
-            env.pop(name, None)
-            if old:
-                env[name] = old
-    result = subprocess.run(command, capture_output=True, text=True, env=env, check=False)
+    result = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        env=system_env(),
+        check=False,
+    )
     chosen = result.stdout.strip()
     if result.returncode == 0 and chosen:
         return Path(chosen)

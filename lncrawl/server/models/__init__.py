@@ -41,6 +41,7 @@ if TYPE_CHECKING:
         TranslateVolumesRequest,
     )
     from .library import LibraryCreateRequest, LibraryItem, LibraryUpdateRequest
+    from .link import OpenLinkRequest
     from .novel import ReadChapterResponse
     from .pagination import Paginated
     from .sources import (
@@ -168,6 +169,8 @@ __all__ = [
     "LibraryCreateRequest",
     "LibraryUpdateRequest",
     "LibraryItem",
+    # link
+    "OpenLinkRequest",
     # novel
     "ReadChapterResponse",
     # pagination
@@ -244,6 +247,7 @@ _LAZY: dict[str, str] = {
     "LibraryCreateRequest": ".library",
     "LibraryItem": ".library",
     "LibraryUpdateRequest": ".library",
+    "OpenLinkRequest": ".link",
     "ReadChapterResponse": ".novel",
     "Paginated": ".pagination",
     "CrawlerInfo": ".sources",
