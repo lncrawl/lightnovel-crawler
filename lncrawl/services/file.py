@@ -5,6 +5,7 @@ import shutil
 
 from ..context import ctx
 from ..exceptions import ServerErrors
+from ..utils.file_tools import atomic_write
 from ..utils.folder_worker import remove_folders, run_apart
 from ..utils.text_tools import is_compressed, text_compress, text_decompress
 
@@ -39,13 +40,8 @@ class FileService:
 
     def save(self, file_path: StrPath, content: bytes) -> Path:
         file = self.resolve(file_path)
-        file.parent.mkdir(parents=True, exist_ok=True)
-        tmp = file.with_suffix(f"{file.suffix}.tmp")
-        try:
-            tmp.write_bytes(content)
-            os.replace(tmp, file)
-        finally:
-            tmp.unlink(missing_ok=True)
+        with atomic_write(file) as tmp:
+            tmp.write(content)
         return file
 
     def load_text(

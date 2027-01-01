@@ -60,16 +60,6 @@ class ChapterImageService:
             items = sess.exec(stmt).all()
             return list(items)
 
-    def delete(self, image_id: str) -> bool:
-        with ctx.db.session() as sess:
-            image = sess.get(ChapterImage, image_id)
-            if not image:
-                return True
-            ctx.files.resolve(image.image_file).unlink(True)
-            sess.delete(image)
-            sess.commit()
-            return True
-
     def sync(self, chapter: Chapter, images: dict[str, str]):
         with ctx.db.session() as sess:
             existing = {

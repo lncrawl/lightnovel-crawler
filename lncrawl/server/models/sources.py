@@ -5,7 +5,6 @@ from ...utils.github import GithubClient
 
 class _CommonSourceInfo(BaseModel):
     version: int = Field(..., description="Version number")
-    md5: str = Field(..., description="MD5 hash of the crawler file")
     file_path: str = Field(..., description="Where it lives in the definitions repository")
 
     language: str = Field("en", description="2 letter language code")
@@ -17,9 +16,6 @@ class _CommonSourceInfo(BaseModel):
     request_rate_limit: float = Field(
         default=3, description="Max requests per second to this source"
     )
-
-    total_commits: int = Field(default=1, description="Total number of commits")
-    contributors: list[str] = Field(default=[], description="List of contributors")
 
     @computed_field  # type: ignore[misc]
     @property

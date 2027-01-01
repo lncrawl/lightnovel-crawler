@@ -12,7 +12,6 @@ def create_crawler_info(crawler: type[Crawler]) -> CrawlerInfo:
         # Relative to the definitions repository, wherever its copy happens to be.
         file_path=f"specs/{file.name}",
         id=getattr(crawler, "__id__"),
-        md5=getattr(crawler, "__module__"),
         version=int(getattr(crawler, "version")),
         base_urls=getattr(crawler, "base_url"),
         language=crawler.language,
@@ -30,7 +29,6 @@ def create_source_item(url: str, info: CrawlerInfo) -> SourceItem:
         domain=extract_host(url),
         crawler_id=info.id,
         file_path=info.file_path,
-        md5=info.md5,
         version=info.version,
         updated_at=info.version,
         language=info.language,
@@ -39,8 +37,6 @@ def create_source_item(url: str, info: CrawlerInfo) -> SourceItem:
         can_search=info.can_search,
         can_login=info.can_login,
         request_rate_limit=info.request_rate_limit,
-        total_commits=info.total_commits,
-        contributors=info.contributors,
     )
 
 
@@ -53,8 +49,6 @@ def create_disabled_item(host: str, reason: str) -> SourceItem:
         file_path=f"disabled/{host}.yaml",
         is_disabled=True,
         disable_reason=reason,
-        md5="",
         version=0,
         language="",
-        total_commits=0,
     )

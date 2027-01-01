@@ -77,7 +77,7 @@ def app_verify():
     from alembic import command
 
     command.upgrade(config=ctx.db.alembic_config, revision="head")
-    ctx.db._verify_schema(strict=True)
+    ctx.db._verify_schema()
     if ctx.db._newest_revision() != ctx.db.latest_revision():
         raise ValueError("A start reads another newest revision from the scripts than Alembic.")
     print("[green]Schema is valid.[/green]")

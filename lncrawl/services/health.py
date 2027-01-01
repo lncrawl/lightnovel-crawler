@@ -27,10 +27,6 @@ class SourceHealth:
             if detail not in bucket and len(bucket) < self.MAX_SAMPLES:
                 bucket.append(detail)
 
-    def count(self, domain: str, reason: str) -> int:
-        with self._lock:
-            return self._counts.get(domain, {}).get(reason, 0)
-
     def reasons(self, domain: str) -> dict[str, int]:
         with self._lock:
             return dict(self._counts.get(domain, {}))

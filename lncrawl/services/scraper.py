@@ -330,7 +330,6 @@ class ScraperService:
     def _crawl_config(
         self,
         *,
-        parser: str | None = None,
         warmup: bool = True,
         raise_for_status: bool = True,
         timeout: float | None = None,
@@ -342,8 +341,6 @@ class ScraperService:
 
         settings = self._crawl_settings()
         settings["raise_for_status"] = raise_for_status
-        if parser:
-            settings["parser"] = parser
         if timeout:
             settings["timeout"] = (timeout, timeout)
         if probe:
@@ -422,7 +419,7 @@ class ScraperService:
         if plain is not None:
             self._close(plain)
         if solver is not None:
-            self._close_solver(solver)
+            self._close(solver)
 
     # ------------------------------------------------------------------------- #
     # Sessions
@@ -432,7 +429,6 @@ class ScraperService:
         self,
         origin: str | None = None,
         *,
-        parser: str | None = None,
         rate_limit: float = 0.0,
         warmup: bool = True,
         raise_for_status: bool = True,
@@ -457,7 +453,6 @@ class ScraperService:
             origin,
             rate_limit,
             self._crawl_config(
-                parser=parser,
                 warmup=warmup,
                 raise_for_status=raise_for_status,
                 timeout=timeout,
@@ -471,7 +466,6 @@ class ScraperService:
         self,
         origin: str | None = None,
         *,
-        parser: str | None = None,
         rate_limit: float = 0.0,
         timeout: float | None = None,
         untrusted: bool = False,
@@ -500,7 +494,7 @@ class ScraperService:
         return self._session(
             origin,
             rate_limit,
-            self._crawl_config(parser=parser, timeout=timeout, probe=True, untrusted=untrusted),
+            self._crawl_config(timeout=timeout, probe=True, untrusted=untrusted),
         )
 
     @property
@@ -713,18 +707,11 @@ class ScraperService:
     # ------------------------------------------------------------------------- #
 
     @staticmethod
-    def _close(scraper: Scraper) -> None:
+    def _close(item: Scraper | BrowserSolver) -> None:
         try:
-            scraper.close()
+            item.close()
         except Exception:
-            logger.debug("Error closing scraper", exc_info=True)
-
-    @staticmethod
-    def _close_solver(solver: BrowserSolver) -> None:
-        try:
-            solver.close()
-        except Exception:
-            logger.debug("Error closing browser solver", exc_info=True)
+            logger.debug(f"Error closing {type(item).__name__}", exc_info=True)
 
     def close(self) -> None:
         with self._lock:
@@ -740,4 +727,4 @@ class ScraperService:
         if memory is not None:
             memory.close()
         if solver is not None:
-            self._close_solver(solver)
+            self._close(solver)

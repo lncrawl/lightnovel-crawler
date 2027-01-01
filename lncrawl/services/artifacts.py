@@ -3,7 +3,7 @@ import builtins
 import sqlmodel as sq
 
 from ..context import ctx
-from ..dao import Artifact, LanguageCode, OutputFormat, User, UserRole
+from ..dao import Artifact, LanguageCode, OutputFormat
 from ..exceptions import ServerErrors
 from ..server.models import Paginated
 
@@ -74,18 +74,6 @@ class ArtifactService:
             if not artifact:
                 raise ServerErrors.no_such_artifact
             return artifact
-
-    def delete(self, artifact_id: str, user: User) -> bool:
-        if user.role != UserRole.ADMIN:
-            raise ServerErrors.forbidden
-        with ctx.db.session() as sess:
-            artifact = sess.get(Artifact, artifact_id)
-            if not artifact:
-                raise ServerErrors.no_such_artifact
-            ctx.files.resolve(artifact.output_file).unlink(True)
-            sess.delete(artifact)
-            sess.commit()
-            return True
 
     def get_epub(self, depends_on_job_id: str) -> Artifact:
         with ctx.db.session() as sess:

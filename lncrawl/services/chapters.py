@@ -150,17 +150,6 @@ class ChapterService:
             items = sess.exec(stmt).all()
             return list(items)
 
-    def find(self, novel_id: str, serial: int) -> Chapter:
-        with ctx.db.session() as sess:
-            stmt = sq.select(Chapter).where(
-                Chapter.novel_id == novel_id,
-                Chapter.serial == serial,
-            )
-            chapter = sess.exec(stmt).first()
-            if not chapter:
-                raise ServerErrors.no_such_chapter
-            return chapter
-
     def get(self, chapter_id: str) -> Chapter:
         with ctx.db.session() as sess:
             chapter = sess.get(Chapter, chapter_id)
@@ -172,16 +161,6 @@ class ChapterService:
         with ctx.db.session() as sess:
             items = sess.exec(sq.select(Chapter).where(sq.col(Chapter.id).in_(chapter_ids))).all()
             return list(items)
-
-    def delete(self, chapter_id: str) -> None:
-        with ctx.db.session() as sess:
-            chapter = sess.get(Chapter, chapter_id)
-            if not chapter:
-                return
-            ctx.files.resolve(chapter.content_file).unlink(True)
-            ctx.history.renumber(sess, chapter.novel_id, {}, {chapter.serial})
-            sess.delete(chapter)
-            sess.commit()
 
     def find_stored_empty(self, *, untried_only: bool = False) -> Iterable[EmptyChapter]:
         """Find chapters marked finished over stored content that holds no text."""

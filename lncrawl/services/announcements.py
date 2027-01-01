@@ -29,13 +29,6 @@ class AnnouncementService:
             )
             return list(result)
 
-    def get(self, announcement_id: str) -> Announcement:
-        with ctx.db.session() as sess:
-            item = sess.get(Announcement, announcement_id)
-            if not item:
-                raise ServerErrors.not_found
-            return item
-
     def create(
         self,
         user: User,

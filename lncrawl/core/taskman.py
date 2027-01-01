@@ -44,10 +44,6 @@ class TaskManager:
     def futures(self) -> list[Future]:
         return list(self._futures)
 
-    @property
-    def workers(self):
-        return self._executor._max_workers
-
     def close(self) -> None:
         self.shutdown()
         # Closing a bar takes it out of the set
@@ -273,33 +269,3 @@ class TaskManager:
             for future in futures
             if future.done() and not future.cancelled()
         ]
-
-    def as_completed(
-        self,
-        disable_bar: bool | None = None,
-        desc: str | None = None,
-        unit: str | None = None,
-        fail_fast: bool = False,
-        signal: Event | None = None,
-        timeout: float | None = None,
-    ):
-        """Wait for the futures in this task manager to be done.
-
-        Args:
-            disable_bar: Hides the progress bar if True.
-            desc: The progress bar description
-            unit: The progress unit name
-            fail_fast: Fail on first error
-            signal: The abort signal
-        """
-        return list(
-            self.resolve(
-                futures=self._futures,
-                disable_bar=disable_bar,
-                desc=desc,
-                unit=unit,
-                fail_fast=fail_fast,
-                signal=signal,
-                timeout=timeout,
-            )
-        )

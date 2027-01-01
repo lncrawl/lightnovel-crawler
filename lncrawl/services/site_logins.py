@@ -91,11 +91,6 @@ class SiteLoginService:
         unused = sorted(host for host in kept if host not in known and kept[host].logins)
         return [self._describe(host, kept.get(host)) for host in [*known, *unused]]
 
-    def site(self, user_id: str, host: str) -> LoginSite:
-        with ctx.db.session() as sess:
-            kept = self._load(sess, user_id, host)
-        return self._describe(_host(host), kept)
-
     def in_use(self, user_id: str, url: str) -> LoginData | None:
         """The login that *user_id* uses for the site of *url*, if there is one."""
         with ctx.db.session() as sess:

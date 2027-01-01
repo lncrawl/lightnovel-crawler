@@ -67,21 +67,8 @@ def view_one(
             datetime.fromtimestamp(item.version).strftime(r"%Y %b %d %I:%M:%S %p"),
         )
 
-    # Display commit count and contributors
-    contribs = ", ".join(item.contributors)
-    if contribs:
-        if item.total_commits > 0:
-            contribs = f"{item.total_commits} commits by {contribs}"
-        print("[green]:right_arrow: Contributors:[/green]", contribs)
-
     # Display source file
     print(
         "[green]:right_arrow: Source file:[/green]",
         Text(str(item.file_path), style="cyan", no_wrap=True),
     )
-
-    # Display download link
-    if item.url:
-        print(
-            "[green]:right_arrow: Download URL:[/green]", Text(item.url, style="cyan", no_wrap=True)
-        )

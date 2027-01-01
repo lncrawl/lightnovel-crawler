@@ -5,19 +5,13 @@ from sourcelib.models import Chapter as CrawlerChapter, Volume as CrawlerVolume
 import sqlmodel as sq
 
 from ..context import ctx
-from ..dao import LanguageCode, User, UserRole, Volume, VolumeTranslation
+from ..dao import LanguageCode, Volume, VolumeTranslation
 from ..exceptions import ServerErrors
 
 
 class VolumeService:
     def __init__(self) -> None:
         pass
-
-    def count(self, novel_id: str) -> int:
-        with ctx.db.session() as sess:
-            stmt = sq.select(sq.func.count()).select_from(Volume)
-            stmt = stmt.where(Volume.novel_id == novel_id)
-            return sess.exec(stmt).one()
 
     def list(self, novel_id: str, language: LanguageCode | None = None) -> list[Volume]:
         with ctx.db.session() as sess:
@@ -52,23 +46,6 @@ class VolumeService:
             if not volume:
                 raise ServerErrors.no_such_volume
             return volume
-
-    def get_many(self, volume_ids: builtins.list[str]) -> builtins.list[Volume]:
-        with ctx.db.session() as sess:
-            stmt = sq.select(Volume).where(sq.col(Volume.id).in_(volume_ids))
-            items = sess.exec(stmt).all()
-            return list(items)
-
-    def delete(self, volume_id: str, user: User) -> bool:
-        if user.role != UserRole.ADMIN:
-            raise ServerErrors.forbidden
-        with ctx.db.session() as sess:
-            volume = sess.get(Volume, volume_id)
-            if not volume:
-                return True
-            sess.delete(volume)
-            sess.commit()
-            return True
 
     def find(self, novel_id: str, serial: int) -> Volume:
         with ctx.db.session() as sess:

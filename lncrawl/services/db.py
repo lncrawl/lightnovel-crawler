@@ -1,4 +1,3 @@
-from collections.abc import Mapping, Sequence
 from functools import cached_property
 import logging
 from pathlib import Path
@@ -125,37 +124,6 @@ class DB:
             expire_on_commit=expire_on_commit,
             enable_baked_queries=enable_baked_queries,
         )
-
-    def exec(
-        self,
-        raw_sql: str,
-        parameters: Sequence | None = None,
-        execution_options: Mapping | None = None,
-    ):
-        r"""Executes a string SQL statement on the DBAPI cursor directly,
-        without any SQL compilation steps.
-
-         Multiple dictionaries::
-
-             conn.exec_driver_sql(
-                 "INSERT INTO table (id, value) VALUES (%(id)s, %(value)s)",
-                 [{"id": 1, "value": "v1"}, {"id": 2, "value": "v2"}],
-             )
-
-         Single dictionary::
-
-             conn.exec_driver_sql(
-                 "INSERT INTO table (id, value) VALUES (%(id)s, %(value)s)",
-                 dict(id=1, value="v1"),
-             )
-
-         Single tuple::
-
-             conn.exec_driver_sql("INSERT INTO table (id, value) VALUES (?, ?)", (1, "v1"))
-
-        """
-        with self.engine.begin() as conn:
-            return conn.exec_driver_sql(raw_sql, parameters, execution_options)
 
     # ------------------------------------------------------------------ #
     #                          Prepare Database                          #
@@ -672,7 +640,7 @@ class DB:
         only = None if reflected or kind != "index" else item.info.get("dialect")
         return only is None or only == self.engine.dialect.name
 
-    def _verify_schema(self, strict: bool = False):
+    def _verify_schema(self) -> None:
         logger.debug("Verifying database schema...")
         from alembic.autogenerate import compare_metadata
         from alembic.runtime.migration import MigrationContext
@@ -701,16 +669,8 @@ class DB:
                 logger.warning(f"Detected {len(drift)} schema drift(s) against models:")
                 for op in drift:
                     logger.warning(f"  - {self._format_drift(op)}")
-                # In production (startup), drift is non-fatal: the migration ran,
-                # and benign SQLite reflection differences must not block the app.
-                # Drift is caught in CI via `lncrawl dev migrate verify` (strict).
-                if strict:
-                    raise ValueError("Database schema is not valid.")
-                logger.warning(
-                    "Continuing despite schema drift. Run 'lncrawl dev migrate verify' to inspect."
-                )
-            else:
-                logger.info("Database schema is valid.")
+                raise ValueError("Database schema is not valid.")
+            logger.info("Database schema is valid.")
 
     @staticmethod
     def _format_drift(op: Any) -> str:

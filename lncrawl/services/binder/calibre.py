@@ -23,8 +23,6 @@ from .scope import book_title, single_volume
 
 logger = logging.getLogger(__name__)
 
-__is_available = None
-
 # Longer than the converter allows itself (`CONVERSION_TIMEOUT_SECONDS`, 600 in compose), so that
 # it ends the conversion and says why. Once this side gives up first, it converts on for nobody.
 __api_timeout = 900

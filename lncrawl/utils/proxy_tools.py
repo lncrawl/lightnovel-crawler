@@ -186,14 +186,6 @@ def dump(value: Any) -> list[dict]:
     return [item.model_dump(mode="json") for item in items]
 
 
-def find(exits: list[ProxyExit], name: str) -> ProxyExit | None:
-    """The exit a status entry refers to, matched on the name it reports."""
-    for item in exits:
-        if item.name == name:
-            return item
-    return None
-
-
 def public(item: ProxyExit) -> dict:
     """One entry as it may be read back: no token, and no password in the URL."""
     return {

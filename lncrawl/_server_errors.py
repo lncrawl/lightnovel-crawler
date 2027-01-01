@@ -246,10 +246,6 @@ class ServerErrors:
         status.HTTP_404_NOT_FOUND,
         "No such novel",
     )
-    no_such_tag = _se(
-        status.HTTP_404_NOT_FOUND,
-        "No such tag",
-    )
     no_such_library = _se(
         status.HTTP_404_NOT_FOUND,
         "No such library",
