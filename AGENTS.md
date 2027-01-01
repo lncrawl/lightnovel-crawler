@@ -138,8 +138,8 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
   setter goes in `utils/settings_values.py`.
 - `browser`, `proxy` and `scheduler` are saved under `crawler`, so a key must be unique across the four.
 - A secret is `Annotated[..., Sensitive]`.
-- The data folder is `LNCRAWL_DATA_PATH`, else the profile used last. `DATABASE_URL` and `LNCRAWL_CONFIG`
-  replace the database and the settings file. `.env` is read.
+- The data folder is `LNCRAWL_DATA_PATH`, else the profile used last. `LNCRAWL_CONFIG` replaces the settings
+  file. `DATABASE_URL` counts only at the first start of a profile, which saves it. `.env` is read.
 
 ## Conventions
 

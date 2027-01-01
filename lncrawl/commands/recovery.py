@@ -12,6 +12,7 @@ import typer
 from .. import profiles
 from ..exceptions import DatabaseProblem, DatabaseTooNew, ProfileProblem, StartProblem
 from ..recovery import ABOUT_CREATE, CREATE, PICK, RETRY, UPDATE, choices_after
+from ..utils.platforms import is_terminal
 
 _LEAVE = "leave"
 
@@ -20,7 +21,7 @@ def can_ask() -> bool:
     """Whether someone is there to answer. A script would wait for an answer forever."""
     if "--noin" in sys.argv or os.getenv("CI"):
         return False
-    return sys.stdin.isatty() and sys.stdout.isatty()
+    return is_terminal(sys.stdin) and is_terminal(sys.stdout)
 
 
 def recover(error: StartProblem) -> bool:

@@ -30,6 +30,7 @@ from scraper import pick_chromium
 from ...assets.pages import loading_page
 from ...profiles import home
 from ...recovery import Choice
+from ...utils.file_lock import FileLock
 from .choices import ChoiceServer
 
 logger = logging.getLogger(__name__)
@@ -64,6 +65,7 @@ class AppWindow:
         self._told = 0
         self._choices: ChoiceServer | None = None
         self._folder = self._make_folder()
+        browser_data, self._lock = self._take_browser_data()
         page = self._folder / "index.html"
         shutil.copyfile(loading_page(), page)
 
@@ -72,7 +74,7 @@ class AppWindow:
             f"--app={page.as_uri()}",
             "--new-window",
             "--window-size=1400,1000",
-            f"--user-data-dir={home() / 'app-browser'}",
+            f"--user-data-dir={browser_data}",
             "--no-first-run",
             "--no-default-browser-check",
         ]
@@ -94,6 +96,20 @@ class AppWindow:
                 target=adopt_windows,
                 args=(self._proc.pid, title, self._closed),
             ).start()
+
+    @staticmethod
+    def _take_browser_data() -> tuple[Path, FileLock]:
+        """The first folder for the data of the browser that no other window has.
+
+        A second browser on the same one hands its page over to the first, and ends.
+        """
+        number = 1
+        while True:
+            folder = home() / (f"app-browser-{number}" if number > 1 else "app-browser")
+            lock = FileLock(folder / "app.lock")
+            if lock.take():
+                return folder, lock
+            number += 1
 
     @staticmethod
     def _make_folder() -> Path:
@@ -236,6 +252,7 @@ class AppWindow:
             self._proc.wait(FORGET_AFTER)
         shutil.rmtree(self._folder, ignore_errors=True)
         self._proc.wait()
+        self._lock.release()  # the app may be opened again while this one still ends
 
     def quit(self) -> None:
         """Close the window as its user would, from another thread than the one that waits.
@@ -263,6 +280,7 @@ class AppWindow:
             except BaseException:
                 self._proc.kill()
             logger.info(f"Closed app (pid={self._proc.pid}): {self._proc.poll()}")
+        self._lock.release()
         shutil.rmtree(self._folder, ignore_errors=True)
 
 

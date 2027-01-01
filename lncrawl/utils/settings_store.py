@@ -1,7 +1,8 @@
 """What keeps the settings in a JSON file. `config.py` defines which ones there are.
 
 A `SettingsStore` has a `Section` for each group of settings, as a cached property. A setting is a
-property of its section with a getter, which knows the default, and a setter, which checks a value.
+property of its section, with the name of its key in the file. The getter knows the default, and the
+setter checks a value.
 """
 
 from __future__ import annotations
@@ -115,6 +116,17 @@ class SettingsStore:
         sub[key] = serialize(value)
         self.save()
 
+    def holder_of(self, section: str, key: str) -> str | None:
+        """The name of the `Section` with the setting that the file has as *section*.*key*."""
+        for name, attr in vars(type(self)).items():
+            if isinstance(attr, cached_property):
+                holder = getattr(self, name)
+                if holder.section == section and isinstance(
+                    getattr(type(holder), key, None), property
+                ):
+                    return name
+        return None
+
 
 class Section:
     """A group of settings. *section* names the object in the file that holds them."""
@@ -167,6 +179,8 @@ def _update(target: dict, source: dict) -> dict:
                     deprecated[key] = inner
             elif type(value) is type(target[key]):
                 target[key] = value
+            elif type(value) is int and type(target[key]) is float:
+                target[key] = float(value)
             else:
                 deprecated[key] = value
         else:

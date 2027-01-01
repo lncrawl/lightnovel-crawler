@@ -1,6 +1,7 @@
 import os
 import platform
 import sys
+from typing import TextIO
 
 from .common import static_cached_property
 
@@ -56,3 +57,14 @@ class Platform:
                 if "docker" in f.read():
                     return True
         return False
+
+
+def is_terminal(stream: TextIO) -> bool:
+    """Whether *stream* is a terminal. On Windows `isatty` is also true for `NUL`."""
+    if sys.platform != "win32" or not stream.isatty():
+        return stream.isatty()
+    import ctypes
+    import msvcrt
+
+    handle = ctypes.c_void_p(msvcrt.get_osfhandle(stream.fileno()))
+    return bool(ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(ctypes.c_ulong())))

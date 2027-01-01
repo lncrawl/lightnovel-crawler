@@ -60,6 +60,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **A full library still takes a novel that is in it already**, and novels that were deleted make room again.
 - **A database address with an escaped character works**, such as a password with `%40`.
 - **A link to an unsupported site is taken with Allow Local Network on.** Before, it was refused where a VPN or DNS gives sites private addresses.
+- **Opening the desktop app a second time says that the profile is open already**, and offers another one. Before, both worked on the same library, and the second one opened in your web browser.
+- **The desktop app remembers the settings of the reader when it is closed and opened again at once.**
+- **`lncrawl crawl` ends with an error code when there is nothing it can crawl**, such as for an unsupported site or a novel without chapters. Before, a script took that for a success.
+- **A chapter that you untick in `lncrawl crawl` is not downloaded.**
+- **`lncrawl config set` refuses what the settings page refuses**, such as 0 runners, and `lncrawl sources list -o` an unknown format.
+- **A whole number in the settings file counts for a decimal setting**, such as `120` for `solve_timeout`. Before, the default was used.
 
 ### Removed
 

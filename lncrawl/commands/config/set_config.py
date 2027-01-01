@@ -1,4 +1,5 @@
 from rich import print
+from rich.markup import escape
 import typer
 
 from ...context import ctx
@@ -28,6 +29,8 @@ def set_config(
         lncrawl config set crawler runner_concurrency "10"
         lncrawl config set mail smtp_port "587"
     """
+    from ...exceptions import ServerError
+    from ...services.admin.config import update_config
     from .prompts import prompt_key, prompt_section, prompt_value
 
     if not section:
@@ -49,8 +52,12 @@ def set_config(
 
     if value is not None:
         try:
-            ctx.config.set(section, key, value)
-        except ValueError as e:
-            print(f"[red]{section}.{key}: {e}[/red]")
+            holder = ctx.config.holder_of(section, key)
+            if holder:
+                update_config(holder, key, value)
+            else:
+                ctx.config.set(section, key, value)  # an old key, such as `proxy_urls`
+        except ServerError as e:
+            print(f"[red]{escape(e.plain())}[/red]")
             raise typer.Exit(1) from e
         print(f"[green]✓[/green] Set [green]{section}.{key}[/green] =", value)

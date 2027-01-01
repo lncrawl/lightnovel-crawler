@@ -1,4 +1,5 @@
 import csv
+from enum import Enum
 import json
 import sys
 
@@ -8,6 +9,15 @@ import typer
 from ...context import ctx
 from ...utils.platforms import Platform
 from .app import app
+
+
+class OutputType(str, Enum):
+    table = "table"
+    json = "json"
+    yaml = "yaml"
+    yml = "yml"
+    csv = "csv"
+    text = "text"
 
 
 @app.command("list", help="List available sources.")
@@ -47,11 +57,11 @@ def list_all(
         "--with-rejected",
         help="Include rejected or disabled sources in the list.",
     ),
-    output_type: str | None = typer.Option(
-        "table",
+    output_type: OutputType = typer.Option(
+        OutputType.table,
         "-o",
         "--output-type",
-        help="Output type: table, json, yaml, csv, text. Default: table.",
+        help="Output type.",
     ),
 ):
     """
@@ -75,7 +85,7 @@ def list_all(
         print("[red]No sources found.[/red]")
         return
 
-    if not output_type or output_type == "table":
+    if output_type is OutputType.table:
         table = Table(title="List supported sources")
         table.add_column("#", style="cyan", no_wrap=True, justify="right")
         table.add_column("URL", overflow="fold")
@@ -100,7 +110,7 @@ def list_all(
                 yes_no[item.has_mtl],
             )
         print(table)
-    elif output_type in ["json", "yaml", "yml"]:
+    elif output_type in (OutputType.json, OutputType.yaml, OutputType.yml):
         data = [
             {
                 "url": item.url,
@@ -117,11 +127,11 @@ def list_all(
             }
             for item in sources
         ]
-        if output_type in ["yaml", "yml"]:
-            typer.echo(yaml.safe_dump(data, indent=4, sort_keys=False))
-        else:
+        if output_type is OutputType.json:
             typer.echo(json.dumps(data, indent=4, sort_keys=False))
-    elif output_type == "csv":
+        else:
+            typer.echo(yaml.safe_dump(data, indent=4, sort_keys=False))
+    elif output_type is OutputType.csv:
         writer = csv.writer(sys.stdout)
         writer.writerow(["#", "URL", "Search", "Login", "Manga", "MTL"])
         for i, item in enumerate(sources):
@@ -135,7 +145,7 @@ def list_all(
                     item.has_mtl,
                 ]
             )
-    elif output_type == "text":
+    else:
         for i, item in enumerate(sources):
             features = {
                 "Search": item.can_search,
@@ -148,5 +158,3 @@ def list_all(
             if feature_list:
                 feature_list = f" [green]({feature_list})[/green]"
             print(f"{i:3}: {item.url:40}\t{feature_list}")
-    else:
-        print(f"[red]Invalid output type: {output_type}[/red]")

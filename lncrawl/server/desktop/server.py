@@ -5,19 +5,27 @@ import os
 from threading import Thread
 from typing import Any
 
+from ... import profiles
 from ...context import ctx
 from ...enums import UserRole
-from ...exceptions import StartProblem
+from ...exceptions import ProfileProblem, StartProblem
+from ...utils.file_lock import FileLock
+from ...utils.sockets import free_port
 from .logs import StartupLog
 
 logger = logging.getLogger(__name__)
 
+# How long an app whose window was just closed gets to end, when it is opened again at once.
+CLOSING_TIMEOUT = 5.0
+
 
 class LocalServer:
     def __init__(self, host: str, port: int, log: StartupLog | None = None) -> None:
+        """*port* is the one it should have. It gets another when that is taken."""
         self.host = host
         self.port = port
         self._log = log
+        self._lock: FileLock | None = None  # on the profile
         #: What ended the thread, if something did
         self.error: BaseException | None = None
         self._server: Any = None  # the `uvicorn.Server`, once it is made
@@ -55,8 +63,12 @@ class LocalServer:
         """
         return self.error is not None and self._server is None
 
-    def join(self) -> None:
+    def close(self) -> None:
+        """Let go of what a start that failed still holds."""
         self._thread.join()
+        ctx.destroy()  # nothing may hold a file of the database while its user looks into it
+        if self._lock is not None:
+            self._lock.release()
 
     def url(self) -> str:
         """The address of the app, with a token that signs the window in."""
@@ -83,6 +95,8 @@ class LocalServer:
     def _serve(self) -> None:
         import uvicorn
 
+        self._lock_profile()
+        self.port = free_port(self.host, self.port)
         ctx.setup(log_level=2, wait_for_sync=False)
 
         from ..app import app
@@ -109,3 +123,13 @@ class LocalServer:
             # uvicorn says of a start that failed, such as a port in use, is nowhere else.
             self._log.listen_to("uvicorn")
         self._server.run()
+
+    def _lock_profile(self) -> None:
+        """Two apps with one profile would both run its requests."""
+        folder = profiles.current()
+        self._lock = FileLock(folder / "app.lock")
+        if not self._lock.take(wait=CLOSING_TIMEOUT):
+            raise ProfileProblem(
+                f"The profile '{folder}' is open already. Go on in its window, or close that and"
+                " try again after a moment."
+            )

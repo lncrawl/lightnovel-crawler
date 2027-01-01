@@ -9,7 +9,6 @@ from ... import profiles
 from ...assets.version import get_version
 from ...context import ctx
 from ...exceptions import StartProblem
-from ...utils.sockets import free_port
 from . import console
 from .logs import StartupLog
 from .recovery import pick_profile, recover
@@ -79,8 +78,7 @@ def start(manage_console: bool = False) -> None:
 
 
 def _start_server(log: StartupLog) -> LocalServer:
-    host = "localhost"
-    server = LocalServer(host, free_port(host, 31580), log)
+    server = LocalServer("localhost", 31580, log)
     server.start()
     return server
 
@@ -161,8 +159,7 @@ def _show_failure(
     console.status("The app window shows the details. Close it to exit.")
     log.drain()  # what was printed just now, and the window says itself
     if server.can_start_again:
-        server.join()
-        ctx.destroy()  # nothing may hold a file of the database while its user looks into it
+        server.close()
     if not recover(window, error, server.can_start_again):
         return False
     ctx.forget()

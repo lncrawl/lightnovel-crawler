@@ -178,19 +178,19 @@ class ServerConfig(Section):
         self._set("token_secret", v)
 
     @property
-    def token_expiry(self) -> int:
+    def token_expiry_minutes(self) -> int:
         """Token Expiry.
 
         Minutes a sign-in stays valid. Default: `10080`, one week.
         """
         return self._get("token_expiry_minutes", lambda: 7 * 24 * 60)
 
-    @token_expiry.setter
-    def token_expiry(self, v: int) -> None:
+    @token_expiry_minutes.setter
+    def token_expiry_minutes(self, v: int) -> None:
         self._set("token_expiry_minutes", v)
 
     @property
-    def session_max_lifetime(self) -> int:
+    def session_max_lifetime_minutes(self) -> int:
         """Session Lifetime.
 
         Minutes after which a user has to sign in again, however active. `0` means never. Default:
@@ -198,8 +198,8 @@ class ServerConfig(Section):
         """
         return self._get("session_max_lifetime_minutes", lambda: 30 * 24 * 60)
 
-    @session_max_lifetime.setter
-    def session_max_lifetime(self, v: int) -> None:
+    @session_max_lifetime_minutes.setter
+    def session_max_lifetime_minutes(self, v: int) -> None:
         self._set("session_max_lifetime_minutes", v)
 
 

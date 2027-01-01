@@ -181,8 +181,9 @@ def prompt_select_chapters(groups: Sequence[ChapterGroup], attempt=0) -> list[st
                     if isinstance(chapter, Chapter)
                 ],
             ).ask(kbi_msg="")
-            for id in chapter_ids or ():
-                selected.add(id)
+            if chapter_ids is not None:
+                selected.difference_update(x.id for x in current if isinstance(x, Chapter))
+                selected.update(chapter_ids)
             stack.pop()  # pop after processing this node
             continue
 

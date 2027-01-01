@@ -450,7 +450,7 @@ class Sources:
             domain = domain[4:]
         source = self.sources.get(domain) or self.disabled.get(domain)
         if not source:
-            raise ServerErrors.no_crawler.with_extra(source)
+            raise ServerErrors.no_crawler.with_extra(domain)
         return source
 
     def find_source(self, domain: str) -> SourceItem | None:

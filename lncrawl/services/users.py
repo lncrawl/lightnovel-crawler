@@ -135,7 +135,7 @@ class UserService:
         payload: dict[str, Any],
         expiry_minutes: int | None = None,
     ) -> str:
-        default_expiry = ctx.config.server.token_expiry
+        default_expiry = ctx.config.server.token_expiry_minutes
         minutes = expiry_minutes if expiry_minutes else default_expiry
         payload["exp"] = datetime.now(UTC) + timedelta(minutes=minutes)
         return self.encode_claims(payload)
@@ -274,7 +274,7 @@ class UserService:
 
         # Absolute session cap: no renew if the original sign-in is too old
         auth_time = payload.get("auth_time")
-        max_lifetime = ctx.config.server.session_max_lifetime
+        max_lifetime = ctx.config.server.session_max_lifetime_minutes
         if auth_time and max_lifetime:
             age_minutes = (datetime.now(UTC).timestamp() - auth_time) / 60
             if age_minutes > max_lifetime:

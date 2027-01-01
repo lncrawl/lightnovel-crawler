@@ -164,7 +164,7 @@ def update_config(section_key: str, property_key: str, value: Any, dry_run: bool
     if not dry_run:
         try:
             setattr(section, property_key, new_value)
-        except ValueError as e:
+        except (ValueError, TypeError) as e:
             # A setter that validates its range is the only thing standing between the
             # settings page and a value that breaks every crawler at once, so the
             # rejection has to read as a rejection rather than as a server fault.
