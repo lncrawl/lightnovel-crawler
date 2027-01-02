@@ -150,3 +150,11 @@ class ProxyItem(BaseModel):
         default=0.0, description="Seconds until a retired exit is usable again; 0 if available"
     )
     origins: int = Field(default=0, description="How many sites currently hold a lease on it")
+
+
+class ProxyTest(BaseModel):
+    works: bool = Field(..., description="True if a request got through the proxy")
+    message: str = Field(default="", description="Why it did not")
+    ip: str = Field(default="", description="The address that sites see")
+    country: str = Field(default="", description="2 letter country code of it, or `T1` for Tor")
+    seconds: float = Field(default=0.0, description="How long the request took")

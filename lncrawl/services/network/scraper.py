@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import math
 import threading
+from time import monotonic
 from typing import TYPE_CHECKING, Any
 
 from scraper import extract_base
@@ -28,6 +29,9 @@ logger = logging.getLogger(__name__)
 
 # Pictures per second to ask of a host that is not known to mind
 IMAGE_RATE_LIMIT = 5.0
+
+# Answers with the address and the country that it was asked from, to Tor as well
+PROXY_TEST_URL = "https://www.cloudflare.com/cdn-cgi/trace"
 
 
 class ScraperService(ScraperSetup):
@@ -363,6 +367,14 @@ class ScraperService(ScraperSetup):
         Rebuilds the shared state, because the exit list is read once when the pool is
         built — an operator who just added an address expects the next request to use it.
         """
+        merged = self._with_secrets(submitted)
+        ctx.config.proxy.proxies = merged
+        ctx.config.save()
+        self.invalidate()
+        return self.proxies()
+
+    @staticmethod
+    def _with_secrets(submitted: list[ProxyExit]) -> list[ProxyExit]:
         merged = proxy_tools.merge_secrets(submitted, ctx.config.proxy.proxies)
         for proxy in merged:
             try:
@@ -370,10 +382,61 @@ class ScraperService(ScraperSetup):
                 proxy_tools.check_port(proxy.api_url)
             except ValueError as e:
                 raise ServerErrors.invalid_input.with_extra(e) from e
-        ctx.config.proxy.proxies = merged
-        ctx.config.save()
-        self.invalidate()
-        return self.proxies()
+        return merged
+
+    def test_proxy(self, submitted: ProxyExit) -> dict[str, Any]:
+        """Send one request through *submitted*, which need not be saved or enabled.
+
+        Apart from the shared state, so a failure rests no exit that a crawl is using.
+        """
+        from scraper import Scraper
+
+        proxy = self._with_secrets([submitted])[0]
+        if proxy.kind is ProxyKind.torpool:
+            problem = self._pool_problem(proxy)
+            if problem:
+                return {"works": False, "message": problem}
+
+        started = monotonic()
+        try:
+            with Scraper(config=self._proxy_test_config(proxy)) as scraper:
+                text = scraper.get(PROXY_TEST_URL).text
+        except Exception as e:
+            reason = proxy_tools.mask_url(getattr(e, "detail", "") or str(e))
+            logger.info(f"The test of proxy {proxy.name} failed: {reason}")
+            return {"works": False, "message": reason[:1].upper() + reason[1:]}
+        seconds = monotonic() - started
+
+        answer = dict(line.split("=", 1) for line in text.splitlines() if "=" in line)
+        if not answer.get("ip"):
+            return {"works": False, "message": "The proxy answered with a page of its own."}
+        return {
+            "works": True,
+            "ip": answer["ip"],
+            "country": answer.get("loc", ""),
+            "seconds": round(seconds, 2),
+        }
+
+    @staticmethod
+    def _pool_problem(proxy: ProxyExit) -> str:
+        """What is wrong with the API of a tor-pool, which a crawl only notes in the log."""
+        import requests
+
+        try:
+            answer = requests.get(
+                proxy.api_url.rstrip("/") + "/api/sessions/lncrawl-test",
+                headers={"Authorization": f"Bearer {proxy.token}"} if proxy.token else None,
+                timeout=5,
+                allow_redirects=False,
+            )
+        except (requests.RequestException, ValueError):
+            return "The tor-pool API does not answer. Check its address."
+        if answer.status_code in (401, 403):
+            return "The tor-pool API refused the token."
+        # A pool has no session of this name, and says so with a 404
+        if answer.status_code not in (200, 404):
+            return f"The tor-pool API answered with status {answer.status_code}."
+        return ""
 
     def knows(self, url: str) -> OriginProfile | None:
         """What has been learned about *url*'s origin, or None if nothing has.

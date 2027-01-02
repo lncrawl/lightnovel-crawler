@@ -11,7 +11,7 @@ from scraper.browser import has_display
 from ... import profiles
 from ...context import ctx
 from ...utils.platforms import Platform
-from ...utils.proxy_tools import ProxyKind
+from ...utils.proxy_tools import ProxyExit, ProxyKind
 
 if TYPE_CHECKING:
     from scraper import (
@@ -25,6 +25,9 @@ logger = logging.getLogger(__name__)
 
 # Seconds that a person gets to pass the check of a site
 PERSON_TIMEOUT = 300.0
+
+# Seconds to connect and to read. Tor is slow to do either.
+PROXY_TEST_TIMEOUT = (15.0, 20.0)
 
 # The most to read from an address that any user can choose
 MAX_UNTRUSTED_BYTES = 4 * 1024 * 1024
@@ -41,36 +44,33 @@ class ScraperSetup:
 
     def _exits(self) -> list[ExitSpec]:
         """Hand `proxy.proxies` to the scraper as its exit list."""
-        from scraper import ExitKind, ExitSpec, TorPoolSpec
+        from scraper import ExitKind, ExitSpec
 
         if not ctx.config.proxy.enable_proxy:
             return []
 
-        exits: list[ExitSpec] = []
-        for proxy in ctx.config.proxy.proxies:
-            if not proxy.enabled:
-                continue
-            if proxy.kind is ProxyKind.torpool:
-                exits.append(
-                    TorPoolSpec(
-                        url=proxy.url,
-                        api_url=proxy.api_url,
-                        token=proxy.token,
-                        label=proxy.label,
-                    )
-                )
-            else:
-                exits.append(
-                    ExitSpec(
-                        url=proxy.url,
-                        kind=ExitKind(proxy.kind.value),
-                        label=proxy.label,
-                    )
-                )
+        exits = [self._exit(proxy) for proxy in ctx.config.proxy.proxies if proxy.enabled]
 
         if exits and ctx.config.proxy.allow_fallback_on_proxy_miss:
             exits.append(ExitSpec(url="", kind=ExitKind.DIRECT, label="direct"))
         return exits
+
+    @staticmethod
+    def _exit(proxy: ProxyExit) -> ExitSpec:
+        from scraper import ExitKind, ExitSpec, TorPoolSpec
+
+        if proxy.kind is ProxyKind.torpool:
+            return TorPoolSpec(
+                url=proxy.url,
+                api_url=proxy.api_url,
+                token=proxy.token,
+                label=proxy.label,
+            )
+        return ExitSpec(
+            url=proxy.url,
+            kind=ExitKind(proxy.kind.value),
+            label=proxy.label,
+        )
 
     @property
     def solver(self) -> BrowserSolver | None:
@@ -332,6 +332,21 @@ class ScraperSetup:
             settings["tiers"] = [user_browser]
         settings["pacing"] = PacingPolicy(warmup=warmup)
         return ScraperConfig(**settings)
+
+    def _proxy_test_config(self, proxy: ProxyExit) -> ScraperConfig:
+        """One attempt through *proxy* and nothing else, so that no other exit can answer."""
+        from scraper import PacingPolicy, ScraperConfig
+
+        return ScraperConfig(
+            remember=False,
+            guard_topic=False,
+            browser=None,
+            pacing=PacingPolicy(interval=0.0, floor=0.0, warmup=False),
+            exits=[self._exit(proxy)],
+            max_attempts=1,
+            max_rotations=0,
+            timeout=PROXY_TEST_TIMEOUT,
+        )
 
     def _plain_config(self) -> ScraperConfig:
         from scraper import PacingPolicy, ScraperConfig

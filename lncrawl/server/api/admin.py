@@ -12,6 +12,7 @@ from ..models import (
     JobBulkRequest,
     JobPriorityRequest,
     ProxyItem,
+    ProxyTest,
     QueueStatus,
     SourceFailure,
     SourceHealthItem,
@@ -57,6 +58,11 @@ def list_proxies() -> list[ProxyItem]:
 @router.put("/proxies", summary="Replace the configured proxies")
 def set_proxies(body: list[ProxyExit] = Body()) -> list[ProxyItem]:
     return [ProxyItem(**item) for item in ctx.scraper.set_proxies(body)]
+
+
+@router.post("/proxies/test", summary="Send a request through a proxy, saved or not")
+def test_proxy(body: ProxyExit = Body()) -> ProxyTest:
+    return ProxyTest(**ctx.scraper.test_proxy(body))
 
 
 @router.post("/runner/start", summary="Start the runner")

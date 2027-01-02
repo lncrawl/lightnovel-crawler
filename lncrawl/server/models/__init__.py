@@ -23,6 +23,7 @@ if TYPE_CHECKING:
         LoginSite,
         LoginTest,
         ProxyItem,
+        ProxyTest,
         SignInPage,
         SiteLogin,
     )
@@ -157,6 +158,7 @@ __all__ = [
     "LoginTest",
     "SignInPage",
     "ProxyItem",
+    "ProxyTest",
     "SiteLogin",
     # job
     "FetchNovelsRequest",
@@ -240,6 +242,7 @@ _LAZY: dict[str, str] = {
     "LoginTest": ".crawler",
     "SignInPage": ".crawler",
     "ProxyItem": ".crawler",
+    "ProxyTest": ".crawler",
     "SiteLogin": ".crawler",
     "ContinueReadingResponse": ".history",
     "ReadHistoryNovel": ".history",
