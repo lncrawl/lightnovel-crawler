@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 import requests
 from scraper import TierUnavailable
+from scraper.pacing import Pacer
 from scraper.transport import Transport
 
 from lncrawl.config import BrowserConfig
@@ -166,6 +167,8 @@ def test_a_page_behind_a_check_is_asked_for_in_the_browser_of_the_user(browsers,
         "_crawl_settings",
         lambda: {**settings, "transport": site, "browser": None, "public_only": False},
     )
+    # Its random pause before a request is at times longer than the test waits.
+    monkeypatch.setattr(Pacer, "wait", lambda *_: 0.0)
     ask(browsers, "me", SITE)
     with (
         ThreadPoolExecutor() as pool,
