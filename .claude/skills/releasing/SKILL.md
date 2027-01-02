@@ -20,7 +20,7 @@ and Linux, publishes to PyPI, and publishes the draft.
 - It adds the contributors and the link to the full changelog by itself. Do not write them into `CHANGELOG.md`.
   Who helped without a pull request is added to the draft by hand.
 - `web.yml` copies the `artifacts` branch of lncrawl-web into `lncrawl/server/web/`, also when that repository
-  has a new build, and commits it to `dev`.
+  has a new build, and commits it to `main`.
 
 ## What must not change
 

@@ -74,7 +74,7 @@ app = FastAPI(
     },
     license_info={
         "name": "License: GPLv3",
-        "url": "https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/LICENSE",
+        "url": "https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/LICENSE",
     },
 )
 

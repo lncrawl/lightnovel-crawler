@@ -100,8 +100,8 @@ extra-index-url = ["https://piwheels.org"]
 # lncrawl-sourcelib = { path = "../sourcelib", editable = true }
 
 [project.urls]
-"Changelog" = "https://github.com/lncrawl/lightnovel-crawler/blob/master/CHANGELOG.md"
-"Documentation" = "https://github.com/lncrawl/lightnovel-crawler/blob/dev/README.md"
+"Changelog" = "https://github.com/lncrawl/lightnovel-crawler/blob/main/CHANGELOG.md"
+"Documentation" = "https://github.com/lncrawl/lightnovel-crawler/blob/main/README.md"
 "Issue Tracker" = "https://github.com/lncrawl/lightnovel-crawler/issues"
 "Source Code" = "https://github.com/lncrawl/lightnovel-crawler"
 

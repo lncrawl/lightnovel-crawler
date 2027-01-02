@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/lncrawl-icon.png" width="112" alt="Lightnovel Crawler" />
+<img src="https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/lncrawl-icon.png" width="112" alt="Lightnovel Crawler" />
 
 # Lightnovel Crawler
 
@@ -10,17 +10,17 @@
 [![Stars](https://img.shields.io/github/stars/lncrawl/lightnovel-crawler?logo=github&label=stars)](https://github.com/lncrawl/lightnovel-crawler)
 [![Downloads](https://img.shields.io/pepy/dt/lightnovel-crawler?label=downloads&logo=pypi&logoColor=white)](https://pepy.tech/project/lightnovel-crawler)
 [![Docker](https://img.shields.io/badge/docker-ghcr.io-2496ed?logo=docker&logoColor=white)](https://github.com/lncrawl/lightnovel-crawler/pkgs/container/lightnovel-crawler)
-[![License](https://img.shields.io/github/license/lncrawl/lightnovel-crawler)](https://github.com/lncrawl/lightnovel-crawler/blob/dev/LICENSE)
+[![License](https://img.shields.io/github/license/lncrawl/lightnovel-crawler)](https://github.com/lncrawl/lightnovel-crawler/blob/main/LICENSE)
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lncrawl)
 
 [**Install**](https://github.com/lncrawl/lightnovel-crawler#install) ·
 [**Web app**](https://github.com/lncrawl/lightnovel-crawler#web-app) ·
 [**Command line**](https://github.com/lncrawl/lightnovel-crawler#command-line) ·
 [**Supported sites**](https://lncrawl.github.io/sources/) ·
-[**Changelog**](https://github.com/lncrawl/lightnovel-crawler/blob/dev/CHANGELOG.md) ·
+[**Changelog**](https://github.com/lncrawl/lightnovel-crawler/blob/main/CHANGELOG.md) ·
 [**Sponsor**](https://github.com/lncrawl/lightnovel-crawler#support-the-project)
 
-[![The novels page of the web app](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novels.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novels.png)
+[![The novels page of the web app](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/novels.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/novels.png)
 
 </div>
 
@@ -77,11 +77,8 @@ If `pip` is not found, use `python -m pip`. If `lncrawl` is not found, use `pyth
 <summary>Install from the repository</summary>
 
 ```bash
-# latest stable version
-pip install -U git+https://github.com/lncrawl/lightnovel-crawler.git#egg=lightnovel-crawler
-
 # development version, which has the newest fixes and may be unstable
-pip install -U https://github.com/lncrawl/lightnovel-crawler/tarball/refs/heads/dev#egg=lightnovel-crawler
+pip install -U https://github.com/lncrawl/lightnovel-crawler/tarball/refs/heads/main#egg=lightnovel-crawler
 ```
 
 </details>
@@ -191,9 +188,9 @@ as the Docker image does.
 
 |                                                                                                                                                                                                              |                                                                                                                                                                                                             |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Novel page](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novel.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/novel.png)      | [![Reader](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/reader.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/reader.png)       |
-| [![Discover](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/discover.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/discover.png)  | [![Requests](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/requests.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/requests.png) |
-| [![Library](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/libraries.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/libraries.png) | [![Crawlers](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/crawlers.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/dev/res/screenshots/crawlers.png) |
+| [![Novel page](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/novel.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/novel.png)      | [![Reader](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/reader.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/reader.png)       |
+| [![Discover](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/discover.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/discover.png)  | [![Requests](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/requests.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/requests.png) |
+| [![Library](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/libraries.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/libraries.png) | [![Crawlers](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/crawlers.png)](https://raw.githubusercontent.com/lncrawl/lightnovel-crawler/main/res/screenshots/crawlers.png) |
 
 The **Tutorial** in the app explains each page. A running server documents its API at `/docs`.
 
@@ -336,10 +333,10 @@ make start     # run the server
 make lint      # check types and style before you open a pull request
 ```
 
-- [CONTRIBUTING.md](https://github.com/lncrawl/lightnovel-crawler/blob/dev/.github/CONTRIBUTING.md) covers setup, code
+- [CONTRIBUTING.md](https://github.com/lncrawl/lightnovel-crawler/blob/main/.github/CONTRIBUTING.md) covers setup, code
   style, pull requests and the other `make` commands.
-- [AGENTS.md](https://github.com/lncrawl/lightnovel-crawler/blob/dev/AGENTS.md) describes the architecture.
-- [FORKING.md](https://github.com/lncrawl/lightnovel-crawler/blob/dev/.github/FORKING.md) explains how to run CI in a
+- [AGENTS.md](https://github.com/lncrawl/lightnovel-crawler/blob/main/AGENTS.md) describes the architecture.
+- [FORKING.md](https://github.com/lncrawl/lightnovel-crawler/blob/main/.github/FORKING.md) explains how to run CI in a
   fork.
 
 Thank you to the more than 100 people who
@@ -349,9 +346,9 @@ Thank you to the more than 100 people who
 
 - Ask questions in [GitHub Discussions](https://github.com/lncrawl/lightnovel-crawler/discussions).
 - [Report a bug](https://github.com/lncrawl/lightnovel-crawler/issues/new/choose) in the issue tracker.
-- Report a security problem as [SECURITY.md](https://github.com/lncrawl/lightnovel-crawler/blob/dev/SECURITY.md) says,
+- Report a security problem as [SECURITY.md](https://github.com/lncrawl/lightnovel-crawler/blob/main/SECURITY.md) says,
   and not in a public issue.
 
 ## License
 
-[GPLv3](https://github.com/lncrawl/lightnovel-crawler/blob/dev/LICENSE)
+[GPLv3](https://github.com/lncrawl/lightnovel-crawler/blob/main/LICENSE)

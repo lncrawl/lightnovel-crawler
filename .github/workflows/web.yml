@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: dev
+          ref: main
           fetch-depth: 1
 
       - name: Fetch web build from lncrawl-web artifacts branch
@@ -32,5 +32,5 @@ jobs:
       - name: Commit and Push
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          branch: dev
+          branch: main
           commit_message: Update web build from lncrawl-web artifacts

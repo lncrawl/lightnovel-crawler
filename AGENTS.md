@@ -108,6 +108,7 @@ Read the one that matches, in `.claude/skills/<name>/SKILL.md`, before you work 
 - **No source is written here.** They are definitions in `lncrawl/sources`, with skills there. `make setup`
   clones it to `../sources`. A redesigned site needs a fix there too, not an entry in `disabled/`.
 - `sources/` in this repository is the last index for version 4.14 and older. Leave it where it is.
+  They download it from the branches `dev` and `master`, which are frozen for that: work goes to `main`.
 - [`Crawler`](lncrawl/services/crawling/crawler.py) is the only class around `sourcelib`.
   `Chapter.id` is the number of the chapter. An `id` of the definition is in `extras`.
 - A source never drives a browser. The scraper does that by itself, and a definition can ask with `render`.
