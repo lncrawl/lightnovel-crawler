@@ -16,11 +16,14 @@ class NovelReportMail(MailNotification):
             return
 
         novel = ctx.novels.get(novel_id)
-        latest = ctx.artifacts.list_latest(
-            novel.id,
-            language=job.extra.get("language"),
-            volume=job.extra.get("volume"),
-        )
+        if job.extra.get("volume_serials"):
+            latest = ctx.artifacts.list_made_by(job.id)
+        else:
+            latest = ctx.artifacts.list_latest(
+                novel.id,
+                language=job.extra.get("language"),
+                volume=job.extra.get("volume"),
+            )
 
         base_url = ctx.config.server.base_url
         job_url = f"{base_url}/job/{job.id}"

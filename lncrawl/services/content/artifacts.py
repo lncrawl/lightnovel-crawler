@@ -3,7 +3,7 @@ import builtins
 import sqlmodel as sq
 
 from ...context import ctx
-from ...dao import Artifact, LanguageCode, OutputFormat
+from ...dao import Artifact, Job, LanguageCode, OutputFormat
 from ...exceptions import ServerErrors
 from ...server.models import Paginated
 
@@ -83,6 +83,17 @@ class ArtifactService:
             if not artifact or not artifact.is_available:
                 raise ServerErrors.no_epub_file
             return artifact
+
+    def list_made_by(self, job_id: str) -> builtins.list[Artifact]:
+        """What the children of a request made."""
+        with ctx.db.session() as sess:
+            stmt = (
+                sq.select(Artifact)
+                .join(Job, sq.col(Artifact.job_id) == Job.id)
+                .where(Job.parent_job_id == job_id)
+                .order_by(sq.asc(Artifact.volume), sq.asc(Artifact.format))
+            )
+            return list(sess.exec(stmt).all())
 
     def list_latest(
         self,

@@ -14,10 +14,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **You can sign in to a site from your own browser when the server runs somewhere else**, with the new browser extension (experimental, in `extension/` of lncrawl-web). It hands over the one cookie or token that is the login, so nobody has to copy it out of the developer tools.
 - **The browser of a user can open the pages that a site refuses the server**, with the same extension (experimental). It works for the downloads of that user, only on sites they allowed, and only while the web app is open. Turn on User Browsers in the settings for it. It is off by default, as everybody reads what a browser sends, and a user could send something false.
 - **You can test a saved proxy in the settings.** The test shows the address that sites see, or why the proxy does not work.
+- **Make Artifact can make an e-book of each volume in one request**, for the Scholar and Sage tiers. An e-book of a single volume stays open to everyone. (#3290)
 
 ### Changed
 
 - **The Novels page shows two novels in a row on a phone**, as in a library. With three the cards were too small to read.
+- **The title of a volume opens its page**
 - **Updated** `lncrawl-scraper` to 1.23.2, or newer.
 
 ### Fixed
