@@ -5,7 +5,7 @@ from sourcelib.models import Chapter as CrawlerChapter, Volume as CrawlerVolume
 import sqlmodel as sq
 
 from ...context import ctx
-from ...dao import LanguageCode, Volume, VolumeTranslation
+from ...dao import Chapter, LanguageCode, Volume, VolumeTranslation
 from ...exceptions import ServerErrors
 
 
@@ -21,6 +21,22 @@ class VolumeService:
             items = list(sess.exec(stmt).all())
         self._put_translations(items, language)
         return items
+
+    def downloaded_serials(self, novel_id: str) -> builtins.list[int]:
+        """Volumes with at least one stored chapter, in volume order."""
+        with ctx.db.session() as sess:
+            stmt = (
+                sq.select(Volume.serial, Chapter.serial)
+                .join(Chapter, sq.col(Chapter.volume_id) == Volume.id)
+                .where(Volume.novel_id == novel_id, sq.col(Chapter.is_done).is_(True))
+                .order_by(sq.col(Volume.serial).asc(), sq.col(Chapter.serial).asc())
+            )
+            rows = sess.exec(stmt).all()
+        found: set[int] = set()
+        for volume, chapter in rows:
+            if volume not in found and ctx.files.exists(Chapter.content_path(novel_id, chapter)):
+                found.add(volume)
+        return sorted(found)
 
     def _put_translations(
         self,

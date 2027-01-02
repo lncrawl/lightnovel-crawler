@@ -16,19 +16,24 @@ class ArtifactBatchHandler(ItemBatchHandler):
     def can_activate(job) -> bool:
         return job.type == JobType.ARTIFACT_BATCH
 
-    def items(self) -> Iterable[str]:
-        """The formats as they were asked for, after the EPUB if one is converted from it."""
+    def items(self) -> Iterable[tuple[int | None, OutputFormat]]:
+        """Each volume with the formats as they were asked for, after the EPUB if one is
+        converted from it. The volume is None for the whole novel."""
         formats = list(map(OutputFormat, super().items()))
         if ctx.binder.depends_on_epub.intersection(formats):
             formats.insert(0, OutputFormat.epub)
-        return dict.fromkeys(formats)
+        volumes = self.job.extra.get("volume_serials") or [self.job.extra.get("volume")]
+        return [(volume, format) for volume in volumes for format in dict.fromkeys(formats)]
 
-    def create(self, item: str) -> Job:
-        format = OutputFormat(item)
+    def item_of(self, child: Job) -> tuple[int | None, OutputFormat]:
+        return child.extra.get("volume"), OutputFormat(child.extra["format"])
+
+    def create(self, item: tuple[int | None, OutputFormat]) -> Job:
+        volume, format = item
         epub_job_id = None
         if format in ctx.binder.depends_on_epub:
             epub_job_id = next(
-                job.id for job in self.children if job.extra.get("format") == OutputFormat.epub
+                job.id for job in self.children if self.item_of(job) == (volume, OutputFormat.epub)
             )
         return ctx.jobs.make_artifact(
             self.user,
@@ -37,6 +42,6 @@ class ArtifactBatchHandler(ItemBatchHandler):
             parent_id=self.job.id,
             depends_on=epub_job_id,
             language=self.job.extra.get("language"),
-            volume=self.job.extra.get("volume"),
+            volume=volume,
             novel_title=self.job.extra.get("novel_title"),
         )

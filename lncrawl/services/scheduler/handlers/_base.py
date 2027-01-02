@@ -187,11 +187,11 @@ class ItemBatchHandler(BaseHandler):
     gone: ServerError
     """The error when none of the items is there any more."""
 
-    def create(self, item: str) -> Job:
+    def create(self, item: Any) -> Job:
         """Add the job of one item, for a batch that does not add all of them at once."""
         raise NotImplementedError()
 
-    def create_many(self, items: list[str]) -> Iterable[Job]:
+    def create_many(self, items: list[Any]) -> Iterable[Job]:
         """Add a job for each of *items*, without those that are gone."""
         for item in items:
             try:
@@ -200,8 +200,12 @@ class ItemBatchHandler(BaseHandler):
                 if e.status_code != 404:
                     raise
 
-    def items(self) -> Iterable[str]:
+    def items(self) -> Iterable[Any]:
         return self.job.extra.get(self.batch_key) or []
+
+    def item_of(self, child: Job) -> Any:
+        """The item that *child* was made for."""
+        return child.extra.get(self.child_key)
 
     def require(self, key: str, name: str | None = None) -> Any:
         """What `extra` has for *key*, without which the job fails."""
@@ -211,7 +215,7 @@ class ItemBatchHandler(BaseHandler):
         return value
 
     def run(self) -> None:
-        added = {job.extra.get(self.child_key) for job in self.children}
+        added = {self.item_of(job) for job in self.children}
         items = [item for item in self.items() if item not in added]
         for start in range(0, len(items), _STEPS_AT_ONCE):
             if self.signal.is_set():
@@ -222,7 +226,7 @@ class ItemBatchHandler(BaseHandler):
                     raise AbortedException()
 
         # Deleted since the request was made, which is no reason to stop the others
-        added = {job.extra.get(self.child_key) for job in self.children}
+        added = {self.item_of(job) for job in self.children}
         gone = [item for item in items if item not in added]
         if gone:
             ctx.logger.warn(f"Left out of [b]{self.job.id}[/b], as they are gone: {gone}")

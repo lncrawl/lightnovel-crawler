@@ -200,6 +200,8 @@ class JobCreator(JobInserter):
     ) -> Job:
         data.update(format=format, language=language, volume=volume)
         self._add_novel(data, novel_id)
+        if volume is not None:
+            self._add_volume(data, novel_id, volume)
         return self._create(user, JobType.ARTIFACT, data, parent_id, depends_on)
 
     def make_many_artifacts(
@@ -211,10 +213,17 @@ class JobCreator(JobInserter):
         depends_on: str | None = None,
         language: LanguageCode | None = None,
         volume: int | None = None,
+        volumes: list[int] | None = None,
         **data: Any,
     ) -> Job:
+        """Make a book of the novel, of its *volume*, or of each of its *volumes*."""
         data.update(formats=list(formats), language=language, volume=volume)
+        if volumes:
+            data["volume_serials"] = volumes
         self._add_novel(data, novel_id)
+        only = volumes[0] if volumes and len(volumes) == 1 else volume
+        if only is not None:
+            self._add_volume(data, novel_id, only)
         return self._create(user, JobType.ARTIFACT_BATCH, data, parent_id, depends_on)
 
     def fetch_missing_chapters(

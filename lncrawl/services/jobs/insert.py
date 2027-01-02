@@ -112,6 +112,19 @@ class JobInserter(JobQueue):
             data["novel_title"] = ctx.novels.get(novel_id).title
 
     @staticmethod
+    def _add_volume(data: dict[str, Any], novel_id: str, serial: int) -> None:
+        """Name the volume of a job in its *data*, which its page shows. One that is gone is
+        left out, and the job fails when it runs."""
+        with ctx.db.session() as sess:
+            stmt = sq.select(Volume.id).where(
+                Volume.novel_id == novel_id,
+                Volume.serial == serial,
+            )
+            volume_id = sess.exec(stmt).first()
+        if volume_id:
+            data["volume_id"] = volume_id
+
+    @staticmethod
     def _resolve_domain(type: JobType, data: dict[str, Any]) -> str | None:
         """Resolve the single source domain for throttled crawl jobs (else None)."""
         if type not in _DOMAIN_JOB_TYPES:

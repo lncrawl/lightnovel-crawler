@@ -70,6 +70,13 @@ class AccessManager:
         UserTier.SCHOLAR: True,
         UserTier.SAGE: True,
     }
+    _VOLUME_BATCH_ENABLED = {
+        UserTier.READER: False,
+        UserTier.BOOKWORM: False,
+        UserTier.COLLECTOR: False,
+        UserTier.SCHOLAR: True,
+        UserTier.SAGE: True,
+    }
     # None = unlimited
     _MAX_ACTIVE_JOBS = {
         UserTier.READER: 3,
@@ -149,6 +156,10 @@ class AccessManager:
             self.translation_enabled(user) and self._BATCH_TRANSLATION_ENABLED[self.tier_of(user)]
         )
 
+    def volume_batch_enabled(self, user: User) -> bool:
+        """Whether one request may make the e-books of many volumes."""
+        return self._VOLUME_BATCH_ENABLED[self.tier_of(user)]
+
     def max_active_jobs(self, user: User) -> int | None:
         return self._MAX_ACTIVE_JOBS[self.tier_of(user)]
 
@@ -204,6 +215,10 @@ class AccessManager:
     def batch_translation_refused(self, user: User) -> ServerError:
         error = ServerErrors.tier_not_allowed.with_extra("Translating many chapters at once")
         return self._with_upgrade(user, error, lambda t: self._BATCH_TRANSLATION_ENABLED[t])
+
+    def volume_batch_refused(self, user: User) -> ServerError:
+        error = ServerErrors.tier_not_allowed.with_extra("Making e-books of many volumes at once")
+        return self._with_upgrade(user, error, lambda t: self._VOLUME_BATCH_ENABLED[t])
 
     def formats_refused(self, user: User, formats: Iterable[Any]) -> ServerError:
         wanted = set(formats)

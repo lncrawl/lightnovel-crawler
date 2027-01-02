@@ -49,6 +49,9 @@ def _ensure_replay_allowed(user: User, job: Job) -> None:
         formats = job.extra.get("formats") or [job.extra.get("format")]
         if not ctx.tier.enabled_formats(user).issuperset(formats):
             raise ctx.tier.formats_refused(user, formats)
+        volumes = job.extra.get("volume_serials") or []
+        if len(volumes) > 1 and not ctx.tier.volume_batch_enabled(user):
+            raise ctx.tier.volume_batch_refused(user)
     elif job.type == JobType.FULL_NOVEL_BATCH and not ctx.tier.full_novel_batch_allowed(user):
         raise ServerErrors.full_novel_not_allowed
 
@@ -208,12 +211,23 @@ def make_artifacts(
     if body.volume is not None:
         # validate the volume exists for this novel (raises if not found)
         ctx.volumes.find(body.novel_id, body.volume)
+    volumes = sorted(set(body.volumes or []))
+    if body.all_volumes or volumes:
+        if (body.all_volumes or len(volumes) > 1) and not ctx.tier.volume_batch_enabled(user):
+            raise ctx.tier.volume_batch_refused(user)
+        downloaded = ctx.volumes.downloaded_serials(body.novel_id)
+        volumes = volumes or downloaded
+        if not volumes or not set(volumes).issubset(downloaded):
+            raise ServerErrors.no_artifacts_to_create.with_extra(
+                "A volume without downloaded chapters cannot be made"
+            )
     return ctx.jobs.make_many_artifacts(
         user,
         body.novel_id,
         *formats,
         language=body.language,
         volume=body.volume,
+        volumes=volumes,
     )
 
 
