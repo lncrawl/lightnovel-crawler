@@ -69,6 +69,16 @@ class ReadHistoryService:
             ).all()
         return {id: True for id, novel, serial in rows if range_of(read[novel], serial)}
 
+    def read_counts(self, user_id: str, novel_id: str) -> dict[str, int]:
+        """How many chapters a user has read of each novel. Those not started are left out."""
+        with ctx.db.session() as sess:
+            rows = sess.exec(
+                sq.select(ReadProgress.novel_id, ReadProgress.read_count)
+                .where(ReadProgress.user_id == user_id)
+                .where(sq.col(ReadProgress.novel_id).in_(_split(novel_id)))
+            ).all()
+        return dict(rows)
+
     def list_recent_novels(
         self, user_id: str, offset: int, limit: int
     ) -> Paginated[ReadHistoryNovel]:

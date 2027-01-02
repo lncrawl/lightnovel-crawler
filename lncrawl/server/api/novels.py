@@ -33,7 +33,12 @@ def list_novels(
     manga: bool | None = Query(default=None, description="Filter manga/comic entries"),
     mtl: bool | None = Query(default=None, description="Filter machine-translated entries"),
     min_chapters: int = Query(default=0, ge=0, description="Minimum chapter count"),
+    unread: bool = Query(
+        default=False,
+        description="Only novels that the current user has started and not finished",
+    ),
     sort: NovelSort = Query(default=NovelSort.updated, description="Sort order"),
+    user: User = Security(ensure_user),
 ) -> Paginated[Novel]:
     return ctx.novels.list(
         limit=limit,
@@ -45,6 +50,7 @@ def list_novels(
         manga=manga,
         mtl=mtl,
         min_chapters=min_chapters,
+        unread_by=user.id if unread else None,
         sort=sort,
     )
 

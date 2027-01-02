@@ -150,6 +150,10 @@ def list_library_novels(
     library_id: str = Path(),
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=20, ge=0, le=100),
+    unread: bool = Query(
+        default=False,
+        description="Only novels with chapters that the current user has not read",
+    ),
     user: User = Security(ensure_user),
 ) -> Paginated[Novel]:
     return ctx.libraries.list_novels(
@@ -157,6 +161,7 @@ def list_library_novels(
         user=user,
         offset=offset,
         limit=limit,
+        unread=unread,
     )
 
 

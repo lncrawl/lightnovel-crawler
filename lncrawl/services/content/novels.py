@@ -13,6 +13,7 @@ from ...dao import (
     NovelSort,
     NovelTag,
     NovelTranslation,
+    ReadProgress,
     VolumeTranslation,
 )
 from ...exceptions import ServerErrors
@@ -31,8 +32,13 @@ class NovelService:
         manga: bool | None = None,
         mtl: bool | None = None,
         min_chapters: int = 0,
+        unread_by: str | None = None,
         sort: NovelSort = NovelSort.updated,
     ) -> Paginated[Novel]:
+        """List the novels of the server.
+
+        With *unread_by*, a user id, only those that this user has started and not finished.
+        """
         with ctx.db.session() as sess:
             stmt = sq.select(Novel)
             cnt = sq.select(sq.func.count()).select_from(Novel)
@@ -83,6 +89,15 @@ class NovelService:
                     .having(sq.func.count(sq.col(NovelTag.tag_name)) == len(wanted))
                 )
                 conditions.append(sq.col(Novel.id).in_(tag_match))
+
+            if unread_by:
+                started = sq.and_(
+                    sq.col(ReadProgress.novel_id) == sq.col(Novel.id),
+                    sq.col(ReadProgress.user_id) == unread_by,
+                )
+                stmt = stmt.join(ReadProgress, started)
+                cnt = cnt.join(ReadProgress, started)
+                conditions.append(sq.col(Novel.chapter_count) > sq.col(ReadProgress.read_count))
 
             if conditions:
                 cnd = sq.and_(*conditions)

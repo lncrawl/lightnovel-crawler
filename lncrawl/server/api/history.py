@@ -66,6 +66,14 @@ def clear_read_history(
     return ctx.history.clear(user.id)
 
 
+@router.get("/counts", summary="Return how many chapters of each novel are read")
+def get_read_counts(
+    user: User = Security(ensure_user),
+    novel_id: str = Query(description="Novel id (can be comma separated)"),
+) -> dict[str, int]:
+    return ctx.history.read_counts(user.id, novel_id)
+
+
 @router.get("/by-novel", summary="Return history by novel id")
 def get_read_history_by_novels(
     user: User = Security(ensure_user),

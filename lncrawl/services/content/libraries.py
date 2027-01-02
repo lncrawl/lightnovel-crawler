@@ -1,7 +1,15 @@
 import sqlmodel as sq
 
 from ...context import ctx
-from ...dao import Library, LibraryFavorite, LibraryNovel, Novel, User, UserRole
+from ...dao import (
+    Library,
+    LibraryFavorite,
+    LibraryNovel,
+    Novel,
+    ReadProgress,
+    User,
+    UserRole,
+)
 from ...exceptions import ServerErrors
 from ...server.models import LibraryItem, Paginated
 
@@ -288,7 +296,13 @@ class LibraryService:
         *,
         offset: int = 0,
         limit: int = 20,
+        unread: bool = False,
     ) -> Paginated[Novel]:
+        """List the novels of a library.
+
+        With *unread*, only those with chapters that *user* has not read. A novel that was never
+        opened is one of them.
+        """
         with ctx.db.session() as sess:
             library = self._get_library(sess, library_id)
             self._ensure_visible(library, user)
@@ -297,20 +311,34 @@ class LibraryService:
                 sq.select(Novel)
                 .join(LibraryNovel, sq.col(LibraryNovel.novel_id) == sq.col(Novel.id))
                 .where(LibraryNovel.library_id == library_id)
-                .order_by(sq.desc(Novel.updated_at))
-                .offset(offset)
-                .limit(limit)
             )
 
-            total = self._count_novels(sess, library_id)
-            items = sess.exec(stmt).all()
+            novel_count = self._count_novels(sess, library_id)
+            total = novel_count
+
+            if unread:
+                progress = sq.and_(
+                    sq.col(ReadProgress.novel_id) == sq.col(Novel.id),
+                    sq.col(ReadProgress.user_id) == user.id,
+                )
+                read_count = sq.func.coalesce(sq.col(ReadProgress.read_count), 0)
+                stmt = stmt.join(ReadProgress, progress, isouter=True).where(
+                    sq.col(Novel.chapter_count) > read_count
+                )
+                total = sess.exec(
+                    sq.select(sq.func.count()).select_from(stmt.subquery()),
+                ).one()
+
+            items = sess.exec(
+                stmt.order_by(sq.desc(Novel.updated_at)).offset(offset).limit(limit)
+            ).all()
 
             modified = False
             extra = library.extra.copy()
 
-            if library.extra.get("novel_count") != total:
+            if library.extra.get("novel_count") != novel_count:
                 extra = library.extra.copy()
-                extra["novel_count"] = total
+                extra["novel_count"] = novel_count
                 modified = True
 
             if "novel_cover" not in library.extra:

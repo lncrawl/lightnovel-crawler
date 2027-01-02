@@ -39,7 +39,12 @@ def add_novel(
     """A novel with *chapters* in each of its *volumes*, and *images* in each of these."""
     number = next(_numbers)
     site = site or f"site{number}.example"
-    novel = Novel(domain=site, url=f"https://{site}/{number}", title=f"Novel {number}")
+    novel = Novel(
+        domain=site,
+        url=f"https://{site}/{number}",
+        title=f"Novel {number}",
+        chapter_count=volumes * chapters,
+    )
     rows: list[sq.SQLModel] = []
     for serial in range(volumes):
         volume = Volume(novel_id=novel.id, serial=serial + 1, title="")
