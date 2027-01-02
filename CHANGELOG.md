@@ -18,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **The Novels page shows two novels in a row on a phone**, as in a library. With three the cards were too small to read.
+- **Updated** `lncrawl-scraper` to 1.23.2, or newer.
+
+### Fixed
+
+- **A site that refuses the server's own address is asked through your proxies.** Before, the request failed at once, and a tor-pool beside the direct connection was never tried.
 
 ## [4.19.1] - 2027-01-01
 
