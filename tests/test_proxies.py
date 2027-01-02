@@ -1,11 +1,11 @@
 """The test of a proxy in the settings."""
 
-import pytest
-import requests
+from types import SimpleNamespace
+
 from scraper import Scraper
 
 from lncrawl.context import ctx
-from lncrawl.utils.proxy_tools import ProxyExit, ProxyKind
+from lncrawl.utils.proxy_tools import ProxyExit
 
 
 def test_a_proxy_is_tested_with_the_password_that_was_saved(monkeypatch):
@@ -24,21 +24,9 @@ def test_a_proxy_is_tested_with_the_password_that_was_saved(monkeypatch):
     assert "secret" not in result["message"]
 
 
-@pytest.mark.parametrize(("status", "works"), [(401, False), (404, True), (500, False)])
-def test_the_api_of_a_tor_pool_is_tested_too(monkeypatch, status, works):
-    answer = requests.Response()
-    answer.status_code = status
-    monkeypatch.setattr(requests, "get", lambda *args, **kwargs: answer)
-
-    class Page:
-        text = "ip=192.0.2.1\nloc=T1\n"
-
-    monkeypatch.setattr(Scraper, "get", lambda self, url, **kwargs: Page())
-    pool = ProxyExit(
-        url="socks5h://127.0.0.1:1",
-        kind=ProxyKind.torpool,
-        api_url="http://127.0.0.1:2",
-    )
-    result = ctx.scraper.test_proxy(pool)
-    assert result["works"] == works
-    assert result.get("ip", "") == ("192.0.2.1" if works else "")
+def test_a_proxy_works_only_if_the_answer_is_an_address(monkeypatch):
+    for text, works in (("192.0.2.1\n", True), ("<html>Sign in</html>", False)):
+        page = SimpleNamespace(text=text)
+        monkeypatch.setattr(Scraper, "get", lambda self, url, page=page, **kwargs: page)
+        result = ctx.scraper.test_proxy(ProxyExit(url="http://127.0.0.1:1"))
+        assert result["works"] == works

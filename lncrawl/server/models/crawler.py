@@ -156,5 +156,4 @@ class ProxyTest(BaseModel):
     works: bool = Field(..., description="True if a request got through the proxy")
     message: str = Field(default="", description="Why it did not")
     ip: str = Field(default="", description="The address that sites see")
-    country: str = Field(default="", description="2 letter country code of it, or `T1` for Tor")
     seconds: float = Field(default=0.0, description="How long the request took")

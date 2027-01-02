@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 PERSON_TIMEOUT = 300.0
 
 # Seconds to connect and to read. Tor is slow to do either.
-PROXY_TEST_TIMEOUT = (15.0, 20.0)
+PROXY_TEST_TIMEOUT = (15.0, 15.0)
 
 # The most to read from an address that any user can choose
 MAX_UNTRUSTED_BYTES = 4 * 1024 * 1024
@@ -334,7 +334,11 @@ class ScraperSetup:
         return ScraperConfig(**settings)
 
     def _proxy_test_config(self, proxy: ProxyExit) -> ScraperConfig:
-        """One attempt through *proxy* and nothing else, so that no other exit can answer."""
+        """Requests through *proxy* and nothing else, so that no other exit can answer.
+
+        A tor-pool gets a second attempt from another instance, like in a crawl, as single
+        relays fail now and then.
+        """
         from scraper import PacingPolicy, ScraperConfig
 
         return ScraperConfig(
@@ -343,8 +347,8 @@ class ScraperSetup:
             browser=None,
             pacing=PacingPolicy(interval=0.0, floor=0.0, warmup=False),
             exits=[self._exit(proxy)],
-            max_attempts=1,
-            max_rotations=0,
+            max_attempts=2 if proxy.kind is ProxyKind.torpool else 1,
+            max_rotations=1 if proxy.kind is ProxyKind.torpool else 0,
             timeout=PROXY_TEST_TIMEOUT,
         )
 

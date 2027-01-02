@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from ipaddress import ip_address
 import logging
 import math
 import threading
@@ -30,8 +31,8 @@ logger = logging.getLogger(__name__)
 # Pictures per second to ask of a host that is not known to mind
 IMAGE_RATE_LIMIT = 5.0
 
-# Answers with the address and the country that it was asked from, to Tor as well
-PROXY_TEST_URL = "https://www.cloudflare.com/cdn-cgi/trace"
+# Answers with nothing but the address that it was asked from, to Tor as well
+PROXY_TEST_URL = "https://checkip.amazonaws.com"
 
 
 class ScraperService(ScraperSetup):
@@ -392,51 +393,16 @@ class ScraperService(ScraperSetup):
         from scraper import Scraper
 
         proxy = self._with_secrets([submitted])[0]
-        if proxy.kind is ProxyKind.torpool:
-            problem = self._pool_problem(proxy)
-            if problem:
-                return {"works": False, "message": problem}
-
         started = monotonic()
         try:
             with Scraper(config=self._proxy_test_config(proxy)) as scraper:
-                text = scraper.get(PROXY_TEST_URL).text
+                ip = scraper.get(PROXY_TEST_URL).text.strip()
+            ip_address(ip)
         except Exception as e:
             reason = proxy_tools.mask_url(getattr(e, "detail", "") or str(e))
             logger.info(f"The test of proxy {proxy.name} failed: {reason}")
             return {"works": False, "message": reason[:1].upper() + reason[1:]}
-        seconds = monotonic() - started
-
-        answer = dict(line.split("=", 1) for line in text.splitlines() if "=" in line)
-        if not answer.get("ip"):
-            return {"works": False, "message": "The proxy answered with a page of its own."}
-        return {
-            "works": True,
-            "ip": answer["ip"],
-            "country": answer.get("loc", ""),
-            "seconds": round(seconds, 2),
-        }
-
-    @staticmethod
-    def _pool_problem(proxy: ProxyExit) -> str:
-        """What is wrong with the API of a tor-pool, which a crawl only notes in the log."""
-        import requests
-
-        try:
-            answer = requests.get(
-                proxy.api_url.rstrip("/") + "/api/sessions/lncrawl-test",
-                headers={"Authorization": f"Bearer {proxy.token}"} if proxy.token else None,
-                timeout=5,
-                allow_redirects=False,
-            )
-        except (requests.RequestException, ValueError):
-            return "The tor-pool API does not answer. Check its address."
-        if answer.status_code in (401, 403):
-            return "The tor-pool API refused the token."
-        # A pool has no session of this name, and says so with a 404
-        if answer.status_code not in (200, 404):
-            return f"The tor-pool API answered with status {answer.status_code}."
-        return ""
+        return {"works": True, "ip": ip, "seconds": round(monotonic() - started, 2)}
 
     def knows(self, url: str) -> OriginProfile | None:
         """What has been learned about *url*'s origin, or None if nothing has.
